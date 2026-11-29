@@ -562,7 +562,7 @@
     ja: [
       {
         q: 'PC や Android でも使えますか？',
-        a: 'はい。アカウント登録不要・無料でそのまま操作できる Web 版アプリを公開しています。PC や Android スマホのブラウザから CPU 対戦・平場ソルバー・AI 1局レビュー・ファンタジー解析を試せます（Pro プラン・100% オフライン高速動作は現在 iOS アプリ版で提供中です）。'
+        a: 'はい。アカウント登録不要・無料でそのまま操作できる Web 版アプリを公開しています。PC や Android スマホのブラウザから同じ C++20 エンジン（WebAssembly SIMD128）＋PWA オフラインキャッシュで CPU 対戦・平場ソルバー・AI 1局レビュー・ファンタジー解析を高速実行できます（Pro プランや通信不要の完全オフライン運用は iOS アプリ版で提供中です）。'
       },
       {
         q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
@@ -584,7 +584,7 @@
     en: [
       {
         q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our free, no-signup Web App right in your PC or Android browser to play CPU battles, test the Flat-Play Solver, and run AI Full-Hand Reviews. Full Pro plans and ultra-fast 100% offline solving are currently available on iOS.'
+        a: 'Yes! You can open our free, no-signup Web App right in your PC or Android browser—running the same C++20 engine via WebAssembly (WASM SIMD128) with PWA offline caching for CPU battles, the Flat-Play Solver, AI Full-Hand Reviews, and the exact Fantasy Solver. Full Pro plans and zero-API 100% offline operation are currently available on iOS.'
       },
       {
         q: 'Does it support 52-card (No Joker) OFC Pineapple?',
