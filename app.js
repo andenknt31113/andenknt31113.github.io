@@ -57,6 +57,8 @@
         '登録不要・無料で今すぐ開始。iPhone では 100% オフラインで高速動作し、PC や Android でも Web 版アプリからそのまま体験できます。',
       footer_privacy: 'プライバシーポリシー',
       footer_terms: '利用規約（Apple EULA）',
+      footer_terms_web: '利用規約（Web 版）',
+      footer_tokushoho: '特定商取引法に基づく表記',
       footer_support: 'お問い合わせ',
       // Quiz UI labels
       quiz_solved_fmt: (ok, total) => `${ok} / ${total} 問正解`,
@@ -124,6 +126,8 @@
         'Free to start, no account required. Run 100% offline solves on iPhone, or test the live Web App right now on PC or Android.',
       footer_privacy: 'Privacy Policy',
       footer_terms: 'Terms of Use (Apple EULA)',
+      footer_terms_web: 'Terms of Use (Web)',
+      footer_tokushoho: 'Specified Commercial Transactions Notice',
       footer_support: 'Contact Support',
       // Quiz UI labels
       quiz_solved_fmt: (ok, total) => `${ok} / ${total} Correct`,
