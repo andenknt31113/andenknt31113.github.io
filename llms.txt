@@ -1,6 +1,6 @@
 # OFC Optimizer
 
-> 100% offline Open Face Chinese (OFC) Pineapple Poker solver, Street 0–4 flat-play analyzer, AI full-hand reviewer, and exact Fantasyland optimizer for iOS and Web.
+> 100% offline Open Face Chinese (OFC) Pineapple Poker solver, Street 0–4 Hand Solver, AI full-hand reviewer, and exact Fantasyland optimizer for iOS and Web.
 
 ## Official URLs
 - Landing Page (Japanese): https://ofcoptimizer.com/
@@ -27,7 +27,7 @@
 - Privacy Policy: https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html
 
 ## Core Capabilities (v3.1)
-- **Full Street 0–4 Flat-Play Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), multi-step undo, and copyable Study Notes.
+- **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), multi-step undo, and copyable Study Notes.
 - **100% Offline C++20 Engine (iOS & Web WASM SIMD128)**: Native C++20 neural nets + exact branch-and-bound FL & endgame enumeration on iOS, and the same C++20 engine compiled to WebAssembly (WASM SIMD128) with PWA offline caching in the browser (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server latency).
 - **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
 - **Effective Stack Presets**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables.
@@ -37,8 +37,8 @@
 - **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across browsers via Cloudflare D1.
 - **5-Second Live Score Calculator**: Instant H2H row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing.
 
-## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (v3.0 — Accounting for Opponent Counter-FL & Stack Caps)
-Unlike one-sided "own FL chain only" figures (which ignore the opponent entering Fantasyland back from flat play), OFC Optimizer v3.0 solves the true 1-on-1 equilibrium net value of entering Fantasyland (same-card Re-Fantasy: Top Trips or Bottom Quads+ only):
+## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (v3.1 — Accounting for Opponent Counter-FL & Stack Caps)
+Unlike one-sided "own FL chain only" figures (which ignore the opponent entering Fantasyland back from regular play), OFC Optimizer v3.1 solves the true 1-on-1 equilibrium net value of entering Fantasyland (same-card Re-Fantasy: Top Trips or Bottom Quads+ only):
 
 ### 54-Card (2 Jokers) by Effective Stack
 - QQ (14 cards): ∞ 3.3pt (±0.4) | 200pt 3.6pt | 100pt 4.5pt | 50pt 6.0pt (+83% — shallow caps shield against opponent counter-FL)
@@ -53,9 +53,9 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - Trips (17 cards): ∞ 45.9pt (±1.0) | 200pt 45.4pt | 100pt 40.9pt | 50pt 30.6pt (-33%)
 
 ## Pricing (iOS Reference Tiers)
-- **Free ($0 / ¥0)**: 1 Flat-Play solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.
+- **Free ($0 / ¥0)**: 1 Hand Solver solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.
 - **Standard ($6.99/mo · ¥980/mo, Weekly, Lifetime)**: Unlimited Fantasy Solver & Training, unlimited Battle FL optimal, ad-free.
-- **Pro ($39.99/mo · ¥5,980/mo, Weekly, Annual $389.99 / ¥58,000, Lifetime $599.99 / ¥88,000)**: Unlimited Flat-Play Solver (S0–S4, 54c/52c, 50pt–∞), unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features.
+- **Pro ($39.99/mo · ¥5,980/mo, Weekly, Annual $389.99 / ¥58,000, Lifetime $599.99 / ¥88,000)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞), unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features.
 
 ## 2026 Market Positioning (vs. Other OFC Tools)
 - **vs. Oleg Solvers ($1,390 / 30 days cloud)**: Oleg Solvers targets ultra-high-stakes HU & 3-way cloud study; OFC Optimizer Pro targets dedicated HU players with 100% offline iOS + browser WASM solving (~1.7 s S0 / ~5 ms FL) at $39.99/mo.

@@ -7,7 +7,7 @@
     <title>OFC パイナップル（チャイポ）ソルバー＆計算アプリ徹底比較（2026年版） — OFC Optimizer</title>
     <meta
       name="description"
-      content="OFC パイナップル（チャイポ）の主要ソルバー・ファンタジー計算機・トレーニングアプリを iOS / Android / Web で徹底比較。平場ストリート0〜4解析・13〜17枚FL厳密解・54/52枚対応・実効スタック別EV・オフライン動作の違いを公平に整理。"
+      content="OFC パイナップル（チャイポ）の主要ソルバー・ファンタジー計算機・トレーニングアプリを iOS / Android / Web で徹底比較。通常ハンド S0〜S4 解析・13〜17枚FL厳密解・54/52枚対応・実効スタック別EV・オフライン動作の違いを公平に整理。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ofc-solver-comparison/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/ofc-solver-comparison/" />
@@ -19,7 +19,7 @@
     <meta property="og:title" content="OFC パイナップル（チャイポ）ソルバー＆計算アプリ徹底比較（2026年版）" />
     <meta
       property="og:description"
-      content="平場 S0〜S4 EV・13〜17枚 FL 厳密解・54/52枚・実効スタック別価値・AI 1局レビュー・オフライン対応で OFC ツールを比較。"
+      content="通常ハンド S0〜S4 EV・13〜17枚 FL 厳密解・54/52枚・実効スタック別価値・AI 1局レビュー・オフライン対応で OFC ツールを比較。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ofc-solver-comparison/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261125-2" />
@@ -28,7 +28,7 @@
     <meta name="twitter:title" content="OFC パイナップル（チャイポ）ソルバー＆計算アプリ比較（2026年版）" />
     <meta
       name="twitter:description"
-      content="iPhone・Web・Android の OFC ソルバー＆計算ツールを用途別に比較。平場 EV・FL 厳密解・54/52枚・オフライン対応を一覧整理。"
+      content="iPhone・Web・Android の OFC ソルバー＆計算ツールを用途別に比較。通常ハンド EV・FL 厳密解・54/52枚・オフライン対応を一覧整理。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261125-2" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
@@ -56,10 +56,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "ファンタジー計算機と平場（ストリート 0〜4）ソルバーの違いは何ですか？",
+            "name": "ファンタジー計算機と通常ハンド（ストリート 0〜4）ソルバーの違いは何ですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ファンタジー計算機は 13〜17 枚が配られた後の最適配置だけを解きます。一方、平場ソルバーは初手 5 枚（ストリート 0）から最終巡（ストリート 4）までの全巡目で、ロイヤリティ・ファウル率・FL 突入確率（QQ/KK/AA/Trips）・相手盤面のデッドカードを踏まえた期待値（EV）を計算します。"
+              "text": "ファンタジー計算機は 13〜17 枚が配られた後の最適配置だけを解きます。一方、通常ハンドソルバーは初手 5 枚（ストリート 0）から最終巡（ストリート 4）までの全巡目で、ロイヤリティ・ファウル率・FL 突入確率（QQ/KK/AA/Trips）・相手盤面のデッドカードを踏まえた期待値（EV）を計算します。"
             }
           },
           {
@@ -67,7 +67,7 @@
             "name": "iPhone やブラウザで完全オフライン動作する OFC ソルバーはありますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OFC Optimizer v3.0 は iOS アプリにネイティブ C++20 エンジンを内蔵して 100% オフライン動作し、Web 版（app.ofcoptimizer.com）も同じ C++20 エンジンを WebAssembly（WASM SIMD128）＋PWA オフラインキャッシュで登録不要のままブラウザ実行できます。"
+              "text": "OFC Optimizer v3.1 は iOS アプリにネイティブ C++20 エンジンを内蔵して 100% オフライン動作し、Web 版（app.ofcoptimizer.com）も同じ C++20 エンジンを WebAssembly（WASM SIMD128）＋PWA オフラインキャッシュで登録不要のままブラウザ実行できます。"
             }
           },
           {
@@ -96,7 +96,7 @@
         <a class="brand" href="../">
           <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
           <span class="brand-name">OFC Optimizer</span>
-          <span class="brand-ver">v3.0</span>
+          <span class="brand-ver">v3.1</span>
         </a>
         <nav class="nav-links" aria-label="Main navigation">
           <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
@@ -133,7 +133,7 @@
           OFC パイナップル（チャイポ）<br /><span class="gold">ソルバー＆計算アプリ徹底比較</span>
         </h1>
         <p class="lead">
-          OFC パイナップル（チャイポ）のツールは、大きく<strong>「リアル卓の点数計算機」</strong>・<strong>「FL（13〜17枚）専用ソルバー」</strong>・<strong>「Web トレーナー」</strong>・<strong>「対人プレイ用アプリ」</strong>・<strong>「平場 S0〜S4 対応 EV ソルバー」</strong>の 5 種類に分かれます。目的別に迷わず選べるよう、主要ツールの違いを一覧で整理しました。
+          OFC パイナップル（チャイポ）のツールは、大きく<strong>「リアル卓の点数計算機」</strong>・<strong>「FL（13〜17枚）専用ソルバー」</strong>・<strong>「Web トレーナー」</strong>・<strong>「対人プレイ用アプリ」</strong>・<strong>「通常ハンド S0〜S4 対応 EV ソルバー」</strong>の 5 種類に分かれます。目的別に迷わず選べるよう、主要ツールの違いを一覧で整理しました。
         </p>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -153,7 +153,7 @@
                 <th>ツール / カテゴリ</th>
                 <th>対応環境</th>
                 <th>オフライン / 速度</th>
-                <th>平場 S0〜S4 EV</th>
+                <th>通常ハンド S0〜S4 EV</th>
                 <th>54/52枚・スタック別</th>
                 <th>主な強み / 特徴</th>
                 <th>料金目安</th>
@@ -161,7 +161,7 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>OFC Optimizer v3.0</strong></td>
+                <td><strong>OFC Optimizer v3.1</strong></td>
                 <td>iOS + Web (WASM)</td>
                 <td class="hi">100% オフライン<br>（S0 約1.7秒 / S2〜S4 厳密 / FL 5ms）</td>
                 <td class="hi">絶対EV内訳＋#1 vs #N 差分・4種FL・デッドカード・OOP/IP・精密再計算</td>
@@ -230,9 +230,9 @@
         <h2>2. 用途別・予算別のおすすめの選び方</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>iPhone・Web で高速＆スタック別に研究したい → OFC Optimizer v3.0</h3>
+            <h3>iPhone・Web で高速＆スタック別に研究したい → OFC Optimizer v3.1</h3>
             <p>
-              <strong>100% オフライン・S0 約 1.7 秒（FL 約 5 ms）の爆速解析</strong>、複数候補の絶対 EV・平場清算点比較、さらに <strong>50pt〜∞ の実効スタック別＆52 枚対応</strong>、AI 1 局レビュー、リアル卓 5 秒点数計算まで 1 本で完結させたい方に最適です。
+              <strong>100% オフライン・S0 約 1.7 秒（FL 約 5 ms）の爆速解析</strong>、複数候補の絶対 EV・盤面清算点比較、さらに <strong>50pt〜∞ の実効スタック別＆52 枚対応</strong>、AI 1 局レビュー、リアル卓 5 秒点数計算まで 1 本で完結させたい方に最適です。
             </p>
           </div>
           <div class="flip-card">
@@ -266,7 +266,7 @@
         <h2>4. 登録不要・10 秒で実機スピードを体験</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>平場 S0 スタック逆転スポット（約 2 秒）</h3>
+            <h3>通常ハンド S0 スタック逆転スポット（約 2 秒）</h3>
             <p>初手フルハウス（<code>4♠ 4♥ 4♦ 3♠ 3♣</code>）：無限卓と 50pt 卓で最善手が 12pt 以上入れ替わる瞬間をそのまま確認できます。</p>
             <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=inf" target="_blank" rel="noopener">Web ソルバーで開く ↗</a>
           </div>
@@ -281,7 +281,7 @@
           <div class="cta-banner">
             <h2>iPhone は完全オフライン、ブラウザは登録不要で瞬時に。</h2>
             <p>
-              今日の 1 問・54/52 枚平場ソルバー・13〜17 枚 FL 厳密解・AI 1 局レビューをすべて無料で体験できます。
+              今日の 1 問・54/52 枚通常ハンドソルバー・13〜17 枚 FL 厳密解・AI 1 局レビューをすべて無料で体験できます。
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a class="btn btn-gold" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store で無料ダウンロード</a>

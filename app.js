@@ -9,17 +9,17 @@
   /* ---------------- i18n Static Copy ---------------- */
   const COPY = {
     ja: {
-      page_title: 'OFC Optimizer v3.0 — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
+      page_title: 'OFC Optimizer v3.1 — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
       nav_webapp: 'Web版アプリ ↗',
       nav_quiz: '無料クイズ',
       nav_features: '機能',
       nav_data: 'FLデータ',
       nav_pricing: '料金',
       cta_store_short: 'App Store',
-      hero_eyebrow: 'v3.0 · 100% OFFLINE AI SOLVER & REVIEW',
+      hero_eyebrow: 'v3.1 · 100% OFFLINE AI SOLVER & REVIEW',
       hero_title: 'OFC Pineapple を、<br />勘から<span class="gold">「期待値」</span>へ。',
       hero_sub:
-        '初手 S0 から最終 S4 までの平場ソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別の最適解、54枚／52枚（ジョーカーなし）完全対応。iPhone 内オフライン動作＋PC・Android 向け無料 Web 版も公開中。',
+        '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別の最適解、54枚／52枚（ジョーカーなし）完全対応。iPhone 内オフライン動作＋PC・Android 向け無料 Web 版も公開中。',
       cta_download: 'App Store で無料ダウンロード',
       cta_open_webapp: 'ブラウザで Web 版アプリを操作 →',
       cta_open_daily: '今日の 1 問をブラウザで体験 →',
@@ -31,7 +31,7 @@
       quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
       quiz_desc:
         '実戦から厳選した 3 問をブラウザ上でそのまま解けます。すべて専用ソルバー＋最新 FL 価値テーブルで検証した期待値（EV）・FL 突入率・ファウル率を即時採点。',
-      feat_kicker: 'INSIDE v3.0',
+      feat_kicker: 'INSIDE v3.1',
       feat_heading: '強くなるために必要な道具を、iPhone 1 台に。',
       feat_desc:
         '画像をタップすると拡大表示できます。全機能がオンデバイスで完結するため、海外遠征・機内・オフライン卓でも待ち時間ゼロで解析できます。',
@@ -44,11 +44,11 @@
       chart2_cap:
         '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 80.9pt → 45.9pt（-43%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（8.2pt）の方が高くなります。',
       methodology_note:
-        '計測条件（v3.0 1対1実戦モデル）：C++20 厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が平場から FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
+        '計測条件（v3.1 1対1実戦モデル）：C++20 厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
-        '毎日の「今日の 1 問」・AI 1局レビュー・平場ソルバー・CPU 対戦はすべて無料で試せます。本格研究向けの Pro プランはサブスクと買い切りプランを用意。',
+        '毎日の「今日の 1 問」・AI 1局レビュー・通常ハンドソルバー・CPU 対戦はすべて無料で試せます。本格研究向けの Pro プランはサブスクと買い切りプランを用意。',
       pricing_footnote:
         '※ 表示価格は日本（JPY）／米国（USD）の基準目安です。実際の請求額は App Store の各地域通貨・為替レートに準じます。サブスクリプションは iOS の「設定」からいつでも解約できます。買い切りプランは自動更新されません。',
       faq_heading: 'よくある質問',
@@ -76,17 +76,17 @@
       quiz_share_x: '結果を X でシェア'
     },
     en: {
-      page_title: 'OFC Optimizer v3.0 — 100% Offline OFC Pineapple Solver & Trainer',
+      page_title: 'OFC Optimizer v3.1 — 100% Offline OFC Pineapple Solver & Trainer',
       nav_webapp: 'Web App ↗',
       nav_quiz: 'Free Quiz',
       nav_features: 'Features',
       nav_data: 'FL Data',
       nav_pricing: 'Pricing',
       cta_store_short: 'App Store',
-      hero_eyebrow: 'v3.0 · 100% OFFLINE AI SOLVER & REVIEW',
+      hero_eyebrow: 'v3.1 · 100% OFFLINE AI SOLVER & REVIEW',
       hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
       hero_sub:
-        'Full Street 0–4 Flat-Play Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and both 54-card (2 Jokers) & 52-card (No Jokers)—100% offline on iPhone, plus a free live Web App for PC & Android.',
+        'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and both 54-card (2 Jokers) & 52-card (No Jokers)—100% offline on iPhone, plus a free live Web App for PC & Android.',
       cta_download: 'Download Free on App Store',
       cta_open_webapp: 'Open Web App in Browser →',
       cta_open_daily: 'Play Free Daily Spot →',
@@ -98,7 +98,7 @@
       quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
       quiz_desc:
         'Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.',
-      feat_kicker: 'INSIDE v3.0',
+      feat_kicker: 'INSIDE v3.1',
       feat_heading: 'Every Serious OFC Study Tool, In Your Pocket.',
       feat_desc:
         'Tap any screen to zoom. Every neural net and exact endgame solver runs on-device—study on flights, live poker rooms, or anywhere offline.',
@@ -111,11 +111,11 @@
       chart2_cap:
         '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.',
       methodology_note:
-        'Methodology (v3.0 True 1-on-1 Model): Exact C++20 FL branch-and-bound solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from flat play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
+        'Methodology (v3.1 True 1-on-1 Model): Exact C++20 FL branch-and-bound solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'Start Free. Upgrade to Pro When You Grind.',
       price_desc:
-        'Try Daily Spot drills, 1 AI Full-Hand Review/day, 1 Flat Solver run/day, and unlimited offline CPU battles for free. Pro offers flexible subscriptions plus a Lifetime license.',
+        'Try Daily Spot drills, 1 AI Full-Hand Review/day, 1 Hand Solver run/day, and unlimited offline CPU battles for free. Pro offers flexible subscriptions plus a Lifetime license.',
       pricing_footnote:
         'Displayed USD / JPY prices are reference tiers; final billing uses your local App Store currency and tax rules. Subscriptions can be canceled anytime in iOS Settings. Lifetime plans never auto-renew.',
       faq_heading: 'Frequently Asked Questions',
@@ -144,7 +144,7 @@
     }
   };
 
-  /* ---------------- Verified Quiz Data (v3.0 True 1-on-1 FL Table) ---------------- */
+  /* ---------------- Verified Quiz Data (v3.1 True 1-on-1 FL Table) ---------------- */
   const QUIZZES = [
     {
       id: 'pro-d1-s3-08',
@@ -220,8 +220,8 @@
         '1対1の実戦価値では QQ FL（3.3pt）と AA FL（35.2pt）に 10 倍以上の差があります。[A] は QQ を 100% 確定させる代わりに AA の権利とボトムフルハウス（+6pt）を両方捨ててしまいます。[B] はファウル率 0.0% のままフルハウスを完成させつつ、最終 S4 で 42.2% の AA・12.8% の QQ を引けるため +14.94pt 差で圧勝します。',
       explainEn:
         'In true 1-on-1 play, AA FL (35.2pt) is worth over 10× more than QQ FL (3.3pt). [A] locks QQ but surrenders both AA FL equity and a +6pt Bottom Full House. [B] secures the Full House with 0.0% foul risk while keeping 42.2% AA + 12.8% QQ outs on Street 4—crushing [A] by +14.94pt!',
-      methodJa: '終盤厳密計算 (Exact S3) · 54枚 · v3.0 1対1実戦 FL テーブル',
-      methodEn: 'Exact S3 Solver · 54-Card · v3.0 True 1-on-1 FL Table'
+      methodJa: '終盤厳密計算 (Exact S3) · 54枚 · v3.1 1対1実戦 FL テーブル',
+      methodEn: 'Exact S3 Solver · 54-Card · v3.1 True 1-on-1 FL Table'
     },
     {
       id: 'pro-d3-s3-02',
@@ -392,18 +392,18 @@
     },
     {
       shot: '02-flat-solver-pro',
-      tagJa: 'FLAT SOLVER PRO',
-      tagEn: 'FLAT SOLVER PRO',
-      titleJa: '全ストリート平場ソルバー（54枚 / 52枚）',
-      titleEn: 'Full Street 0–4 Flat Solver (54c & 52c)',
-      descJa: '実効スタック（50pt / 100pt / 200pt / ∞）とジョーカー有無を 1 タップ切替。上位候補の期待値・QQ〜Trips 突入率・ファウル率を並列比較。',
-      descEn: 'Switch Effective Stack (50pt–∞) and 54-card / 52-card rules in one tap. Compare top candidates by EV, QQ–Trips FL%, and Foul%.'
+      tagJa: 'HAND SOLVER PRO',
+      tagEn: 'HAND SOLVER PRO',
+      titleJa: '全ストリート通常ハンドソルバー（54枚 / 52枚）',
+      titleEn: 'Full Street 0–4 Hand Solver (54c & 52c)',
+      descJa: '実効スタック（50pt / 100pt / 200pt / ∞）とジョーカー有無を 1 タップ切替。精密再計算（Deep Exact）・自分の配置採点・上位候補の EV / FL 率 / ファウル率を並列比較。',
+      descEn: 'Switch Effective Stack (50pt–∞) and 54-card / 52-card rules in one tap. Compare top lines by EV, FL%, and Foul%, plus Deep Exact and Grade My Line.'
     },
     {
       shot: '03-daily-spot-drills',
       tagJa: 'DAILY SPOT & PRO DRILLS',
       tagEn: 'DAILY SPOT & PRO DRILLS',
-      titleJa: '今日の 1 問＆平場プロドリル',
+      titleJa: '今日の 1 問＆実戦プロドリル',
       titleEn: 'Free Daily Spot & Pro Drills',
       descJa: 'AI 同士の対局から抽出した勝負所だけを収録。初級・中級・上級と実戦ミスの自動復習デッキで短時間トレーニング。',
       descEn: 'Curated high-leverage spots mined from solver-vs-solver play across Basic, Standard, and Master tiers—plus automatic mistake decks.'
@@ -448,7 +448,7 @@
         featured: false,
         skus: null,
         items: [
-          '平場ソルバー 1 日 1 回（広告なし）',
+          '通常ハンドソルバー 1 日 1 回（広告なし）',
           'AI 1 局レビュー 1 日 1 局',
           '今日の 1 問（毎日無料）＋ ドリル 1 日 3 問',
           'ファンタジーソルバー＆練習 1 日 3 回',
@@ -488,10 +488,10 @@
           { label: 'Pro 買い切り', val: '¥88,000' }
         ],
         items: [
-          '平場ソルバー（S0〜S4・54枚/52枚・全スタック）無制限',
+          '通常ハンドソルバー（S0〜S4・54枚/52枚・全スタック）無制限',
           'AI 1 局レビュー＆実戦ミス自動復習無制限',
           'Pro 限定「Pro AI」最上位 AI 対戦',
-          '平場プロドリル無制限',
+          '実戦プロドリル無制限',
           'Standard の全機能（ファンタジー無制限・広告なし）込み'
         ],
         cta: 'App Store で Pro を試す'
@@ -507,7 +507,7 @@
         featured: false,
         skus: null,
         items: [
-          'Flat-Play Solver: 1 free solve/day (no ad gate)',
+          'Hand Solver: 1 free solve/day (no ad gate)',
           'AI Full-Hand Review: 1 full hand/day',
           'Free Daily Spot + 3 Spot Drills/day',
           'Fantasy Solver & Training: 3/day',
@@ -547,7 +547,7 @@
           { label: 'Pro Lifetime', val: '$599.99 once' }
         ],
         items: [
-          'Unlimited Flat-Play Solver (S0–S4, 54c & 52c, 50pt–∞)',
+          'Unlimited Hand Solver (S0–S4, 54c & 52c, 50pt–∞)',
           'Unlimited AI Full-Hand Reviews & mistake replay',
           'Pro-exclusive "Pro AI" top opponent',
           'Unlimited curated Pro Spot Drills',
@@ -562,11 +562,11 @@
     ja: [
       {
         q: 'PC や Android でも使えますか？',
-        a: 'はい。アカウント登録不要・無料でそのまま操作できる Web 版アプリを公開しています。PC や Android スマホのブラウザから同じ C++20 エンジン（WebAssembly SIMD128）＋PWA オフラインキャッシュで CPU 対戦・平場ソルバー・AI 1局レビュー・ファンタジー解析を高速実行できます（Pro プランや通信不要の完全オフライン運用は iOS アプリ版で提供中です）。'
+        a: 'はい。アカウント登録不要・無料でそのまま操作できる Web 版アプリを公開しています。PC や Android スマホのブラウザから同じ C++20 エンジン（WebAssembly SIMD128）＋PWA オフラインキャッシュで CPU 対戦・通常ハンドソルバー・AI 1局レビュー・ファンタジー解析を高速実行できます（Pro プランや通信不要の完全オフライン運用は iOS アプリ版で提供中です）。'
       },
       {
         q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
-        a: 'はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）の両方に対応しています。平場ソルバー・FL 価値テーブル・CPU 対戦・ファンタジー解析すべて 1 タップで切替できます。'
+        a: 'はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）の両方に対応しています。通常ハンドソルバー・FL 価値テーブル・CPU 対戦・ファンタジー解析すべて 1 タップで切替できます。'
       },
       {
         q: 'オフライン環境でもソルバーは動きますか？',
@@ -574,21 +574,21 @@
       },
       {
         q: 'Pro 買い切りプラン（¥88,000）は何が含まれますか？',
-        a: 'アプリ内の全 Pro 機能（平場ソルバー・AI 1局レビュー・Pro AI 対戦・平場プロドリル・ファンタジー無制限・広告なし）を追加課金や自動更新なくずっと利用できます。すべて端末内で完結するため、オフライン環境でもそのまま使えます。'
+        a: 'アプリ内の全 Pro 機能（通常ハンドソルバー・AI 1局レビュー・Pro AI 対戦・実戦プロドリル・ファンタジー無制限・広告なし）を追加課金や自動更新なくずっと利用できます。すべて端末内で完結するため、オフライン環境でもそのまま使えます。'
       },
       {
         q: 'まず無料でどこまで試せますか？',
-        a: '平場ソルバー 1 日 1 回、AI 1 局レビュー 1 日 1 局、今日の 1 問（毎日無料）、CPU 対戦（入門〜標準 AI）、ファンタジーソルバー（1 日 3 回）をすべて無料で体験してから Pro を検討できます。'
+        a: '通常ハンドソルバー 1 日 1 回、AI 1 局レビュー 1 日 1 局、今日の 1 問（毎日無料）、CPU 対戦（入門〜標準 AI）、ファンタジーソルバー（1 日 3 回）をすべて無料で体験してから Pro を検討できます。'
       }
     ],
     en: [
       {
         q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our free, no-signup Web App right in your PC or Android browser—running the same C++20 engine via WebAssembly (WASM SIMD128) with PWA offline caching for CPU battles, the Flat-Play Solver, AI Full-Hand Reviews, and the exact Fantasy Solver. Full Pro plans and zero-API 100% offline operation are currently available on iOS.'
+        a: 'Yes! You can open our free, no-signup Web App right in your PC or Android browser—running the same C++20 engine via WebAssembly (WASM SIMD128) with PWA offline caching for CPU battles, the Hand Solver, AI Full-Hand Reviews, and the exact Fantasy Solver. Full Pro plans and zero-API 100% offline operation are currently available on iOS.'
       },
       {
         q: 'Does it support 52-card (No Joker) OFC Pineapple?',
-        a: 'Yes! Both 54-card (2 Jokers) and 52-card (No Jokers) are supported across the Flat-Play Solver, dedicated FL value tables, AI CPU battles, and the exact Fantasy Solver.'
+        a: 'Yes! Both 54-card (2 Jokers) and 52-card (No Jokers) are supported across the Hand Solver, dedicated FL value tables, AI CPU battles, and the exact Fantasy Solver.'
       },
       {
         q: 'Does the solver work offline without internet?',
@@ -596,11 +596,11 @@
       },
       {
         q: 'What does the Pro Lifetime ($599.99 / ¥88,000) license cover?',
-        a: 'One-time purchase for lifetime access to all Pro features (unlimited Flat Solver, AI Hand Review, Pro AI battles, Pro Spot Drills, Fantasy Solver, no ads) with zero recurring fees.'
+        a: 'One-time purchase for lifetime access to all Pro features (unlimited Hand Solver, AI Hand Review, Pro AI battles, Pro Spot Drills, Fantasy Solver, no ads) with zero recurring fees.'
       },
       {
         q: 'Can I test the solver accuracy before subscribing?',
-        a: 'Absolutely. You get 1 free Flat-Play solve per day (no ad wall), 1 free AI Full-Hand Review per day, the free Daily Spot, unlimited offline CPU battles, and 3 Fantasy solves/day right after download.'
+        a: 'Absolutely. You get 1 free Hand Solver solve per day (no ad wall), 1 free AI Full-Hand Review per day, the free Daily Spot, unlimited offline CPU battles, and 3 Fantasy solves/day right after download.'
       }
     ]
   };
@@ -892,7 +892,7 @@
           el('div', { className: 'feature-img-wrap' }, [
             el('img', {
               className: 'feature-img',
-              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp`,
+              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp?v=20261201-1`,
               alt: isJa ? f.titleJa : f.titleEn,
               width: 660,
               height: 1434,
@@ -1017,7 +1017,7 @@
 
     document.querySelectorAll('[data-shot]').forEach((img) => {
       const name = img.getAttribute('data-shot');
-      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp`;
+      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261201-1`;
     });
     document.querySelectorAll('[data-chart]').forEach((img) => {
       const name = img.getAttribute('data-chart');
