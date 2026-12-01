@@ -28,11 +28,11 @@
 
 ## Core Capabilities (v3.1)
 - **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), multi-step undo, and copyable Study Notes.
-- **100% Offline C++20 Engine (iOS & Web WASM SIMD128)**: Native C++20 neural nets + exact branch-and-bound FL & endgame enumeration on iOS, and the same C++20 engine compiled to WebAssembly (WASM SIMD128) with PWA offline caching in the browser (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server latency).
+- **100% Offline Solver Engine (iOS & Browser)**: Runs directly on-device on iPhone/iPad and directly in your browser on Android, Windows, and Mac with home-screen app support (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server queue).
 - **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
 - **Effective Stack Presets**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables.
 - **AI Full-Hand Review & Leak Finder**: Grades every street (S0–S4) after a battle with Accuracy %, total EV loss, blunder highlights, street-by-street leak analytics, and instant spot replay.
-- **Exact Fantasyland Solver (14–17 cards)**: Branch-and-bound optimal placement with 4×13 suited card keyboard.
+- **Exact Fantasyland Solver (14–17 cards)**: Instant exact optimal placement with a 4×13 suited card keyboard.
 - **Free Daily Spot & Curated Pro Drills (54c & 52c)**: Solver-mined spots across Basic, Standard, and Master tiers (including 67 Joker-free 52-card curated spots) plus tactical theme filters and automatic mistake review.
 - **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across browsers via Cloudflare D1.
 - **5-Second Live Score Calculator**: Instant H2H row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing.
@@ -58,5 +58,5 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - **Pro ($39.99/mo · ¥5,980/mo, Weekly, Annual $389.99 / ¥58,000, Lifetime $599.99 / ¥88,000)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞), unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features.
 
 ## 2026 Market Positioning (vs. Other OFC Tools)
-- **vs. Oleg Solvers ($1,390 / 30 days cloud)**: Oleg Solvers targets ultra-high-stakes HU & 3-way cloud study; OFC Optimizer Pro targets dedicated HU players with 100% offline iOS + browser WASM solving (~1.7 s S0 / ~5 ms FL) at $39.99/mo.
+- **vs. Oleg Solvers ($1,390 / 30 days cloud)**: Oleg Solvers targets ultra-high-stakes HU & 3-way cloud study; OFC Optimizer Pro targets dedicated HU players with 100% offline iOS + fast browser solving (~1.7 s S0 / ~5 ms FL) at $39.99/mo.
 - **vs. OFC Oracle (free / paid plans coming soon)**: OFC Oracle supports local solving (~15 s S0), Regular & Joker Ultimate (∞ only in advisor), and screenshot import; OFC Optimizer differentiates on ~10× faster S0 solve speed, 50pt–∞ effective stack presets, multi-candidate absolute EV + settlement + 4-tier FL breakdowns, and a built-in 5-second live score calculator.

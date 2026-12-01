@@ -70,7 +70,7 @@
             "name": "Does OFC Optimizer support 52-card (No Joker) OFC Pineapple?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Both 54-card (2 Jokers) and 52-card (No Jokers) modes have dedicated neural networks and true 1-on-1 Fantasyland EV tables switchable in one tap."
+              "text": "Yes. Both 54-card (2 Jokers) and 52-card (No Jokers) modes have dedicated evaluation models and true 1-on-1 Fantasyland EV tables switchable in one tap."
             }
           },
           {
@@ -78,7 +78,7 @@
             "name": "Does the iOS OFC solver work completely offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The iOS app embeds a native C++20 neural network and exact endgame solver directly on-device, so it runs 100% offline on flights and in live poker rooms."
+              "text": "Yes. The iOS app runs its solver engine directly on-device, so it works 100% offline on flights and in live poker rooms with zero server wait."
             }
           }
         ]
@@ -195,7 +195,7 @@
             <span class="section-kicker" data-i18n="feat_kicker">INSIDE v3.1</span>
             <h2 class="section-title" data-i18n="feat_heading">Every Serious OFC Study Tool, In Your Pocket.</h2>
             <p class="section-desc" data-i18n="feat_desc">
-              Tap any screen to zoom. Every neural net and exact endgame solver runs on-device—study on flights, live poker rooms, or anywhere offline.
+              Tap any screen to zoom. Every solve runs directly on-device—study on flights, live poker rooms, or anywhere offline.
             </p>
           </div>
           <div class="features-grid" id="features-grid"></div>
@@ -243,7 +243,7 @@
             </figure>
           </div>
           <div class="methodology-box" data-i18n="methodology_note">
-            Methodology (v3.1 True 1-on-1 Model): Exact C++20 FL branch-and-bound solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.
+            Methodology (v3.1 True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.
           </div>
           <div class="guide-callout">
             <div class="guide-callout-text">

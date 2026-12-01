@@ -67,7 +67,7 @@
             "name": "iPhone やブラウザで完全オフライン動作する OFC ソルバーはありますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "OFC Optimizer v3.1 は iOS アプリにネイティブ C++20 エンジンを内蔵して 100% オフライン動作し、Web 版（app.ofcoptimizer.com）も同じ C++20 エンジンを WebAssembly（WASM SIMD128）＋PWA オフラインキャッシュで登録不要のままブラウザ実行できます。"
+              "text": "OFC Optimizer v3.1 は iPhone / iPad アプリが 100% オフラインで動作し、Web 版（app.ofcoptimizer.com）も Android スマホや PC のブラウザから同じ高精度エンジンで即座に解析できます（無料お試しは登録不要・ホーム画面追加にも対応）。"
             }
           },
           {
@@ -162,7 +162,7 @@
             <tbody>
               <tr>
                 <td><strong>OFC Optimizer v3.1</strong></td>
-                <td>iOS + Web (WASM)</td>
+                <td>iPhone + Android / PC ブラウザ</td>
                 <td class="hi">100% オフライン<br>（S0 約1.7秒 / S2〜S4 厳密 / FL 5ms）</td>
                 <td class="hi">絶対EV内訳＋#1 vs #N 差分・4種FL・デッドカード・OOP/IP・精密再計算</td>
                 <td class="hi">両対応・<strong>50pt〜∞ + カスタムFL</strong></td>
@@ -260,7 +260,7 @@
           <li><strong>① 相手の反撃 FL を織り込んだ 1 対 1 期待値か：</strong>自分の FL 連鎖だけ足した旧来の数値（QQ 23pt 等）だと、54 枚無限卓で薄い 14 枚 QQ（実戦純期待値 <strong>+3.3 pt</strong>）を追いすぎて損をします。<a href="../fantasyland-ev-guide/" style="color:var(--gold);text-decoration:underline;">1 対 1 FL 期待値表を見る →</a></li>
           <li><strong>② 実効スタック（50pt〜∞）と 52 枚に対応しているか：</strong>50pt 卓では Trips FL が <strong>-59%</strong>、52 枚卓では <strong>-43%</strong> 低下するため、無限卓前提のソルバーでは浅い卓・ノー joker 卓で最善手がズレます。</li>
           <li><strong>③ ジョーカー自動降格ルールに厳密対応しているか：</strong>トップのジョーカーがミドルを上回りそうなときに自動降格でファウル回避する処理まで終盤全列挙（S3〜S4）で厳密に扱えるかが重要です。</li>
-          <li><strong>④ 電波なしでも動くオフライン速度：</strong>海外ポーカールームや機内ではサーバー通信型は止まります。C++20 ネイティブ（iOS）＋ WebAssembly SIMD128（Web・PWA）ならオフラインでも即座に解析できます。</li>
+          <li><strong>④ 電波なし・混雑待ちなしで動く高速解析：</strong>海外ポーカールームや機内ではサーバー通信型は止まり、混雑時の待ち時間も発生します。端末内で直接計算する iOS アプリ＋高速ブラウザ版なら、待ち時間ゼロで即座に解析できます。</li>
         </ul>
 
         <h2>4. 登録不要・10 秒で実機スピードを体験</h2>
@@ -272,7 +272,7 @@
           </div>
           <div class="flip-card">
             <h3>15 枚ファンタジー厳密解（約 5 ms）</h3>
-            <p>ジョーカー入り 15 枚（<code>JK A♠ K♠ Q♠ J♠ 9♠ K♥ K♦ 8♥ 8♦ 8♣ 5♣ 5♦ 2♠ 3♣</code>）を WASM 厳密解で瞬時に解析。</p>
+            <p>ジョーカー入り 15 枚（<code>JK A♠ K♠ Q♠ J♠ 9♠ K♥ K♦ 8♥ 8♦ 8♣ 5♣ 5♦ 2♠ 3♣</code>）を厳密解で瞬時に解析。</p>
             <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=JK1,As,Ks,Qs,Js,9s,Kh,Kd,8h,8d,8c,5c,5d,2s,3c" target="_blank" rel="noopener">この 15 枚を今すぐ解く ↗</a>
           </div>
         </div>

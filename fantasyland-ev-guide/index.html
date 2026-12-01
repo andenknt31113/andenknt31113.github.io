@@ -27,7 +27,7 @@
     <meta name="twitter:title" content="OFC パイナップル 1対1 FL 期待値表（実効スタック別＆54枚 vs 52枚）" />
     <meta
       name="twitter:description"
-      content="相手の反撃FL・スタック上限まで織り込んだ C++20 厳密ソルバーの 1対1 FL 価値テーブル。"
+      content="相手の反撃FL・スタック上限まで織り込んだ厳密ソルバーの 1対1 FL 価値テーブル。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261125-2" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
@@ -364,7 +364,7 @@
 
         <h2>4. 計測条件（なぜ他サイトより値が低いのか？）</h2>
         <div class="methodology-box" style="margin-top:0;">
-          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer v3.1 は C++20 の厳密 FL 分枝限定ソルバーと 1対1 対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）で、相手の反撃 FL と実効スタック上限まで差し引いた実戦純期待値を採用しています。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt、52枚 QQ ±0.2 / KK ±0.3 / AA ±0.4 / Trips ±1.0 pt。
+          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer v3.1 は厳密 FL ソルバーと 1対1 対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）で、相手の反撃 FL と実効スタック上限まで差し引いた実戦純期待値を採用しています。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt、52枚 QQ ±0.2 / KK ±0.3 / AA ±0.4 / Trips ±1.0 pt。
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">

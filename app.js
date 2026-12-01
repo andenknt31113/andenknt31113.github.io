@@ -44,7 +44,7 @@
       chart2_cap:
         '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 80.9pt → 45.9pt（-43%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（8.2pt）の方が高くなります。',
       methodology_note:
-        '計測条件（v3.1 1対1実戦モデル）：C++20 厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
+        '計測条件（v3.1 1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
@@ -103,7 +103,7 @@
       feat_kicker: 'INSIDE v3.1',
       feat_heading: 'Every Serious OFC Study Tool, In Your Pocket.',
       feat_desc:
-        'Tap any screen to zoom. Every neural net and exact endgame solver runs on-device—study on flights, live poker rooms, or anywhere offline.',
+        'Tap any screen to zoom. Every solve runs directly on-device—study on flights, live poker rooms, or anywhere offline.',
       data_kicker: 'SOLVER EV BENCHMARKS',
       data_heading: 'Stack Depth & Jokers Completely Reshape FL Value.',
       data_desc:
@@ -113,7 +113,7 @@
       chart2_cap:
         '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.',
       methodology_note:
-        'Methodology (v3.1 True 1-on-1 Model): Exact C++20 FL branch-and-bound solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
+        'Methodology (v3.1 True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'Start Free. Upgrade to Pro When You Grind.',
       price_desc:
@@ -419,7 +419,7 @@
       titleJa: '厳密ファンタジー解析＆片手 4×13 入力',
       titleEn: 'Exact Fantasy Solver & 4×13 Keyboard',
       descJa: '14〜17 枚のファンタジーランドを全パターンから厳密最適化。4×13 スート配列キーボードで実卓のハンドも爆速入力。',
-      descEn: 'Branch-and-bound exact solver for 14–17 card Fantasyland hands, paired with a fast one-handed 4×13 suited card keyboard.'
+      descEn: 'Instant exact solver for 14–17 card Fantasyland hands, paired with a fast one-handed 4×13 suited card keyboard.'
     },
     {
       shot: '05-battle-home',
@@ -566,7 +566,7 @@
     ja: [
       {
         q: 'PC や Android でも使えますか？',
-        a: 'はい。アカウント登録不要・無料でそのまま操作できる Web 版アプリを公開しています。PC や Android スマホのブラウザから同じ C++20 エンジン（WebAssembly SIMD128）＋PWA オフラインキャッシュで CPU 対戦・通常ハンドソルバー・AI 1局レビュー・ファンタジー解析を高速実行できます（Pro プランや通信不要の完全オフライン運用は iOS アプリ版で提供中です）。'
+        a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC での対局履歴・保存局面の自動同期も利用できます（現在 iOS アプリ版で Standard / Pro 提供中、Web 直接課金も順次対応予定）。'
       },
       {
         q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
@@ -588,7 +588,7 @@
     en: [
       {
         q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our free, no-signup Web App right in your PC or Android browser—running the same C++20 engine via WebAssembly (WASM SIMD128) with PWA offline caching for CPU battles, the Hand Solver, AI Full-Hand Reviews, and the exact Fantasy Solver. Full Pro plans and zero-API 100% offline operation are currently available on iOS.'
+        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices (iOS Standard/Pro available now; Web direct Pro billing coming soon).'
       },
       {
         q: 'Does it support 52-card (No Joker) OFC Pineapple?',
