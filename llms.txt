@@ -34,7 +34,7 @@
 - **AI Full-Hand Review & Leak Finder**: Grades every street (S0–S4) after a battle with Accuracy %, total EV loss, blunder highlights, street-by-street leak analytics, and instant spot replay.
 - **Exact Fantasyland Solver (14–17 cards)**: Instant exact optimal placement with a 4×13 suited card keyboard.
 - **Free Daily Spot & Curated Pro Drills (54c & 52c)**: Solver-mined spots across Basic, Standard, and Master tiers (including 67 Joker-free 52-card curated spots) plus tactical theme filters and automatic mistake review.
-- **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across browsers via Cloudflare D1.
+- **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across devices, and unlocks direct Web Pro billing.
 - **5-Second Live Score Calculator**: Instant H2H row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing.
 
 ## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (v3.1 — Accounting for Opponent Counter-FL & Stack Caps)
@@ -52,10 +52,10 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - AA (16 cards): ∞ 25.2pt (±0.4) | 200pt 25.2pt | 100pt 24.8pt | 50pt 21.8pt (-13%)
 - Trips (17 cards): ∞ 45.9pt (±1.0) | 200pt 45.4pt | 100pt 40.9pt | 50pt 30.6pt (-33%)
 
-## Pricing (iOS Reference Tiers)
+## Pricing (iOS & Web Reference Tiers)
 - **Free ($0 / ¥0)**: 1 Hand Solver solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.
-- **Standard ($6.99/mo · ¥980/mo, Weekly, Lifetime)**: Unlimited Fantasy Solver & Training, unlimited Battle FL optimal, ad-free.
-- **Pro ($39.99/mo · ¥5,980/mo, Weekly, Annual $389.99 / ¥58,000, Lifetime $599.99 / ¥88,000)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞), unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features.
+- **Standard (iOS · $6.99/mo · ¥980/mo, Weekly, Lifetime)**: Unlimited Fantasy Solver & Training, unlimited Battle FL optimal, ad-free.
+- **Pro (iOS & Web · Lifetime $599.99 / ¥88,000, Annual $389.99 / ¥58,000, Monthly $39.99 / ¥5,980, Weekly $14.99 / ¥1,980)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞) with zero daily/monthly solve caps or server queues, unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features. Web Pro subscribes directly via Google Sign-In on `app.ofcoptimizer.com` and syncs with iOS v3.2+.
 
 ## 2026 Market Positioning (vs. Other OFC Tools)
 - **vs. Oleg Solvers ($1,390 / 30 days cloud)**: Oleg Solvers targets ultra-high-stakes HU & 3-way cloud study; OFC Optimizer Pro targets dedicated HU players with 100% offline iOS + fast browser solving (~1.7 s S0 / ~5 ms FL) at $39.99/mo.

@@ -11,30 +11,31 @@
     ja: {
       page_title: 'OFC Optimizer v3.1 — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
       nav_webapp: 'Web版アプリ ↗',
+      nav_appstore: 'App Store ↗',
       nav_quiz: '無料クイズ',
       nav_features: '機能',
       nav_data: 'FLデータ',
       nav_pricing: '料金',
-      cta_store_short: 'App Store',
-      hero_eyebrow: 'v3.1 · 100% OFFLINE AI SOLVER & REVIEW',
+      cta_store_short: 'Web版を開く ↗',
+      hero_eyebrow: 'v3.1 · WEB & iOS AI SOLVER · ZERO QUEUE',
       hero_title: 'OFC Pineapple を、<br />勘から<span class="gold">「期待値」</span>へ。',
       hero_sub:
-        '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別の最適解、54枚／52枚（ジョーカーなし）完全対応。iPhone 内オフライン動作＋PC・Android 向け無料 Web 版も公開中。',
-      cta_download: 'App Store で無料ダウンロード',
-      cta_open_webapp: 'ブラウザで Web 版アプリを操作 →',
+        '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別・54枚／52枚完全対応。PC・Android・スマホのブラウザからそのまま開始＆Web Pro 契約まで完結し、iPhone アプリとはアカウント連携で Pro を共有できます。',
+      cta_download: 'iPhone アプリ（App Store）',
+      cta_open_webapp: 'Web 版をブラウザで今すぐ使う →',
       cta_open_daily: '今日の 1 問をブラウザで体験 →',
-      pill_offline: '100% オフライン対応',
+      pill_offline: '回数無制限＆待ち時間ゼロ',
       pill_decks: '54枚（JK2枚）＆ 52枚（JKなし）',
       pill_stacks: '実効スタック 50pt / 100pt / 200pt / ∞',
-      pill_webapp: 'PC・Android は Web 版で無料体験',
+      pill_webapp: 'Web・iPhone 共通 Pro（アカウント連携）',
       quiz_kicker: 'INTERACTIVE OFC QUIZ',
       quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
       quiz_desc:
         '実戦から厳選した 3 問をブラウザ上でそのまま解けます。すべて専用ソルバー＋最新 FL 価値テーブルで検証した期待値（EV）・FL 突入率・ファウル率を即時採点。',
       feat_kicker: 'INSIDE v3.1',
-      feat_heading: '強くなるために必要な道具を、iPhone 1 台に。',
+      feat_heading: '強くなるために必要な道具を、スマホにも PC にも。',
       feat_desc:
-        '画像をタップすると拡大表示できます。全機能がオンデバイスで完結するため、海外遠征・機内・オフライン卓でも待ち時間ゼロで解析できます。',
+        '画像をタップすると拡大表示できます。ブラウザ版（PC・Android・スマホ）でも iPhone アプリ（100% オフライン）でも、サーバー待ち時間ゼロで瞬時に解析できます。',
       data_kicker: 'SOLVER EV BENCHMARKS',
       data_heading: 'スタック深さとジョーカー有無で、FL 価値は別物になる。',
       data_desc:
@@ -48,13 +49,13 @@
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
-        '毎日の「今日の 1 問」・AI 1局レビュー・通常ハンドソルバー・CPU 対戦はすべて無料で試せます。本格研究向けの Pro プランはサブスクと買い切りプランを用意。',
+        '無料お試しは登録不要。Pro プランは Web ブラウザ（PC・Android・iPhone）からも iPhone アプリからも同じ 4 プラン（買い切り / 年額 / 月額 / 週間）を契約でき、1 つの契約をアカウント連携で Web ⇔ iPhone 間でそのまま共有できます。',
       pricing_footnote:
-        '※ 表示価格は日本（JPY）／米国（USD）の基準目安です。実際の請求額は App Store の各地域通貨・為替レートに準じます。サブスクリプションは iOS の「設定」からいつでも解約できます。買い切りプランは自動更新されません。',
+        '※ 表示価格は日本（JPY）／米国（USD）の基準目安です。Web Pro プラン（買い切り / 年額 / 月額 / 週間）はブラウザ版アプリ内から Google ログインで直接契約でき、iOS アプリ版は App Store（各地域通貨・為替レート準拠）で契約できます。サブスクリプションは Web 設定の請求管理画面または iOS「設定」からいつでも解約できます。買い切りプランは自動更新されません。',
       faq_heading: 'よくある質問',
       final_title: '今日の 1 問から、期待値ベースの OFC へ。',
       final_desc:
-        '登録不要・無料で今すぐ開始。iPhone では 100% オフラインで高速動作し、PC や Android でも Web 版アプリからそのまま体験できます。',
+        '登録不要・無料で今すぐ開始。PC・Android・スマホのブラウザからそのまま使えて Web Pro 契約にも対応、iPhone アプリは 100% オフラインで動作します。',
       footer_privacy: 'プライバシーポリシー',
       footer_terms: '利用規約（Apple EULA）',
       footer_terms_web: '利用規約（Web 版）',
@@ -80,30 +81,31 @@
     en: {
       page_title: 'OFC Optimizer v3.1 — 100% Offline OFC Pineapple Solver & Trainer',
       nav_webapp: 'Web App ↗',
+      nav_appstore: 'App Store ↗',
       nav_quiz: 'Free Quiz',
       nav_features: 'Features',
       nav_data: 'FL Data',
       nav_pricing: 'Pricing',
-      cta_store_short: 'App Store',
-      hero_eyebrow: 'v3.1 · 100% OFFLINE AI SOLVER & REVIEW',
+      cta_store_short: 'Open Web App ↗',
+      hero_eyebrow: 'v3.1 · WEB & iOS AI SOLVER · ZERO QUEUE',
       hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
       hero_sub:
-        'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and both 54-card (2 Jokers) & 52-card (No Jokers)—100% offline on iPhone, plus a free live Web App for PC & Android.',
-      cta_download: 'Download Free on App Store',
-      cta_open_webapp: 'Open Web App in Browser →',
+        'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and 54-card & 52-card support. Start free or upgrade to Pro directly in any PC, Android, or mobile browser—plus 100% offline iPhone app with cross-device Pro sync.',
+      cta_download: 'iPhone App (App Store)',
+      cta_open_webapp: 'Launch Web App Free →',
       cta_open_daily: 'Play Free Daily Spot →',
-      pill_offline: '100% Offline',
+      pill_offline: 'Zero Server Queue · Offline iOS',
       pill_decks: '54-Card (2 Jokers) & 52-Card',
       pill_stacks: 'Effective Stack 50pt / 100pt / 200pt / ∞',
-      pill_webapp: 'Live Web App (PC & Android)',
+      pill_webapp: 'Web & iPhone Unified Pro Sync',
       quiz_kicker: 'INTERACTIVE OFC QUIZ',
       quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
       quiz_desc:
         'Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.',
       feat_kicker: 'INSIDE v3.1',
-      feat_heading: 'Every Serious OFC Study Tool, In Your Pocket.',
+      feat_heading: 'Every Serious OFC Study Tool — On Mobile & Desktop.',
       feat_desc:
-        'Tap any screen to zoom. Every solve runs directly on-device—study on flights, live poker rooms, or anywhere offline.',
+        'Tap any screen to zoom. Run instant, queue-free solves directly in your browser on PC, Android, or iPhone—or 100% offline in the iOS app.',
       data_kicker: 'SOLVER EV BENCHMARKS',
       data_heading: 'Stack Depth & Jokers Completely Reshape FL Value.',
       data_desc:
@@ -117,13 +119,13 @@
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'Start Free. Upgrade to Pro When You Grind.',
       price_desc:
-        'Try Daily Spot drills, 1 AI Full-Hand Review/day, 1 Hand Solver run/day, and unlimited offline CPU battles for free. Pro offers flexible subscriptions plus a Lifetime license.',
+        'No signup needed to try free. Subscribe to Pro directly in your browser (PC, Android, or iPhone) or on the App Store—the exact same 4 plans (Lifetime / Annual / Monthly / Weekly), synced across Web & iPhone via Account Sync.',
       pricing_footnote:
-        'Displayed USD / JPY prices are reference tiers; final billing uses your local App Store currency and tax rules. Subscriptions can be canceled anytime in iOS Settings. Lifetime plans never auto-renew.',
+        'Displayed USD / JPY prices are reference tiers. Web Pro (Lifetime / Annual / Monthly / Weekly) bills directly in the browser after Google Sign-In; iOS plans bill via App Store (local currency & tax rules). Cancel subscriptions anytime in the Web Billing Portal or iOS Settings. Lifetime plans never auto-renew.',
       faq_heading: 'Frequently Asked Questions',
       final_title: 'Stop Guessing. Start Studying EV.',
       final_desc:
-        'Free to start, no account required. Run 100% offline solves on iPhone, or test the live Web App right now on PC or Android.',
+        'Free to start, no account required. Use directly in any PC, Android, or mobile browser with direct Web Pro upgrades—or study 100% offline on iPhone.',
       footer_privacy: 'Privacy Policy',
       footer_terms: 'Terms of Use (Apple EULA)',
       footer_terms_web: 'Terms of Use (Web)',
@@ -459,12 +461,12 @@
           'CPU 対戦（入門〜標準 AI）無制限',
           '5 秒点数計算＆ 26 枚計算ツール無制限'
         ],
-        cta: 'App Store で無料ダウンロード',
-        webCta: 'Web 版をブラウザで試す →'
+        primaryCta: { label: 'Web 版をブラウザで今すぐ試す →', href: WEB_APP_URL, style: 'btn-webapp-soft' },
+        secondaryCta: { label: 'iPhone アプリ（App Store）', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
         name: 'Standard',
-        badge: '',
+        badge: 'iOS アプリ限定',
         price: '¥980',
         unit: '/ 月',
         sub: '週間 ¥480 · 買い切り ¥14,800',
@@ -476,29 +478,30 @@
           '対戦のファンタジー局「最適解」無制限',
           '広告完全非表示'
         ],
-        cta: 'App Store で確認'
+        primaryCta: { label: 'App Store で確認', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
         name: 'Pro',
-        badge: 'おすすめ · 本格研究',
+        badge: 'おすすめ · Web / iOS 共通',
         price: '¥5,980',
         unit: '/ 月',
-        sub: '全ストリート解析・AIレビュー・Pro AI を無制限で',
+        sub: 'Web ブラウザから直接契約 OK · 1 つの Pro を全端末で共有',
         featured: true,
         skus: [
-          { label: 'Pro 週間', val: '¥1,980 / 週' },
-          { label: 'Pro 月額', val: '¥5,980 / 月' },
+          { label: 'Pro 買い切り', val: '¥88,000' },
           { label: 'Pro 年額（約19% OFF）', val: '¥58,000 / 年' },
-          { label: 'Pro 買い切り', val: '¥88,000' }
+          { label: 'Pro 月額', val: '¥5,980 / 月' },
+          { label: 'Pro 週間', val: '¥1,980 / 週' }
         ],
         items: [
-          '通常ハンドソルバー（S0〜S4・54枚/52枚・全スタック）無制限',
+          '通常ハンドソルバー（S0〜S4・54枚/52枚・全スタック）回数無制限＆待ち時間ゼロ',
           'AI 1 局レビュー＆実戦ミス自動復習無制限',
-          'Pro 限定「Pro AI」最上位 AI 対戦',
-          '実戦プロドリル無制限',
+          'Pro 限定「Pro AI」最上位 AI 対戦＆実戦プロドリル無制限',
+          'Web ⇔ iPhone アプリ（v3.2〜）で 1 つの Pro 契約をアカウント共有',
           'Standard の全機能（ファンタジー無制限・広告なし）込み'
         ],
-        cta: 'App Store で Pro を試す'
+        primaryCta: { label: 'Web 版で Pro を始める →', href: `${WEB_APP_URL}?open=pro`, style: 'btn-gold' },
+        secondaryCta: { label: 'App Store（iPhone アプリ）で見る', href: APP_STORE_URL, style: 'btn-ghost' }
       }
     ],
     en: [
@@ -518,12 +521,12 @@
           'Unlimited offline CPU battles (Beginner–Standard AI)',
           'Unlimited 5-second & 26-card Score Calculator'
         ],
-        cta: 'Download Free on App Store',
-        webCta: 'Try Live Web App →'
+        primaryCta: { label: 'Launch Web App Free →', href: `${WEB_APP_URL}?lang=en`, style: 'btn-webapp-soft' },
+        secondaryCta: { label: 'iPhone App (App Store)', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
         name: 'Standard',
-        badge: '',
+        badge: 'iOS APP ONLY',
         price: '$6.99',
         unit: '/ mo',
         sub: 'Weekly $2.99 · Lifetime $99.99 (approx.)',
@@ -535,29 +538,30 @@
           'Unlimited "Optimal" in CPU Battle Fantasyland',
           '100% Ad-free experience'
         ],
-        cta: 'View on App Store'
+        primaryCta: { label: 'View on App Store', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
         name: 'Pro',
-        badge: 'POPULAR · FULL SOLVER',
+        badge: 'POPULAR · WEB & iOS',
         price: '$39.99',
         unit: '/ mo',
-        sub: 'Unlimited full-street solving, AI review & Pro AI',
+        sub: 'Direct Web checkout · Sync one Pro plan across Web & iPhone',
         featured: true,
         skus: [
-          { label: 'Pro Weekly', val: '$14.99 / wk' },
-          { label: 'Pro Monthly', val: '$39.99 / mo' },
+          { label: 'Pro Lifetime', val: '$599.99 once' },
           { label: 'Pro Annual (~19% off)', val: '$389.99 / yr' },
-          { label: 'Pro Lifetime', val: '$599.99 once' }
+          { label: 'Pro Monthly', val: '$39.99 / mo' },
+          { label: 'Pro Weekly', val: '$14.99 / wk' }
         ],
         items: [
-          'Unlimited Hand Solver (S0–S4, 54c & 52c, 50pt–∞)',
+          'Unlimited Hand Solver (S0–S4, 54c & 52c, 50pt–∞) with zero server queue',
           'Unlimited AI Full-Hand Reviews & mistake replay',
-          'Pro-exclusive "Pro AI" top opponent',
-          'Unlimited curated Pro Spot Drills',
+          'Pro-exclusive "Pro AI" opponent & unlimited Pro Spot Drills',
+          'Share 1 Pro plan across Web & iPhone app (v3.2+) via Account Sync',
           'Includes all Standard features & zero ads'
         ],
-        cta: 'Get Pro on App Store'
+        primaryCta: { label: 'Get Web Pro Now →', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
+        secondaryCta: { label: 'View on App Store (iPhone)', href: APP_STORE_URL, style: 'btn-ghost' }
       }
     ]
   };
@@ -566,7 +570,7 @@
     ja: [
       {
         q: 'PC や Android でも使えますか？',
-        a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC での対局履歴・保存局面の自動同期も利用できます（現在 iOS アプリ版で Standard / Pro 提供中、Web 直接課金も順次対応予定）。'
+        a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC の対局履歴・保存局面の自動同期に加え、ブラウザからそのまま Web Pro プラン（買い切り ¥88,000 / 年額 ¥58,000 / 月額 ¥5,980 / 週間 ¥1,980・回数無制限＆待ち時間ゼロ）を契約して利用できます（iOS アプリ版 v3.2〜との Pro 共有にも対応）。'
       },
       {
         q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
@@ -578,7 +582,7 @@
       },
       {
         q: 'Pro 買い切りプラン（¥88,000）は何が含まれますか？',
-        a: 'アプリ内の全 Pro 機能（通常ハンドソルバー・AI 1局レビュー・Pro AI 対戦・実戦プロドリル・ファンタジー無制限・広告なし）を追加課金や自動更新なくずっと利用できます。すべて端末内で完結するため、オフライン環境でもそのまま使えます。'
+        a: '全 Pro 機能（通常ハンドソルバー・AI 1局レビュー・Pro AI 対戦・実戦プロドリル・ファンタジー無制限・広告なし）を追加課金や自動更新なく利用できます。Web ブラウザ版（Google ログイン）でも iPhone アプリ（App Store）でも契約でき、「設定 → アカウント連携」で Web ⇔ iPhone 間で共有できます。'
       },
       {
         q: 'まず無料でどこまで試せますか？',
@@ -588,7 +592,7 @@
     en: [
       {
         q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices (iOS Standard/Pro available now; Web direct Pro billing coming soon).'
+        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices, and upgrade directly to Web Pro ($599.99 lifetime · $389.99/yr · $39.99/mo · $14.99/wk — unlimited solves, zero server queue, and cross-platform sync with iOS v3.2+).'
       },
       {
         q: 'Does it support 52-card (No Joker) OFC Pineapple?',
@@ -600,7 +604,7 @@
       },
       {
         q: 'What does the Pro Lifetime ($599.99 / ¥88,000) license cover?',
-        a: 'One-time purchase for lifetime access to all Pro features (unlimited Hand Solver, AI Hand Review, Pro AI battles, Pro Spot Drills, Fantasy Solver, no ads) with zero recurring fees.'
+        a: 'One-time purchase for all Pro features (unlimited Hand Solver, AI Hand Review, Pro AI battles, Pro Spot Drills, Fantasy Solver, no ads) with zero recurring fees. Available directly on Web (via Google Sign-In) or on the iOS App Store, and shareable across Web & iPhone via Account Sync.'
       },
       {
         q: 'Can I test the solver accuracy before subscribing?',
@@ -934,7 +938,7 @@
         return el('div', { className: `price-card${p.featured ? ' featured' : ''}` }, [
           el('div', { className: 'price-tier' }, [
             el('h3', { text: p.name }),
-            p.badge ? el('span', { className: 'badge-pro', text: p.badge }) : null
+            p.badge ? el('span', { className: p.featured ? 'badge-pro' : 'pill-tag', text: p.badge }) : null
           ]),
           el('div', { className: 'price-main' }, [
             p.price,
@@ -949,19 +953,19 @@
           ),
           el('div', { className: 'price-ctas' }, [
             el('a', {
-              className: `btn ${p.featured ? 'btn-gold' : 'btn-ghost'}`,
-              href: APP_STORE_URL,
+              className: `btn ${p.primaryCta.style}`,
+              href: p.primaryCta.href,
               target: '_blank',
               rel: 'noopener',
-              text: p.cta
+              text: p.primaryCta.label
             }),
-            p.webCta
+            p.secondaryCta
               ? el('a', {
-                  className: 'btn btn-webapp-soft',
-                  href: WEB_APP_URL,
+                  className: `btn ${p.secondaryCta.style}`,
+                  href: p.secondaryCta.href,
                   target: '_blank',
                   rel: 'noopener',
-                  text: p.webCta
+                  text: p.secondaryCta.label
                 })
               : null
           ])
@@ -1025,7 +1029,7 @@
     });
     document.querySelectorAll('[data-chart]').forEach((img) => {
       const name = img.getAttribute('data-chart');
-      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261126-1`;
+      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261201-2`;
     });
 
     document.querySelectorAll('.lang-btn').forEach((btn) => {
