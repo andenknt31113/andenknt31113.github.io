@@ -24,7 +24,7 @@
 - iOS App Store: https://apps.apple.com/app/id6757732173
 - Privacy Policy: https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html
 
-## Core Capabilities (v3.1)
+## Core Capabilities
 - **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), multi-step undo, and copyable Study Notes.
 - **100% Offline Solver Engine (iOS & Browser)**: Runs directly on-device on iPhone/iPad and directly in your browser on Android, Windows, and Mac with home-screen app support (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server queue).
 - **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
@@ -35,8 +35,8 @@
 - **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across devices, and unlocks direct Web Pro billing.
 - **5-Second Live Score Calculator**: Instant H2H row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing.
 
-## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (v3.1 — Accounting for Opponent Counter-FL & Stack Caps)
-Unlike one-sided "own FL chain only" figures (which ignore the opponent entering Fantasyland back from regular play), OFC Optimizer v3.1 solves the true 1-on-1 equilibrium net value of entering Fantasyland (same-card Re-Fantasy: Top Trips or Bottom Quads+ only):
+## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (Accounting for Opponent Counter-FL & Stack Caps)
+Unlike one-sided "own FL chain only" figures (which ignore the opponent entering Fantasyland back from regular play), OFC Optimizer solves the true 1-on-1 equilibrium net value of entering Fantasyland (same-card Re-Fantasy: Top Trips or Bottom Quads+ only):
 
 ### 54-Card (2 Jokers) by Effective Stack
 - QQ (14 cards): ∞ 3.3pt (±0.4) | 200pt 3.6pt | 100pt 4.5pt | 50pt 6.0pt (+83% — shallow caps shield against opponent counter-FL)
@@ -53,4 +53,4 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 ## Pricing (iOS & Web Reference Tiers)
 - **Free ($0 / ¥0)**: 1 Hand Solver solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.
 - **Standard (iOS · $6.99/mo · ¥980/mo, Weekly, Lifetime)**: Unlimited Fantasy Solver & Training, unlimited Battle FL optimal, ad-free.
-- **Pro (iOS & Web · Lifetime $599.99 / ¥88,000, Annual $389.99 / ¥58,000, Monthly $39.99 / ¥5,980, Weekly $14.99 / ¥1,980)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞) with zero daily/monthly solve caps or server queues, unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features. Web Pro subscribes directly via Google Sign-In on `app.ofcoptimizer.com` and syncs with iOS v3.2+.
+- **Pro (iOS & Web · Lifetime $599.99 / ¥88,000, Annual $389.99 / ¥58,000, Monthly $39.99 / ¥5,980, Weekly $14.99 / ¥1,980)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞) with zero daily/monthly solve caps or server queues, unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features. Web Pro subscribes directly via Google Sign-In on `app.ofcoptimizer.com` and syncs with the iOS app.

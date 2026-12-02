@@ -9,7 +9,7 @@
   /* ---------------- i18n Static Copy ---------------- */
   const COPY = {
     ja: {
-      page_title: 'OFC Optimizer v3.1 — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
+      page_title: 'OFC Optimizer — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
       nav_webapp: 'Web版アプリ ↗',
       nav_appstore: 'App Store ↗',
       nav_quiz: '無料クイズ',
@@ -17,7 +17,7 @@
       nav_data: 'FLデータ',
       nav_pricing: '料金',
       cta_store_short: 'Web版を開く ↗',
-      hero_eyebrow: 'v3.1 · WEB & iOS AI SOLVER · ZERO QUEUE',
+      hero_eyebrow: 'WEB & iOS AI SOLVER · ZERO QUEUE',
       hero_title: 'OFC Pineapple を、<br />勘から<span class="gold">「期待値」</span>へ。',
       hero_sub:
         '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別・54枚／52枚完全対応。PC・Android・スマホのブラウザからそのまま開始＆Web Pro 契約まで完結し、iPhone アプリとはアカウント連携で Pro を共有できます。',
@@ -32,7 +32,7 @@
       quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
       quiz_desc:
         '実戦から厳選した 3 問をブラウザ上でそのまま解けます。すべて専用ソルバー＋最新 FL 価値テーブルで検証した期待値（EV）・FL 突入率・ファウル率を即時採点。',
-      feat_kicker: 'INSIDE v3.1',
+      feat_kicker: 'CORE FEATURES',
       feat_heading: '強くなるために必要な道具を、スマホにも PC にも。',
       feat_desc:
         '画像をタップすると拡大表示できます。ブラウザ版（PC・Android・スマホ）でも iPhone アプリ（100% オフライン）でも、サーバー待ち時間ゼロで瞬時に解析できます。',
@@ -45,7 +45,7 @@
       chart2_cap:
         '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 80.9pt → 45.9pt（-43%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（8.2pt）の方が高くなります。',
       methodology_note:
-        '計測条件（v3.1 1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
+        '計測条件（1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
@@ -79,7 +79,7 @@
       quiz_share_x: '結果を X でシェア'
     },
     en: {
-      page_title: 'OFC Optimizer v3.1 — 100% Offline OFC Pineapple Solver & Trainer',
+      page_title: 'OFC Optimizer — 100% Offline OFC Pineapple Solver & Trainer',
       nav_webapp: 'Web App ↗',
       nav_appstore: 'App Store ↗',
       nav_quiz: 'Free Quiz',
@@ -87,7 +87,7 @@
       nav_data: 'FL Data',
       nav_pricing: 'Pricing',
       cta_store_short: 'Open Web App ↗',
-      hero_eyebrow: 'v3.1 · WEB & iOS AI SOLVER · ZERO QUEUE',
+      hero_eyebrow: 'WEB & iOS AI SOLVER · ZERO QUEUE',
       hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
       hero_sub:
         'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and 54-card & 52-card support. Start free or upgrade to Pro directly in any PC, Android, or mobile browser—plus 100% offline iPhone app with cross-device Pro sync.',
@@ -102,7 +102,7 @@
       quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
       quiz_desc:
         'Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.',
-      feat_kicker: 'INSIDE v3.1',
+      feat_kicker: 'CORE FEATURES',
       feat_heading: 'Every Serious OFC Study Tool — On Mobile & Desktop.',
       feat_desc:
         'Tap any screen to zoom. Run instant, queue-free solves directly in your browser on PC, Android, or iPhone—or 100% offline in the iOS app.',
@@ -115,7 +115,7 @@
       chart2_cap:
         '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.',
       methodology_note:
-        'Methodology (v3.1 True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
+        'Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
       price_kicker: 'TRANSPARENT PRICING',
       price_heading: 'Start Free. Upgrade to Pro When You Grind.',
       price_desc:
@@ -150,7 +150,7 @@
     }
   };
 
-  /* ---------------- Verified Quiz Data (v3.1 True 1-on-1 FL Table) ---------------- */
+  /* ---------------- Verified Quiz Data (True 1-on-1 FL Table) ---------------- */
   const QUIZZES = [
     {
       id: 'pro-d1-s3-08',
@@ -226,8 +226,8 @@
         '1対1の実戦価値では QQ FL（3.3pt）と AA FL（35.2pt）に 10 倍以上の差があります。[A] は QQ を 100% 確定させる代わりに AA の権利とボトムフルハウス（+6pt）を両方捨ててしまいます。[B] はファウル率 0.0% のままフルハウスを完成させつつ、最終 S4 で 42.2% の AA・12.8% の QQ を引けるため +14.85pt 差で圧勝します。',
       explainEn:
         'In true 1-on-1 play, AA FL (35.2pt) is worth over 10× more than QQ FL (3.3pt). [A] locks QQ but surrenders both AA FL equity and a +6pt Bottom Full House. [B] secures the Full House with 0.0% foul risk while keeping 42.2% AA + 12.8% QQ outs on Street 4—crushing [A] by +14.85pt!',
-      methodJa: '終盤厳密計算 (Exact S3) · 54枚 · v3.1 1対1実戦 FL テーブル',
-      methodEn: 'Exact S3 Solver · 54-Card · v3.1 True 1-on-1 FL Table'
+      methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 1対1実戦 FL テーブル',
+      methodEn: 'Exact S3 Solver · 54-Card · True 1-on-1 FL Table'
     },
     {
       id: 'pro-d3-s3-02',
@@ -497,7 +497,7 @@
           '通常ハンドソルバー（S0〜S4・54枚/52枚・全スタック）回数無制限＆待ち時間ゼロ',
           'AI 1 局レビュー＆実戦ミス自動復習無制限',
           'Pro 限定「Pro AI」最上位 AI 対戦＆実戦プロドリル無制限',
-          'Web ⇔ iPhone アプリ（v3.2〜）で 1 つの Pro 契約をアカウント共有',
+          'Web ⇔ iPhone アプリで 1 つの Pro 契約をアカウント共有',
           'Standard の全機能（ファンタジー無制限・広告なし）込み'
         ],
         primaryCta: { label: 'Web 版で Pro を始める →', href: `${WEB_APP_URL}?open=pro`, style: 'btn-gold' },
@@ -557,7 +557,7 @@
           'Unlimited Hand Solver (S0–S4, 54c & 52c, 50pt–∞) with zero server queue',
           'Unlimited AI Full-Hand Reviews & mistake replay',
           'Pro-exclusive "Pro AI" opponent & unlimited Pro Spot Drills',
-          'Share 1 Pro plan across Web & iPhone app (v3.2+) via Account Sync',
+          'Share 1 Pro plan across Web & iPhone app via Account Sync',
           'Includes all Standard features & zero ads'
         ],
         primaryCta: { label: 'Get Web Pro Now →', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
@@ -570,7 +570,7 @@
     ja: [
       {
         q: 'PC や Android でも使えますか？',
-        a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC の対局履歴・保存局面の自動同期に加え、ブラウザからそのまま Web Pro プラン（買い切り ¥88,000 / 年額 ¥58,000 / 月額 ¥5,980 / 週間 ¥1,980・回数無制限＆待ち時間ゼロ）を契約して利用できます（iOS アプリ版 v3.2〜との Pro 共有にも対応）。'
+        a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC の対局履歴・保存局面の自動同期に加え、ブラウザからそのまま Web Pro プラン（買い切り ¥88,000 / 年額 ¥58,000 / 月額 ¥5,980 / 週間 ¥1,980・回数無制限＆待ち時間ゼロ）を契約して利用できます（iOS アプリ版との Pro 共有にも対応）。'
       },
       {
         q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
@@ -592,7 +592,7 @@
     en: [
       {
         q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices, and upgrade directly to Web Pro ($599.99 lifetime · $389.99/yr · $39.99/mo · $14.99/wk — unlimited solves, zero server queue, and cross-platform sync with iOS v3.2+).'
+        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices, and upgrade directly to Web Pro ($599.99 lifetime · $389.99/yr · $39.99/mo · $14.99/wk — unlimited solves, zero server queue, and cross-platform sync with the iOS app).'
       },
       {
         q: 'Does it support 52-card (No Joker) OFC Pineapple?',
