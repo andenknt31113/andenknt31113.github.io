@@ -20,8 +20,6 @@
 - Fantasyland EV Benchmark Guide (Japanese): https://ofcoptimizer.com/fantasyland-ev-guide/
 - Fantasyland 14–17 Card Strategy Guide (English): https://ofcoptimizer.com/en/fantasyland-strategy/
 - Fantasyland 14–17 Card Strategy Guide (Japanese): https://ofcoptimizer.com/fantasyland-strategy/
-- Best OFC Pineapple Solvers & Calculators Comparison (English): https://ofcoptimizer.com/en/ofc-solver-comparison/
-- Best OFC Pineapple Solvers & Calculators Comparison (Japanese): https://ofcoptimizer.com/ofc-solver-comparison/
 - Official X (Twitter): https://x.com/ofcoptimizer
 - iOS App Store: https://apps.apple.com/app/id6757732173
 - Privacy Policy: https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html
@@ -56,7 +54,3 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - **Free ($0 / ¥0)**: 1 Hand Solver solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.
 - **Standard (iOS · $6.99/mo · ¥980/mo, Weekly, Lifetime)**: Unlimited Fantasy Solver & Training, unlimited Battle FL optimal, ad-free.
 - **Pro (iOS & Web · Lifetime $599.99 / ¥88,000, Annual $389.99 / ¥58,000, Monthly $39.99 / ¥5,980, Weekly $14.99 / ¥1,980)**: Unlimited Hand Solver (S0–S4, 54c/52c, 50pt–∞) with zero daily/monthly solve caps or server queues, unlimited AI Full-Hand Review, Pro AI CPU opponent, unlimited Pro Spot Drills, plus all Standard features. Web Pro subscribes directly via Google Sign-In on `app.ofcoptimizer.com` and syncs with iOS v3.2+.
-
-## 2026 Market Positioning (vs. Other OFC Tools)
-- **vs. Oleg Solvers ($1,390 / 30 days cloud)**: Oleg Solvers targets ultra-high-stakes HU & 3-way cloud study; OFC Optimizer Pro targets dedicated HU players with 100% offline iOS + fast browser solving (~1.7 s S0 / ~5 ms FL) at $39.99/mo.
-- **vs. OFC Oracle (free / paid plans coming soon)**: OFC Oracle supports local solving (~15 s S0), Regular & Joker Ultimate (∞ only in advisor), and screenshot import; OFC Optimizer differentiates on ~10× faster S0 solve speed, 50pt–∞ effective stack presets, multi-candidate absolute EV + settlement + 4-tier FL breakdowns, and a built-in 5-second live score calculator.
