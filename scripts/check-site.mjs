@@ -50,7 +50,8 @@ const FORBIDDEN_PATTERNS = [
   { label: 'local dev IP (127.0.0.1)', re: /\b127\.0\.0\.1\b/g },
   { label: 'legacy repo slug (ofc-fantasy-optimizer)', re: /ofc-fantasy-optimizer(?!-legal)/gi },
   { label: 'broken Japanese street typo (街/町)', re: /[街町]/g },
-  { label: 'stale pre-v3.0 FL figure (126.4 / 64.5 / 38.0 / 42.0 / 58.5)', re: /\b(?:126\.4|64\.5|38\.0|42\.0|58\.5)\b/g },
+  { label: 'stale pre-v3.0 FL figure (126.4 / 64.5 / 38.0 / 42.0 / 58.5 pt)', re: /\b(?:126\.4|64\.5|38\.0|42\.0|58\.5)\s*(?:pts?|点)/gi },
+  { label: 'stale v3.0 EV/flip figure (71.2% / 4.77 / 7.41 / 15.64 / 13.71 / 2.27pt / 6.18pt)', re: /\b(?:71\.2%|4\.77\s*pts?|7\.41\s*pts?|15\.64|13\.71|13\.66|13\.03|2\.27\s*pts?|6\.18\s*pts?)\b/gi },
   { label: 'stale pre-v3.0 QQ=23.2pt figure', re: /QQ[^.\n]{0,20}23\.2/gi },
   { label: 'stale pre-v3.0 percentage (-67% / -54%)', re: /-(?:67|54)%/g },
   { label: 'stale v2.x 100k chain sim claim', re: /(?:10\s*万|\b100k\b|100,000)/gi },
@@ -698,7 +699,7 @@ if (fileExists('scripts/submit-indexnow.mjs')) {
 const corpus = textFiles.map((f) => readText(f)).join('\n');
 for (const asset of allFiles.filter((f) => f.startsWith('assets/'))) {
   const base = path.posix.basename(asset);
-  const stem = base.replace(/-(ja|en)\.webp$/, '');
+  const stem = base.replace(/-(ja|en)\.(?:webp|png)$/, '');
   if (!corpus.includes(base) && !corpus.includes(stem)) {
     addWarning('asset', `unreferenced file in assets/: ${asset}`);
   }
