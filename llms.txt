@@ -8,16 +8,22 @@
 - Live Browser Web App (Free, no signup, PC & Android): https://app.ofcoptimizer.com/
 - Free Daily OFC Spot (Direct Deep Link): https://app.ofcoptimizer.com/?mode=daily&lang=en
 - Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
-- Complete Guides Hub — All 12 Guides (English): https://ofcoptimizer.com/en/guides/
-- Complete Guides Hub — All 12 Guides (Japanese): https://ofcoptimizer.com/guides/
+- Complete Guides Hub — All 16 Guides (English): https://ofcoptimizer.com/en/guides/
+- Complete Guides Hub — All 16 Guides (Japanese): https://ofcoptimizer.com/guides/
 - Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
 - Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
 - Scoring & Foul Settlement Examples (English): https://ofcoptimizer.com/en/scoring-examples/
 - Scoring & Foul Settlement Examples (Japanese): https://ofcoptimizer.com/scoring-examples/
 - Foul Rules, Penalty Math & Prevention Guide (English): https://ofcoptimizer.com/en/foul-guide/
 - Foul Rules, Penalty Math & Prevention Guide (Japanese): https://ofcoptimizer.com/foul-guide/
+- 3-Player OFC Rules, Pairwise Scoring & Strategy (English): https://ofcoptimizer.com/en/three-player-ofc/
+- 3-Player OFC Rules, Pairwise Scoring & Strategy (Japanese): https://ofcoptimizer.com/three-player-ofc/
 - Opening 5-Card Strategy & Foul Rate Guide (English): https://ofcoptimizer.com/en/opening-strategy/
 - Opening 5-Card Strategy & Foul Rate Guide (Japanese): https://ofcoptimizer.com/opening-strategy/
+- Joker Opening Hands — 4 Solver Archetypes (English): https://ofcoptimizer.com/en/joker-opening-hands/
+- Joker Opening Hands — 4 Solver Archetypes (Japanese): https://ofcoptimizer.com/joker-opening-hands/
+- Mid-Game & Endgame Streets 1–4 Playbook (English): https://ofcoptimizer.com/en/mid-game-and-endgame/
+- Mid-Game & Endgame Streets 1–4 Playbook (Japanese): https://ofcoptimizer.com/mid-game-and-endgame/
 - Effective Stack Size Strategy 50pt–∞ (English): https://ofcoptimizer.com/en/stack-size-strategy/
 - Effective Stack Size Strategy 50pt–∞ (Japanese): https://ofcoptimizer.com/stack-size-strategy/
 - Position (IP/OOP), Dead Cards & Discard Strategy (English): https://ofcoptimizer.com/en/position-and-dead-cards/
@@ -30,6 +36,8 @@
 - Fantasyland 14–17 Card Strategy Guide (Japanese): https://ofcoptimizer.com/fantasyland-strategy/
 - Re-Fantasy (Staying in FL) Rules & Break-Evens (English): https://ofcoptimizer.com/en/refantasy-guide/
 - Re-Fantasy (Staying in FL) Rules & Break-Evens (Japanese): https://ofcoptimizer.com/refantasy-guide/
+- Bankroll Management & Variance Calculator (English): https://ofcoptimizer.com/en/bankroll-and-variance/
+- Bankroll Management & Variance Calculator (Japanese): https://ofcoptimizer.com/bankroll-and-variance/
 - Beginner Guide & Free 3-Step Practice Plan (English): https://ofcoptimizer.com/en/beginner-guide/
 - Beginner Guide & Free 3-Step Practice Plan (Japanese): https://ofcoptimizer.com/beginner-guide/
 - OFC Pineapple Glossary — 25 Essential Terms (English): https://ofcoptimizer.com/en/glossary/

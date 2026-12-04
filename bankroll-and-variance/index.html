@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC パイナップル）資金管理（バンクロール）＆分散計算ツール — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）はなぜポーカーの中で最も分散が激しいのか？通常局・スクープ・ファウル・17枚FL連鎖の振れ幅一覧と、1点レート・54枚/52枚・スタック上限・2人/3人卓から推奨バイインと安全資金を即計算できる無料バンクロール計算ツール。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC パイナップル）資金管理（バンクロール）＆分散計算ツール" />
+    <meta
+      property="og:description"
+      content="1点レートと卓条件を入れるだけで、推奨バイイン・1セッションの想定振れ幅・安全バンクロール目安を自動算出。分散を抑える実践テクニックも解説。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/bankroll-and-variance/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ 資金管理（バンクロール）＆分散計算ツール" />
+    <meta
+      name="twitter:description"
+      content="54枚プログレッシブの激しい振れ幅を数値で把握。レート別バイイン＆安全資金をブラウザで即計算。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC パイナップル）資金管理（バンクロール）＆分散計算ツール",
+        "description": "オープンフェイスチャイニーズポーカー（OFC Pineapple）の1局あたり振れ幅、54枚vs52枚やスタック上限による分散差、1点レート別のバンクロール計算ツールと資金管理の原則をまとめた実践ガイド。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/bankroll-and-variance/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "チャイポ（OFC パイナップル）は何点分のバンクロールを用意すべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "卓条件（54枚か52枚か、スタック上限があるか、2人卓か3人卓か）で必要資金は大きく変わります。54枚・2人卓・スタック上限なしの基準目安は 800〜1,200 点分、50pt 上限ありなら 500〜700 点分、3人卓（上限なし）では 1,200〜1,600 点分が安全な目安です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "チャイポで 1 回のファンタジーランド連鎖は何点くらい動きますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "通常局は 1 局あたり ±2〜12 点程度ですが、ファウルで -15〜-35 点、54 枚プログレッシブの 17 枚 Trips FL に突入して 2〜3 連続リファンタジーが続くと、1 回の連鎖だけで +60〜+150 点以上動くことも珍しくありません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "分散を抑えてチャイポを楽しむ方法はありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "① 50pt または 100pt の実効スタック上限（キャップ）を設定する、② ジョーカーなしの 52 枚ルールにする（17 枚 Trips FL の振れ幅が -43% 縮小）、③ レートを上げる前に無料アプリで期待値感覚を固める、の 3 つが最も効果的です。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "資金管理＆分散計算ツール", "item": "https://ofcoptimizer.com/bankroll-and-variance/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../stack-size-strategy/">スタック戦略</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/bankroll-and-variance/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>資金管理＆分散計算ツール</span>
+        </nav>
+
+        <div class="eyebrow">BANKROLL &amp; VARIANCE · INTERACTIVE CALCULATOR</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC パイナップル）<br /><span class="gold">資金管理（バンクロール）＆分散ガイド</span>
+        </h1>
+        <p class="lead">
+          チャイポは<strong>「1 点あたりの額が小さく見えて、実は 1 セッションで 100〜300 点平気で動く」</strong>ゲームです。テキサスホールデムの感覚でレートを決めると想定外の振れ幅に巻き込まれます。下の計算ツールで、卓条件に合ったバイインと安全資金の目安をすぐ確認できます。
+        </p>
+
+        <h2>1. チャイポ専用バンクロール＆想定振れ幅計算ツール</h2>
+        <div class="flip-card gold" id="bankroll-calc" style="margin:16px 0 26px;">
+          <h3 style="margin-top:0;">⚡ 卓条件から推奨バイイン・安全資金を自動計算</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0 16px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>1 ポイントの価値（円 / チップ）</span>
+              <input
+                id="bk-unit"
+                type="number"
+                min="1"
+                step="10"
+                value="50"
+                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;"
+              />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>デッキルール</span>
+              <select id="bk-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="54" selected>54 枚（ジョーカー 2 枚）</option>
+                <option value="52">52 枚（ジョーカーなし）</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>実効スタック上限（キャップ）</span>
+              <select id="bk-cap" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="50">50 pt キャップ（浅い卓）</option>
+                <option value="100" selected>100 pt キャップ（標準）</option>
+                <option value="200">200 pt キャップ（深い卓）</option>
+                <option value="inf">上限なし（∞）</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>プレイ人数</span>
+              <select id="bk-players" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="2" selected>2 人卓（HU）</option>
+                <option value="3">3 人卓（3-Max）</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">推奨テーブル持ち込み</span>
+              <strong id="bk-buyin" style="font-size:20px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">100 pt</strong>
+              <span id="bk-buyin-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 5,000</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">1 セッション想定振れ幅（目安）</span>
+              <strong id="bk-swing" style="font-size:20px;color:var(--text);font-family:ui-monospace,Menlo,monospace;">±112 pt</strong>
+              <span id="bk-swing-val" style="display:block;font-size:12px;color:var(--text-muted);">±5,600</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">ストップロス目安（1 日）</span>
+              <strong id="bk-stop" style="font-size:20px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">-170 pt</strong>
+              <span id="bk-stop-val" style="display:block;font-size:12px;color:var(--text-muted);">-8,500</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">安全バンクロール目安</span>
+              <strong id="bk-roll" style="font-size:20px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">800 pt</strong>
+              <span id="bk-roll-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 40,000</span>
+            </div>
+          </div>
+          <p class="table-note" style="margin-top:10px;margin-bottom:0;">
+            ※ 1 セッション（約 80〜100 局）の経験的目安値です。レートやルールに応じて、まず無理のないチップ単位から始めてください。
+          </p>
+        </div>
+        <script>
+          (function () {
+            var unitEl = document.getElementById('bk-unit');
+            var deckEl = document.getElementById('bk-deck');
+            var capEl = document.getElementById('bk-cap');
+            var playersEl = document.getElementById('bk-players');
+            var buyinEl = document.getElementById('bk-buyin');
+            var buyinValEl = document.getElementById('bk-buyin-val');
+            var swingEl = document.getElementById('bk-swing');
+            var swingValEl = document.getElementById('bk-swing-val');
+            var stopEl = document.getElementById('bk-stop');
+            var stopValEl = document.getElementById('bk-stop-val');
+            var rollEl = document.getElementById('bk-roll');
+            var rollValEl = document.getElementById('bk-roll-val');
+            function fmtNum(n) {
+              return Math.round(n).toLocaleString('ja-JP');
+            }
+            function recalc() {
+              var unit = Math.max(1, Number(unitEl.value) || 1);
+              var deckF = deckEl.value === '54' ? 1.0 : 0.72;
+              var capRaw = capEl.value;
+              var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;
+              var pF = playersEl.value === '3' ? 1.45 : 1.0;
+              var baseBuyin = capRaw === 'inf' ? (deckEl.value === '54' ? 200 : 150) : Number(capRaw);
+              var buyinPts = Math.round(baseBuyin * (playersEl.value === '3' ? 1.5 : 1.0));
+              var swingPts = Math.round(140 * deckF * capF * pF);
+              var stopPts = Math.round((swingPts * 1.5) / 10) * 10;
+              var rollPts = Math.round((1000 * deckF * capF * pF) / 50) * 50;
+              buyinEl.textContent = buyinPts + ' pt';
+              buyinValEl.textContent = '目安 ' + fmtNum(buyinPts * unit);
+              swingEl.textContent = '±' + swingPts + ' pt';
+              swingValEl.textContent = '±' + fmtNum(swingPts * unit);
+              stopEl.textContent = '-' + stopPts + ' pt';
+              stopValEl.textContent = '-' + fmtNum(stopPts * unit);
+              rollEl.textContent = rollPts + ' pt';
+              rollValEl.textContent = '目安 ' + fmtNum(rollPts * unit);
+            }
+            unitEl.addEventListener('input', recalc);
+            deckEl.addEventListener('change', recalc);
+            capEl.addEventListener('change', recalc);
+            playersEl.addEventListener('change', recalc);
+            recalc();
+          })();
+        </script>
+
+        <h2>2. 1 局あたりのリアルな振れ幅テーブル</h2>
+        <p>
+          チャイポで資金が大きく動く原因は、通常の行勝敗（±1〜3 pt）ではなく<strong>ファウル</strong>と<strong>ファンタジーランド（特に 17 枚 Trips FL の連続継続）</strong>の 2 つに集中しています。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>イベントの種類</th>
+                <th>2 人卓の振れ幅目安</th>
+                <th>3 人卓の振れ幅目安</th>
+                <th>発生する理由</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>通常局（両者完成・低 R）</td>
+                <td>±1 〜 ±8 pt</td>
+                <td>±2 〜 ±16 pt</td>
+                <td>2 勝 1 敗（±1 pt）やスクープ（±6 pt）＋軽いロイヤリティ差</td>
+              </tr>
+              <tr>
+                <td>片方ファウル（通常局）</td>
+                <td style="color:#fda4af;font-weight:700;">-12 〜 -35 pt</td>
+                <td style="color:#fda4af;font-weight:700;">-24 〜 -65 pt</td>
+                <td>-6 pt（×相手人数）＋相手全員のロイヤリティ全額払い</td>
+              </tr>
+              <tr>
+                <td>QQ / KK ファンタジー 1 回</td>
+                <td>+10 〜 +35 pt</td>
+                <td>+20 〜 +70 pt</td>
+                <td>14〜15 枚の一括配置によるスクープ＋高ロイヤリティ</td>
+              </tr>
+              <tr>
+                <td><strong>17 枚 Trips FL 連鎖（54 枚）</strong></td>
+                <td class="hi"><strong>+50 〜 +150 pt+</strong></td>
+                <td class="hi"><strong>+100 〜 +300 pt+</strong></td>
+                <td>ワイルドカード 2 枚によりトップ Trips / ボトム Quads+ が高確率で連続継続</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. 分散をコントロールする 4 つの実践ルール</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>① 実効スタック上限（50pt / 100pt）を活用する</h3>
+            <p>
+              上限なし（∞）卓では 54 枚 Trips FL の 1 対 1 期待値が <strong>80.9 pt</strong> まで膨れ上がります。50pt キャップを入れると Trips FL の最大期待値が <strong>33.1 pt（-59%）</strong>へ抑えられ、1 回の事故で資金が飛ぶリスクを劇的に下げられます。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>② 分散を抑えたい卓は 52 枚（ジョーカーなし）を選ぶ</h3>
+            <p>
+              ジョーカーを抜いた 52 枚ルールでは、Trips FL の期待値が 80.9 pt → <strong>45.9 pt（-43%）</strong>へ低下し、際限ないリファンタジー連鎖が減るため、同じポイント価値でも必要バンクロールが約 3 割軽くなります。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>③ 卓条件に合わせて戦略を切り替える（ティルト防止）</h3>
+            <p>
+              50pt 卓や 3 人卓で「∞ 卓のままの Trips 特攻」を続けると、ファウル率だけ跳ね上がって下振れが加速します。卓のキャップと人数に合わせて最適な FL 追い加減を切り替えることが最大の分散対策です。
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>④ 実戦レートを上げる前に無料で期待値感覚を固める</h3>
+            <p>
+              チャイポは 1 ハンドごとの 1 手ミス（-1.5〜-3.0 pt）が 100 局で -150 pt の大差になります。実戦の合間に CPU 対戦と AI 1 局レビューでリーク（特にファウル過多やスタック別の逆転手）を潰しておくのが最もコスパの良いバンクロール防衛です。
+            </p>
+          </div>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>まずは無料 CPU 対戦＆5 秒清算ツールで、リスクゼロから実力を上げよう。</h2>
+            <p>
+              登録不要・無料で CPU 対戦（54 枚 / 52 枚・50pt〜∞）・AI 1 局レビュー・リアル卓の点数清算＆スコア履歴管理までそのまま使えます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle" target="_blank" rel="noopener">無料 CPU 対戦で練習する →</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算を開く ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
+            <h3>💰 実効スタック別戦略（50pt〜∞）→</h3>
+            <p>50pt / 100pt / 200pt / ∞ のキャップ設定で最適配置がどう変わるかを実測表で解説。</p>
+          </a>
+          <a class="flip-card" href="../three-player-ofc/" style="text-decoration:none;display:block;">
+            <h3>👥 3 人卓ルール・総当たり計算＆戦略 →</h3>
+            <p>3 人卓で分散とファウル損失が 2 倍になる仕組みと総当たり清算の検算方法。</p>
+          </a>
+          <a class="flip-card" href="../joker-vs-52card/" style="text-decoration:none;display:block;">
+            <h3>🃏 ジョーカー 54 枚 vs 52 枚比較ガイド →</h3>
+            <p>ジョーカー有無で FL 期待値と分散がどれくらい変わるかを完全比較。</p>
+          </a>
+          <a class="flip-card gold" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ ファウル条件・失点計算＆回避術 →</h3>
+            <p>最大の失点源であるファウルの正確な清算と、最適ファウル率 24.7% の付き合い方。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../stack-size-strategy/">スタック戦略</a>
+          <a href="../three-player-ofc/">3人卓ガイド</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

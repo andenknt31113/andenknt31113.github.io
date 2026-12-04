@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）ジョーカー初手の置き方4選｜トップ・ミドル・ボトムの最適解 — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="54枚チャイポ（OFC パイナップル）でジョーカーを初手に引いたときの最適な置き方を、代表4パターン（高ペア+JK／ブロードウェイ+JK／スーテッドコネクター+JK／ダブルジョーカー）のソルバー実測 EV・FL率・ファウル率と∞ vs 50pt逆転例で完全解説。そのまま解けるクイズ付き。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）ジョーカー初手の置き方4選｜トップ・ミドル・ボトムの最適解" />
+    <meta
+      property="og:description"
+      content="「ジョーカーはとりあえずトップ」がなぜ損するか？代表4ハンドのソルバー実測 EV と ∞ vs 50pt 逆転パターンを答え隠しクイズ付きで徹底解説。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/joker-opening-hands/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ ジョーカー初手の置き方4選（ソルバー実測）" />
+    <meta
+      name="twitter:description"
+      content="KK+JK・ブロードウェイ+JK・コネクター+JK・ダブルJKの4型を∞と50ptで実測比較。そのまま解けるクイズリンク付き。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）ジョーカー初手の置き方4選｜トップ・ミドル・ボトムの最適解",
+        "description": "54枚 OFC パイナップルの初手 5 枚でジョーカーを引いたときの配置基準を、4 つの代表的な実戦ハンドのソルバー実測データ（スタック ∞ vs 50pt）で解説。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/joker-opening-hands/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "初手でジョーカーを引いたら毎回トップに置くのが正解ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。ミドル・ボトムの土台がない未ペア手（例：K♥3♥Q♠4♦JK）では、トップに K♥・ボトムに Q♠JK を置く方がトップ JK より +0.74 pt（∞）〜+1.50 pt 以上（50pt）期待値が高く、FL 率自体も 34.2% → 46.9% へ跳ね上がります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "初手に高ペア（KKなど）とジョーカーを同時に引いたらどちらをトップに置きますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "スタック深さで最適解が逆転します。K♠K♥6♦5♦JK では、スタック ∞ なら Top[JK] Mid[KK]（+15.61 pt）が Top[KK] Mid[JK]（+13.02 pt）を +2.60 pt 上回りますが、50pt 卓では AA/Trips FL の価値が圧縮されるため Top[KK] Mid[JK]（+13.19 pt、FL 79.0%）が +1.33 pt 逆転勝ちします。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "初手にジョーカーを 2 枚（ダブルジョーカー）引いたときはどう置きますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A♠9♦4♣JK1 JK2 の実測では、スタック ∞ は Top[A♠JK] Mid[4♣] Bot[9♦JK]（+27.88 pt、AA FL 66.7%）が最善ですが、50pt 卓では Top[A♠] Mid[4♣JK] Bot[9♦JK]（+21.43 pt、ファウル率 5.7%）が +0.52 pt 上回ります。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "ジョーカー初手の置き方 4 選", "item": "https://ofcoptimizer.com/joker-opening-hands/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手戦略</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/joker-opening-hands/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>ジョーカー初手の置き方 4 選</span>
+        </nav>
+
+        <div class="eyebrow">SOLVER-VERIFIED PLAYBOOK · JOKER OPENINGS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">ジョーカー初手の置き方 4 選</span>
+        </h1>
+        <p class="lead">
+          54 枚ルールで初手 5 枚に<strong>ジョーカー（JK）</strong>が来た局は、1 局の期待値が +3〜+28 pt も動く最大の稼ぎどころです。ところが「ジョーカーはとりあえずトップ」と反射的に置くと、<strong>1 手で 1〜2.6 pt も期待値を落とす</strong>局面が大量にあります。代表的な 4 型のソルバー実測値（スタック ∞ vs 50pt）で判断基準を身につけましょう。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>ジョーカー初手の 4 原則（結論まとめ）：</strong><br />
+          ① <strong>下の土台（ペアや 2 枚ドロー）がある＋深スタック（∞）：</strong>トップ JK で 16 枚 AA / 17 枚 Trips FL を狙う。<br />
+          ② <strong>下の土台がないバラバラ手：</strong>トップに K/Q 単騎を置き、<strong>ボトムへ JK を沈める</strong>方が FL 率も EV も高い。<br />
+          ③ <strong>浅いスタック（50pt）では 4 型中 3 型で最善手が逆転：</strong>JK をミドル／ボトムへ下ろしてファウル率と KK 確定率を優先する。<br />
+          ④ <strong>すべての数値は OFC Optimizer の 54 枚実戦モデル（1 対 1 純期待値）で実測済み</strong>。各ハンドのクイズリンクからそのまま試せます。
+        </div>
+
+        <h2>1. 型①：ジョーカー ＋ 高ペア（K♠ K♥ 6♦ 5♦ JK）— スタック逆転の王道</h2>
+        <p>
+          高ペアとジョーカーを同時に引いたとき、「トップに JK・ミドルに KK」か「トップに KK・ミドルに JK」かは、<strong>実効スタック次第で答えが真逆にひっくり返ります</strong>。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>配置（Top / Mid / Bot）</th>
+                <th>純 EV</th>
+                <th>FL 率（内訳）</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
+                <td class="hi">+15.61 pt</td>
+                <td>53.7%（AA 26.7% / Trips 9.4%）</td>
+                <td>23.4%</td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-2.60）</td>
+                <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
+                <td>+13.02 pt</td>
+                <td>76.0%（KK 70.3% / Trips 5.7%）</td>
+                <td>24.0%</td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 逆転！</td>
+                <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
+                <td class="hi">+13.19 pt</td>
+                <td><strong>79.0%</strong>（KK 75.2% / Trips 3.8%）</td>
+                <td>21.0%</td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#2（-1.33）</td>
+                <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
+                <td>+11.86 pt</td>
+                <td>59.9%（AA 29.4% / Trips 6.3%）</td>
+                <td>19.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>なぜ逆転するのか：</strong>∞ 卓では AA（35.2 pt）と Trips（80.9 pt）が圧倒的に高いため、FL 率が 53.7% に下がっても Top[JK] が <strong>+2.60 pt</strong> 圧勝します。一方 50pt 卓では Trips が -59%・AA が -34% 縮小するのに対し KK はほぼ下がらない（-3%）ため、<strong>79.0% で FL を確定させる Top[KK] Mid[JK]</strong> が +1.33 pt 逆転します。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">∞ 卓でクイズ挑戦（答え隠し）→</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=50" target="_blank" rel="noopener">同じ手を 50pt 卓で試す →</a>
+        </div>
+
+        <h2>2. 型②：ジョーカー ＋ 未ペア高カード＋ロー（K♥ 3♥ Q♠ 4♦ JK）— ボトム JK が圧勝</h2>
+        <p>
+          初級〜中級者が最も期待値を落としやすいのが「ペアも 2 枚強ドローもないのに、反射で JK をトップへ置いてしまう」パターンです。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>配置（Top / Mid / Bot）</th>
+                <th>純 EV</th>
+                <th>FL 率</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
+                <td class="hi">+3.58 pt</td>
+                <td><strong>46.9%</strong>（KK 34.5%）</td>
+                <td>21.2%</td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-0.74）</td>
+                <td>Top[<strong>JK</strong>] Mid[4♦Q♠] Bot[3♥K♥]</td>
+                <td>+2.84 pt</td>
+                <td>34.2%（AA 25.6%）</td>
+                <td>17.1%</td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
+                <td class="hi">+4.30 pt</td>
+                <td><strong>47.7%</strong>（KK 38.6%）</td>
+                <td>19.1%</td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#2（-1.50）</td>
+                <td>Top[Q♠] Mid[3♥K♥] Bot[<strong>4♦JK</strong>]</td>
+                <td>+2.80 pt</td>
+                <td>47.1%（QQ 36.0%）</td>
+                <td>15.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>ここがポイント：</strong>ボトムに <code>Q♠JK</code> を置くと、その時点でボトムの QQ 以上（フラッシュ／スリーカード候補付き）が確保され、トップ K♥ から KK FL を<strong>46.9%</strong>もの高確率で安全に狙えます。逆にトップへ JK を置くとミドル・ボトムの両方がスカスカになり、FL 率まで 34.2% へ激減します。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Kh,3h,Qs,4d,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">この未ペア JK ハンドをクイズで解く →</a>
+        </div>
+
+        <h2>3. 型③：ジョーカー ＋ スーテッドコネクター 2 組（7♠ 4♣ 8♠ 5♣ JK）— 50pt でボトムへ沈める</h2>
+        <p>
+          ミドルとボトムに 2 枚ずつスーテッドコネクターを置ける綺麗な手では、スタック深さがそのまま「トップ攻め vs ボトム固定」の分岐点になります。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>配置（Top / Mid / Bot）</th>
+                <th>純 EV</th>
+                <th>FL 率</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
+                <td class="hi">+6.85 pt</td>
+                <td><strong>42.0%</strong>（AA 24.7%）</td>
+                <td>18.7%</td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-0.99）</td>
+                <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
+                <td>+5.86 pt</td>
+                <td>33.1%</td>
+                <td><strong>11.7%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 逆転！</td>
+                <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
+                <td class="hi">+6.46 pt</td>
+                <td>32.9%</td>
+                <td><strong>11.8%</strong></td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#3（-1.19）</td>
+                <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
+                <td>+5.27 pt</td>
+                <td>42.9%</td>
+                <td>18.3%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>ここがポイント：</strong>∞ 卓では <code>4♣5♣</code> と <code>7♠8♠</code> の両方からストレート／フラッシュ完成が見込めるため Top[JK] が +0.99 pt リードします。しかし 50pt 卓では <code>Bot[7♠8♠JK]</code> にしてボトムのストレート／フラッシュ／ストフラを早期確定させ、ファウル率を 18.3% → 11.8% へ削る方が <strong>+1.19 pt</strong> も上回ります。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">∞ 卓でクイズ挑戦 →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=50" target="_blank" rel="noopener">50pt 卓の逆転を体験 →</a>
+        </div>
+
+        <h2>4. 型④：ダブルジョーカー初手（A♠ 9♦ 4♣ JK1 JK2）— 2 枚とも下へ置く 50pt 戦略</h2>
+        <p>
+          ジョーカー 2 枚を初手で同時に引いた夢のハンドでも、50pt 卓では「A♠JK をトップに固定する」のが最善ではなくなります。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>配置（Top / Mid / Bot）</th>
+                <th>純 EV</th>
+                <th>FL 率（内訳）</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
+                <td class="hi">+27.88 pt</td>
+                <td><strong>68.2%</strong>（AA 66.7%）</td>
+                <td>7.3%</td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-0.81）</td>
+                <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
+                <td>+27.06 pt</td>
+                <td>60.6%（AA 51.3%）</td>
+                <td><strong>5.2%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 逆転！</td>
+                <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
+                <td class="hi">+21.43 pt</td>
+                <td>61.2%（AA 50.4%）</td>
+                <td><strong>5.7%</strong></td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#2（-0.52）</td>
+                <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
+                <td>+20.91 pt</td>
+                <td>67.9%（AA 66.4%）</td>
+                <td>6.9%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>ここがポイント：</strong>∞ 卓では 16 枚 AA FL（35.2 pt）を 66.7% で確定させる <code>Top[A♠JK]</code> が +0.81 pt 勝ちますが、50pt 卓では AA FL の価値が 23.2 pt へ下がるため、<strong>ミドルとボトムの両方に JK を配して高ロイヤリティ＋超低ファウル（5.7%）を取りつつ 61.2% FL を狙う</strong>配置が逆転します。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,9d,4c,JK1,JK2&amp;j=1&amp;p=inf" target="_blank" rel="noopener">ダブル JK を ∞ 卓で解く →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,9d,4c,JK1,JK2&amp;j=1&amp;p=50" target="_blank" rel="noopener">ダブル JK を 50pt 卓で解く →</a>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:28px;">
+          <div class="cta-banner">
+            <h2>迷ったジョーカー初手を、その場でソルバー検証しよう。</h2>
+            <p>
+              手札 5 枚をタップしてスタック（50pt / 100pt / 200pt / ∞）を切り替えるだけで、EV・FL ティア内訳・ファウル率と理由がすぐ表示されます。無料ユーザーも毎日 1 回・広告なしで解析可能。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く（無料）↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問に挑戦 →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../opening-strategy/" style="text-decoration:none;display:block;">
+            <h3>🎯 初手 5 枚戦略＆ファウル回避ガイド →</h3>
+            <p>厳選初手 66 局面の実測統計（スタック逆転率 36.4%・最適ファウル率 24.7%）と 5 原則。</p>
+          </a>
+          <a class="flip-card" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
+            <h3>💰 実効スタック別戦略（50pt〜∞）→</h3>
+            <p>なぜ 50pt でこれほど多くの初手が逆転するのか、1 対 1 FL 期待値の変化から仕組みを解説。</p>
+          </a>
+          <a class="flip-card" href="../joker-vs-52card/" style="text-decoration:none;display:block;">
+            <h3>🃏 ジョーカー 54 枚 vs 52 枚比較ガイド →</h3>
+            <p>ジョーカーの自動降格・重複カード細則と、52 枚（JK なし）卓での戦略修正 4 点。</p>
+          </a>
+          <a class="flip-card gold" href="../mid-game-and-endgame/" style="text-decoration:none;display:block;">
+            <h3>🧭 中盤〜終盤（S1〜S4）進行ガイド →</h3>
+            <p>初手を置いたあと、いつ FL を降りていつ押し切るかを S1〜S3 実戦局面で解説。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../stack-size-strategy/">スタック戦略</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

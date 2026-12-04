@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Bankroll Management &amp; Variance Calculator — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="How many points do you need in your Open Face Chinese (OFC) Pineapple bankroll? Interactive point-value calculator for buy-ins, session swings, and safe bankroll across 54-card/52-card decks, 50pt–∞ stack caps, and heads-up vs. 3-handed tables."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Bankroll Management &amp; Variance Calculator" />
+    <meta
+      property="og:description"
+      content="Calculate recommended table buy-ins, typical 1-session swings, stop-losses, and safe OFC bankroll by point value, deck (54c/52c), cap, and player count."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Pineapple Bankroll &amp; Variance Calculator" />
+    <meta
+      name="twitter:description"
+      content="Interactive OFC point-value bankroll calculator + swing tables for 54-card Progressive vs. 52-card games."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Bankroll Management & Variance Calculator",
+        "description": "Guide and interactive calculator for Open Face Chinese (OFC) Pineapple Poker bankroll management, point-swing variance, stack-cap risk control, and 54-card vs. 52-card sizing.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/bankroll-and-variance/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How many points do you need for a safe OFC Pineapple bankroll?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Required bankroll depends heavily on deck rules, stack caps, and player count. A typical regular guideline is 800–1,200 points for uncapped 54-card heads-up, 500–700 points for 50pt-capped games, and 1,200–1,600 points for uncapped 3-handed 54-card tables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How big can a single Fantasyland chain swing in 54-card OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While routine hands swing ±2 to ±12 points and fouls cost -15 to -35 points, entering 17-card Trips Fantasyland in 54-card Progressive rules and chaining 2–3 Re-Fantasies regularly produces +60 to +150+ point swings in a single sequence."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the best way to reduce variance in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Play with a 50pt or 100pt effective stack cap (which trims 17-card Trips FL EV by up to -59%), switch to 52-card no-Joker rules (cutting Trips FL value by -43%), and eliminate avoidable foul leaks before moving up in point stakes."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Bankroll & Variance", "item": "https://ofcoptimizer.com/en/bankroll-and-variance/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../stack-size-strategy/">Stack Strategy</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../bankroll-and-variance/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Bankroll &amp; Variance</span>
+        </nav>
+
+        <div class="eyebrow">BANKROLL &amp; VARIANCE · INTERACTIVE CALCULATOR</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          OFC Pineapple <span class="gold">Bankroll &amp; Variance Calculator</span>
+        </h1>
+        <p class="lead">
+          Open Face Chinese Pineapple looks deceptive because stakes are quoted "per point"—yet a single session routinely swings <strong>100 to 300+ points</strong>. Use the interactive calculator below to size your buy-in, stop-loss, and bankroll accurately for your exact deck, stack cap, and seat count.
+        </p>
+
+        <h2>1. Interactive OFC Bankroll &amp; Point-Value Calculator</h2>
+        <div class="flip-card gold" id="bankroll-calc" style="margin:16px 0 26px;">
+          <h3 style="margin-top:0;">⚡ Size Your Table Buy-In &amp; Bankroll Instantly</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0 16px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Value per Point ($)</span>
+              <input
+                id="bk-unit"
+                type="number"
+                min="0.1"
+                step="0.5"
+                value="1"
+                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;"
+              />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Deck Format</span>
+              <select id="bk-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="54" selected>54-Card (2 Jokers)</option>
+                <option value="52">52-Card (No Jokers)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Effective Stack Cap</span>
+              <select id="bk-cap" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="50">50pt Cap (Shallow)</option>
+                <option value="100" selected>100pt Cap (Standard)</option>
+                <option value="200">200pt Cap (Deep)</option>
+                <option value="inf">Uncapped (∞)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Table Size</span>
+              <select id="bk-players" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="2" selected>Heads-Up (2P)</option>
+                <option value="3">3-Handed (3-Max)</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Suggested Table Buy-In</span>
+              <strong id="bk-buyin" style="font-size:20px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">100 pt</strong>
+              <span id="bk-buyin-val" style="display:block;font-size:12px;color:var(--text-muted);">$100</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Typical 1-Session Swing</span>
+              <strong id="bk-swing" style="font-size:20px;color:var(--text);font-family:ui-monospace,Menlo,monospace;">±112 pt</strong>
+              <span id="bk-swing-val" style="display:block;font-size:12px;color:var(--text-muted);">±$112</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Session Stop-Loss Guide</span>
+              <strong id="bk-stop" style="font-size:20px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">-170 pt</strong>
+              <span id="bk-stop-val" style="display:block;font-size:12px;color:var(--text-muted);">-$170</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Safe Regular Bankroll</span>
+              <strong id="bk-roll" style="font-size:20px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">800 pt</strong>
+              <span id="bk-roll-val" style="display:block;font-size:12px;color:var(--text-muted);">$800</span>
+            </div>
+          </div>
+          <p class="table-note" style="margin-top:10px;margin-bottom:0;">
+            * Practical reference guidelines for ~80–100 hand sessions. Always size stakes conservatively until you have tracked real win-rate and variance over a large sample.
+          </p>
+        </div>
+        <script>
+          (function () {
+            var unitEl = document.getElementById('bk-unit');
+            var deckEl = document.getElementById('bk-deck');
+            var capEl = document.getElementById('bk-cap');
+            var playersEl = document.getElementById('bk-players');
+            var buyinEl = document.getElementById('bk-buyin');
+            var buyinValEl = document.getElementById('bk-buyin-val');
+            var swingEl = document.getElementById('bk-swing');
+            var swingValEl = document.getElementById('bk-swing-val');
+            var stopEl = document.getElementById('bk-stop');
+            var stopValEl = document.getElementById('bk-stop-val');
+            var rollEl = document.getElementById('bk-roll');
+            var rollValEl = document.getElementById('bk-roll-val');
+            function fmtMoney(n) {
+              var opts = n >= 100 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 0, maximumFractionDigits: 2 };
+              return '$' + n.toLocaleString('en-US', opts);
+            }
+            function recalc() {
+              var unit = Math.max(0.01, Number(unitEl.value) || 1);
+              var deckF = deckEl.value === '54' ? 1.0 : 0.72;
+              var capRaw = capEl.value;
+              var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;
+              var pF = playersEl.value === '3' ? 1.45 : 1.0;
+              var baseBuyin = capRaw === 'inf' ? (deckEl.value === '54' ? 200 : 150) : Number(capRaw);
+              var buyinPts = Math.round(baseBuyin * (playersEl.value === '3' ? 1.5 : 1.0));
+              var swingPts = Math.round(140 * deckF * capF * pF);
+              var stopPts = Math.round((swingPts * 1.5) / 10) * 10;
+              var rollPts = Math.round((1000 * deckF * capF * pF) / 50) * 50;
+              buyinEl.textContent = buyinPts + ' pt';
+              buyinValEl.textContent = fmtMoney(buyinPts * unit);
+              swingEl.textContent = '±' + swingPts + ' pt';
+              swingValEl.textContent = '±' + fmtMoney(swingPts * unit);
+              stopEl.textContent = '-' + stopPts + ' pt';
+              stopValEl.textContent = '-' + fmtMoney(stopPts * unit);
+              rollEl.textContent = rollPts + ' pt';
+              rollValEl.textContent = fmtMoney(rollPts * unit);
+            }
+            unitEl.addEventListener('input', recalc);
+            deckEl.addEventListener('change', recalc);
+            capEl.addEventListener('change', recalc);
+            playersEl.addEventListener('change', recalc);
+            recalc();
+          })();
+        </script>
+
+        <h2>2. Typical Single-Hand &amp; Chain Point Swings</h2>
+        <p>
+          Row wins (±1 to ±3 pts) barely move the needle compared to <strong>fouls</strong> and <strong>17-card Trips Fantasyland chains</strong>:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Event Type</th>
+                <th>Heads-Up Swing</th>
+                <th>3-Handed Swing</th>
+                <th>Primary Driver</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Routine Hand (Valid Boards)</td>
+                <td>±1 to ±8 pt</td>
+                <td>±2 to ±16 pt</td>
+                <td>2–1 split (±1) or clean scoop (±6) + modest royalty gap</td>
+              </tr>
+              <tr>
+                <td>Solo Foul in Regular Play</td>
+                <td style="color:#fda4af;font-weight:700;">-12 to -35 pt</td>
+                <td style="color:#fda4af;font-weight:700;">-24 to -65 pt</td>
+                <td>-6 pts (per valid opponent) + paying all opponent royalties</td>
+              </tr>
+              <tr>
+                <td>Single QQ / KK Fantasyland</td>
+                <td>+10 to +35 pt</td>
+                <td>+20 to +70 pt</td>
+                <td>14–15 card scoop + strong Middle/Bottom bonuses</td>
+              </tr>
+              <tr>
+                <td><strong>17-Card Trips FL Chain (54c)</strong></td>
+                <td class="hi"><strong>+50 to +150 pt+</strong></td>
+                <td class="hi"><strong>+100 to +300 pt+</strong></td>
+                <td>Wildcards sustain consecutive Top Trips / Bottom Quads+ repeats</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Four Practical Ways to Tame OFC Variance</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>1. Use 50pt or 100pt Effective Stack Caps</h3>
+            <p>
+              Uncapped 54-card Trips FL carries <strong>80.9 pt</strong> true 1-on-1 EV. Adding a 50pt cap brings Trips FL down to <strong>33.1 pt (-59%)</strong>, sharply limiting catastrophic single-chain blowups.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>2. Choose 52-Card (No Jokers) for Lower Variance</h3>
+            <p>
+              Removing 2 Jokers cuts 17-card Trips FL from 80.9 pt to <strong>45.9 pt (-43%)</strong> and dramatically shortens Re-Fantasy streaks—trimming bankroll requirements by ~30% at the same point value.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>3. Match Strategy to Cap Depth (Avoid Tilt Leaks)</h3>
+            <p>
+              Playing infinite-stack Trips-chasing lines at a 50pt cap or 3-handed table compounds variance with negative EV. Adjust Street 0 and mid-game aggression whenever table caps change.
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>4. Fix Routine -1.5 pt Leaks Free Before Moving Up</h3>
+            <p>
+              Even a -1.5 pt leak per hand costs -150 pts over 100 hands. Drilling offline CPU battles + AI full-hand reviews closes structural foul and stack-cap leaks at zero financial risk.
+            </p>
+          </div>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Grind Zero-Risk CPU Battles &amp; Track Live Scores Free.</h2>
+            <p>
+              Practice 54-card &amp; 52-card strategy across 50pt–∞ caps with instant AI Full-Hand Reviews—plus our free 5-second live match scorer.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle&amp;lang=en" target="_blank" rel="noopener">Practice Free CPU Battles →</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open Free 5-Sec Scorer ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">Related Guides</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
+            <h3>💰 Effective Stack Strategy (50pt–∞) →</h3>
+            <p>How 50pt, 100pt, and 200pt caps flip optimal Street 0–4 placements.</p>
+          </a>
+          <a class="flip-card" href="../three-player-ofc/" style="text-decoration:none;display:block;">
+            <h3>👥 3-Player OFC Rules &amp; Strategy →</h3>
+            <p>Pairwise zero-sum scoring and why 3-handed fouls cost twice as much.</p>
+          </a>
+          <a class="flip-card" href="../joker-vs-52card/" style="text-decoration:none;display:block;">
+            <h3>🃏 Joker Rules: 54-Card vs. 52-Card →</h3>
+            <p>Why removing Jokers cuts Trips FL by -43% and lowers bankroll swings.</p>
+          </a>
+          <a class="flip-card gold" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ Foul Rules, Penalty Math &amp; Prevention →</h3>
+            <p>Exact foul scoring and how to balance aggression with survival.</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../stack-size-strategy/">Stack Strategy</a>
+          <a href="../three-player-ofc/">3-Player OFC</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Joker Opening Hands: Top, Middle, or Bottom? (4 Solver Cases) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Where should you place Jokers on Street 0 in 54-card OFC Pineapple? Exact solver EV, FL%, and Foul% across 4 iconic Joker archetypes (High Pair+JK, Unpaired Broadway+JK, Suited Connectors+JK, Double Joker) comparing ∞ vs. 50pt stacks with playable quizzes."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Joker Opening Hands: Top, Middle, or Bottom?" />
+    <meta
+      property="og:description"
+      content="Why reflexively putting a Joker on Top bleeds 1–2.6 pts: 4 solver-verified Joker opening hands across ∞ and 50pt stacks, with playable quiz links."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Joker Opening Hands: 4 Solver-Verified Archetypes" />
+    <meta
+      name="twitter:description"
+      content="High Pair+JK, Unpaired Broadway+JK, Dual Connectors+JK, and Double Joker solved at ∞ and 50pt — 3 of 4 flip by stack depth."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Joker Opening Hands: Top, Middle, or Bottom? (4 Solver Cases)",
+        "description": "Solver-verified Street 0 Joker placement guide across 4 core archetypes comparing infinite and 50pt effective stacks in 54-card OFC Pineapple.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/joker-opening-hands/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Should you always put a Joker on Top on Street 0 in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. When your other 4 cards lack a made pair or strong two-card foundation (such as Kh 3h Qs 4d JK), placing K on Top and Q+JK on Bottom outperforms Top JK by +0.74 pts at infinite stack (and boosts FL% from 34.2% to 46.9%)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "With KK plus a Joker on Street 0, should KK or the Joker go on Top?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on effective stack depth. For Ks Kh 6d 5d JK, Top[JK] Mid[KK] wins at infinite stack (+15.61 vs +13.02 pts, +2.60 edge), chasing 16-card AA and 17-card Trips FL. At a 50pt cap, Top[KK] Mid[JK] flips to #1 (+13.19 vs +11.86 pts, 79.0% FL)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should you set a Double Joker opening hand on Street 0?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For As 9d 4c JK1 JK2, infinite stack prefers Top[As JK] Mid[4c] Bot[9d JK] (+27.88 pts, 66.7% AA FL), while 50pt caps flip #1 to Top[As] Mid[4c JK] Bot[9d JK] (+21.43 pts, 5.7% foul rate) to lock high Middle/Bottom royalties safely."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Joker Opening Hands", "item": "https://ofcoptimizer.com/en/joker-opening-hands/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../opening-strategy/">Opening Theory</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../joker-opening-hands/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Joker Opening Hands</span>
+        </nav>
+
+        <div class="eyebrow">SOLVER-VERIFIED PLAYBOOK · JOKER OPENINGS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          OFC Joker Opening Hands:<br /><span class="gold">Top, Middle, or Bottom?</span>
+        </h1>
+        <p class="lead">
+          Opening with a <strong>Joker (JK)</strong> in 54-card OFC Pineapple swings expected value by +3 to +28 pts in a single hand—yet reflexively slapping every Joker on Top bleeds <strong>1.0 to 2.6 pts</strong> on common textures. Below are 4 core Joker opening archetypes verified by OFC Optimizer's true 1-on-1 solver across both <strong>∞ and 50pt stacks</strong>.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>4 Rules for Street 0 Jokers:</strong><br />
+          1. <strong>Made underneath foundation + deep stack (∞):</strong> Put JK on Top to chase 16-card AA (35.2 pt) and 17-card Trips (80.9 pt) FL.<br />
+          2. <strong>Unpaired disconnected hands:</strong> Put a lone K/Q on Top and <strong>anchor JK on Bottom</strong> — it raises BOTH EV and FL%!<br />
+          3. <strong>Shallow caps (50pt) flip 3 of the 4 archetypes:</strong> Dropping JK into Middle/Bottom protects survival and locks steady royalties.<br />
+          4. <strong>Click any quiz button below</strong> to test your own placement spoiler-free in the live browser solver.
+        </div>
+
+        <h2>1. Archetype 1: Joker + High Pair (K♠ K♥ 6♦ 5♦ JK) — Classic Stack Flip</h2>
+        <p>
+          With KK and a Joker in your opening 5 cards, putting JK on Top vs. locking KK on Top completely flips depending on stack cap:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Rank</th>
+                <th>Placement (Top / Mid / Bot)</th>
+                <th>Net EV</th>
+                <th>FL% (Breakdown)</th>
+                <th>Foul%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞ (Deep)</strong></td>
+                <td class="hi">#1 Best</td>
+                <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
+                <td class="hi">+15.61 pt</td>
+                <td>53.7% (AA 26.7% / Trips 9.4%)</td>
+                <td>23.4%</td>
+              </tr>
+              <tr>
+                <td>∞ (Deep)</td>
+                <td>#2 (-2.60)</td>
+                <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
+                <td>+13.02 pt</td>
+                <td>76.0% (KK 70.3% / Trips 5.7%)</td>
+                <td>24.0%</td>
+              </tr>
+              <tr>
+                <td><strong>50pt Cap</strong></td>
+                <td class="hi">#1 FLIP!</td>
+                <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
+                <td class="hi">+13.19 pt</td>
+                <td><strong>79.0%</strong> (KK 75.2% / Trips 3.8%)</td>
+                <td>21.0%</td>
+              </tr>
+              <tr>
+                <td>50pt Cap</td>
+                <td>#2 (-1.33)</td>
+                <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
+                <td>+11.86 pt</td>
+                <td>59.9% (AA 29.4% / Trips 6.3%)</td>
+                <td>19.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Why it flips:</strong> At infinite depth, chasing 16-card AA (35.2 pt) and 17-card Trips (80.9 pt) with Top JK crushes Top KK by <strong>+2.60 pts</strong>. At 50pt, Trips drops -59% and AA drops -34% while KK barely moves (-3%), so locking <strong>79.0% FL with Top KK + Mid JK</strong> flips ahead by +1.33 pts.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play ∞ Stack Quiz →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=50&amp;lang=en" target="_blank" rel="noopener">Play 50pt Stack Flip →</a>
+        </div>
+
+        <h2>2. Archetype 2: Joker + Unpaired Broadway + Low (K♥ 3♥ Q♠ 4♦ JK) — Bottom JK Wins Both</h2>
+        <p>
+          The single biggest leak among newer 54-card players is auto-placing a Joker on Top without a pair or draw underneath:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Rank</th>
+                <th>Placement (Top / Mid / Bot)</th>
+                <th>Net EV</th>
+                <th>FL%</th>
+                <th>Foul%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞ (Deep)</strong></td>
+                <td class="hi">#1 Best</td>
+                <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
+                <td class="hi">+3.58 pt</td>
+                <td><strong>46.9%</strong> (KK 34.5%)</td>
+                <td>21.2%</td>
+              </tr>
+              <tr>
+                <td>∞ (Deep)</td>
+                <td>#2 (-0.74)</td>
+                <td>Top[<strong>JK</strong>] Mid[4♦Q♠] Bot[3♥K♥]</td>
+                <td>+2.84 pt</td>
+                <td>34.2% (AA 25.6%)</td>
+                <td>17.1%</td>
+              </tr>
+              <tr>
+                <td><strong>50pt Cap</strong></td>
+                <td class="hi">#1 Best</td>
+                <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
+                <td class="hi">+4.30 pt</td>
+                <td><strong>47.7%</strong> (KK 38.6%)</td>
+                <td>19.1%</td>
+              </tr>
+              <tr>
+                <td>50pt Cap</td>
+                <td>#2 (-1.50)</td>
+                <td>Top[Q♠] Mid[3♥K♥] Bot[<strong>4♦JK</strong>]</td>
+                <td>+2.80 pt</td>
+                <td>47.1% (QQ 36.0%)</td>
+                <td>15.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Why Bottom JK dominates:</strong> Anchoring <code>Q♠JK</code> on Bottom instantly guarantees Queens+ (with Trips/Flush potential), letting lone <code>K♥</code> on Top hit Fantasyland <strong>46.9% of the time</strong>—far higher than the 34.2% FL rate you get when Top JK leaves both lower rows fragile.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Kh,3h,Qs,4d,JK1&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play This Unpaired Joker Quiz →</a>
+        </div>
+
+        <h2>3. Archetype 3: Joker + Dual Suited Connectors (7♠ 4♣ 8♠ 5♣ JK) — Top at ∞, Bottom at 50pt</h2>
+        <p>
+          When you open two clean suited connectors alongside a Joker, deep stacks reward Top aggression while 50pt caps reward burying the Joker on Bottom:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Rank</th>
+                <th>Placement (Top / Mid / Bot)</th>
+                <th>Net EV</th>
+                <th>FL%</th>
+                <th>Foul%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞ (Deep)</strong></td>
+                <td class="hi">#1 Best</td>
+                <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
+                <td class="hi">+6.85 pt</td>
+                <td><strong>42.0%</strong> (AA 24.7%)</td>
+                <td>18.7%</td>
+              </tr>
+              <tr>
+                <td>∞ (Deep)</td>
+                <td>#2 (-0.99)</td>
+                <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
+                <td>+5.86 pt</td>
+                <td>33.1%</td>
+                <td><strong>11.7%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>50pt Cap</strong></td>
+                <td class="hi">#1 FLIP!</td>
+                <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
+                <td class="hi">+6.46 pt</td>
+                <td>32.9%</td>
+                <td><strong>11.8%</strong></td>
+              </tr>
+              <tr>
+                <td>50pt Cap</td>
+                <td>#3 (-1.19)</td>
+                <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
+                <td>+5.27 pt</td>
+                <td>42.9%</td>
+                <td>18.3%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Why it flips:</strong> At ∞, both suited connectors support Top JK well enough for 42.0% FL (24.7% AA!). At 50pt, loading <code>7♠8♠JK</code> on Bottom slashes foul rate from 18.3% to <strong>11.8%</strong> and captures Straight/Flush/Straight-Flush royalties for a <strong>+1.19 pt</strong> edge over Top JK.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play ∞ Stack Quiz →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=50&amp;lang=en" target="_blank" rel="noopener">Play 50pt Stack Flip →</a>
+        </div>
+
+        <h2>4. Archetype 4: Double Joker Opening (A♠ 9♦ 4♣ JK1 JK2) — Split at ∞, Both Below at 50pt</h2>
+        <p>
+          Even when dealt both Jokers plus an Ace, locking <code>A♠JK</code> on Top stops being #1 at a 50pt cap:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Stack</th>
+                <th>Rank</th>
+                <th>Placement (Top / Mid / Bot)</th>
+                <th>Net EV</th>
+                <th>FL% (Breakdown)</th>
+                <th>Foul%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞ (Deep)</strong></td>
+                <td class="hi">#1 Best</td>
+                <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
+                <td class="hi">+27.88 pt</td>
+                <td><strong>68.2%</strong> (AA 66.7%)</td>
+                <td>7.3%</td>
+              </tr>
+              <tr>
+                <td>∞ (Deep)</td>
+                <td>#2 (-0.81)</td>
+                <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
+                <td>+27.06 pt</td>
+                <td>60.6% (AA 51.3%)</td>
+                <td><strong>5.2%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>50pt Cap</strong></td>
+                <td class="hi">#1 FLIP!</td>
+                <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
+                <td class="hi">+21.43 pt</td>
+                <td>61.2% (AA 50.4%)</td>
+                <td><strong>5.7%</strong></td>
+              </tr>
+              <tr>
+                <td>50pt Cap</td>
+                <td>#2 (-0.52)</td>
+                <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
+                <td>+20.91 pt</td>
+                <td>67.9% (AA 66.4%)</td>
+                <td>6.9%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Why it flips:</strong> At ∞, guaranteeing 66.7% 16-card AA FL via <code>Top[A♠JK]</code> wins by +0.81 pts. At 50pt, keeping <strong>both Jokers in Middle and Bottom</strong> drops fouls to 5.7%, builds massive Middle/Bottom royalties, and still hits 61.2% FL—winning by +0.52 pts.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,9d,4c,JK1,JK2&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play Double JK at ∞ →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,9d,4c,JK1,JK2&amp;j=1&amp;p=50&amp;lang=en" target="_blank" rel="noopener">Play Double JK at 50pt →</a>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:28px;">
+          <div class="cta-banner">
+            <h2>Verify Any Street 0 Joker Hand in Seconds.</h2>
+            <p>
+              Tap your 5 cards, toggle 50pt / 100pt / 200pt / ∞ effective stacks, and inspect exact Net EV, FL tier probabilities, and plain-language line explanations. Free users get 1 ad-free Hand Solver solve every day.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en" target="_blank" rel="noopener">Open Hand Solver (Free) ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">Related Guides</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../opening-strategy/" style="text-decoration:none;display:block;">
+            <h3>🎯 Opening 5-Card Strategy &amp; Foul Guide →</h3>
+            <p>5 Street 0 principles from 66 solver spots (36.4% stack flips, 24.7% optimal foul rate).</p>
+          </a>
+          <a class="flip-card" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
+            <h3>💰 Effective Stack Strategy (50pt–∞) →</h3>
+            <p>Why shallow caps cut Trips FL by -59% and flip so many Street 0 placements.</p>
+          </a>
+          <a class="flip-card" href="../joker-vs-52card/" style="text-decoration:none;display:block;">
+            <h3>🃏 Joker Rules: 54-Card vs. 52-Card →</h3>
+            <p>Auto-demotion rules, duplicate wildcards, and 4 adjustments for 52-card games.</p>
+          </a>
+          <a class="flip-card gold" href="../mid-game-and-endgame/" style="text-decoration:none;display:block;">
+            <h3>🧭 Mid-Game &amp; Endgame (S1–S4) Playbook →</h3>
+            <p>When to commit vs. bail out of Fantasyland chases with exact S1–S3 solver spots.</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../opening-strategy/">Opening Theory</a>
+          <a href="../stack-size-strategy/">Stack Strategy</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

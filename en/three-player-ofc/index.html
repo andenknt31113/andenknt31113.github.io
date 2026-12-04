@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>3-Player OFC Pineapple Rules, Pairwise Scoring &amp; Strategy Guide — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Complete 3-handed Open Face Chinese (OFC) Pineapple Poker guide: pairwise zero-sum scoring (A vs B, A vs C, B vs C), 51-card deck depletion math (3 stub cards in 54c / 1 in 52c), double foul penalties (-12 pts + both royalties), and 4 key strategy shifts."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/three-player-ofc/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/three-player-ofc/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/three-player-ofc/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/three-player-ofc/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="3-Player OFC Pineapple Rules, Pairwise Scoring &amp; Strategy Guide" />
+    <meta
+      property="og:description"
+      content="Worked 3-handed zero-sum scorecard, 51-card stub math, double foul penalties, and 4 strategic adjustments from heads-up play."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/three-player-ofc/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="3-Player OFC Pineapple Rules, Scoring &amp; Strategy" />
+    <meta
+      name="twitter:description"
+      content="How 3-handed OFC scoring works, why fouls cost double, and how 51 cards dealt reshape dead-card play."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "3-Player OFC Pineapple Rules, Pairwise Scoring & Strategy Guide",
+        "description": "Complete guide to 3-handed Open Face Chinese (OFC) Pineapple Poker rules, pairwise zero-sum scoring, 51-card deck depletion math, double foul penalties, and strategic adjustments.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/three-player-ofc/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does scoring work in 3-player OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Score all three head-to-head pairings independently (A vs B, A vs C, and B vs C) using standard 1-on-1 rules, then sum each player's two results. All three net scores always sum to exactly 0 (zero-sum)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when one player fouls in 3-handed OFC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The fouling player loses all royalties and pays (-6 pts minus opponent royalties) to BOTH valid opponents independently—a minimum loss of -12 pts plus both opponents' combined royalties."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a 52-card or 54-card deck have enough cards for 3 players in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Each regular player uses 17 cards (5 opening + 4 streets x 3 draws), totaling 51 cards across 3 players—leaving 3 stub cards in 54-card games and 1 stub card in 52-card games. Even if one or more players are in 14–17 card Fantasyland, the maximum dealt is still 51 cards."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "3-Player OFC Guide", "item": "https://ofcoptimizer.com/en/three-player-ofc/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../rules-and-royalties/">Royalties</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../three-player-ofc/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>3-Player OFC Guide</span>
+        </nav>
+
+        <div class="eyebrow">RULES &amp; FORMATS · 3-PLAYER OFC PINEAPPLE</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          3-Player OFC Pineapple:<br /><span class="gold">Pairwise Scoring, Deck Math &amp; Strategy</span>
+        </h1>
+        <p class="lead">
+          <strong>3-handed (3-Max)</strong> is the standard live home-game and casino format for Open Face Chinese Pineapple. While the row rules stay identical to heads-up, <strong>pairwise scoring, double foul payouts, and 51-card deck depletion</strong> dramatically reshape optimal strategy.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>30-Second Takeaway:</strong><br />
+          1. <strong>Scoring:</strong> Settle all 3 pairs (A vs B, A vs C, B vs C) individually and sum each player's two results (always sums to 0).<br />
+          2. <strong>Deck Depletion:</strong> 17 cards × 3 players = <strong>51 cards dealt</strong> — only 3 stub cards left in 54-card games and 1 in 52-card games.<br />
+          3. <strong>Strategy:</strong> Fouling pays <em>both</em> opponents (-12 pts minus both royalties), while valid royalties collect twice — making foul control and dead-card tracking far more valuable.
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open Free 5-Sec Score Calculator ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot Free →</a>
+        </div>
+
+        <h2>1. Heads-Up vs. 3-Handed Deck &amp; Payout Math</h2>
+        <p>
+          OFC Pineapple caps out at <strong>3 players</strong> because each regular seat consumes 17 cards (5 opening + 4 streets × 3 cards). Four seats would require 68 cards.
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Heads-Up (2P)</th>
+                <th>3-Handed (54c)</th>
+                <th>3-Handed (52c)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total Cards Dealt (All Regular)</td>
+                <td>34 cards (17 × 2)</td>
+                <td class="hi">51 cards (17 × 3)</td>
+                <td class="hi">51 cards (17 × 3)</td>
+              </tr>
+              <tr>
+                <td>Remaining Stub After Street 4</td>
+                <td>20 (54c) / 18 (52c)</td>
+                <td class="hi">3 cards</td>
+                <td class="hi">1 card</td>
+              </tr>
+              <tr>
+                <td>Exposed Opponent Cards (by S4)</td>
+                <td>Up to 13 (1 board)</td>
+                <td class="hi">Up to 26 (2 boards)</td>
+                <td class="hi">Up to 26 (2 boards)</td>
+              </tr>
+              <tr>
+                <td>Valid Royalty Multiplier</td>
+                <td>×1 opponent</td>
+                <td class="hi">×2 opponents</td>
+                <td class="hi">×2 opponents</td>
+              </tr>
+              <tr>
+                <td>Solo Foul Baseline Penalty</td>
+                <td>-6 pts − Opp R</td>
+                <td style="color:#fda4af;font-weight:700;">-12 pts − Both Opps' R</td>
+                <td style="color:#fda4af;font-weight:700;">-12 pts − Both Opps' R</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          * Even when one or more players are in Progressive Fantasyland (14–17 cards), max cards per seat stays 17 — so 3-player games never run out of cards. The button rotates clockwise every hand, with action starting left of the button.
+        </p>
+
+        <h2>2. Worked 3-Player Pairwise Scorecard Example</h2>
+        <p>
+          To settle any 3-handed round without error, calculate all three 1-on-1 matchups independently and verify the three totals sum to zero:
+        </p>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Player A (Valid · +15 Royalties)</h3>
+            <p>Top: QQ (+7) / Mid: Straight (+4) / Bot: Flush (+4) → <strong>R = +15 pts</strong></p>
+          </div>
+          <div class="flip-card">
+            <h3>Player B (Valid · +4 Royalties)</h3>
+            <p>Top: 77 (+2) / Mid: Trips (+2) / Bot: Two Pair (0) → <strong>R = +4 pts</strong></p>
+          </div>
+        </div>
+        <div class="methodology-box" style="margin-top:12px;">
+          <strong>Player C (Fouled):</strong> Middle beat Bottom → 0 royalties. Player C pays a foul scoop (-6 pts minus opponent royalties) to <strong>both</strong> Player A and Player B.
+        </div>
+
+        <div class="data-table-wrap" style="margin-top:16px;">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Matchup</th>
+                <th>Outcome</th>
+                <th>Formula</th>
+                <th>Net Swing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>A vs. B</strong></td>
+                <td>A scoops all 3 rows</td>
+                <td>+3 rows + 3 scoop + (15 − 4) R diff</td>
+                <td class="hi">A +17 / B -17</td>
+              </tr>
+              <tr>
+                <td><strong>A vs. C</strong></td>
+                <td>C fouls</td>
+                <td>+6 foul scoop + 15 A royalties</td>
+                <td class="hi">A +21 / C -21</td>
+              </tr>
+              <tr>
+                <td><strong>B vs. C</strong></td>
+                <td>C fouls</td>
+                <td>+6 foul scoop + 4 B royalties</td>
+                <td class="hi">B +10 / C -10</td>
+              </tr>
+              <tr>
+                <td><strong>Final Totals</strong></td>
+                <td>Zero-sum check (+38 − 7 − 31 = 0)</td>
+                <td>A: +17+21 | B: -17+10 | C: -21-10</td>
+                <td class="hi"><strong>A +38 / B -7 / C -31</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Four Key Strategy Shifts From Heads-Up to 3-Handed</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>1. Royalties Pay Double</h3>
+            <p>
+              Every valid royalty you complete is collected from <strong>both</strong> opponents (even if one fouls). Building Middle/Bottom royalties and strong Top pairs carries nearly twice the weight relative to winning individual 1-point rows.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>2. Solo Fouls Hurt Twice as Hard</h3>
+            <p>
+              Paying -6 pts plus royalties to two opponents simultaneously turns a thin late-street gamble into a -25 to -45 pt disaster. On Streets 3–4 when both opponents already hold live boards, tighten your foul tolerance compared to heads-up.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>3. Twice the Exposed Dead Cards</h3>
+            <p>
+              With up to 26 opponent cards visible by Street 4, flush suits and specific pair outs dry up dramatically faster than in 2-player play. Always scan <strong>both</strong> opponent boards before committing to a thin Middle or Bottom draw.
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>4. Bigger Button Edge &amp; Multi-Way Fantasyland</h3>
+            <p>
+              Acting last on the Button gives you full visibility into two boards before placing your cards. Likewise, entering Fantasyland extracts value from two opponents at once — though you must watch for simultaneous counter-FL on both seats.
+            </p>
+          </div>
+        </div>
+
+        <h2>4. House Rules Worth Confirming Before First Deal</h2>
+        <ul>
+          <li><strong>Simultaneous Fantasyland:</strong> If 2 players enter FL together, both set their 14–17 cards face down and reveal simultaneously once the regular player finishes Street 4. If all 3 enter FL, all 3 set blind and reveal together.</li>
+          <li><strong>Effective Stack Caps:</strong> Agree upfront on how short-stack caps settle when a player owes points to two opponents simultaneously (proportional split vs. clockwise order).</li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Score Pairwise Matchups Fast &amp; Sharpen Your Fundamentals.</h2>
+            <p>
+              Use our free 5-second H2H score calculator at the table, and drill daily spots and foul-control fundamentals right in your browser.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open Free 5-Sec Score Calculator ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">Related Guides</h2>
+        <div class="flip-grid">
+          <a class="flip-card" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ Foul Rules, Penalty Math &amp; Prevention →</h3>
+            <p>Exact boundary examples, Joker auto-demotion, and why optimal heads-up play still fouls 24.7%.</p>
+          </a>
+          <a class="flip-card gold" href="../position-and-dead-cards/" style="text-decoration:none;display:block;">
+            <h3>👀 Position (IP/OOP), Dead Cards &amp; Discards →</h3>
+            <p>Exact hypergeometric outs tables showing how 1–2 dead cards crush late-street draws.</p>
+          </a>
+          <a class="flip-card" href="../scoring-examples/" style="text-decoration:none;display:block;">
+            <h3>🧮 4 Worked Scoring &amp; Foul Examples →</h3>
+            <p>Master 2–1 upsets, clean scoops, and foul payouts before multiplying across 3 seats.</p>
+          </a>
+          <a class="flip-card gold" href="../bankroll-and-variance/" style="text-decoration:none;display:block;">
+            <h3>💵 Bankroll Management &amp; Variance Calculator →</h3>
+            <p>Interactive point-value calculator for recommended buy-ins, session swings, and safe bankroll.</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../rules-and-royalties/">Royalties</a>
+          <a href="../foul-guide/">Foul Guide</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

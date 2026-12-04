@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）中盤〜終盤（ストリート1〜4）進行＆FL撤退判断ガイド — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）で初手 5 枚を置いたあと、ストリート 1〜4 をどう進行するべきか？S1 の「KK 早置き罠（-1.02pt）」、S2 のスタック別 FL 判断、S3 の「トップ最終枠を先に埋める +3.06pt の終盤テクニック」を実機ソルバー実測値＆そのまま解けるクイズ付きで完全解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/mid-game-and-endgame/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）中盤〜終盤（ストリート1〜4）進行＆FL撤退判断ガイド" />
+    <meta
+      property="og:description"
+      content="S1「K♥を捨ててボトム優先（+1.02pt）」、S2「スタック別ミドル保護」、S3「トップ3枠目を先に埋める終盤技術（+3.06pt）」を厳密解析＆実戦クイズ付きで解説。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/mid-game-and-endgame/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ 中盤〜終盤（S1〜S4）進行＆FL撤退ガイド" />
+    <meta
+      name="twitter:description"
+      content="初手の次で差がつく S1〜S4 の進行法則と、そのまま解ける S1/S2/S3 実戦クイズ 3 問。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）中盤〜終盤（ストリート1〜4）進行＆FL撤退判断ガイド",
+        "description": "OFC パイナップルの中盤〜終盤（ストリート 1〜4）におけるボトム先行構築・FL 撤退判断・最終枠スロット管理を、S1〜S3 の実測局面とプレイ可能なクイズリンクで解説。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/mid-game-and-endgame/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ストリート 1 でトップのペア（KK など）が完成するカードを引いたら、必ずトップに置くべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。ミドルやボトムがまだ未完成な段階でトップに KK を確定させると、ファウル率が急上昇して大きな期待値損になります。実測例（Top[K♠] Mid[8♦7♣] Bot[A♠9♠] で K♥6♠3♠ を引いた局面）では、K♥ を捨てて 3♠6♠ をボトムへ置く方が KK 早置きより +1.02 pt（∞）〜+1.36 pt（50pt）高く、ファウル率も 56.1% → 20.5% へ激減します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ストリート 3 で「トップの残り 1 枠」と「ボトムの残り 1 枠」どちらを先に埋めるべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "トップにすでに QQ/KK などの高ペアがあり、ミドルがまだトップを上回っていない局面では、S3 でトップの最終枠に無関係なカードを埋めて S4 の 2 枚配置をすべてミドル・ボトムの改善に使える状態にするのが圧倒的に有利です（実測例で +3.06 pt の差）。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ストリート 2 でファンタジー狙いを続行するか降りるかの基準は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "残り 2 巡（計 6 枚ドロー・4 枚配置）でミドルとボトムがトップを上回れる現実的なアウツ（特に相手の公開盤面で枯れていないか）と、実効スタック深さ（50pt は安全寄りに傾く）の 2 軸で判断します。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "中盤〜終盤（S1〜S4）進行ガイド", "item": "https://ofcoptimizer.com/mid-game-and-endgame/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手戦略</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/mid-game-and-endgame/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>中盤〜終盤（S1〜S4）進行ガイド</span>
+        </nav>
+
+        <div class="eyebrow">STREET 1–4 PLAYBOOK · EXACT SOLVER SPOTS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">中盤〜終盤（S1〜S4）進行ガイド</span>
+        </h1>
+        <p class="lead">
+          初手 5 枚を綺麗に置いても、勝敗と期待値を本当に決めるのは<strong>ストリート 1〜4（残り 8 枚の配置と 4 枚の捨て札）</strong>です。このガイドでは S1・S2・S3 の実戦 3 局面を厳密ソルバーで検証し、「なぜそこで K♥ を捨てるのか」「なぜ S3 でトップの最終枠を先に埋めるのか」を数値で解き明かします。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>中盤〜終盤（S1〜S4）の 4 大原則：</strong><br />
+          ① <strong>S1（7/13 枚）：</strong>ボトム＆ミドルの「受け皿」を作るのが先。下の土台がないままトップ高ペアを早置きしない。<br />
+          ② <strong>S2（9/13 枚）：</strong>ボトム完成とミドル保護の分岐点。50pt 卓では欲張りな Trips 追いより 60% 以上の堅実 QQ FL を優先。<br />
+          ③ <strong>S3（11/13 枚）：</strong><strong>空き枠（スロット）の割り当て</strong>が命。S4 の 2 枚を改善が必要な段へフル投入できるよう、不要なトップ最終枠は S3 で閉じる。<br />
+          ④ <strong>S4（13/13 枚）：</strong>相手盤面の完成度を見て、確実に勝てる段の確保とファウル回避を厳密計算。
+        </div>
+
+        <h2>1. ストリート 1：ボトム未完成で「トップ KK 早置き」する罠（-1.02 pt）</h2>
+        <p>
+          <strong>局面：</strong>自分 <code>Top[K♠] Mid[8♦7♣] Bot[A♠9♠]</code> ／ 相手 <code>Top[Q♠] Mid[J♥T♦] Bot[A♣A♦]</code><br />
+          <strong>ドロー 3 枚：</strong><code>K♥ 6♠ 3♠</code>（残り 3 巡）
+        </p>
+        <p>
+          トップに <code>K♠</code> がある状態で <code>K♥</code> を引くと、多くのプレイヤーが反射的に <code>K♥→Top</code> で KK を作ってしまいます。しかしソルバーの答えは真逆です。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>S1 の手（配置 2 枚 / 捨て札）</th>
+                <th>純 EV</th>
+                <th>FL 率</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td><strong>3♠→Bot, 6♠→Bot</strong>（捨 K♥）</td>
+                <td class="hi">+4.05 pt</td>
+                <td>31.7%</td>
+                <td><strong>20.5%</strong></td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-1.02）</td>
+                <td>3♠→Bot, K♥→Top（捨 6♠）</td>
+                <td>+3.03 pt</td>
+                <td>43.9%</td>
+                <td style="color:#fda4af;font-weight:700;">56.1%</td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td><strong>3♠→Bot, 6♠→Bot</strong>（捨 K♥）</td>
+                <td class="hi">+2.63 pt</td>
+                <td>31.9%</td>
+                <td><strong>20.3%</strong></td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#2（-1.36）</td>
+                <td>3♠→Bot, K♥→Top（捨 6♠）</td>
+                <td>+1.26 pt</td>
+                <td>45.5%</td>
+                <td style="color:#fda4af;font-weight:700;">54.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>なぜ K♥ を捨てるのか：</strong>ミドルが <code>8♦7♣</code>・ボトムが <code>A♠9♠</code> のままトップに KK をロックすると、残り 3 巡でミドルに KK 超え＋ボトムにさらに上を作る必要が生じ、<strong>ファウル率が 20.5% → 56.1% へ激増</strong>します。先に <code>3♠6♠</code> でボトムの A ハイフラッシュドロー（4 枚）を固めれば、その後も K/A/JK から 31.7% の FL を安全に狙えます。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=1&amp;t=Ks&amp;m=8d,7c&amp;b=As,9s&amp;d=Kh,6s,3s&amp;ot=Qs&amp;om=Jh,Td&amp;ob=Ac,Ad&amp;j=1&amp;p=inf" target="_blank" rel="noopener">この S1 局面をクイズで解く →</a>
+        </div>
+
+        <h2>2. ストリート 2：Trips 欲張りは厳禁＆スタック別ミドル保護（厳密解析）</h2>
+        <p>
+          <strong>局面：</strong>自分 <code>Top[Q♦Q♣] Mid[J♠9♥] Bot[A♥8♥4♥]</code>（捨 5♦） ／ 相手 <code>Top[K♠] Mid[T♣9♣7♦] Bot[A♦A♣6♣]</code><br />
+          <strong>ドロー 3 枚：</strong><code>Q♥ J♣ 2♥</code>（残り 2 巡）
+        </p>
+        <p>
+          トップに QQ がある状態で <code>Q♥</code> を引いた誘惑スポット。しかし <code>Q♥→Top</code>（QQQ）はミドル <code>J♠9♥</code> とボトム 3 枚ハートではまず支えきれず、上位候補にすら入りません。本当の分岐は<strong>「ミドルに J♣ をペアにして守るか、Q♥ をミドルへ置くか」</strong>です。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>S2 の手（厳密解析）</th>
+                <th>純 EV</th>
+                <th>FL 率</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td>2♥→Bot, Q♥→Mid（捨 J♣）</td>
+                <td class="hi">+0.26 pt</td>
+                <td>46.0%</td>
+                <td>54.0%</td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#3（-0.80）</td>
+                <td>2♥→Bot, J♣→Mid（捨 Q♥）</td>
+                <td>-0.54 pt</td>
+                <td><strong>60.5%</strong></td>
+                <td><strong>39.5%</strong></td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 逆転！</td>
+                <td><strong>2♥→Bot, J♣→Mid（捨 Q♥）</strong></td>
+                <td class="hi">+0.84 pt</td>
+                <td><strong>60.5%</strong></td>
+                <td><strong>39.5%</strong></td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#3（-1.06）</td>
+                <td>2♥→Bot, Q♥→Bot（捨 J♣）</td>
+                <td>-0.22 pt</td>
+                <td>52.6%</td>
+                <td>47.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>ここがポイント：</strong>50pt 卓では 14 枚 QQ FL の期待値が <strong>+83% 上昇（3.3 → 6.0 pt）</strong>するため、<code>J♣→Mid</code> でミドルに JJ を作り（あと 2 巡でツーペア以上を作れば生き残り）、ボトムを 4 枚ハートにして <strong>60.5% で QQ FL を確実に通す手</strong>が +1.06 pt 以上リードします（2♥ と Q♥ のどちらをボトムへ置いても同値 +0.84 pt）。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Qd,Qc&amp;m=Js,9h&amp;b=Ah,8h,4h&amp;d=Qh,Jc,2h&amp;x=5d&amp;ot=Ks&amp;om=Tc,9c,7d&amp;ob=Ad,Ac,6c&amp;j=1&amp;p=50" target="_blank" rel="noopener">50pt 卓の S2 クイズに挑戦 →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Qd,Qc&amp;m=Js,9h&amp;b=Ah,8h,4h&amp;d=Qh,Jc,2h&amp;x=5d&amp;ot=Ks&amp;om=Tc,9c,7d&amp;ob=Ad,Ac,6c&amp;j=1&amp;p=inf" target="_blank" rel="noopener">同じ S2 を ∞ 卓で比較 →</a>
+        </div>
+
+        <h2>3. ストリート 3：終盤スロット管理の極意「トップ最終枠を先に閉じる」（+3.06 pt！）</h2>
+        <p>
+          <strong>局面：</strong>自分 <code>Top[K♦K♣] Mid[T♠9♠7♦] Bot[Q♠Q♦6♥6♣]</code>（捨 3♣2♦） ／ 相手 <code>Top[A♠Q♥] Mid[J♦J♣5♥] Bot[8♠8♥8♦2♣]</code><br />
+          <strong>ドロー 3 枚：</strong><code>K♠ T♦ 4♠</code>（残り 1 巡＝次が最終 S4！）
+        </p>
+        <p>
+          現在トップが KK・ミドルがハイカード・ボトムが QQ66 ツーペアという大ピンチ。<code>T♦→Mid</code> でミドルに TT を作るのは確実ですが、<strong>もう 1 枚を「ボトム最終枠（K♠→Bot）」に置くか「トップ最終枠（4♠→Top）」に置くか</strong>で、なんと <strong>+3.06 pt</strong> もの大差がつきます！
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>スタック</th>
+                <th>順位</th>
+                <th>S3 の手（厳密解析）</th>
+                <th>純 EV</th>
+                <th>FL 率</th>
+                <th>ファウル率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>∞（深）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td><strong>4♠→Top, T♦→Mid（捨 K♠）</strong></td>
+                <td class="hi">-14.68 pt</td>
+                <td><strong>63.2%</strong></td>
+                <td><strong>36.8%</strong></td>
+              </tr>
+              <tr>
+                <td>∞（深）</td>
+                <td>#2（-3.06）</td>
+                <td>T♦→Mid, K♠→Bot（捨 4♠）</td>
+                <td>-17.73 pt</td>
+                <td>60.6%</td>
+                <td>39.4%</td>
+              </tr>
+              <tr>
+                <td><strong>50 pt（浅）</strong></td>
+                <td class="hi">#1 最善</td>
+                <td><strong>4♠→Top, T♦→Mid（捨 K♠）</strong></td>
+                <td class="hi">-8.28 pt</td>
+                <td><strong>63.2%</strong></td>
+                <td><strong>36.8%</strong></td>
+              </tr>
+              <tr>
+                <td>50 pt（浅）</td>
+                <td>#2（-3.01）</td>
+                <td>T♦→Mid, K♠→Bot（捨 4♠）</td>
+                <td>-11.30 pt</td>
+                <td>60.6%</td>
+                <td>39.4%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>なぜ <code>4♠→Top</code> が +3.06 pt も得するのか：</strong><br />
+          S3 でトップの 3 枠目を <code>4♠</code> で閉じておけば、最終 S4 の残り空き枠は「ミドル 1 枠＋ボトム 1 枠」ではなく、なんと<strong>ミドル 1 枠＋ボトム 1 枠の計 2 枠すべてを S4 のドロー 3 枚から選んで強化できる</strong>ようになります（さらに、ボトムに Q や 6 を引けばフルハウス完成でミドル TT 以上の選択肢が広がる）。逆に S3 でボトム最終枠を K♠ で閉じてしまうと、S4 でトップに 1 枚置かされるうえボトムのフルハウス目も消え、KK FL 成功率とロイヤリティの両方を失います。
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=3&amp;t=Kd,Kc&amp;m=Ts,9s,7d&amp;b=Qs,Qd,6h,6c&amp;d=Ks,Td,4s&amp;x=3c,2d&amp;ot=As,Qh&amp;om=Jd,Jc,5h&amp;ob=8s,8h,8d,2c&amp;j=1&amp;p=inf" target="_blank" rel="noopener">この S3 終盤クイズに挑戦 →</a>
+        </div>
+
+        <h2>4. ストリート 4（最終巡）の 3 点チェックリスト</h2>
+        <ul>
+          <li><strong>① まずファウル回避ルートがあるか全パターン確認：</strong>特に 2 枚配置×3 択（最大 6 通り）の中で、キッカー逆転やツーペアのランク差を見落とさない。</li>
+          <li><strong>② ファウルせずにロイヤリティ差＋行勝敗を足し算：</strong>相手盤面はすでに 11 枚〜13 枚見えているので、「どの段を取ればスクープを防げるか / スクープできるか（6 pt 差）」を正確に数える。</li>
+          <li><strong>③ どうしてもファウル回避できないときは諦めも肝心：</strong>無理なラインを残す前に S2〜S3 時点で回避するのが中盤の腕の見せどころです。</li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>1 局丸ごと AI レビューで、自分の S1〜S4 リークを可視化しよう。</h2>
+            <p>
+              無料 CPU 対戦のあと「AI 1 局レビュー」を押すと、初手 S0 から最終 S4 までの全 5 ストリートを採点し、どこで何点損したかを一目で振り返れます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle" target="_blank" rel="noopener">CPU 対戦＆AI レビューを試す（無料）→</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../position-and-dead-cards/" style="text-decoration:none;display:block;">
+            <h3>👀 先手・後手＆デッドカード・捨て札戦略 →</h3>
+            <p>S2〜S4 で相手盤面の見え札がアウツ確率を何％削るかを厳密表で確認。</p>
+          </a>
+          <a class="flip-card" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
+            <h3>🃏 ジョーカー初手の置き方 4 選 →</h3>
+            <p>中盤を有利に迎えるための、ジョーカー入り初手 4 型の最適解とスタック逆転。</p>
+          </a>
+          <a class="flip-card" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ ファウル条件・失点計算＆回避術 →</h3>
+            <p>終盤にやりがちなキッカー逆転やジョーカー自動降格のルールを総復習。</p>
+          </a>
+          <a class="flip-card gold" href="../opening-strategy/" style="text-decoration:none;display:block;">
+            <h3>🎯 初手 5 枚戦略＆ファウル回避ガイド →</h3>
+            <p>中盤の事故を減らす初手構築の 5 原則と 66 局面の実測統計。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../position-and-dead-cards/">デッドカード戦略</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
