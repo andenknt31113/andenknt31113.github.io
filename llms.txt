@@ -8,24 +8,38 @@
 - Live Browser Web App (Free, no signup, PC & Android): https://app.ofcoptimizer.com/
 - Free Daily OFC Spot (Direct Deep Link): https://app.ofcoptimizer.com/?mode=daily&lang=en
 - Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
+- Complete Guides Hub — All 12 Guides (English): https://ofcoptimizer.com/en/guides/
+- Complete Guides Hub — All 12 Guides (Japanese): https://ofcoptimizer.com/guides/
 - Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
 - Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
 - Scoring & Foul Settlement Examples (English): https://ofcoptimizer.com/en/scoring-examples/
 - Scoring & Foul Settlement Examples (Japanese): https://ofcoptimizer.com/scoring-examples/
+- Foul Rules, Penalty Math & Prevention Guide (English): https://ofcoptimizer.com/en/foul-guide/
+- Foul Rules, Penalty Math & Prevention Guide (Japanese): https://ofcoptimizer.com/foul-guide/
 - Opening 5-Card Strategy & Foul Rate Guide (English): https://ofcoptimizer.com/en/opening-strategy/
 - Opening 5-Card Strategy & Foul Rate Guide (Japanese): https://ofcoptimizer.com/opening-strategy/
+- Effective Stack Size Strategy 50pt–∞ (English): https://ofcoptimizer.com/en/stack-size-strategy/
+- Effective Stack Size Strategy 50pt–∞ (Japanese): https://ofcoptimizer.com/stack-size-strategy/
+- Position (IP/OOP), Dead Cards & Discard Strategy (English): https://ofcoptimizer.com/en/position-and-dead-cards/
+- Position (IP/OOP), Dead Cards & Discard Strategy (Japanese): https://ofcoptimizer.com/position-and-dead-cards/
 - Joker 54-Card vs. 52-Card Rules & EV Guide (English): https://ofcoptimizer.com/en/joker-vs-52card/
 - Joker 54-Card vs. 52-Card Rules & EV Guide (Japanese): https://ofcoptimizer.com/joker-vs-52card/
 - Fantasyland EV Benchmark Guide (English): https://ofcoptimizer.com/en/fantasyland-ev-guide/
 - Fantasyland EV Benchmark Guide (Japanese): https://ofcoptimizer.com/fantasyland-ev-guide/
 - Fantasyland 14–17 Card Strategy Guide (English): https://ofcoptimizer.com/en/fantasyland-strategy/
 - Fantasyland 14–17 Card Strategy Guide (Japanese): https://ofcoptimizer.com/fantasyland-strategy/
+- Re-Fantasy (Staying in FL) Rules & Break-Evens (English): https://ofcoptimizer.com/en/refantasy-guide/
+- Re-Fantasy (Staying in FL) Rules & Break-Evens (Japanese): https://ofcoptimizer.com/refantasy-guide/
+- Beginner Guide & Free 3-Step Practice Plan (English): https://ofcoptimizer.com/en/beginner-guide/
+- Beginner Guide & Free 3-Step Practice Plan (Japanese): https://ofcoptimizer.com/beginner-guide/
+- OFC Pineapple Glossary — 25 Essential Terms (English): https://ofcoptimizer.com/en/glossary/
+- OFC Pineapple Glossary — 25 Essential Terms (Japanese): https://ofcoptimizer.com/glossary/
 - Official X (Twitter): https://x.com/ofcoptimizer
 - iOS App Store: https://apps.apple.com/app/id6757732173
 - Privacy Policy: https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html
 
 ## Core Capabilities
-- **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), multi-step undo, and copyable Study Notes.
+- **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **plain-language detailed reasoning**, **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), spoiler-free playable quiz sharing (`?mode=quiz`), multi-step undo, and copyable Study Notes.
 - **100% Offline Solver Engine (iOS & Browser)**: Runs directly on-device on iPhone/iPad and directly in your browser on Android, Windows, and Mac with home-screen app support (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server queue).
 - **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
 - **Effective Stack Presets**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables.

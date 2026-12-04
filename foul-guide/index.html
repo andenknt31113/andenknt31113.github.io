@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）ファウル条件・失点計算・回避のコツ完全ガイド — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）のファウル（バースト）条件、2人卓・3人卓での失点計算（-6pt＋相手ロイヤリティ全額）、両者ファウル時の扱い、ソルバー実測の最適ファウル率 24.7% と回避のコツを解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/foul-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/foul-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）ファウル条件・失点計算・回避のコツ完全ガイド" />
+    <meta
+      property="og:description"
+      content="ファウル（バースト）すると何点失う？2人卓・3人卓の清算ルール、ジョーカー自動降格の例外、最適ファウル率 24.7% の理由まで 1 ページで整理。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/foul-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ（OFC）ファウル条件・失点計算＆回避術" />
+    <meta
+      name="twitter:description"
+      content="ファウル清算の計算式と、実戦でファウルを減らしつつ期待値を最大化するための判断基準。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）ファウル条件・失点計算・回避のコツ完全ガイド",
+        "description": "オープンフェイスチャイニーズポーカー（OFC Pineapple）におけるファウル（バースト）の定義、点数清算、ジョーカー自動降格の特例、最適ファウル率の考え方をまとめた実践ガイド。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/foul-guide/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "チャイポでファウルすると何点失いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "自分のロイヤリティがすべて 0 点になり、正常に完成した相手に対して「3段全敗（3点）＋スクープボーナス（3点）＝6点」と「相手のロイヤリティ合計」を支払います。両者ファウルの場合は引き分け（0点）です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "トップとミドルがまったく同じ強さの場合はファウルになりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ、同じ強さ（引き分け）は合法です。たとえばトップが「A-K-Q」のハイカード、ミドルが「A-K-Q-7-2」ならミドルのほうが強く合法です。ワンペア同士でもキッカーを含めて「ボトム ≧ ミドル ≧ トップ」であればファウルになりません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ファウル率は 0% を目指すべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。54 枚ルールの深いスタックでは上位ファンタジーランド（AA=35.2pt、Trips=80.9pt）の見返りが大きいため、OFC Optimizer の初手 66 局面解析でも最善手の平均ファウル率は 24.7% です。ただし 50pt など浅いスタックではファウル回避の比重が大きく上がります。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "ファウル条件・失点計算＆回避術", "item": "https://ofcoptimizer.com/foul-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">ルール＆点数表</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/foul-guide/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>ファウル条件・失点計算＆回避術</span>
+        </nav>
+
+        <div class="eyebrow">RULES &amp; RISK MANAGEMENT · FOUL GUIDE</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）の<br /><span class="gold">ファウル条件・失点計算＆回避のコツ</span>
+        </h1>
+        <p class="lead">
+          オープンフェイスチャイニーズポーカー（OFC パイナップル）で最も大きな失点源が<strong>ファウル（バースト）</strong>です。このページでは「何点失うのか」「どこまでが合法でどこからファウルか」「どれくらいファウルを許容すべきか」を 1 ページで整理します。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>結論（30 秒まとめ）：</strong><br />
+          ① <strong>条件：</strong>完成 13 枚が <strong>ボトム ≧ ミドル ≧ トップ</strong> を満たせないとファウル。<br />
+          ② <strong>失点：</strong>自分のロイヤリティは 0 点になり、正常な相手に <strong>-6 pt ＋ 相手のロイヤリティ全額</strong> を支払う（両者ファウルは 0 pt）。<br />
+          ③ <strong>戦略：</strong>「絶対ファウルしない」は期待値損。54 枚深スタックの初手最善でも平均ファウル率は <strong>24.7%</strong> あります。
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">ファウル清算を 5 秒で自動計算（無料）↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=8h,9s,7h,2h,Jh&amp;j=1&amp;p=inf" target="_blank" rel="noopener">FL 攻め vs 安全策を実戦クイズで試す →</a>
+        </div>
+
+        <h2>1. ファウル（バースト）になる条件と境界例</h2>
+        <p>
+          OFC パイナップルでは、13 枚すべてを配置し終えた時点で <strong>「ボトム（5枚）≧ ミドル（5枚）≧ トップ（3枚）」</strong> の強さ順になっていなければなりません。<strong>完全に同じ強さ（タイ）は合法</strong>ですが、キッカー 1 枚でも上の段が強くなるとファウルです。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>トップ（3枚）</th>
+                <th>ミドル（5枚）</th>
+                <th>ボトム（5枚）</th>
+                <th style="white-space:nowrap;">判定</th>
+                <th>理由</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A♠ A♥ 4♣</td>
+                <td>A♦ A♣ K♠ 9♦ 2♥</td>
+                <td>8♠ 8♥ 3♦ 3♣ Q♠</td>
+                <td class="hi" style="white-space:nowrap;">合法</td>
+                <td>ミドルはキッカー K でトップを上回り、ボトムはツーペア</td>
+              </tr>
+              <tr>
+                <td>A♠ A♥ K♣</td>
+                <td>A♦ A♣ Q♠ 9♦ 2♥</td>
+                <td>K♠ K♥ K♦ 4♣ 2♠</td>
+                <td style="color:#fda4af;font-weight:700;white-space:nowrap;">ファウル</td>
+                <td>同じ AA でもトップのキッカー K がミドルの Q より強い</td>
+              </tr>
+              <tr>
+                <td>Q♠ Q♥ Q♦</td>
+                <td>K♠ K♥ 7♦ 7♣ 3♠</td>
+                <td>A♠ J♠ 9♠ 5♠ 2♠</td>
+                <td style="color:#fda4af;font-weight:700;white-space:nowrap;">ファウル</td>
+                <td>トップのスリーカード（QQQ）がミドルのツーペアより強い</td>
+              </tr>
+              <tr>
+                <td>K♠ Q♥ J♦</td>
+                <td>A♣ 9♦ 7♠ 4♣ 2♥</td>
+                <td>6♠ 6♥ 9♣ 5♦ 2♣</td>
+                <td class="hi" style="white-space:nowrap;">合法</td>
+                <td>トップは 3 枚なのでストレート不成立（K ハイ ＜ A ハイ）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ トップ（3 枚）ではストレートやフラッシュは一切成立しません。ハイカード・ワンペア・スリーカードの 3 種類だけで比較します。
+        </p>
+
+        <h2>2. ファウル時の失点計算（2 人卓・3 人卓・両者ファウル）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>ケース</th>
+                <th>支払い点数（1 対 1 あたり）</th>
+                <th>ファンタジーランド</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>自分だけファウル・相手は正常</td>
+                <td class="hi">-6 pt −（相手のロイヤリティ合計）</td>
+                <td>自分は突入不可（トップ QQ+ でも無効）</td>
+              </tr>
+              <tr>
+                <td>相手だけファウル・自分は正常</td>
+                <td class="hi">+6 pt ＋（自分のロイヤリティ合計）</td>
+                <td>自分がトップ QQ+ なら通常どおり突入</td>
+              </tr>
+              <tr>
+                <td>両者ともファウル</td>
+                <td><strong>0 pt（引き分け）</strong></td>
+                <td>両者とも突入・継続不可</td>
+              </tr>
+              <tr>
+                <td>3 人卓で自分だけファウル</td>
+                <td>正常な 2 人<strong>それぞれ</strong>に「-6 pt − 各相手のロイヤリティ」を支払う</td>
+                <td>3 人卓ではファウル損失が 2 倍になりやすい</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          具体的な清算ステップは <a href="../scoring-examples/" style="color:var(--gold);font-weight:700;">点数計算＆ファウル清算の実戦例 4 選</a> でも詳しく確認できます。
+        </p>
+
+        <h2>3. 知らないと損する「ジョーカー自動降格」ルール</h2>
+        <div class="methodology-box" style="margin-top:0;">
+          54 枚（ジョーカー 2 枚）ルールでは、ジョーカーを最強の役として読むと上の段より強くなってファウルしてしまう場合でも、<strong>ファウルを避けられる最強の合法役へ自動で降格</strong>します。<br />
+          例：トップに「Q♠ Q♥ JK」、ミドルに「フルハウス」、ボトムに「フラッシュ」……ではなく、トップに「K♠ K♥ JK」（最強は KKK）でミドルがツーペアの場合、ジョーカーを <strong>K 以外のキッカー（例：A）へ降格</strong>させて「KK + A キッカー」にできれば、ミドルより弱くなりファウルを回避できます（詳細：<a href="../joker-vs-52card/" style="color:var(--gold);font-weight:700;">54 枚 vs 52 枚ルール比較</a>）。
+        </div>
+
+        <h2>4. 実戦でファウルを防ぐ 3 つの重要ポイント</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>罠 ①：ボトムを早く埋めすぎる</h3>
+            <p>
+              初手や 1 巡目でボトムにバラバラのカードを 3〜4 枚置いてしまうと、後からフラッシュやフルハウスへ育てる余地が消えます。ミドルに強い役が入った瞬間に逃げ場を失ってファウルする最大原因です。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>罠 ②：ワンペアのキッカー逆転を見落とす</h3>
+            <p>
+              トップに AA・KK・QQ を狙うとき、ミドルもワンペア止まりになりそうな場合は<strong>トップの 3 枚目のキッカー</strong>に要注意。トップ A-A-K に対してミドルが A-A-Q-9-2 だと、同じ AA でもファウルになります。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>罠 ③：浅いスタック（50pt）で深スタックと同じ攻めをする</h3>
+            <p>
+              スタック無限では Trips FL が <strong>80.9 pt</strong> あるため初手の最適ファウル率も平均 <strong>24.7%</strong> まで上がりますが、<strong>50pt 卓では Trips FL が 33.1 pt（-59%）</strong>へ縮小します。浅いスタックほどファウル回避を優先するほうが期待値が伸びます。
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>対策：終盤 S3〜S4 は「残り枚数とアウツ」で冷静に切り替える</h3>
+            <p>
+              3 巡目時点で相手公開盤面に自分の必要カードが何枚見えているかを数え（<a href="../position-and-dead-cards/" style="color:var(--gold);font-weight:700;">デッドカード＆アウツ確率表</a>）、成立確率が薄い無理な FL 追いより確実な生還に切り替えるのが中級者以上への近道です。
+            </p>
+          </div>
+        </div>
+
+        <h2>関連ガイド</h2>
+        <ul>
+          <li><a href="../rules-and-royalties/" style="color:var(--gold);">OFC パイナップル ルール＆ロイヤリティ完全点数表</a></li>
+          <li><a href="../scoring-examples/" style="color:var(--gold);">点数計算＆ファウル清算の実戦例 4 選</a></li>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">初手 5 枚戦略＆ファウル回避（66 局面実測データ）</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">実効スタック別（50pt〜∞）の立ち回り戦略</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>ファウル清算も、攻めと守りの境界線もブラウザで即確認。</h2>
+            <p>
+              リアル卓の 26 枚清算は「無料 5 秒点数計算」でミスゼロに。ファウル率と FL 率のバランス感覚は「今日の 1 問」で毎日鍛えられます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算を開く ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問に挑戦 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">ルール＆点数表</a>
+          <a href="../scoring-examples/">点数計算の実例</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

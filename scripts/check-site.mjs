@@ -24,6 +24,8 @@ const EXTERNAL_SAME_DOMAIN_PREFIXES = ['/ofc-fantasy-optimizer-legal/'];
 const VALID_APP_MODES = new Set([
   'daily',
   'daily-spot',
+  'quiz',
+  'spot-quiz',
   'training',
   'drill',
   'drills',

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）リファンタジー（FL 継続）条件＆ロイヤリティ損益分岐点 — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）のファンタジーランド継続（リファンタジー）条件（トップ Trips またはボトム Quads 以上）と、「目先のロイヤリティを何点捨ててまで継続すべきか」の 14〜17 枚×スタック別損益分岐点を厳密計算ハンドで解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）リファンタジー（FL 継続）条件＆損益分岐点" />
+    <meta
+      property="og:description"
+      content="何点捨ててまでファンタジーランドを継続すべきか？14〜17 枚・54 枚 vs 52 枚・50pt〜∞ の厳密な損益分岐点と実戦逆転ハンドを公開。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/refantasy-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ リファンタジー条件＆継続の損益分岐点" />
+    <meta
+      name="twitter:description"
+      content="同じ 14 枚ハンドでも 54 枚無限ではロイヤ優先、52 枚では継続優先へ逆転！厳密計算でわかる FL 継続判断。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）リファンタジー（FL 継続）条件＆ロイヤリティ損益分岐点",
+        "description": "OFC パイナップルにおけるファンタジーランド継続（リファンタジー）の正確な成立条件と、14〜17 枚・実効スタック・54 枚 vs 52 枚別のロイヤリティ損益分岐点を厳密実例つきで解説。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/refantasy-guide/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "ファンタジーランドの継続（リファンタジー）条件は何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ファウルせずに「トップでスリーカード（222〜AAA）」または「ボトムでフォーカード以上（フォーカード・ストレートフラッシュ・ロイヤルフラッシュ）」を完成させることです。トップ AA やミドルフルハウスだけでは継続しません。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "目先のロイヤリティを何点捨ててまでリファンタジーを狙うべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "次局に配られる枚数とデッキ・実効スタックで決まります。たとえば 54 枚・スタック無限の同枚数継続ルールでは、14 枚継続は約 3.3pt、15 枚は約 14.0pt、16 枚は約 35.2pt、17 枚は約 80.9pt が損益分岐点の目安です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ミドルでフォーカードを作ったらボトムも継続条件を満たしますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。ファウルせずにミドルがフォーカード以上なら、ボトムも必然的にそれ以上のフォーカード・ストレートフラッシュ・ロイヤルフラッシュになるため、結果としてボトムの継続条件を自動で満たします。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "リファンタジー（FL 継続）ガイド", "item": "https://ofcoptimizer.com/refantasy-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../fantasyland-strategy/">FL 14〜17枚コツ</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/refantasy-guide/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>リファンタジー（FL 継続）条件＆損益分岐点</span>
+        </nav>
+
+        <div class="eyebrow">FANTASYLAND MASTERY · RE-FANTASY BREAK-EVENS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">リファンタジー（FL 継続）条件と損益分岐点</span>
+        </h1>
+        <p class="lead">
+          ファンタジーランドで一番迷うのが<strong>「目先のロイヤリティを何点捨ててまで継続（リファンタジー）を優先すべきか？」</strong>です。継続条件の正確なルールと、14〜17 枚×スタック別の損益分岐点を厳密計算ハンドつきで整理しました。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>結論（リファンタジーの条件と目安）：</strong><br />
+          ① <strong>成立条件：</strong>ファウルなしで <strong>「トップにスリーカード（222+）」</strong> または <strong>「ボトムにフォーカード以上」</strong>。<br />
+          ② <strong>継続価値の目安（同枚数継続・54 枚・無限）：</strong>14 枚 <strong>+3.3pt</strong> ／ 15 枚 <strong>+14.0pt</strong> ／ 16 枚 <strong>+35.2pt</strong> ／ 17 枚 <strong>+80.9pt</strong>。<br />
+          ③ <strong>落とし穴：</strong>54 枚・14 枚 FL の継続価値は <strong>3.3pt</strong> と小さいため、ロイヤリティを 6〜10pt も犠牲にして無理に 14 枚を継続すると損します。逆に 15〜17 枚や 52 枚卓では継続優先が圧倒的に得です。
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=As,Ah,Ks,Js,9s,7s,5s,3s,3h,3d,Kc,Kd,Qh,2d" target="_blank" rel="noopener">14 枚継続逆転ハンドをソルバーで解く ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=solver" target="_blank" rel="noopener">手元の 14〜17 枚を無料解析 →</a>
+        </div>
+
+        <h2>1. 配布枚数 × スタック別「捨ててよいロイヤリティ上限」一覧</h2>
+        <p>
+          下の表は、1 対 1 実戦純期待値（相手の反撃 FL・スタック上限込み）に基づく<strong>「継続のために犠牲にしてよいロイヤリティ点数の上限（損益分岐点）」</strong>です。これより少ない犠牲で継続できるなら<strong>継続が正解</strong>、これより大きくロイヤリティが減るなら<strong>取り切り（非継続）が正解</strong>になります。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>次局の配布枚数</th>
+                <th style="white-space:nowrap;">54 枚・∞</th>
+                <th style="white-space:nowrap;">54 枚・100pt</th>
+                <th style="white-space:nowrap;">54 枚・50pt</th>
+                <th style="white-space:nowrap;">52 枚・∞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>14 枚継続（QQ 突入後）</strong></td>
+                <td>~3.3 pt</td>
+                <td>~4.5 pt</td>
+                <td class="hi">~6.0 pt</td>
+                <td class="hi">~8.2 pt</td>
+              </tr>
+              <tr>
+                <td><strong>15 枚継続（KK 突入後）</strong></td>
+                <td>~14.0 pt</td>
+                <td>~14.3 pt</td>
+                <td>~13.5 pt</td>
+                <td>~14.6 pt</td>
+              </tr>
+              <tr>
+                <td><strong>16 枚継続（AA 突入後）</strong></td>
+                <td class="hi">~35.2 pt</td>
+                <td>~30.3 pt</td>
+                <td>~23.2 pt</td>
+                <td>~25.2 pt</td>
+              </tr>
+              <tr>
+                <td><strong>17 枚継続（Trips 突入後）</strong></td>
+                <td class="hi"><strong>~80.9 pt</strong></td>
+                <td>~51.1 pt</td>
+                <td>~33.1 pt</td>
+                <td>~45.9 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ ハウスルールで「継続時は常に 14 枚リセット」の卓では、何枚で入った場合も上の「14 枚継続」の行を基準に判断します。
+        </p>
+
+        <h2>2. 厳密計算で証明：同じ 14 枚ハンドで「継続 vs 非継続」が逆転する実例</h2>
+        <p>
+          次の 14 枚ハンドを見てください：<strong>A♠ A♥ K♠ K♣ K♦ Q♥ J♠ 9♠ 7♠ 5♠ 3♠ 3♥ 3♦ 2♦</strong>
+        </p>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <h3>プラン A：ロイヤリティ最大化（非継続）</h3>
+            <p>
+              <strong>トップ：</strong>A♠ A♥ Q♥（+9 pt）<br />
+              <strong>ミドル：</strong>J♠ 9♠ 7♠ 5♠ 3♠（フラッシュ +8 pt）<br />
+              <strong>ボトム：</strong>K♠ K♣ K♦ 3♥ 3♦（フルハウス +6 pt）<br />
+              <strong>合計ロイヤリティ：23 pt</strong>（継続なし）
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>プラン B：リファンタジー継続優先</h3>
+            <p>
+              <strong>トップ：</strong>3♠ 3♥ 3♦（Trips +11 pt・<strong>継続！</strong>）<br />
+              <strong>ミドル：</strong>K♠ K♣ K♦ A♥ Q♥（Trips +2 pt）<br />
+              <strong>ボトム：</strong>A♠ J♠ 9♠ 7♠ 5♠（フラッシュ +4 pt）<br />
+              <strong>合計ロイヤリティ：17 pt</strong>（目先 -6 pt で継続）
+            </p>
+          </div>
+        </div>
+        <div class="methodology-box" style="margin-top:14px;">
+          <strong>厳密ソルバーの答え（差はちょうど 6.0 pt）：</strong><br />
+          ・<strong>54 枚・無限スタック（14 枚価値 +3.3pt）：</strong>23.0 vs 20.3 → <strong>プラン A（非継続・23pt 取り切り）が +2.7pt 有利！</strong><br />
+          ・<strong>54 枚・50pt スタック（14 枚価値 +6.0pt）：</strong>23.0 vs 23.0 → ほぼ完全互角。<br />
+          ・<strong>52 枚卓（14 枚価値 +8.2pt）：</strong>23.0 vs 25.2 → <strong>プラン B（リファンタジー継続）へ +2.2pt 逆転！</strong>
+        </div>
+        <div class="hero-ctas" style="margin-top:16px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=As,Ah,Ks,Js,9s,7s,5s,3s,3h,3d,Kc,Kd,Qh,2d" target="_blank" rel="noopener">この 14 枚をファンタジーソルバーで検証 ↗</a>
+        </div>
+
+        <h2>3. 実戦で迷わないための 3 チェック</h2>
+        <ul>
+          <li><strong>① 16 枚・17 枚 FL では「継続できるならほぼ継続」：</strong>54 枚卓では 23〜80pt もの価値があるため、ボトムフォーカードやトップ 222+ が組めるなら最優先で確認します。</li>
+          <li><strong>② 14 枚 FL は「54 枚深スタックだけ慎重に」：</strong>54 枚・無限では 14 枚継続価値が 3.3pt しかないため、ミドルフルハウスやボトムクワッズ級のロイヤリティを崩してまで 222 をトップに置くのは損になりやすいです。</li>
+          <li><strong>③ 相手の反撃にも注意：</strong>13 枚対戦最適モードなら、相手ボードがすでに確定しているケースの勝敗点差まで含めて厳密計算できます。</li>
+        </ul>
+
+        <h2>関連ガイド</h2>
+        <ul>
+          <li><a href="../fantasyland-strategy/" style="color:var(--gold);">ファンタジー 14〜17 枚の置き方コツ（4 ステップ手順）</a></li>
+          <li><a href="../fantasyland-ev-guide/" style="color:var(--gold);">ファンタジーランド期待値表（50pt〜∞・54 枚＆52 枚）</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">実効スタック別（50pt〜∞）の立ち回り戦略</a></li>
+          <li><a href="../joker-vs-52card/" style="color:var(--gold);">ジョーカー 54 枚 vs 52 枚比較ガイド</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>14〜17 枚の最適解を 0.01 秒で厳密計算しよう。</h2>
+            <p>
+              OFC Optimizer のファンタジーソルバーは、配布枚数・54/52 枚・実効スタックに応じた継続価値まで自動で織り込んで最適解を出します（毎日 3 回無料）。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=solver" target="_blank" rel="noopener">ファンタジーソルバーを使う（無料）↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=training" target="_blank" rel="noopener">ファンタジー配置練習へ →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../fantasyland-strategy/">FL 14〜17枚コツ</a>
+          <a href="../fantasyland-ev-guide/">FL期待値表</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

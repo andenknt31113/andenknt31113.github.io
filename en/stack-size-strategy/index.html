@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Stack Size Strategy (50pt vs. 100pt vs. 200pt vs. ∞) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="In OFC Pineapple, effective stack caps flip the #1 Street 0 move in 36.4% of spots. Learn why 50pt stacks slash Trips FL EV by -59% while boosting 14-card QQ FL by +83%, with playable quiz hands."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Stack Size Strategy (50pt–∞)" />
+    <meta
+      property="og:description"
+      content="Why 36.4% of opening hands flip their #1 solver move between 50pt and infinite stacks—plus exact FL EV tables and live quiz hands."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Pineapple Stack Size Strategy (50pt vs. ∞)" />
+    <meta
+      name="twitter:description"
+      content="Trips FL drops -59% at 50pt while QQ FL rises +83%. How to adjust your OFC Pineapple strategy by stack depth."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Stack Size Strategy (50pt vs. 100pt vs. 200pt vs. Infinite)",
+        "description": "How effective stack caps reshape Fantasyland net EV and optimal lines in Open Face Chinese (OFC) Pineapple Poker, backed by 1-on-1 solver benchmarks and playable flip examples.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/stack-size-strategy/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does effective stack size change optimal play in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, dramatically. Across 66 solver-analyzed Street 0 spots, the #1 optimal placement flips in 36.4% of hands between infinite stacks and 50pt effective stacks. Shallow caps cut off massive Fantasyland repeat upside while leaving foul penalties intact."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does 14-card QQ Fantasyland gain value on a 50pt stack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In 54-card deep-stack games, entering with 14 cards (QQ) exposes you to catastrophic opponent counter-Fantasyland chains (AA or Trips from regular play). A 50pt cap limits your downside against opponent counter-FL, raising QQ net 1-on-1 EV from 3.3 pts to 6.0 pts (+83%)."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Stack Size Strategy", "item": "https://ofcoptimizer.com/en/stack-size-strategy/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../fantasyland-ev-guide/">FL EV Guide</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../stack-size-strategy/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Stack Size Strategy (50pt–∞)</span>
+        </nav>
+
+        <div class="eyebrow">STACK-DEPTH STRATEGY · 50PT / 100PT / 200PT / ∞</div>
+        <h1 class="hero-title" style="font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:14px;">
+          OFC Pineapple <span class="gold">Effective Stack Strategy (50pt–∞)</span>
+        </h1>
+        <p class="lead">
+          Treating a 50-point sit-and-go table the same as an uncapped cash game is one of the biggest hidden leaks in Open Face Chinese (OFC) Pineapple. Across 66 solver-analyzed Street 0 spots, <strong>36.4% flip their #1 optimal line</strong> between infinite stacks and 50pt effective stacks.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>Core Takeaway:</strong><br />
+          • <strong>Deep Stacks (200pt–∞):</strong> Full Trips FL (80.9 pts) and AA FL (35.2 pts) upside pays off—accept higher foul risk to chase top-tier Fantasyland.<br />
+          • <strong>Shallow Stacks (50pt–100pt):</strong> Caps chop <strong>-59%</strong> off Trips FL upside while you still pay full foul penalties. Shift toward foul protection, steady royalties, and 14-card QQ entries.
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;lang=en" target="_blank" rel="noopener">Play the 50pt Stack-Flip Quiz →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Compare at Infinite Stack ↗</a>
+        </div>
+
+        <h2>1. Verified 1-on-1 Fantasyland EV by Stack Depth (54-Card)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>FL Entry (Cards)</th>
+                <th style="white-space:nowrap;">Infinite (∞)</th>
+                <th style="white-space:nowrap;">200 pt</th>
+                <th style="white-space:nowrap;">100 pt</th>
+                <th style="white-space:nowrap;">50 pt</th>
+                <th style="white-space:nowrap;">∞ → 50pt Shift</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>QQ (14 cards)</strong></td>
+                <td>3.3 pts</td>
+                <td>3.6 pts</td>
+                <td>4.5 pts</td>
+                <td class="hi">6.0 pts</td>
+                <td class="hi"><strong>+83% Higher</strong></td>
+              </tr>
+              <tr>
+                <td><strong>KK (15 cards)</strong></td>
+                <td>14.0 pts</td>
+                <td>14.1 pts</td>
+                <td>14.3 pts</td>
+                <td>13.5 pts</td>
+                <td>-3% (Stable)</td>
+              </tr>
+              <tr>
+                <td><strong>AA (16 cards)</strong></td>
+                <td>35.2 pts</td>
+                <td>34.5 pts</td>
+                <td>30.3 pts</td>
+                <td>23.2 pts</td>
+                <td style="color:#fda4af;font-weight:700;">-34% Lower</td>
+              </tr>
+              <tr>
+                <td><strong>Trips (17 cards)</strong></td>
+                <td class="hi">80.9 pts</td>
+                <td>69.3 pts</td>
+                <td>51.1 pts</td>
+                <td>33.1 pts</td>
+                <td style="color:#fda4af;font-weight:700;"><strong>-59% Lower</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Source: Verified true 1-on-1 net EV benchmarks accounting for opponent counter-FL and stack caps. See the full 54-card and 52-card comparison in our <a href="../fantasyland-ev-guide/" style="color:var(--gold);">Fantasyland EV Benchmarks Guide</a>.
+        </p>
+
+        <h2>2. Why Trips Crashes (-59%) While QQ Jumps (+83%) at 50pt</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Why 17-Card Trips Drops -59%</h3>
+            <p>
+              The huge value of 17-card Trips comes from multi-hand Re-Fantasy chains worth +100 to +200+ points. At a 50pt cap, the match ends as soon as stacks hit zero—slicing off the entire right tail of your profits.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>Why 14-Card QQ Rises +83%</h3>
+            <p>
+              In deep 54-card games, entering with QQ (14 cards) is surprisingly fragile because your opponent can hit AA or Trips from regular play and counter-FL you for a huge loss. At 50pt, that counter-FL tail risk is capped, lifting QQ from <strong>3.3 pts to 6.0 pts</strong>.
+            </p>
+          </div>
+        </div>
+
+        <h2>3. Practical Stack-Depth Cheat Sheet</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th style="white-space:nowrap;">Effective Stack</th>
+                <th>Primary Goal</th>
+                <th>Key Adjustments</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>50 pt (Shallow)</strong></td>
+                <td>Foul protection &amp; steady points</td>
+                <td>Avoid speculative Top-Trips chases on opening full houses; build safe Bottom/Middle foundations and respect 14-card QQ.</td>
+              </tr>
+              <tr>
+                <td><strong>100 pt (Standard)</strong></td>
+                <td>Balanced KK/AA play</td>
+                <td>KK (14.3 pts) and AA (30.3 pts) remain strong; trim only ultra-high-foul (&gt;35%) gambles.</td>
+              </tr>
+              <tr>
+                <td><strong>200 pt (Deep)</strong></td>
+                <td>High-tier FL hunting</td>
+                <td>AA (34.5 pts) and Trips (69.3 pts) reward aggressive Top setups even with higher foul variance.</td>
+              </tr>
+              <tr>
+                <td><strong>∞ (Uncapped)</strong></td>
+                <td>Maximum Trips/AA leverage</td>
+                <td>80.9-pt Trips dominates—splitting pairs or placing Jokers on Top frequently becomes #1 EV.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. Test a Live Stack-Flip Hand Yourself</h2>
+        <p>
+          Look at opening full house <strong>4♠ 4♥ 4♦ 3♠ 3♣</strong>. On an uncapped stack, setting 33 on Top and 444 in Middle to chase 17-card Trips FL is best—but on a <strong>50pt stack, locking 444 on Bottom and 33 in Middle flips to #1 by +4.51 pts</strong>. Play both versions spoiler-free below:
+        </p>
+        <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;lang=en" target="_blank" rel="noopener">Play 50pt Quiz (Spoiler-Free) →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play Same Hand at ∞ Stack →</a>
+        </div>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="../fantasyland-ev-guide/" style="color:var(--gold);">Fantasyland EV Benchmarks (54c &amp; 52c, 50pt–∞)</a></li>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">Opening 5-Card Strategy &amp; Foul Guide</a></li>
+          <li><a href="../refantasy-guide/" style="color:var(--gold);">Re-Fantasy Break-Even Guide</a></li>
+          <li><a href="../foul-guide/" style="color:var(--gold);">Foul Rules, Penalty Math &amp; Prevention</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>Switch Between 50pt, 100pt, 200pt, and ∞ in 1 Tap.</h2>
+            <p>
+              Check how any hand flips across effective stacks with instant EV breakdowns in OFC Optimizer.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en" target="_blank" rel="noopener">Try Hand Solver Free ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../fantasyland-ev-guide/">FL EV Guide</a>
+          <a href="../opening-strategy/">Opening Strategy</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

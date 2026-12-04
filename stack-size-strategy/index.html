@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）実効スタック別戦略｜50pt・100pt・200pt・無限の打ち分け — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）では実効スタック（50pt / 100pt / 200pt / 無限）で最善手が 36.4% も入れ替わります。50pt で Trips FL が -59% 低下し QQ が +83% 逆転上昇する理由と、浅い卓・深い卓の実戦打ち分け基準を解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）実効スタック別戦略｜50pt〜無限の打ち分け" />
+    <meta
+      property="og:description"
+      content="浅い 50pt 卓と深い 200pt・無限卓で、なぜ最善手が 36.4% も逆転するのか？実測 FL 期待値表と即体験クイズで完全解説。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/stack-size-strategy/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ実効スタック別戦略（50pt / 100pt / 200pt / ∞）" />
+    <meta
+      name="twitter:description"
+      content="50pt では Trips FL が -59% 低下、QQ FL は逆に +83% 上昇。スタックに応じた実戦戦略の切り替え方。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）実効スタック別戦略｜50pt・100pt・200pt・無限の打ち分け",
+        "description": "OFC パイナップルにおける実効スタック上限（50pt・100pt・200pt・無限）がファンタジーランド期待値と最適配置に与える影響を、AI 実測データと逆転例題で解説。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/stack-size-strategy/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "チャイポでチップ（実効スタック）が少ないと打ち方を変えるべきですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい、大きく変える必要があります。OFC Optimizer の厳選初手 66 局面解析では、無限スタックと 50pt スタックの間で 36.4%（24/66 局面）もの最善手 #1 が入れ替わります。浅いスタックほど大勝ちの上限が切られるため、無理なトップ Trips 狙いよりファウル回避と堅実な点取りが有利になります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "50pt スタックで QQ ファンタジー（14枚）の価値が上がるのはなぜですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "54 枚ルールの深いスタックでは、自分が 14 枚 QQ で突入しても相手が通常手から AA や Trips の反撃 FL を返してくる大事故リスクが重くのしかかります。50pt 上限があると相手の大反撃による損失がキャップされるため、QQ FL の 1 対 1 純期待値は 3.3pt から 6.0pt（+83%）へ逆に上昇します。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "実効スタック別戦略", "item": "https://ofcoptimizer.com/stack-size-strategy/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../fantasyland-ev-guide/">FL期待値表</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/stack-size-strategy/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>実効スタック別戦略（50pt〜∞）</span>
+        </nav>
+
+        <div class="eyebrow">STACK-DEPTH STRATEGY · 50PT / 100PT / 200PT / ∞</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">実効スタック別（50pt〜∞）の立ち回り戦略</span>
+        </h1>
+        <p class="lead">
+          「同じ手札ならいつでも同じ置き方が正解」は OFC パイナップルにおける最大の誤解です。自分と相手の少ないほうの持ち点（<strong>実効スタック</strong>）が変わると、厳選初手 66 局面のうち <strong>36.4%</strong> で最善手 #1 そのものが入れ替わります。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>結論（実効スタックの黄金律）：</strong><br />
+          ・<strong>深いスタック（200pt〜∞）：</strong>Trips FL（80.9pt）や AA FL（35.2pt）の爆発力がそのまま入るため、ファウルリスクを取ってでも上位 FL を追う。<br />
+          ・<strong>浅いスタック（50pt〜100pt）：</strong>大勝ちが上限で切り捨てられ Trips FL が <strong>-59%</strong> 縮小する一方、ファウルの -6pt〜-20pt は満額食らうため、<strong>ファウル回避と堅実な点取り・QQ 突入</strong>へギアを切り替える。
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50" target="_blank" rel="noopener">50pt 逆転スポットをクイズで解く →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=inf" target="_blank" rel="noopener">同じ局面を無限スタックで比較 ↗</a>
+        </div>
+
+        <h2>1. スタックで激変する 1 対 1 ファンタジー期待値（54 枚）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>突入役（配布枚数）</th>
+                <th style="white-space:nowrap;">スタック無限</th>
+                <th style="white-space:nowrap;">200 pt</th>
+                <th style="white-space:nowrap;">100 pt</th>
+                <th style="white-space:nowrap;">50 pt</th>
+                <th style="white-space:nowrap;">∞→50pt 変化</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>QQ（14 枚）</strong></td>
+                <td>3.3 pt</td>
+                <td>3.6 pt</td>
+                <td>4.5 pt</td>
+                <td class="hi">6.0 pt</td>
+                <td class="hi"><strong>+83% 上昇</strong></td>
+              </tr>
+              <tr>
+                <td><strong>KK（15 枚）</strong></td>
+                <td>14.0 pt</td>
+                <td>14.1 pt</td>
+                <td>14.3 pt</td>
+                <td>13.5 pt</td>
+                <td>-3%（ほぼ一定）</td>
+              </tr>
+              <tr>
+                <td><strong>AA（16 枚）</strong></td>
+                <td>35.2 pt</td>
+                <td>34.5 pt</td>
+                <td>30.3 pt</td>
+                <td>23.2 pt</td>
+                <td style="color:#fda4af;font-weight:700;">-34% 低下</td>
+              </tr>
+              <tr>
+                <td><strong>Trips（17 枚）</strong></td>
+                <td class="hi">80.9 pt</td>
+                <td>69.3 pt</td>
+                <td>51.1 pt</td>
+                <td>33.1 pt</td>
+                <td style="color:#fda4af;font-weight:700;"><strong>-59% 低下</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ 相手の通常手からの反撃 FL・同枚数継続ルール・実効スタック上限をすべて織り込んだ 1 対 1 実戦純期待値。52 枚卓との比較は <a href="../fantasyland-ev-guide/" style="color:var(--gold);">FL 期待値表ガイド</a> をご覧ください。
+        </p>
+
+        <h2>2. なぜ 50pt で「Trips は激減・QQ は逆に上昇」するのか？</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Trips（17 枚）が -59% 落ちる理由</h3>
+            <p>
+              17 枚 FL は連続リファンタジーで +100〜+200 pt 以上の大連勝を生むのが本質です。しかし実効スタック 50pt では 1 回の連勝が途中で打ち切られるため、上振れの旨味が丸ごとカットされます。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>QQ（14 枚）が +83% 上がる理由</h3>
+            <p>
+              深いスタックの 54 枚卓では、自分が 14 枚で突入しても相手が通常手から AA・Trips の反撃 FL を返してくる大損リスクが重荷になります。50pt キャップがあると相手の大連勝も止まるため、QQ の純価値が <strong>3.3pt → 6.0pt</strong> へ逆に跳ね上がります。
+            </p>
+          </div>
+        </div>
+
+        <h2>3. スタック帯ごとの実戦アクション早見表</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th style="white-space:nowrap;">実効スタック</th>
+                <th>基本方針</th>
+                <th>初手・中盤の具体調整</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>50 pt（浅い卓）</strong></td>
+                <td>ファウル回避・堅実点取り</td>
+                <td>初手フルハウスやペア割れで無理にトップ Trips を狙わずボトムを固める。QQ 突入の価値が相対的に高い。</td>
+              </tr>
+              <tr>
+                <td><strong>100 pt（標準卓）</strong></td>
+                <td>バランス型（KK/AA 重視）</td>
+                <td>KK（14.3pt）と AA（30.3pt）はまだ十分高い。ファウル率 35% 超の超ハイリスクだけ避ける。</td>
+              </tr>
+              <tr>
+                <td><strong>200 pt（深い卓）</strong></td>
+                <td>上位 FL 優先</td>
+                <td>AA（34.5pt）・Trips（69.3pt）の破壊力が大きく、多少ファウル率が増えてもトップを攻める。</td>
+              </tr>
+              <tr>
+                <td><strong>無限（キャッシュ）</strong></td>
+                <td>Trips / AA 全力追い</td>
+                <td>54 枚 Trips 80.9pt が支配的。トップ 33 置き・トップ JK 置きなど高分散の上位 FL ラインが最善になりやすい。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. 実戦で体験するスタック逆転スポット</h2>
+        <p>
+          初手 5 枚がフルハウス <strong>4♠ 4♥ 4♦ 3♠ 3♣</strong> の局面を比べてみてください。無限スタックではトップに 33・ミドルに 444 を置いて 17 枚 Trips FL を狙うラインが最善になりますが、<strong>50pt スタックではボトム 444・ミドル 33 に固めるラインへ大きく逆転（+4.51 pt 差）</strong>します。
+        </p>
+        <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50" target="_blank" rel="noopener">50pt クイズに挑戦（答え隠し）→</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=inf" target="_blank" rel="noopener">同じ手を無限スタックで解く →</a>
+        </div>
+
+        <h2>関連ガイド</h2>
+        <ul>
+          <li><a href="../fantasyland-ev-guide/" style="color:var(--gold);">ファンタジーランド期待値表（54 枚＆52 枚・全スタック）</a></li>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">初手 5 枚戦略＆ファウル回避ガイド</a></li>
+          <li><a href="../refantasy-guide/" style="color:var(--gold);">リファンタジー（FL 継続）の損益分岐点</a></li>
+          <li><a href="../foul-guide/" style="color:var(--gold);">ファウル条件・失点計算＆回避のコツ</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>1 タップで 50pt / 100pt / 200pt / ∞ の最適解を比較しよう。</h2>
+            <p>
+              OFC Optimizer なら、同じ局面でスタックプリセットを切り替えるだけで AI 最善手と EV 内訳がどう逆転するかを即座に確認できます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを試す（毎日無料）↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問に挑戦 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../fantasyland-ev-guide/">FL期待値表</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

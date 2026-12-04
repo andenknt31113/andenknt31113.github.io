@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）先手・後手（IP/OOP）とデッドカード・中盤捨て札戦略 — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）で後手（IP / BTN）が有利な理由、相手公開盤面のデッドカード 1〜2 枚でアウツ確率が何％落ちるか（S2・S3 厳密計算表）、中盤の捨て札とブロッカー判断を実戦例付きで解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）先手・後手とデッドカード・中盤捨て札戦略" />
+    <meta
+      property="og:description"
+      content="相手盤面のデッドカードでアウツ確率は何％変わる？S2〜S4 の厳密確率表・IP/OOP の立ち回り・中盤クイズ付き。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/position-and-dead-cards/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ先手・後手＆デッドカード確率表" />
+    <meta
+      name="twitter:description"
+      content="相手盤面の見え札 1〜2 枚でアウツ確率は劇的に変わる。中盤 S1〜S3 の捨て札とブロッカー判断を数値で整理。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）先手・後手（IP/OOP）とデッドカード・中盤捨て札戦略",
+        "description": "OFC パイナップルにおけるポジション（OOP vs IP）の情報優位、S2〜S4 の厳密アウツ確率表、中盤の捨て札とブロッカー戦略を解説。",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/position-and-dead-cards/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "チャイポは先手（OOP）と後手（IP）のどちらが有利ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "後手（IP / BTN）が明確に有利です。初手 5 枚を置く前に相手の 5 枚を見てデッドカード（枯れたスート・ランク）を避けられるうえ、最終 4 巡目（S4）では相手が完成した 13 枚を見た状態で、勝敗やスクープを確定させる最終配置を選べるからです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "相手の盤面に自分の欲しいカードが 1 枚見えているだけでどれくらい確率が下がりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "たとえば 2 巡目（残り 6 枚ドロー・未公開 36 枚）で、残りアウツが 3 枚から 2 枚へ 1 枚減るだけで的中率は 43.1% から 31.0% へ -12.1% も下がります。3 巡目（残り 3 枚ドロー・未公開 31 枚）でも 27.1% から 18.7% へ低下します。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "先手・後手＆デッドカード戦略", "item": "https://ofcoptimizer.com/position-and-dead-cards/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/position-and-dead-cards/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>先手・後手（IP/OOP）＆デッドカード戦略</span>
+        </nav>
+
+        <div class="eyebrow">MID-STREET EDGE · POSITION &amp; LIVE OUTS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）の<br /><span class="gold">先手・後手＆デッドカード・中盤捨て札戦略</span>
+        </h1>
+        <p class="lead">
+          OFC パイナップルは「自分の手札だけで戦うパズル」ではありません。相手の公開盤面と自分の捨て札から<strong>生きているアウツ（ライブアウツ）</strong>を数えるだけで、中盤〜終盤の期待値が劇的に変わります。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>結論（中盤で差がつく 3 点）：</strong><br />
+          ① <strong>後手（IP）の優位：</strong>初手から相手 5 枚を見て枯れスートを避けられ、最終 4 巡目は相手完成盤面を見て勝敗を詰められる。<br />
+          ② <strong>デッドカード 1 枚の重み：</strong>S2 でアウツが 3 枚 → 2 枚に減るだけで的中率は <strong>43.1% → 31.0%（-12.1%）</strong> 低下。<br />
+          ③ <strong>捨て札の原則：</strong>自分のボードに不要な 1 枚を捨てるときは、<strong>相手がトップ FL やフラッシュに欲しがるカード</strong>を優先して殺す（ブロッカー捨て）。
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf" target="_blank" rel="noopener">デッドカード S2 クイズに挑戦（答え隠し）→</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">相手盤面込みソルバーを試す ↗</a>
+        </div>
+
+        <h2>1. 厳密計算：生きているアウツ数と的中確率（54 枚 1 対 1）</h2>
+        <p>
+          2 巡目終了時（自分 11 枚＋相手 7 枚＝18 枚判明、未公開 36 枚から残り 6 枚ドロー）と、3 巡目終了時（未公開 31 枚から残り 3 枚ドロー）の厳密な 1 枚以上ヒット確率です。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>生きているアウツ数（例）</th>
+                <th style="white-space:nowrap;">S2→S4（残り 6 枚）</th>
+                <th style="white-space:nowrap;">S3→S4（残り 3 枚）</th>
+                <th>実戦での読み方</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>9 アウツ</strong>（無傷のフラッシュドロー）</td>
+                <td class="hi">84.8%</td>
+                <td class="hi">65.7%</td>
+                <td>相手盤面に同スートが無ければ極めて強力</td>
+              </tr>
+              <tr>
+                <td><strong>7 アウツ</strong>（相手盤面に同スート 2 枚見え）</td>
+                <td>75.6%</td>
+                <td>55.0%</td>
+                <td>2 枚枯れで S3 的中率が -10.7% 低下</td>
+              </tr>
+              <tr>
+                <td><strong>5 アウツ</strong>（相手盤面に同スート 4 枚見え）</td>
+                <td>62.2%</td>
+                <td>42.2%</td>
+                <td>S3 では半分以下。フラッシュ決め打ちは危険</td>
+              </tr>
+              <tr>
+                <td><strong>4 アウツ</strong>（フルハウス狙い・JK 込みペア等）</td>
+                <td>53.5%</td>
+                <td>34.9%</td>
+                <td>S2 なら過半数、S3 は約 3 回に 1 回</td>
+              </tr>
+              <tr>
+                <td><strong>3 アウツ</strong>（無傷のトップペア狙い等）</td>
+                <td>43.1%</td>
+                <td>27.1%</td>
+                <td>残り 2 巡なら十分勝負になる</td>
+              </tr>
+              <tr>
+                <td><strong>2 アウツ</strong>（相手盤面に 1 枚見え）</td>
+                <td>31.0%</td>
+                <td>18.7%</td>
+                <td>1 枚枯れで S2 的中率が -12.1% 急落</td>
+              </tr>
+              <tr>
+                <td><strong>1 アウツ</strong>（残り 1 枚のみ）</td>
+                <td>16.7%</td>
+                <td>9.7%</td>
+                <td>頼る前提のラインはファウル急増の元</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ 未公開山札からの非復元抽出（超幾何分布）による厳密値。ジョーカー 2 枚も有効アウツに含まれる 54 枚卓では、未出現ジョーカー分だけさらに +1〜+2 アウツ上乗せして数えます。
+        </p>
+
+        <h2>2. 先手（OOP）と後手（IP）の立ち回り違い</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>後手（IP / BTN）の 3 つの武器</h3>
+            <p>
+              ① 初手 5 枚の前に相手の 5 枚を見て、<strong>枯れたスート・ランクを避けられる</strong>。<br />
+              ② 相手がトップに Q/K/A を置いて FL 狙いのとき、そのランクを優先ブロックできる。<br />
+              ③ <strong>最終 4 巡目（S4）で相手完成盤面を見てから置ける</strong>ため、確実に勝てる段・確実にロイヤリティを守る段を選び分けられる。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>先手（OOP）で意識すること</h3>
+            <p>
+              先手は初手で相手盤面が見えないため、<strong>特定の狭いアウツに依存しすぎない柔軟な形</strong>が有効です。また中盤以降に相手がファウル寸前のときは、自分の無理な攻めを控えて安全に生還するだけでも +6pt＋ロイヤリティを総取りできます。
+            </p>
+          </div>
+        </div>
+
+        <h2>3. 中盤（S1〜S3）の捨て札 3 原則</h2>
+        <ol>
+          <li><strong>最優先は自分の EV 最大化（ライブアウツ保護）：</strong>ブロッカー目的で自分のファウル率を上げたり FL 率を落としたりするのは本末転倒です。</li>
+          <li><strong>配置候補が僅差なら「相手の FL アウツ（Q・K・A）」を裏向きで殺す：</strong>相手がトップに A や K を置いているとき、不要札としてそのランクを裏向きで捨てると相手の反撃 FL 率を大きく削れます。</li>
+          <li><strong>自分の捨て札も忘れない：</strong>S1〜S3 で自分が裏向きに捨てたカードはもう二度と引きません。OFC Optimizer のソルバーとドリルでは、<strong>捨て札（デッドカード）と相手盤面・IP/OOP</strong> をすべて入力して計算できます。</li>
+        </ol>
+
+        <h2>4. 実例：相手の 8♠ 8♥ を見逃さない S2 クイズ</h2>
+        <p>
+          下のクイズ局面では、自分の 2 巡目の引き札に <strong>8♣ 8♦</strong>（8 のポケット）が来ています。一瞬「8 のスリーカード／フルハウス狙い」に見えますが、相手のボトムにはすでに <strong>8♠ 8♥</strong> が見えているため<strong>山札の 8 は残り 0 枚</strong>です。実際に自分で配置して AI 採点を試してみてください。
+        </p>
+        <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf" target="_blank" rel="noopener">この S2 クイズを自分で置いて採点 →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf" target="_blank" rel="noopener">ソルバーで全候補を見る ↗</a>
+        </div>
+
+        <h2>関連ガイド</h2>
+        <ul>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">初手 5 枚戦略＆ファウル回避ガイド</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">実効スタック別（50pt〜∞）の立ち回り戦略</a></li>
+          <li><a href="../foul-guide/" style="color:var(--gold);">ファウル条件・失点計算＆回避のコツ</a></li>
+          <li><a href="../joker-vs-52card/" style="color:var(--gold);">ジョーカー 54 枚 vs 52 枚比較ガイド</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>相手盤面・捨て札・ポジション込みで正確に解析しよう。</h2>
+            <p>
+              OFC Optimizer の通常ハンドソルバーは、相手公開盤面・自分の捨て札・先手（OOP）/後手（IP）すべてを考慮して最適手を算出します。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く（無料）↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問に挑戦 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../stack-size-strategy/">スタック戦略</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

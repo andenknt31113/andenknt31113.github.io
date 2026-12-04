@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Foul Rules, Penalty Math &amp; Prevention Guide — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Exact Open Face Chinese (OFC) Pineapple foul rules, heads-up and 3-player foul payout formulas (-6 pts + opponent royalties), Joker auto-demotion edge cases, and why optimal Street 0 play still fouls 24.7% of the time."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/foul-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Foul Rules, Penalty Math &amp; Prevention Guide" />
+    <meta
+      property="og:description"
+      content="How much does a foul cost in OFC Pineapple? Exact 2-player &amp; 3-player penalties, kicker edge cases, Joker demotion, and solver foul-rate benchmarks."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/foul-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Pineapple Foul Rules &amp; Penalty Math" />
+    <meta
+      name="twitter:description"
+      content="Exact foul payout math, edge cases, and when risking a foul actually increases EV in OFC Pineapple."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Foul Rules, Penalty Math & Prevention Guide",
+        "description": "Complete guide to fouling in Open Face Chinese (OFC) Pineapple Poker: exact row ordering rules, heads-up and 3-handed foul scoring, Joker auto-demotion, and solver-verified foul-rate strategy.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/foul-guide/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a foul cost in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A fouled board loses all of its own royalties and pays a valid opponent 6 points (3 rows + 3-point scoop) plus 100% of the opponent's royalties. If both players foul, the hand is a 0-point tie."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it a foul if two rows are the exact same hand strength?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Ties between adjacent rows are legal as long as Bottom >= Middle >= Top. However, even a single higher kicker on Top than Middle (such as A-A-K on Top vs. A-A-Q-9-2 on Middle) causes a foul."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should you try to keep your foul rate near 0% in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. In 54-card deep-stack games, high-tier Fantasyland entries (AA = 35.2 pts, Trips = 80.9 pts net 1-on-1 EV) are so valuable that solver-optimal Street 0 lines average a 24.7% foul rate. On shallow 50pt stacks, however, foul avoidance becomes much more valuable."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Foul Rules & Penalty Guide", "item": "https://ofcoptimizer.com/en/foul-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../rules-and-royalties/">Rules &amp; Royalties</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../foul-guide/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Foul Rules &amp; Penalty Guide</span>
+        </nav>
+
+        <div class="eyebrow">RULES &amp; RISK MANAGEMENT · FOUL GUIDE</div>
+        <h1 class="hero-title" style="font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:14px;">
+          OFC Pineapple <span class="gold">Foul Rules, Penalty Math &amp; Prevention</span>
+        </h1>
+        <p class="lead">
+          Fouling (mis-setting your 13-card board) is the single biggest point swing in Open Face Chinese (OFC) Pineapple Poker. Here is the exact rulebook definition, how much a foul costs in heads-up and 3-handed games, and how to balance foul safety against Fantasyland EV.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>Quick Answer:</strong><br />
+          1. <strong>Rule:</strong> Your finished 13 cards must satisfy <strong>Bottom ≥ Middle ≥ Top</strong>.<br />
+          2. <strong>Penalty:</strong> Your own royalties drop to 0, and you pay a valid opponent <strong>-6 pts + 100% of their royalties</strong> (if both foul, 0 pts).<br />
+          3. <strong>Strategy:</strong> Playing for 0% fouls loses massive EV—optimal 54-card deep-stack Street 0 lines average a <strong>24.7% foul rate</strong>.
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Calculate Foul Settlement in 5s (Free) ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=8h,9s,7h,2h,Jh&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Try a Live FL-vs-Foul Quiz Spot →</a>
+        </div>
+
+        <h2>1. Exact Foul Conditions &amp; Kicker Edge Cases</h2>
+        <p>
+          Once all 13 cards are set, your Bottom 5-card hand must be equal to or stronger than your Middle 5-card hand, which must be equal to or stronger than your Top 3-card hand. <strong>Exact ties are legal</strong>, but losing by even a single kicker causes a foul.
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Top (3 cards)</th>
+                <th>Middle (5 cards)</th>
+                <th>Bottom (5 cards)</th>
+                <th style="white-space:nowrap;">Result</th>
+                <th>Why</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A♠ A♥ 4♣</td>
+                <td>A♦ A♣ K♠ 9♦ 2♥</td>
+                <td>8♠ 8♥ 3♦ 3♣ Q♠</td>
+                <td class="hi" style="white-space:nowrap;">Valid</td>
+                <td>Middle beats Top via K kicker; Bottom has Two Pair</td>
+              </tr>
+              <tr>
+                <td>A♠ A♥ K♣</td>
+                <td>A♦ A♣ Q♠ 9♦ 2♥</td>
+                <td>K♠ K♥ K♦ 4♣ 2♠</td>
+                <td style="color:#fda4af;font-weight:700;white-space:nowrap;">Foul</td>
+                <td>Both have AA, but Top's K kicker outranks Middle's Q</td>
+              </tr>
+              <tr>
+                <td>Q♠ Q♥ Q♦</td>
+                <td>K♠ K♥ 7♦ 7♣ 3♠</td>
+                <td>A♠ J♠ 9♠ 5♠ 2♠</td>
+                <td style="color:#fda4af;font-weight:700;white-space:nowrap;">Foul</td>
+                <td>Top Trips (QQQ) outranks Middle Two Pair</td>
+              </tr>
+              <tr>
+                <td>K♠ Q♥ J♦</td>
+                <td>A♣ 9♦ 7♠ 4♣ 2♥</td>
+                <td>6♠ 6♥ 9♣ 5♦ 2♣</td>
+                <td class="hi" style="white-space:nowrap;">Valid</td>
+                <td>No straights or flushes exist on Top (K-high &lt; A-high)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Exact Foul Scoring (Heads-Up vs. 3-Handed)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Points Per Matchup</th>
+                <th>Fantasyland Impact</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>You foul vs. valid opponent</td>
+                <td class="hi">-6 pts − (Opponent's total royalties)</td>
+                <td>Disqualified (even if Top shows QQ+)</td>
+              </tr>
+              <tr>
+                <td>Opponent fouls vs. your valid board</td>
+                <td class="hi">+6 pts + (Your total royalties)</td>
+                <td>You still qualify normally with Top QQ+</td>
+              </tr>
+              <tr>
+                <td>Both players foul</td>
+                <td><strong>0 pts (push)</strong></td>
+                <td>Neither player qualifies or repeats</td>
+              </tr>
+              <tr>
+                <td>3-player table (only you foul)</td>
+                <td>Pay <strong>both</strong> valid opponents (-6 pts − their royalties each)</td>
+                <td>Fouling is roughly twice as painful 3-handed</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          See full worked scorecards in our <a href="../scoring-examples/" style="color:var(--gold);font-weight:700;">4 Worked Scoring &amp; Foul Examples</a>.
+        </p>
+
+        <h2>3. Joker Auto-Demotion Edge Case (54-Card Games)</h2>
+        <div class="methodology-box" style="margin-top:0;">
+          In 54-card Joker OFC Pineapple, a wildcard <strong>automatically demotes</strong> to the strongest legal hand that avoids fouling whenever its highest theoretical rank would outrank the row below. For example, if Top holds K♠ K♥ JK over a Middle Two Pair, the Joker demotes to an Ace kicker (making KK with an A kicker instead of KKK) so the board stays legal. Read the full <a href="../joker-vs-52card/" style="color:var(--gold);font-weight:700;">54-Card vs. 52-Card Joker Rules Guide</a>.
+        </div>
+
+        <h2>4. Four Practical Ways to Prevent Costly Fouls</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>1. Don't clog Bottom on Street 0–1</h3>
+            <p>
+              Placing 3–4 disconnected cards on Bottom early locks out flushes and full houses, trapping Middle whenever you catch big cards later. Keep 3 open Bottom slots unless committing to a clear flush draw, two pair, or trips.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>2. Watch high-pair kickers on Top</h3>
+            <p>
+              When building AA/KK/QQ on Top while Middle is still only one pair, avoid placing a high kicker (A or K) on Top that could accidentally outkick a Middle pair of the same rank.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>3. Tighten up on shallow stacks (50pt)</h3>
+            <p>
+              At infinite stacks, 54-card Trips FL is worth <strong>80.9 pts</strong>, justifying aggressive 24.7% foul lines. At <strong>50pt stacks</strong>, Trips FL drops to <strong>33.1 pts (-59%)</strong>—protecting your board beats reckless Top chases.
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>4. Count live outs on Streets 2–3</h3>
+            <p>
+              Always scan the opponent's visible cards before committing to a thin Top draw. Check our <a href="../position-and-dead-cards/" style="color:var(--gold);font-weight:700;">Position &amp; Dead Cards Outs Guide</a> for exact hit probabilities on Streets 2–4.
+            </p>
+          </div>
+        </div>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="../rules-and-royalties/" style="color:var(--gold);">OFC Pineapple Rules &amp; Complete Royalties Chart</a></li>
+          <li><a href="../scoring-examples/" style="color:var(--gold);">4 Worked Scoring &amp; Foul Examples</a></li>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">Opening 5-Card Strategy &amp; Foul Benchmarks</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">Effective Stack Strategy (50pt–∞)</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>Score Fouls Instantly — and Train Optimal Risk-Taking.</h2>
+            <p>
+              Verify live table foul settlements in 5 seconds for free, or practice real FL-vs-Foul spots in today's Daily Spot.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open 5-Sec Score Calculator ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../rules-and-royalties/">Rules &amp; Royalties</a>
+          <a href="../scoring-examples/">Scoring Examples</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

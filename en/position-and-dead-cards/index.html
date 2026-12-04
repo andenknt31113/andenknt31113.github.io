@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Position (IP vs. OOP), Dead Cards &amp; Discard Strategy — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Why acting in position (IP / BTN) is a major edge in OFC Pineapple, exact hypergeometric outs probabilities for Streets 2–4, mid-street discard priorities, and a live dead-card quiz spot."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Position (IP vs. OOP), Dead Cards &amp; Discard Strategy" />
+    <meta
+      property="og:description"
+      content="Exact Street 2–4 live-outs hit table, why IP dominates Street 0 and Street 4, and how to use blocker discards in OFC Pineapple."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Position, Dead Cards &amp; Outs Table" />
+    <meta
+      name="twitter:description"
+      content="One dead card drops a 3-out Street 2 draw from 43.1% to 31.0%. Master dead cards, position, and discards in OFC Pineapple."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Position (IP vs. OOP), Dead Cards & Discard Strategy",
+        "description": "How acting in position (IP) vs. out of position (OOP), counting visible dead cards, and choosing mid-street blocker discards drive mid- and late-street EV in OFC Pineapple.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/position-and-dead-cards/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is acting second (IP / Button) an advantage in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Acting second lets you see your opponent's first 5 cards on Street 0 to avoid dead suits and ranks, and on Street 4 you set your final two cards after seeing your opponent's finished 13-card board."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does one visible dead card hurt my draw probability?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Street 2 (6 cards left to draw from 36 unseen cards), losing just 1 out from 3 live outs down to 2 drops your hit probability from 43.1% to 31.0% (-12.1%). On Street 3 (3 cards left from 31 unseen), it drops from 27.1% to 18.7%."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Position & Dead Cards", "item": "https://ofcoptimizer.com/en/position-and-dead-cards/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../opening-strategy/">Opening Strategy</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../position-and-dead-cards/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Position, Dead Cards &amp; Discards</span>
+        </nav>
+
+        <div class="eyebrow">MID-STREET EDGE · POSITION &amp; LIVE OUTS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:14px;">
+          OFC Pineapple <span class="gold">Position (IP vs. OOP), Dead Cards &amp; Discards</span>
+        </h1>
+        <p class="lead">
+          Open Face Chinese Pineapple is an open-information duel, not solitaire. Simply tracking live outs against your opponent's visible board—and using your face-down discards as blockers—creates a massive mid- and late-street edge.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>Key Takeaways:</strong><br />
+          1. <strong>IP (Button) Advantage:</strong> You avoid dead suits/ranks on Street 0 and lock up exact row wins and scoops on Street 4 against a completed opponent board.<br />
+          2. <strong>One Dead Card Matters:</strong> Dropping from 3 live outs to 2 on Street 2 slashes your hit rate from <strong>43.1% to 31.0% (-12.1%)</strong>.<br />
+          3. <strong>Blocker Discards:</strong> On close decisions, discard cards your opponent needs for Top Fantasyland (Q/K/A) or a live flush draw face-down.
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play a Live Dead-Card S2 Quiz →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en" target="_blank" rel="noopener">Solve Spots with Opponent Board ↗</a>
+        </div>
+
+        <h2>1. Exact Live-Outs Probability Table (54-Card Heads-Up)</h2>
+        <p>
+          Exact probability of hitting at least one live out from Street 2 (6 cards left to draw from 36 unseen cards) and Street 3 (3 cards left to draw from 31 unseen cards):
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Live Outs Remaining</th>
+                <th style="white-space:nowrap;">S2 → S4 (6 cards)</th>
+                <th style="white-space:nowrap;">S3 → S4 (3 cards)</th>
+                <th>Practical Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>9 outs</strong> (clean flush draw)</td>
+                <td class="hi">84.8%</td>
+                <td class="hi">65.7%</td>
+                <td>Very reliable when opponent shows 0 of your suit</td>
+              </tr>
+              <tr>
+                <td><strong>7 outs</strong> (2 suit cards dead)</td>
+                <td>75.6%</td>
+                <td>55.0%</td>
+                <td>2 dead cards already cut S3 odds by -10.7%</td>
+              </tr>
+              <tr>
+                <td><strong>5 outs</strong> (4 suit cards dead)</td>
+                <td>62.2%</td>
+                <td>42.2%</td>
+                <td>Below 50% on S3—avoid locking yourself into a foul</td>
+              </tr>
+              <tr>
+                <td><strong>4 outs</strong> (boat draw / pair + Jokers)</td>
+                <td>53.5%</td>
+                <td>34.9%</td>
+                <td>Better than a coin flip on S2; ~1 in 3 on S3</td>
+              </tr>
+              <tr>
+                <td><strong>3 outs</strong> (clean Top pair draw)</td>
+                <td>43.1%</td>
+                <td>27.1%</td>
+                <td>Solid chase on S2 when Top equity is high</td>
+              </tr>
+              <tr>
+                <td><strong>2 outs</strong> (1 rank card dead)</td>
+                <td>31.0%</td>
+                <td>18.7%</td>
+                <td>Single dead card costs -12.1% on Street 2</td>
+              </tr>
+              <tr>
+                <td><strong>1 out</strong> (single live card)</td>
+                <td>16.7%</td>
+                <td>9.7%</td>
+                <td>Relying on 1 out invites catastrophic fouls</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          Exact hypergeometric probabilities without replacement. In 54-card games, add +1 or +2 live outs for any unseen Jokers that complete your target hand.
+        </p>
+
+        <h2>2. How to Play IP (Button) vs. OOP (First)</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Acting Second (IP / BTN)</h3>
+            <p>
+              • Avoid suits and pairs already clogged on your opponent's opening 5 cards.<br />
+              • Spot when your opponent sits on Q/K/A on Top and prioritize blocking their counter-FL outs.<br />
+              • On Street 4, react directly to their completed board—locking up clean scoops or protecting key rows.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>Acting First (OOP)</h3>
+            <p>
+              Without opening dead-card info, favor flexible foundations that don't collapse if one suit turns out dead. On Streets 2–4, if your opponent is drawing thin to avoid a foul, shifting to a safe board captures +6 pts plus your full royalties effortlessly.
+            </p>
+          </div>
+        </div>
+
+        <h2>3. Three Mid-Street Discard Rules (Streets 1–3)</h2>
+        <ol>
+          <li><strong>Protect your own EV first:</strong> Never sacrifice live outs or add foul risk purely to block an opponent.</li>
+          <li><strong>Break close ties by killing opponent FL outs:</strong> If two discards are nearly equal for your board, bury a Q, K, or A face-down when your opponent needs it for Top Fantasyland.</li>
+          <li><strong>Track your own discards too:</strong> Cards you buried on Streets 1–3 are gone forever. OFC Optimizer's Hand Solver lets you input your discards, opponent board, and IP/OOP position for exact dead-card EV.</li>
+        </ol>
+
+        <h2>4. Live Dead-Card Spot: Don't Miss Opponent's 8♠ 8♥</h2>
+        <p>
+          In the Street 2 quiz below, you just drew <strong>8♣ 8♦</strong>—at first glance a tempting pocket pair with trips/full-house potential. Look closer at the opponent's Bottom row: <strong>8♠ and 8♥ are already dead</strong>, leaving zero 8s in the deck! Set the hand yourself and see how AI grades it:
+        </p>
+        <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Play This S2 Dead-Card Quiz →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;lang=en" target="_blank" rel="noopener">Inspect Full Solver Ranking ↗</a>
+        </div>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="../opening-strategy/" style="color:var(--gold);">Opening 5-Card Strategy &amp; Foul Guide</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">Effective Stack Strategy (50pt–∞)</a></li>
+          <li><a href="../foul-guide/" style="color:var(--gold);">Foul Rules, Penalty Math &amp; Prevention</a></li>
+          <li><a href="../joker-vs-52card/" style="color:var(--gold);">Joker 54-Card vs. 52-Card Comparison</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>Solve Any Street with Opponent Board, Discards &amp; Position.</h2>
+            <p>
+              Enter your opponent's visible cards, dead discards, and IP/OOP position in OFC Optimizer for exact dead-card EV.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en" target="_blank" rel="noopener">Open Hand Solver Free ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Daily Spot →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../opening-strategy/">Opening Strategy</a>
+          <a href="../stack-size-strategy/">Stack Strategy</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

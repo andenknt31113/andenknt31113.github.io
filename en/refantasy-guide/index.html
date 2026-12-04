@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Pineapple Re-Fantasy Rules &amp; Royalty Break-Even Guide — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Exact Open Face Chinese (OFC) Pineapple Re-Fantasy (staying in Fantasyland) rules and how many immediate royalties to sacrifice across 14–17 cards, 54c vs. 52c decks, and 50pt–∞ stacks—with a live exact 14-card flip hand."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Pineapple Re-Fantasy Rules &amp; Royalty Break-Even Guide" />
+    <meta
+      property="og:description"
+      content="How many royalties should you give up to stay in Fantasyland? Exact 14–17 card break-even table + live 14-card solver flip hand."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Pineapple Re-Fantasy Break-Even Guide" />
+    <meta
+      name="twitter:description"
+      content="Exact Re-Fantasy royalty sacrifice thresholds across 14–17 cards, 54c vs 52c, and 50pt–∞ stacks."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC Pineapple Re-Fantasy Rules & Royalty Break-Even Guide",
+        "description": "Exact rules for staying in Fantasyland (Re-Fantasy) in OFC Pineapple Poker and exact break-even royalty thresholds across 14–17 cards, 54-card vs 52-card decks, and effective stacks.",
+        "datePublished": "2026-12-04",
+        "dateModified": "2026-12-04",
+        "inLanguage": "en",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/en/refantasy-guide/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do you stay in Fantasyland (Re-Fantasy) in OFC Pineapple?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Without fouling, you must set either Three of a Kind (222–AAA) on Top OR Four of a Kind or better (Quads, Straight Flush, or Royal Flush) on Bottom. Top AA or a Middle Full House alone does not qualify for Re-Fantasy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How many royalty points should you sacrifice to stay in Fantasyland?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Match the royalty sacrifice against the true 1-on-1 net EV of your next Fantasyland hand. Under 54-card uncapped same-card repeat rules, break-evens are ~3.3 pts for 14 cards, ~14.0 pts for 15 cards, ~35.2 pts for 16 cards, and ~80.9 pts for 17 cards."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Four of a Kind in Middle qualify for Re-Fantasy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes indirectly: because a valid board requires Bottom >= Middle, any legal Middle Quads forces Bottom to be higher Quads or better, automatically satisfying the Bottom Quads+ Re-Fantasy condition."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer Home", "item": "https://ofcoptimizer.com/en/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides Library", "item": "https://ofcoptimizer.com/en/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Re-Fantasy Break-Even Guide", "item": "https://ofcoptimizer.com/en/refantasy-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Daily Spot ↗</a>
+          <a href="../guides/">Guides</a>
+          <a href="../fantasyland-strategy/">FL 14–17 Strategy</a>
+          <a href="../#pricing">Pricing</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn" href="../../refantasy-guide/">日本語</a>
+            <a class="lang-btn active" href="./" aria-current="page">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Open Web App ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer Home</a>
+          <span>/</span>
+          <a href="../guides/">Guides Library</a>
+          <span>/</span>
+          <span>Re-Fantasy Rules &amp; Break-Evens</span>
+        </nav>
+
+        <div class="eyebrow">FANTASYLAND MASTERY · RE-FANTASY BREAK-EVENS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.75rem,4vw,2.6rem);margin-bottom:14px;">
+          OFC Pineapple <span class="gold">Re-Fantasy Rules &amp; Break-Even Guide</span>
+        </h1>
+        <p class="lead">
+          The hardest question inside Fantasyland is: <strong>how many guaranteed royalty points should you sacrifice to stay in Fantasyland?</strong> Here are the exact rules, deck-and-stack break-even thresholds, and an exact 14-card solver hand that flips depending on your ruleset.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>Quick Answer:</strong><br />
+          1. <strong>Qualifying Hands:</strong> Without fouling, set <strong>Top Three of a Kind (222+)</strong> OR <strong>Bottom Quads or better</strong>.<br />
+          2. <strong>Break-Even Values (54c Uncapped Same-Card Repeat):</strong> 14 cards = <strong>+3.3 pts</strong> · 15 cards = <strong>+14.0 pts</strong> · 16 cards = <strong>+35.2 pts</strong> · 17 cards = <strong>+80.9 pts</strong>.<br />
+          3. <strong>Key Trap:</strong> In 54-card deep games, staying in 14-card FL is only worth <strong>3.3 pts</strong>—don't give up 6–10 guaranteed royalties to force a thin 14-card repeat!
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=As,Ah,Ks,Js,9s,7s,5s,3s,3h,3d,Kc,Kd,Qh,2d&amp;lang=en" target="_blank" rel="noopener">Solve the Exact 14-Card Flip Hand ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=en" target="_blank" rel="noopener">Open Exact Fantasyland Solver (Free) →</a>
+        </div>
+
+        <h2>1. Maximum Royalties to Sacrifice for Re-Fantasy</h2>
+        <p>
+          Compare the royalty difference between your best non-stay board and your best stay board against the true 1-on-1 net EV of your next Fantasyland hand:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Next FL Hand Size</th>
+                <th style="white-space:nowrap;">54c · ∞</th>
+                <th style="white-space:nowrap;">54c · 100pt</th>
+                <th style="white-space:nowrap;">54c · 50pt</th>
+                <th style="white-space:nowrap;">52c · ∞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>14-Card Repeat (QQ)</strong></td>
+                <td>~3.3 pts</td>
+                <td>~4.5 pts</td>
+                <td class="hi">~6.0 pts</td>
+                <td class="hi">~8.2 pts</td>
+              </tr>
+              <tr>
+                <td><strong>15-Card Repeat (KK)</strong></td>
+                <td>~14.0 pts</td>
+                <td>~14.3 pts</td>
+                <td>~13.5 pts</td>
+                <td>~14.6 pts</td>
+              </tr>
+              <tr>
+                <td><strong>16-Card Repeat (AA)</strong></td>
+                <td class="hi">~35.2 pts</td>
+                <td>~30.3 pts</td>
+                <td>~23.2 pts</td>
+                <td>~25.2 pts</td>
+              </tr>
+              <tr>
+                <td><strong>17-Card Repeat (Trips)</strong></td>
+                <td class="hi"><strong>~80.9 pts</strong></td>
+                <td>~51.1 pts</td>
+                <td>~33.1 pts</td>
+                <td>~45.9 pts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          If your house rules reset every Re-Fantasy hand to 14 cards, use the 14-card row regardless of how you entered.
+        </p>
+
+        <h2>2. Exact Solver Proof: One 14-Card Hand That Flips by Deck &amp; Stack</h2>
+        <p>
+          Consider these 14 cards: <strong>A♠ A♥ K♠ K♣ K♦ Q♥ J♠ 9♠ 7♠ 5♠ 3♠ 3♥ 3♦ 2♦</strong>.
+        </p>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <h3>Line A: Max Royalties (No Re-Fantasy)</h3>
+            <p>
+              <strong>Top:</strong> A♠ A♥ Q♥ (+9 pts)<br />
+              <strong>Middle:</strong> J♠ 9♠ 7♠ 5♠ 3♠ (Flush, +8 pts)<br />
+              <strong>Bottom:</strong> K♠ K♣ K♦ 3♥ 3♦ (Full House, +6 pts)<br />
+              <strong>Total Royalties: 23 pts</strong> (no repeat)
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>Line B: Re-Fantasy Stay</h3>
+            <p>
+              <strong>Top:</strong> 3♠ 3♥ 3♦ (Trips, +11 pts · <strong>STAY!</strong>)<br />
+              <strong>Middle:</strong> K♠ K♣ K♦ A♥ Q♥ (Trips, +2 pts)<br />
+              <strong>Bottom:</strong> A♠ J♠ 9♠ 7♠ 5♠ (Flush, +4 pts)<br />
+              <strong>Total Royalties: 17 pts</strong> (-6 pts immediate trade-off)
+            </p>
+          </div>
+        </div>
+        <div class="methodology-box" style="margin-top:14px;">
+          <strong>Exact Break-Even = 6.0 pts:</strong><br />
+          • <strong>54-Card Uncapped (14c repeat = +3.3 pts):</strong> 23.0 vs. 20.3 → <strong>Line A wins by +2.7 pts</strong> (cash the royalties!).<br />
+          • <strong>54-Card 50pt Stack (14c repeat = +6.0 pts):</strong> 23.0 vs. 23.0 → exact tie.<br />
+          • <strong>52-Card No-Joker (14c repeat = +8.2 pts):</strong> 23.0 vs. 25.2 → <strong>Line B flips to best by +2.2 pts!</strong>
+        </div>
+        <div class="hero-ctas" style="margin-top:16px;margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=As,Ah,Ks,Js,9s,7s,5s,3s,3h,3d,Kc,Kd,Qh,2d&amp;lang=en" target="_blank" rel="noopener">Verify This 14-Card Hand in the Solver ↗</a>
+        </div>
+
+        <h2>3. Practical Re-Fantasy Checklist</h2>
+        <ul>
+          <li><strong>16-card &amp; 17-card FL:</strong> Almost always prioritize staying—35 to 81 points of repeat value overwhelms nearly any royalty trade-off.</li>
+          <li><strong>14-card FL in 54-card deep stacks:</strong> Be selective! Don't break a 23-point monster board just to scrape a 14-card repeat worth 3.3 pts.</li>
+          <li><strong>Against a known opponent board:</strong> Use the 13-card Battle Optimal solver mode to factor exact row points and scoop swings directly into your final set.</li>
+        </ul>
+
+        <h2>Related Guides</h2>
+        <ul>
+          <li><a href="../fantasyland-strategy/" style="color:var(--gold);">Fantasyland 14–17 Card Strategy (4-Step Workflow)</a></li>
+          <li><a href="../fantasyland-ev-guide/" style="color:var(--gold);">Fantasyland EV Benchmarks (50pt–∞)</a></li>
+          <li><a href="../stack-size-strategy/" style="color:var(--gold);">Effective Stack Strategy</a></li>
+          <li><a href="../joker-vs-52card/" style="color:var(--gold);">Joker 54-Card vs. 52-Card Rules</a></li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:36px;">
+          <div class="cta-banner">
+            <h2>Solve Any 14–17 Card Fantasyland Hand Exactly in Milliseconds.</h2>
+            <p>
+              OFC Optimizer automatically adjusts the Re-Fantasy bonus for your card count, 54c/52c deck, and effective stack—3 free solves every day.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=en" target="_blank" rel="noopener">Open Fantasyland Solver Free ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=training&amp;lang=en" target="_blank" rel="noopener">Practice FL Drills →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Home</a>
+          <a href="../guides/">Guides</a>
+          <a href="../fantasyland-strategy/">FL 14–17 Strategy</a>
+          <a href="../fantasyland-ev-guide/">FL EV Guide</a>
+          <a href="https://app.ofcoptimizer.com/?lang=en" target="_blank" rel="noopener">Web App ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">Official X (@ofcoptimizer)</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
