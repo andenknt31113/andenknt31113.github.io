@@ -9,7 +9,7 @@
   /* ---------------- i18n Static Copy ---------------- */
   const COPY = {
     ja: {
-      page_title: 'OFC Optimizer — 100% オフライン OFC Pineapple ソルバー＆トレーニング',
+      page_title: 'OFC Optimizer — 無料チャイポ（OFC パイナップル）AI ソルバー＆練習アプリ',
       nav_webapp: 'Web版アプリ ↗',
       nav_appstore: 'App Store ↗',
       nav_quiz: '無料クイズ',
@@ -79,7 +79,7 @@
       quiz_share_x: '結果を X でシェア'
     },
     en: {
-      page_title: 'OFC Optimizer — 100% Offline OFC Pineapple Solver & Trainer',
+      page_title: 'OFC Pineapple AI Solver & Free Trainer (Web & iOS) — OFC Optimizer',
       nav_webapp: 'Web App ↗',
       nav_appstore: 'App Store ↗',
       nav_quiz: 'Free Quiz',
