@@ -101,12 +101,28 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open Free 5-Sec Score Calculator ↗</a>
         </div>
 
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
+          <input
+            id="guide-search"
+            type="search"
+            placeholder="Search guides (e.g. foul, joker, 50pt, 3-player, odds, bankroll)"
+            aria-label="Search guides"
+            style="flex:1 1 260px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:14px;"
+          />
+          <span id="guide-count" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">Showing all 20 guides</span>
+        </div>
+
         <div id="guide-filter-bar" role="tablist" aria-label="Filter guides by theme" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">
           <button type="button" class="btn btn-gold btn-sm" data-filter="all" aria-pressed="true">All (20)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="rules" aria-pressed="false">Rules &amp; Scoring (6)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="fl" aria-pressed="false">Fantasyland (3)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="strategy" aria-pressed="false">Strategy &amp; Odds (7)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="beginner" aria-pressed="false">Beginner, Tools &amp; Glossary (4)</button>
+        </div>
+
+        <div id="guide-empty" style="display:none;text-align:center;padding:28px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);margin-bottom:24px;">
+          <p style="margin:0 0 12px;color:var(--text-muted);">No guides match your filter.</p>
+          <button type="button" id="guide-reset" class="btn btn-ghost btn-sm">Reset filters</button>
         </div>
 
         <section data-theme="rules">
@@ -216,27 +232,63 @@
         <script>
           (function () {
             var bar = document.getElementById('guide-filter-bar');
+            var searchEl = document.getElementById('guide-search');
+            var countEl = document.getElementById('guide-count');
+            var emptyEl = document.getElementById('guide-empty');
+            var resetEl = document.getElementById('guide-reset');
             if (!bar) return;
             var buttons = bar.querySelectorAll('button[data-filter]');
             var sections = document.querySelectorAll('section[data-theme]');
-            function applyFilter(key) {
+            var currentTheme = 'all';
+            function render() {
+              var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
               for (var i = 0; i < buttons.length; i++) {
                 var btn = buttons[i];
-                var active = btn.getAttribute('data-filter') === key;
+                var active = btn.getAttribute('data-filter') === currentTheme;
                 btn.className = active ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
                 btn.setAttribute('aria-pressed', active ? 'true' : 'false');
               }
+              var totalVisible = 0;
               for (var j = 0; j < sections.length; j++) {
                 var sec = sections[j];
-                var show = key === 'all' || sec.getAttribute('data-theme') === key;
-                sec.style.display = show ? '' : 'none';
+                var themeMatch = currentTheme === 'all' || sec.getAttribute('data-theme') === currentTheme;
+                var cards = sec.querySelectorAll('a.flip-card');
+                var secVisible = 0;
+                for (var c = 0; c < cards.length; c++) {
+                  var card = cards[c];
+                  var text = card.textContent.toLowerCase();
+                  var showCard = themeMatch && (!q || text.indexOf(q) !== -1);
+                  card.style.display = showCard ? 'block' : 'none';
+                  if (showCard) secVisible++;
+                }
+                sec.style.display = secVisible > 0 ? '' : 'none';
+                totalVisible += secVisible;
+              }
+              if (countEl) {
+                countEl.textContent =
+                  totalVisible === 20 && !q && currentTheme === 'all'
+                    ? 'Showing all 20 guides'
+                    : 'Showing ' + totalVisible + ' of 20 guides';
+              }
+              if (emptyEl) {
+                emptyEl.style.display = totalVisible === 0 ? 'block' : 'none';
               }
             }
             for (var k = 0; k < buttons.length; k++) {
               buttons[k].addEventListener('click', function () {
-                applyFilter(this.getAttribute('data-filter'));
+                currentTheme = this.getAttribute('data-filter');
+                render();
               });
             }
+            if (searchEl) searchEl.addEventListener('input', render);
+            if (resetEl) {
+              resetEl.addEventListener('click', function () {
+                currentTheme = 'all';
+                if (searchEl) searchEl.value = '';
+                render();
+              });
+            }
+            render();
           })();
         </script>
 
