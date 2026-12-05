@@ -8,16 +8,20 @@
 - Live Browser Web App (Free, no signup, PC & Android): https://app.ofcoptimizer.com/
 - Free Daily OFC Spot (Direct Deep Link): https://app.ofcoptimizer.com/?mode=daily&lang=en
 - Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
-- Complete Guides Hub — All 16 Guides (English): https://ofcoptimizer.com/en/guides/
-- Complete Guides Hub — All 16 Guides (Japanese): https://ofcoptimizer.com/guides/
+- Complete Guides Hub — All 20 Guides (English): https://ofcoptimizer.com/en/guides/
+- Complete Guides Hub — All 20 Guides (Japanese): https://ofcoptimizer.com/guides/
 - Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
 - Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
+- Hand Rankings, 3-Card Top & Tiebreakers (English): https://ofcoptimizer.com/en/hand-rankings/
+- Hand Rankings, 3-Card Top & Tiebreakers (Japanese): https://ofcoptimizer.com/hand-rankings/
 - Scoring & Foul Settlement Examples (English): https://ofcoptimizer.com/en/scoring-examples/
 - Scoring & Foul Settlement Examples (Japanese): https://ofcoptimizer.com/scoring-examples/
 - Foul Rules, Penalty Math & Prevention Guide (English): https://ofcoptimizer.com/en/foul-guide/
 - Foul Rules, Penalty Math & Prevention Guide (Japanese): https://ofcoptimizer.com/foul-guide/
 - 3-Player OFC Rules, Pairwise Scoring & Strategy (English): https://ofcoptimizer.com/en/three-player-ofc/
 - 3-Player OFC Rules, Pairwise Scoring & Strategy (Japanese): https://ofcoptimizer.com/three-player-ofc/
+- OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (English): https://ofcoptimizer.com/en/ofc-variations/
+- OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (Japanese): https://ofcoptimizer.com/ofc-variations/
 - Opening 5-Card Strategy & Foul Rate Guide (English): https://ofcoptimizer.com/en/opening-strategy/
 - Opening 5-Card Strategy & Foul Rate Guide (Japanese): https://ofcoptimizer.com/opening-strategy/
 - Joker Opening Hands — 4 Solver Archetypes (English): https://ofcoptimizer.com/en/joker-opening-hands/
@@ -30,6 +34,8 @@
 - Position (IP/OOP), Dead Cards & Discard Strategy (Japanese): https://ofcoptimizer.com/position-and-dead-cards/
 - Joker 54-Card vs. 52-Card Rules & EV Guide (English): https://ofcoptimizer.com/en/joker-vs-52card/
 - Joker 54-Card vs. 52-Card Rules & EV Guide (Japanese): https://ofcoptimizer.com/joker-vs-52card/
+- Probabilities, Empirical Re-FL Rates & Outs Calculator (English): https://ofcoptimizer.com/en/probabilities-and-odds/
+- Probabilities, Empirical Re-FL Rates & Outs Calculator (Japanese): https://ofcoptimizer.com/probabilities-and-odds/
 - Fantasyland EV Benchmark Guide (English): https://ofcoptimizer.com/en/fantasyland-ev-guide/
 - Fantasyland EV Benchmark Guide (Japanese): https://ofcoptimizer.com/fantasyland-ev-guide/
 - Fantasyland 14–17 Card Strategy Guide (English): https://ofcoptimizer.com/en/fantasyland-strategy/
@@ -38,6 +44,8 @@
 - Re-Fantasy (Staying in FL) Rules & Break-Evens (Japanese): https://ofcoptimizer.com/refantasy-guide/
 - Bankroll Management & Variance Calculator (English): https://ofcoptimizer.com/en/bankroll-and-variance/
 - Bankroll Management & Variance Calculator (Japanese): https://ofcoptimizer.com/bankroll-and-variance/
+- How to Study OFC Pineapple With an AI Solver (English): https://ofcoptimizer.com/en/how-to-use-ofc-solver/
+- How to Study OFC Pineapple With an AI Solver (Japanese): https://ofcoptimizer.com/how-to-use-ofc-solver/
 - Beginner Guide & Free 3-Step Practice Plan (English): https://ofcoptimizer.com/en/beginner-guide/
 - Beginner Guide & Free 3-Step Practice Plan (Japanese): https://ofcoptimizer.com/beginner-guide/
 - OFC Pineapple Glossary — 25 Essential Terms (English): https://ofcoptimizer.com/en/glossary/
@@ -71,6 +79,12 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - KK (15 cards): ∞ 14.6pt (±0.3) | 200pt 14.7pt | 100pt 14.7pt | 50pt 14.3pt
 - AA (16 cards): ∞ 25.2pt (±0.4) | 200pt 25.2pt | 100pt 24.8pt | 50pt 21.8pt (-13%)
 - Trips (17 cards): ∞ 45.9pt (±1.0) | 200pt 45.4pt | 100pt 40.9pt | 50pt 30.6pt (-33%)
+
+## Verified Empirical Re-Fantasy Repeat Rates (Exact FL Solver, N=2,000 Deals per Cell, ∞ Stack)
+- 14 cards (QQ): 54c 34.3% optimal (37.8% max legal, 16.0pt mean royalty) | 52c 11.1% (12.5pt mean royalty)
+- 15 cards (KK): 54c 50.2% (20.2pt mean royalty) | 52c 19.4% (15.9pt mean royalty)
+- 16 cards (AA): 54c 63.3% (24.8pt mean royalty) | 52c 35.7% (20.3pt mean royalty)
+- 17 cards (Trips): 54c 78.3% (~4.6 consecutive FL hands, 29.7pt mean royalty) | 52c 55.8% (~2.3 consecutive FL hands, 24.3pt mean royalty)
 
 ## Pricing (iOS & Web Reference Tiers)
 - **Free ($0 / ¥0)**: 1 Hand Solver solve/day (no ad gate), 1 AI Full-Hand Review/day, Free Daily Spot, 3 Spot Drills/day, 3 Fantasy solves/day, unlimited Beginner–Standard CPU battles, live browser Web App.

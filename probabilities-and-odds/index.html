@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）確率・オッズ完全表＆アウツ的中率計算ツール — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）のジョーカー出現率（初手 17.82%・1 局 53.46%）、S1〜S4 のアウツ的中率表、厳密 FL ソルバー各 2,000 局実測の 14〜17 枚リファンタジー継続率（54 枚 34.3%〜78.3% vs 52 枚 11.1%〜55.8%）を完全公開。ブラウザで動く無料アウツ確率計算ツール付き。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/probabilities-and-odds/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）確率・オッズ完全表＆アウツ的中率計算ツール" />
+    <meta
+      property="og:description"
+      content="ジョーカー確率、S1〜S4 残りアウツ的中率、54枚 vs 52枚の 14〜17 枚 FL 継続率（各 2,000 局実測）を 1 ページで完全網羅。無料アウツ計算ツール付き。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/probabilities-and-odds/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ確率・オッズ表＆無料アウツ計算ツール" />
+    <meta
+      name="twitter:description"
+      content="17 枚 Trips FL の継続率は 54 枚 78.3%・52 枚 55.8%。ジョーカー出現率・S1〜S4 アウツ確率計算ツール付き。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）確率・オッズ完全表＆アウツ的中率計算ツール",
+        "description": "OFC パイナップルにおけるジョーカー出現確率、ストリート 1〜4 の厳密アウツ的中率、厳密 FL ソルバー各 2,000 局計測による 14〜17 枚リファンタジー成功率を解説。",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/probabilities-and-odds/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "54 枚チャイポで初手 5 枚にジョーカーが来る確率は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "厳密な超幾何分布計算で、初手 5 枚に 1 枚以上ジョーカーが入る確率は 17.82%、2 枚同時（ダブルジョーカー）の確率は 0.70% です。1 局（計 17 枚ドロー）全体では 53.46% で 1 枚以上、9.50% で 2 枚とも引きます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ファンタジーランド 14〜17 枚でリファンタジー（継続）できる確率はどれくらいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OFC Optimizer の厳密 FL ソルバーによる各 2,000 局計測（∞ スタック最適配置）では、54 枚ルールで 14 枚 34.3%（理論上限 37.8%）、15 枚 50.2%、16 枚 63.3%、17 枚 78.3% です。52 枚（ジョーカーなし）では 14 枚 11.1%、15 枚 19.4%、16 枚 35.7%、17 枚 55.8% まで低下します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "最終ストリート 4 で残りアウツ 4 枚（ストレート等）を引ける確率は？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "2 人卓の 54 枚ルールで未公開山札が 29 枚残っている場合、3 枚ドローで 4 枚アウツを 1 枚以上引く確率は 37.1% です（アウツ 2 枚なら 20.0%、アウツ 9 枚のフラッシュドローなら 68.8%）。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "確率・オッズ＆アウツ計算", "item": "https://ofcoptimizer.com/probabilities-and-odds/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">点数表</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/probabilities-and-odds/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>確率・オッズ＆アウツ計算</span>
+        </nav>
+
+        <div class="eyebrow">EXACT COMBINATORICS &amp; SOLVER DATA · ODDS GUIDE</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">確率・オッズ表＆アウツ的中率計算ツール</span>
+        </h1>
+        <p class="lead">
+          「あと 2 巡でフラッシュが揃う確率は？」「17 枚ファンタジーは何％で継続する？」——OFC パイナップルで実戦判断の土台になる<strong>厳密な組合せ確率</strong>と、厳密 FL ソルバーによる<strong>各 2,000 局実測のリファンタジー継続率（54 枚 vs 52 枚）</strong>を 1 ページにまとめました。
+        </p>
+
+        <h2>1. チャイポ専用アウツ的中率計算ツール（厳密超幾何分布）</h2>
+        <div class="flip-card gold" id="outs-calc" style="margin:16px 0 26px;">
+          <h3 style="margin-top:0;">⚡ 最終 S4 までに欲しいカードを引ける確率を即計算</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:12px 0 16px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>現在のタイミング</span>
+              <select id="oc-street" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="12|10">S1 開始前（残 12 枚引）</option>
+                <option value="9|15" selected>S2 開始前（残 9 枚引）</option>
+                <option value="6|20">S3 開始前（残 6 枚引）</option>
+                <option value="3|25">S4 最終巡前（残 3 枚引）</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>デッキルール</span>
+              <select id="oc-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="54" selected>54 枚（ジョーカー 2 枚）</option>
+                <option value="52">52 枚（ジョーカーなし）</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>生きているアウツ枚数（1〜20）</span>
+              <input
+                id="oc-outs"
+                type="number"
+                min="1"
+                max="20"
+                value="4"
+                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;"
+              />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>追加で見えているデッド枚数（3 人卓等）</span>
+              <input
+                id="oc-extra"
+                type="number"
+                min="0"
+                max="20"
+                value="0"
+                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;"
+              />
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">1 枚以上引く確率（S4 終了まで）</span>
+              <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
+              <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">未公開山札 39 枚中 9 枚ドロー</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">2 枚以上引く確率（ランナー・ペア重ね等）</span>
+              <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">21.3%</strong>
+              <span style="display:block;font-size:12px;color:var(--text-muted);">2 枚必要な完成ラインの目安</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">1 枚も引けない確率（外れ）</span>
+              <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
+              <span style="display:block;font-size:12px;color:var(--text-muted);">ファウルリスク見積りの基準</span>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var stEl = document.getElementById('oc-street');
+            var dkEl = document.getElementById('oc-deck');
+            var outEl = document.getElementById('oc-outs');
+            var exEl = document.getElementById('oc-extra');
+            var hit1El = document.getElementById('oc-hit1');
+            var hit2El = document.getElementById('oc-hit2');
+            var missEl = document.getElementById('oc-miss');
+            var metaEl = document.getElementById('oc-meta');
+            function comb(n, k) {
+              if (k < 0 || k > n) return 0;
+              var r = 1;
+              for (var i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+              return r;
+            }
+            function recalc() {
+              var parts = stEl.value.split('|');
+              var draws = Number(parts[0]);
+              var baseSeen = Number(parts[1]);
+              var deck = Number(dkEl.value);
+              var extra = Math.max(0, Math.min(20, Number(exEl.value) || 0));
+              var N = Math.max(draws + 1, deck - baseSeen - extra);
+              var K = Math.max(1, Math.min(N, Number(outEl.value) || 1));
+              var total = comb(N, draws);
+              var p0 = comb(N - K, draws) / total;
+              var p1Exact = (comb(K, 1) * comb(N - K, draws - 1)) / total;
+              var hit1 = Math.max(0, Math.min(1, 1 - p0));
+              var hit2 = Math.max(0, Math.min(1, 1 - p0 - p1Exact));
+              hit1El.textContent = (hit1 * 100).toFixed(1) + '%';
+              hit2El.textContent = (hit2 * 100).toFixed(1) + '%';
+              missEl.textContent = (p0 * 100).toFixed(1) + '%';
+              metaEl.textContent = '未公開山札 ' + N + ' 枚中 ' + draws + ' 枚ドロー';
+            }
+            stEl.addEventListener('change', recalc);
+            dkEl.addEventListener('change', recalc);
+            outEl.addEventListener('input', recalc);
+            exEl.addEventListener('input', recalc);
+            recalc();
+          })();
+        </script>
+
+        <h2>2. ファンタジーランド 14〜17 枚のリファンタジー継続率（各 2,000 局実測）</h2>
+        <p>
+          OFC Optimizer の厳密 FL ソルバーにランダム配布した 14〜17 枚ハンドを<strong>各条件 2,000 局（計 16,000 局）</strong>解析させ、1 対 1 無限スタック最適配置での継続率と平均ロイヤリティを実測しました。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>配布枚数（突入役）</th>
+                <th>54 枚：最適継続率</th>
+                <th>54 枚：平均 R</th>
+                <th>52 枚：最適継続率</th>
+                <th>52 枚：平均 R</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>14 枚（QQ）</strong></td>
+                <td class="hi">34.3% <span style="font-size:11.5px;color:var(--text-muted);">（上限 37.8%）</span></td>
+                <td>16.0 pt</td>
+                <td>11.1% <span style="font-size:11.5px;color:var(--text-muted);">（上限 11.2%）</span></td>
+                <td>12.5 pt</td>
+              </tr>
+              <tr>
+                <td><strong>15 枚（KK）</strong></td>
+                <td class="hi">50.2%</td>
+                <td>20.2 pt</td>
+                <td>19.4%</td>
+                <td>15.9 pt</td>
+              </tr>
+              <tr>
+                <td><strong>16 枚（AA）</strong></td>
+                <td class="hi">63.3%</td>
+                <td>24.8 pt</td>
+                <td>35.7%</td>
+                <td>20.3 pt</td>
+              </tr>
+              <tr>
+                <td><strong>17 枚（Trips）</strong></td>
+                <td class="hi"><strong>78.3%</strong></td>
+                <td class="hi"><strong>29.7 pt</strong></td>
+                <td><strong>55.8%</strong></td>
+                <td>24.3 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ 同枚数リファンタジー（トップ Trips またはボトム Quads+ のみ継続）、各条件 N=2,000 の厳密 FL ソルバー実測（標準誤差 ±0.8〜1.1%）。54 枚 14 枚で「上限 37.8% vs 最適 34.3%」と 3.5% の差が出るのは、14 枚 QQ FL（3.3 pt）では継続より高額ロイヤリティを取る方が期待値が高いハンドが存在するためです。一方 54 枚 17 枚は 78.3% で継続するため、平均 <strong>約 4.6 連続 FL</strong> に達します（52 枚 17 枚は約 2.3 連続）。
+        </p>
+
+        <h2>3. ジョーカー出現確率＆初手 5 枚の役分布</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>事象</th>
+                <th>厳密確率</th>
+                <th>実戦での目安</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>初手 5 枚にジョーカーが 1 枚以上来る（54 枚）</td>
+                <td class="hi"><strong>17.82%</strong></td>
+                <td>約 5.6 局に 1 回</td>
+              </tr>
+              <tr>
+                <td>初手 5 枚にジョーカーが 2 枚とも来る（ダブル JK）</td>
+                <td>0.70%</td>
+                <td>約 143 局に 1 回</td>
+              </tr>
+              <tr>
+                <td>1 局全体（計 17 枚）でジョーカーを 1 枚以上引く</td>
+                <td class="hi"><strong>53.46%</strong></td>
+                <td>2 局に 1 回以上は必ず絡む</td>
+              </tr>
+              <tr>
+                <td>1 局全体（計 17 枚）でジョーカーを 2 枚とも引く</td>
+                <td>9.50%</td>
+                <td>約 10.5 局に 1 回</td>
+              </tr>
+              <tr>
+                <td>初手 5 枚でワンペア以上が成立している（52 枚）</td>
+                <td>49.29%</td>
+                <td>ワンペア 42.26% / ツーペア 4.75% / スリーカード 2.11%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>4. ストリート別アウツ的中率クイック早見表（54 枚 2 人卓基準）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>生きているアウツ</th>
+                <th>S1 開始前（残 12 枚）</th>
+                <th>S2 開始前（残 9 枚）</th>
+                <th>S3 開始前（残 6 枚）</th>
+                <th>S4 最終巡（残 3 枚）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 枚（例：残り 1 枚の K）</td><td>27.3%</td><td>23.1%</td><td>17.6%</td><td>10.3%</td></tr>
+              <tr><td>2 枚（例：ペア→トリップス）</td><td>47.6%</td><td>41.3%</td><td>32.6%</td><td>20.0%</td></tr>
+              <tr><td>3 枚（例：ハイカード→ペア）</td><td>62.5%</td><td>55.6%</td><td>45.3%</td><td>28.8%</td></tr>
+              <tr><td>4 枚（例：ガットショット）</td><td class="hi">73.5%</td><td class="hi">66.7%</td><td>55.9%</td><td>37.1%</td></tr>
+              <tr><td>6 枚（例：ツーオーバー等）</td><td>87.2%</td><td>81.8%</td><td class="hi">72.0%</td><td>51.5%</td></tr>
+              <tr><td>8 枚（例：オープンエンド）</td><td>94.1%</td><td>90.5%</td><td class="hi">82.9%</td><td class="hi">63.6%</td></tr>
+              <tr><td>9 枚（例：フラッシュドロー）</td><td>96.0%</td><td>93.2%</td><td class="hi">86.8%</td><td class="hi">68.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ 未公開山札は 2 人卓 54 枚基準（S1 前 44 枚 / S2 前 39 枚 / S3 前 34 枚 / S4 前 29 枚）。ジョーカーが未公開山札に 2 枚残っていれば、実質アウツはさらに +2 枚増えます（例：2 枚アウツ＋未公開 JK2 枚＝実質 4 枚アウツ → S4 でも 37.1%！）。
+        </p>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>アウツ計算の先にある「純 EV」をソルバーで体験しよう。</h2>
+            <p>
+              確率だけでなく相手盤面のデッドカード・反撃 FL・スタック上限まで織り込んだ最善手を、ブラウザから無料で今すぐ検証できます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問を解く（無料）→</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../position-and-dead-cards/" style="text-decoration:none;display:block;">
+            <h3>👀 先手・後手＆デッドカード・捨て札戦略 →</h3>
+            <p>相手盤面の見え札 1〜2 枚がアウツ的中率と最適手に与える影響を S2 実戦クイズで解説。</p>
+          </a>
+          <a class="flip-card" href="../refantasy-guide/" style="text-decoration:none;display:block;">
+            <h3>🔁 リファンタジー（FL 継続）損益分岐点 →</h3>
+            <p>14〜17 枚×スタック別に「何点ロイヤリティを捨ててまで継続するか」を厳密計算。</p>
+          </a>
+          <a class="flip-card" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
+            <h3>🃏 ジョーカー初手の置き方 4 選 →</h3>
+            <p>17.82% で訪れるジョーカー初手を 1 手も無駄にしないための 4 型最適解。</p>
+          </a>
+          <a class="flip-card gold" href="../fantasyland-ev-guide/" style="text-decoration:none;display:block;">
+            <h3>📈 ファンタジーランド期待値表（50pt〜∞）→</h3>
+            <p>78.3% 継続が生み出す 80.9pt（54 枚）vs 45.9pt（52 枚）の 1 対 1 純期待値表。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../fantasyland-ev-guide/">FL期待値表</a>
+          <a href="../position-and-dead-cards/">デッドカード戦略</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

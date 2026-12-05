@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>チャイポ（OFC）役の強さ・トップ3枚ルール・引き分け＆キッカー判定ガイド — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="チャイポ（OFC パイナップル）の5枚役強さ順、トップ（3枚）でストレートやフラッシュが不成立になる理由、同じ強さ（引き分け）やキッカー1枚でのファウル境界、54枚ジョーカーのファイブカード扱いと自動降格ルールを完全解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/hand-rankings/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/hand-rankings/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/hand-rankings/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/hand-rankings/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="チャイポ（OFC）役の強さ・トップ3枚ルール・引き分け＆キッカー判定ガイド" />
+    <meta
+      property="og:description"
+      content="ボトム・ミドル5枚の強さ一覧、トップ3枚の3役ルール、スートに強弱がないこと、キッカー・引き分け・ジョーカー評価の細則を 1 ページで整理。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/hand-rankings/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="チャイポ役の強さ・トップ3枚・キッカー＆引き分け判定" />
+    <meta
+      name="twitter:description"
+      content="リアル卓で迷いやすい「トップ3枚の役」「キッカーファウル」「ジョーカーのファイブカード扱い」をスッキリ解決。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "チャイポ（OFC）役の強さ・トップ3枚ルール・引き分け＆キッカー判定ガイド",
+        "description": "OFC パイナップルの5枚役強さ順、3枚トップの役制限、キッカー・タイブレークの判定、ジョーカー（ワイルドカード）の役評価ルールを解説。",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/hand-rankings/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "チャイポのトップ（3 枚）でストレートやフラッシュは成立しますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "いいえ。トップは 3 枚のためストレートもフラッシュも一切成立しません。成立する役は「ハイカード」「ワンペア」「スリーカード」の 3 種類だけです。たとえばトップに A♠ K♠ Q♠ を置いても、ただの「A ハイ（A-K-Q）」扱いになります。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "スート（♠ ♥ ♦ ♣）に強弱はありますか？同じ役なら引き分けですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ポーカーと同様にスートの強弱はありません。5 枚の数字構成が完全に同じ（例：A-K-Q-J-T のストレート同士、または同じランクのフラッシュ同士）なら引き分け（0 pt）になります。また自分の盤面内で「ミドルとトップがまったく同じ強さ」の場合もファウルではなく合法です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ジョーカーで 5 カード（ファイブオブアカインド）は作れますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "標準的な OFC パイナップル（54 枚）ではファイブカードという役は採用せず、最高役はロイヤルフラッシュです。同じランク 4 枚＋ジョーカーの 5 枚は「フォーカード（A キッカー等）」として評価されます。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "役の強さ＆引き分け判定", "item": "https://ofcoptimizer.com/hand-rankings/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">点数表</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/hand-rankings/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>役の強さ＆引き分け判定</span>
+        </nav>
+
+        <div class="eyebrow">RULES REFERENCE · HAND RANKINGS &amp; TIEBREAKERS</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          チャイポ（OFC）<br /><span class="gold">役の強さ・トップ 3 枚＆引き分け判定</span>
+        </h1>
+        <p class="lead">
+          OFC パイナップルの役強さは通常のテキサスホールデムと同じですが、<strong>「トップ（3 枚）は 3 役のみ」「自分の 3 段同士でもキッカーまで厳密比較」「ジョーカーはファウル回避のために自動降格」</strong>という 3 つの独自ポイントがあります。リアル卓で揉めやすい判定をすべて整理しました。
+        </p>
+
+        <h2>1. ミドル・ボトム（5 枚）の役強さ一覧（強い順）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>順位</th>
+                <th>役名</th>
+                <th>例</th>
+                <th>ミドル R</th>
+                <th>ボトム R</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="hi">ロイヤルフラッシュ</td><td>A♠ K♠ Q♠ J♠ T♠</td><td>+50 pt</td><td>+25 pt（FL継続）</td></tr>
+              <tr><td>2</td><td class="hi">ストレートフラッシュ</td><td>9♥ 8♥ 7♥ 6♥ 5♥</td><td>+30 pt</td><td>+15 pt（FL継続）</td></tr>
+              <tr><td>3</td><td class="hi">フォーカード（クワッズ）</td><td>K♠ K♥ K♦ K♣ 7♠</td><td>+20 pt</td><td>+10 pt（FL継続）</td></tr>
+              <tr><td>4</td><td>フルハウス</td><td>J♠ J♥ J♦ 4♣ 4♦</td><td>+12 pt</td><td>+6 pt</td></tr>
+              <tr><td>5</td><td>フラッシュ</td><td>A♦ J♦ 8♦ 5♦ 2♦</td><td>+8 pt</td><td>+4 pt</td></tr>
+              <tr><td>6</td><td>ストレート（A-2-3-4-5 含む）</td><td>T♣ 9♦ 8♥ 7♠ 6♣</td><td>+4 pt</td><td>+2 pt</td></tr>
+              <tr><td>7</td><td>スリーカード（トリップス）</td><td>8♠ 8♥ 8♦ A♣ 3♥</td><td>+2 pt</td><td>0 pt</td></tr>
+              <tr><td>8</td><td>ツーペア</td><td>Q♠ Q♥ 5♦ 5♣ 9♠</td><td>0 pt</td><td>0 pt</td></tr>
+              <tr><td>9</td><td>ワンペア</td><td>A♠ A♥ T♦ 7♣ 2♠</td><td>0 pt</td><td>0 pt</td></tr>
+              <tr><td>10</td><td>ハイカード</td><td>A♣ K♦ 9♠ 6♥ 3♣</td><td>0 pt</td><td>0 pt</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ A-2-3-4-5（ホイール）は最も弱いストレート（5 ハイ）、A-K-Q-J-T は最も強いストレート（A ハイ）です。A をまたぐ Q-K-A-2-3 はストレートになりません。スート（♠♥♦♣）に強弱はありません。
+        </p>
+
+        <h2>2. トップ（3 枚）の独自ルール：役は 3 種類だけ</h2>
+        <div class="methodology-box" style="margin-top:0;margin-bottom:20px;">
+          <strong>最重要ポイント：</strong>トップ（3 枚）では<strong>ストレートもフラッシュも一切成立しません</strong>。<code>A♠ K♠ Q♠</code> や <code>7♥ 6♥ 5♥</code> をトップに置いても、どちらも単なる<strong>ハイカード</strong>です。<br />
+          トップの強さ順は <strong>スリーカード（AAA〜222）＞ ワンペア（AA〜22）＞ ハイカード（A-K-Q〜5-3-2）</strong> の 3 段階だけです。
+        </div>
+        <p>
+          また、トップ（3 枚）とミドル（5 枚）を強さ比較するときは、トップの残り 2 枚分を「一番弱い仮想キッカー（0）」とみなして比べます。そのため：
+        </p>
+        <ul>
+          <li><strong>トップ <code>A♠ K♥ Q♦</code> vs ミドル <code>A♣ K♦ Q♠ 5♣ 2♥</code>：</strong>上位 3 枚は引き分け、4 枚目（5）でミドルが上回るため <strong>合法</strong>。</li>
+          <li><strong>トップ <code>K♠ K♥ A♦</code> vs ミドル <code>K♦ K♣ Q♠ 9♥ 4♣</code>：</strong>同じ KK ワンペアでもキッカーが A ＞ Q でトップが勝ってしまうため <strong>ファウル</strong>！</li>
+          <li><strong>トップ <code>6♠ 6♥ 2♦</code> vs ミドル <code>6♦ 6♣ 2♠ 5♥ 3♣</code>：</strong>66 ワンペア同士、1 番目のキッカーがミドル 5 ＞ トップ 2 なので <strong>合法</strong>。</li>
+        </ul>
+
+        <h2>3. 引き分け（タイブレーク）と 54 枚ジョーカーの特殊判定</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>相手とまったく同じ強さ（タイ）</h3>
+            <p>
+              たとえば両者のトップがともに <code>Q-Q-A</code>、または両者のボトムがともに <code>A-K-Q-J-T</code> のストレートなら、スートに関係なく<strong>その段は 0 pt（引き分け）</strong>です。3 段のうち 2 勝 1 分けならスクープ（+3 pt ボーナス）は付かず、行ポイント +2 pt のみになります。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>ジョーカーの重複カード＆自動降格</h3>
+            <p>
+              54 枚ルールのジョーカーは<strong>すでにその段や盤面にあるカードと同じスート・ランク</strong>にも変身できます（例：<code>A♠ K♠ Q♠ J♠ JK</code> はロイヤル、<code>K♠ K♥ K♦ K♣ JK</code> はファイブカードではなく <strong>KKKK-A フォーカード</strong>）。また最高役で読むと上の段より弱くファウルする場合でも、<strong>合法になる最強の役へ自動降格</strong>されます。
+            </p>
+          </div>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>迷うキッカーやジョーカー判定は、5 秒点数計算ツールに任せよう。</h2>
+            <p>
+              リアル卓でカードをタップするだけで、ファウル判定・ジョーカー自動降格・ロイヤリティ差・最終清算スコアを自動計算します（完全無料・登録不要）。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算ツールを開く ↗</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=battle" target="_blank" rel="noopener">無料 CPU 対戦で実践する →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../rules-and-royalties/" style="text-decoration:none;display:block;">
+            <h3>📖 チャイポ点数表＆ルール完全ガイド →</h3>
+            <p>トップ 66〜AAA を含む全ロイヤリティ点数表と即計算ツール。</p>
+          </a>
+          <a class="flip-card" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ ファウル（バースト）条件・失点計算＆回避術 →</h3>
+            <p>キッカー逆転でやりがちな 3 大うっかり罠とファウル清算の具体例。</p>
+          </a>
+          <a class="flip-card" href="../joker-vs-52card/" style="text-decoration:none;display:block;">
+            <h3>♠️ ジョーカー 54 枚 vs 52 枚比較ガイド →</h3>
+            <p>ジョーカー自動降格の具体例と、52 枚卓との期待値・戦略差。</p>
+          </a>
+          <a class="flip-card gold" href="../beginner-guide/" style="text-decoration:none;display:block;">
+            <h3>🍍 チャイポ初心者のやり方＆練習法 →</h3>
+            <p>1 局の流れを 1 分で理解し、無料アプリで最速上達する 3 ステップ。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">点数表</a>
+          <a href="../foul-guide/">ファウル解説</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

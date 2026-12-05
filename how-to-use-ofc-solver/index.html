@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC ソルバー＆AI 練習アプリの使い方完全ガイド（PC・Android・iPhone 対応）— OFC Optimizer</title>
+    <meta
+      name="description"
+      content="OFC パイナップル（チャイポ）を AI ソルバーで効率よく上達するための完全ガイド。初手 S0〜終盤 S4 の入力方法、純 EV・FL 率・ファウル率・#1 vs #2 差分の読み方、50pt〜∞ スタック切替、AI 1 局レビュー、PC・Android ホーム画面追加手順まで徹底解説。"
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="OFC ソルバー＆AI 練習アプリの使い方完全ガイド（PC・Android・iPhone）" />
+    <meta
+      property="og:description"
+      content="通常ハンドソルバー・AI 1 局レビュー・答え隠しクイズ共有・Android/PC ホーム画面ショートカットまで、最短で期待値を伸ばす使い方を解説。"
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC ソルバー＆AI 練習アプリの使い方完全ガイド" />
+    <meta
+      name="twitter:description"
+      content="登録不要・無料で使える Web 版＆iOS 版 OFC ソルバーの読み方・復習ルーティン・ホーム画面追加手順を 1 ページで解説。"
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "OFC ソルバー＆AI 練習アプリの使い方完全ガイド（PC・Android・iPhone 対応）",
+        "description": "OFC パイナップルの AI ソルバー（S0〜S4）・AI 1 局レビュー・ファンタジーソルバーを活用した実戦的な勉強法と、PC・Android・iPhone での環境構築手順を解説。",
+        "datePublished": "2026-12-05",
+        "dateModified": "2026-12-05",
+        "inLanguage": "ja",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/how-to-use-ofc-solver/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "OFC ソルバーは PC や Android スマホでも無料で試せますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。https://app.ofcoptimizer.com/ をブラウザで開くだけで登録不要・広告待ちなしで毎日 1 回の通常ハンドソルバー解析、AI 1 局レビュー、今日の 1 問、無制限の CPU 対戦、5 秒点数計算をすぐ試せます。ホーム画面へ追加するとアプリ感覚で全画面操作できます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ソルバーの「純 EV」「FL 率」「ファウル率」はどう読み取ればいいですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "最善手（#1）と自分の選んだ手（#2 や #3）の EV 差（ΔEV）に注目してください。-0.3 pt 以内はほぼ誤差ですが、-1.0 pt 以上開く手は明確なリークです。さらに詳細理由と #1 vs #2 盤面差分を見ると「なぜ下を固めるべきか」「なぜ FL を追うべきか」が再現性高く身につきます。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ソルバーを自分の卓のルール（52 枚や 50pt 上限）に合わせられますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）、さらに実効スタック（50pt / 100pt / 200pt / ∞）やカスタム FL 価値、相手の公開盤面（デッドカード）、先手 OOP / 後手 IP まで 1 タップで切り替えて解析できます。"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer トップ", "item": "https://ofcoptimizer.com/" },
+          { "@type": "ListItem", "position": 2, "name": "攻略ガイド一覧", "item": "https://ofcoptimizer.com/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "OFC ソルバー＆AI 練習の使い方", "item": "https://ofcoptimizer.com/how-to-use-ofc-solver/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問 ↗</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../rules-and-royalties/">点数表</a>
+          <a href="../#pricing">料金</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <a class="lang-btn active" href="./" aria-current="page">日本語</a>
+            <a class="lang-btn" href="../en/how-to-use-ofc-solver/">EN</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版を開く ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../">OFC Optimizer トップ</a>
+          <span>/</span>
+          <a href="../guides/">攻略ガイド一覧</a>
+          <span>/</span>
+          <span>OFC ソルバー＆AI 練習の使い方</span>
+        </nav>
+
+        <div class="eyebrow">STUDY WORKFLOW · AI SOLVER &amp; TRAINER GUIDE</div>
+        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
+          OFC ソルバー＆AI 練習アプリの<br /><span class="gold">最短上達ワークフロー完全ガイド</span>
+        </h1>
+        <p class="lead">
+          「ソルバーをどう使えば実戦で本当に勝てるようになるの？」「PC や Android でもアプリ感覚で使える？」——OFC Optimizer の端末内 AI ソルバーと AI 1 局レビューを使って、<strong>1 日 5 分からリーク（期待値損）を確実に潰す勉強法</strong>をまとめました。
+        </p>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く（無料）↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">まずは今日の 1 問を解く →</a>
+        </div>
+
+        <h2>1. ソルバー結果を実戦力に変える 4 つの見方</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>① 「#1 と自分の手の ΔEV（損失）」に注目</h3>
+            <p>
+              すべての手を丸暗記する必要はありません。<strong>ΔEV が -1.0 pt を超える大きなミス</strong>だけ拾い上げるのが最速です。たとえば初手 66 局面の実測でも #1 と #2 の平均差は <strong>+1.45 pt（最大 +5.17 pt）</strong>あり、ここを直すだけで収支が激変します。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>② 盤面差分と「詳細解説」で理由を言語化</h3>
+            <p>
+              候補をタップすると <strong>#1 vs #N の配置差分</strong> と<strong>「なぜその手が勝つのか（FL 率・ファウル率・ロイヤリティ・スタック上限）」</strong>が日本語で表示されます。「感覚」を「再現できる原則」へ変えましょう。
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>③ 卓条件（50pt〜∞・54枚/52枚・相手盤面）を必ず合わせる</h3>
+            <p>
+              同じ手札でも <strong>50pt vs ∞ で 36.4% の局面が逆転</strong>し、54 枚 vs 52 枚でも最適解が変わります。自分が普段打つ卓のキャップ・ジョーカー有無・相手の見え札（デッドカード）・先手 OOP / 後手 IP を合わせて解析してください。
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>④ 迷った局面は「答え隠しクイズ」で仲間に共有</h3>
+            <p>
+              解析結果から 1 タップで<strong>答えを隠したプレイ可能クイズ URL（`?mode=quiz`）</strong>や X 用テキスト・画像を作成できます。勉強会や SNS で議論すると記憶定着率が段違いに上がります。
+            </p>
+          </div>
+        </div>
+
+        <h2>2. 毎日 5 分で強くなる 3 ステップ勉強ルーティン</h2>
+        <ol>
+          <li><strong>Step 1（1 分）：「今日の 1 問」を解く</strong> — 毎日更新される実戦厳選スポットを答え隠しで配置して採点。</li>
+          <li><strong>Step 2（3 分）：CPU 対戦 1 局 → 「AI 1 局レビュー」</strong> — S0〜S4 の全 5 ストリートを一括採点。自分の精度％と最大の失点ストリート（例：S1 の早置き・S3 のスロット管理）を確認。</li>
+          <li><strong>Step 3（1 分）：実戦で迷った 1 ハンドだけソルバー保存</strong> — 通常ハンドソルバーへ手札を入力し、気になった局面は「保存（メモ付き）」してあとで見返す。</li>
+        </ol>
+
+        <h2>3. PC・Android・iPhone でアプリ感覚に使う手順</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>端末</th>
+                <th>おすすめの始め方</th>
+                <th>特徴</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>iPhone / iPad</strong></td>
+                <td><a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">App Store 版アプリ ↗</a>（または Safari ホーム画面追加）</td>
+                <td>100% オフライン動作。機内や地下のポーカールームでも待ち時間ゼロ。</td>
+              </tr>
+              <tr>
+                <td><strong>Android スマホ</strong></td>
+                <td>Chrome で <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">app.ofcoptimizer.com ↗</a> → 右上メニュー「ホーム画面に追加」</td>
+                <td>アドレスバーが消えてネイティブアプリ感覚で全画面動作。</td>
+              </tr>
+              <tr>
+                <td><strong>Windows / Mac PC</strong></td>
+                <td>Chrome / Edge で <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">app.ofcoptimizer.com ↗</a> → URL 欄右のインストールアイコン</td>
+                <td>大画面で盤面・候補一覧・詳細理由・グラフを同時に俯瞰しながら研究可能。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          ※ Google アカウントで任意ログインしておくと、対局履歴・保存スポット・Pro プラン権限が PC・Android・iPhone 間で自動同期されます。
+        </p>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>登録不要・今すぐブラウザで AI ソルバーを動かしてみよう。</h2>
+            <p>
+              サーバー待ち時間ゼロの端末内解析。無料でも毎日 1 回の通常ハンドソルバー、AI 1 局レビュー、今日の 1 問、無制限 CPU 対戦＆5 秒点数計算が使えます。
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く（無料）↗</a>
+              <a class="btn btn-ghost" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">iPhone アプリ（App Store）</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
+            <h3>🃏 ジョーカー初手の置き方 4 選 →</h3>
+            <p>ソルバーが暴いた「∞ vs 50pt で逆転する 3 つのジョーカー初手」を実戦クイズ付きで体験。</p>
+          </a>
+          <a class="flip-card" href="../mid-game-and-endgame/" style="text-decoration:none;display:block;">
+            <h3>🧭 中盤〜終盤（S1〜S4）進行ガイド →</h3>
+            <p>AI レビューで最も差がつきやすい S1〜S3 の実戦 3 局面を徹底解剖。</p>
+          </a>
+          <a class="flip-card" href="../fantasyland-strategy/" style="text-decoration:none;display:block;">
+            <h3>⭐ ファンタジー 14〜17 枚の置き方コツ →</h3>
+            <p>厳密 FL ソルバーの使い方と、14〜17 枚を迷わず組む 4 ステップ手順。</p>
+          </a>
+          <a class="flip-card gold" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
+            <h3>📊 チャイポ確率・オッズ＆アウツ計算ツール →</h3>
+            <p>16,000 局実測の FL 継続率表と、厳密超幾何分布アウツ計算ツール。</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">トップページ</a>
+          <a href="../guides/">ガイド一覧</a>
+          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../beginner-guide/">初心者ガイド</a>
+          <a href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web版アプリ ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">公式 X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
