@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Стартовая стратегия в Китайском покере Ананас (первые 5 карт и риск фола) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Стратегия первых 5 карт в Китайском покере Ананас (OFC Pineapple) на базе ИИ-солвера: почему 36.4% рук меняют лучшую линию по стеку, почему игра без фолов теряет EV и 5 правил раскладки улицы 0."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/opening-strategy/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/opening-strategy/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/opening-strategy/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/opening-strategy/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/opening-strategy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Стартовая стратегия OFC Ананас: первые 5 карт и оптимальный риск фола" />
+    <meta
+      property="og:description"
+      content="Данные по 66 спотам солвера: 36.4% переворотов по стеку, 24.7% среднего фола лучших линий и 5 практических правил старта."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/opening-strategy/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Стартовая стратегия OFC Ананас (первые 5 карт)" />
+    <meta
+      name="twitter:description"
+      content="Как раскладывать первые 5 карт в Китайском покере Ананас по солверу: 5 правил и интерактивные примеры."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Стартовая стратегия в Китайском покере Ананас (первые 5 карт и риск фола)",
+        "description": "Руководство на базе расчётов солвера по раскладке стартовых 5 карт (улица 0) в OFC Pineapple: перевороты по стеку, оптимальный риск фола ради Фантазии и 5 ключевых правил.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/opening-strategy/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какая улица самая важная в Китайском покере Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Улица 0 (раскладка стартовых 5 карт) создаёт самые крупные колебания EV. По выборке из 66 спотов OFC Optimizer средняя разница между 1-й и 2-й линией составляет +1.45 pt и доходит до +5.17 pt на одном решении."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Нужно ли избегать фола любой ценой?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. В 54-карточном Ананасе с глубоким стеком истинное EV 1-на-1 за Фантазию составляет +14.0 pt (KK), +35.2 pt (AA) и +80.9 pt (Сет). Лучшие линии солвера в среднем допускают 24.7% фолов, чтобы открывать маршруты в сильную Фантазию."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как глубина эффективного стека меняет старт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "При стеке 50pt EV Сета в Фантазии падает с 80.9 до 33.1 pt (−59%), а AA — с 35.2 до 23.2 pt (−34%). Поэтому в коротких стеках солвер чаще выбирает чистые линии с низким риском фола."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Стартовая стратегия (5 карт)", "item": "https://ofcoptimizer.com/ru/opening-strategy/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../opening-strategy/">日本語</a>
+            <a class="lang-btn" href="../../en/opening-strategy/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Стартовая стратегия (первые 5 карт)</span>
+        </nav>
+
+        <div class="eyebrow">СТРАТЕГИЯ ПО СОЛВЕРУ · УЛИЦА 0 (ПЕРВЫЕ 5 КАРТ)</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          <span class="gold">Стартовая стратегия</span> в OFC Ананас и оптимальный риск фола
+        </h1>
+        <p class="lead">
+          Первые 5 карт на <strong>улице 0</strong> задают всю геометрию раздачи в Китайском покере Ананас. По данным <strong>66 ключевых стартовых спотов солвера</strong> OFC Optimizer разбираем 5 принципов, которые отличают плюсовую игру от пассивного «выживания».
+        </p>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Решить Задачу дня бесплатно →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Разобрать свои 5 карт в солвере ↗</a>
+        </div>
+
+        <h2>1. Главные цифры по 66 стартовым спотам солвера</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 6px;letter-spacing:0;">Показатель (66 спотов S0)</th>
+                <th style="padding:8px 5px;letter-spacing:0;white-space:nowrap;">Значение</th>
+                <th style="padding:8px 6px;letter-spacing:0;">Вывод для игры</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 6px;">Средний разрыв #1 и #2</td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+1.45 pt</td>
+                <td style="padding:8px 6px;">Одна ошибка на S0 стоит до <strong>+5.17 pt</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 6px;">Переворот линии (50pt vs ∞)</td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">36.4%</td>
+                <td style="padding:8px 6px;">24 из 66 спотов меняют #1 от стека</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 6px;">Средний выход в ФЛ (#1)</td>
+                <td style="padding:8px 5px;white-space:nowrap;">38.0%</td>
+                <td style="padding:8px 6px;">Солвер активно строит QQ+ наверху</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 6px;">Средний фол линии #1</td>
+                <td style="padding:8px 5px;white-space:nowrap;">24.7%</td>
+                <td style="padding:8px 6px;">Игра «лишь бы не сфолить» теряет EV</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Источник: база про-спотов OFC Optimizer (54 карты с 2 джокерами, прогрессивная Фантазия, выборка 66 спотов улицы 0).</p>
+
+        <h2>2. Почему боязнь фола стоит огромного EV</h2>
+        <p>
+          Самая дорогая ошибка новичков и крепких любителей — прятать Q, K и A в середину или низ, чтобы никогда не «сгореть». При 54 картах в глубоком стеке чистое EV 1-на-1 за Фантазию равно <strong>+3.3 pt (QQ)</strong>, <strong>+14.0 pt (KK)</strong>, <strong>+35.2 pt (AA)</strong> и <strong>+80.9 pt (Сет)</strong>.
+        </p>
+        <p>
+          Принять лишние +10% риска фола (цена ~1.2 pt) ради +10% выхода в AA/Сет Фантазию (+3.5…+8.1 pt) — колоссально плюсовое решение. Напротив, бездумный риск только ради тонкой 14-карточной QQ (+3.3 pt) часто минусов.
+        </p>
+        <div class="methodology-box" style="margin-top:0;">
+          <strong>Ориентир:</strong> в глубоком стеке с джокерами лучшие линии солвера регулярно несут <strong>25%–38% риска фола</strong>. Если ваш фол на дистанции ниже 12%, вы почти наверняка недобираете EV Фантазии.
+        </div>
+
+        <h2>3. Пять правил раскладки первых 5 карт</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Правило 1: не забивайте низ мусором</h3>
+            <p>Три несвязанные карты внизу сразу зажимают средний бокс и ведут к нелепым фолам на поздних улицах. Кладите 3+ карты вниз только под сильное дро (флеш-дро), две пары или трипс.</p>
+          </div>
+          <div class="flip-card">
+            <h3>Правило 2: ставьте Q, K и A наверх рано</h3>
+            <p>В глубоком стеке живая дама, король или туз (либо пара) наверху сразу открывают потенциал Фантазии. Не блокируйте верх двумя мелкими картами (2–5) без веской причины.</p>
+          </div>
+          <div class="flip-card">
+            <h3>Правило 3: сужайтесь при стеке 50–100pt</h3>
+            <p>При стеке 50pt Сет Фантазии падает на <strong>−59% (80.9 → 33.1 pt)</strong>, а AA на <strong>−34% (35.2 → 23.2 pt)</strong>. Короткий стек вознаграждает чистые, нефолящие доски.</p>
+          </div>
+          <div class="flip-card gold">
+            <h3>Правило 4: джокер — двойное оружие</h3>
+            <p>Джокер наверху разгоняет выход в QQ+ и Сет ФЛ, а джокер в середине/низу служит страховкой от фола и собирает дорогие роялти. Подробнее — в <a href="../joker-opening-hands/" style="color:var(--gold);font-weight:700;">гайде по старту с джокером</a>.</p>
+          </div>
+        </div>
+        <h3>Правило 5: считайте мёртвые карты в позиции (IP)</h3>
+        <p>
+          Если оппонент ходит первым и уже показал 5 карт, сразу оцените блокеры: 3–4 карты вашей масти или парного ранга на его доске резко меняют лучшую линию.
+        </p>
+
+        <h2>4. Интерактивные примеры улицы 0 (проверено солвером)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 5px;letter-spacing:0;">Сценарий</th>
+                <th style="padding:8px 5px;letter-spacing:0;">5 карт (открыть)</th>
+                <th style="padding:8px 5px;letter-spacing:0;white-space:nowrap;">Разрыв</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 5px;">Флеш vs ФЛ</td>
+                <td style="padding:8px 5px;white-space:nowrap;"><a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=8h,9s,7h,2h,Jh&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">8♥ 9♠ 7♥ 2♥ J♥ ↗</a></td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+4.69 pt</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;">Бродвей</td>
+                <td style="padding:8px 5px;white-space:nowrap;"><a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Jh,Kc,Qs,Ts&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">A♠ J♥ K♣ Q♠ T♠ ↗</a></td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+3.24 pt</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;">Стартовый JK</td>
+                <td style="padding:8px 5px;white-space:nowrap;"><a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">7♠ 4♣ 8♠ 5♣ JK ↗</a></td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+1.96 pt</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;">Фулл (стек-флип)</td>
+                <td style="padding:8px 5px;white-space:nowrap;"><a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);text-decoration:underline;">4♠ 4♥ 4♦ 3♠ 3♣ ↗</a></td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+4.51 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Готовый фулл-хаус <strong>4♠ 4♥ 4♦ 3♠ 3♣</strong> — классический стек-флип: в глубоком стеке выгодно ставить 33 наверх и 444 в середину ради 17-карточного Сета, а при 50pt линия переворачивается в спокойные 33 в середину и 444 вниз.
+        </p>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Проверьте свою интуицию на улице 0 прямо сейчас.</h2>
+            <p>Решайте бесплатную Задачу дня и разбирайте стартовые 5 карт с мгновенным расчётом EV, ФЛ% и риска фола.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Открыть Задачу дня (RU) ↗</a>
+              <a class="btn btn-ghost" href="../stack-size-strategy/">Стратегия стеков →</a>
+            </div>
+          </div>
+        </section>
+
+        <h2 style="margin-top:28px;">Связанные гайды</h2>
+        <div class="flip-grid">
+          <a class="flip-card gold" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
+            <h3>🎭 Стартовые руки с джокером (4 архетипа) →</h3>
+            <p>Куда класть джокер на первых 5 картах в глубоком и коротком стеке.</p>
+          </a>
+          <a class="flip-card" href="../foul-guide/" style="text-decoration:none;display:block;">
+            <h3>⚠️ Правила фола и оптимальный риск →</h3>
+            <p>Штрафы за мёртвую руку, авто-понижение джокера и ловушки поздних улиц.</p>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

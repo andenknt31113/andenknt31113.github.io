@@ -73,20 +73,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/hand-rankings/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/hand-rankings/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/hand-rankings/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/hand-rankings/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/hand-rankings/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/hand-rankings/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/hand-rankings/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/hand-rankings/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/hand-rankings/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/hand-rankings/" />
   </url>
   <url>
@@ -167,20 +169,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/opening-strategy/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/opening-strategy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/opening-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/opening-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/opening-strategy/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/opening-strategy/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/opening-strategy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/opening-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/opening-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/opening-strategy/" />
   </url>
   <url>
@@ -337,20 +341,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/refantasy-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/refantasy-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/refantasy-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/refantasy-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
   </url>
   <url>
@@ -393,20 +399,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/beginner-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/beginner-guide/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/beginner-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/beginner-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/beginner-guide/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/beginner-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/beginner-guide/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/beginner-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/beginner-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/beginner-guide/" />
   </url>
   <url>
@@ -528,5 +536,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/glossary/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/glossary/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/opening-strategy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/opening-strategy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/opening-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/opening-strategy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/opening-strategy/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/refantasy-guide/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/refantasy-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/beginner-guide/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/beginner-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/beginner-guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/beginner-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/beginner-guide/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/hand-rankings/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/hand-rankings/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/hand-rankings/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/hand-rankings/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/hand-rankings/" />
   </url>
 </urlset>

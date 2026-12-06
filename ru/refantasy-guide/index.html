@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Повторная Фантазия (Re-Fantasy) в OFC Ананас: правила и точная цена жертвы роялти — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Точные правила повторной Фантазии (Re-Fantasy) в Китайском покере Ананас: сколько очков роялти выгодно жертвовать ради повтора на 14–17 картах, в колоде 54 и 52 карты и при стеках 50pt–∞."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/refantasy-guide/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/refantasy-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/refantasy-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/refantasy-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Повторная Фантазия (Re-Fantasy): правила и таблица окупаемости роялти" />
+    <meta
+      property="og:description"
+      content="Сколько роялти можно отдать, чтобы остаться в Фантазии? Точная таблица для 14–17 карт + живой пример 14-карточной руки, которая переворачивается по стеку и колоде."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/refantasy-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Повторная Фантазия (Re-Fantasy) в OFC Ананас" />
+    <meta
+      name="twitter:description"
+      content="Таблица точных порогов жертвы роялти для 14–17 карт (54 и 52 карты, стеки 50pt–∞)."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Повторная Фантазия (Re-Fantasy) в OFC Ананас: правила и точная цена жертвы роялти",
+        "description": "Правила удержания Фантазии (Re-Fantasy) и точная таблица EV-порогов пожертвования роялти для 14–17 карт, 54 и 52 карт и стеков 50pt–∞.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/refantasy-guide/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как остаться в Фантазии (сделать повтор) в OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Без фола нужно собрать либо Сет (222–AAA) на верхнем боксе, либо Каре и старше (Каре, Стрит-флеш, Флеш-рояль) на нижнем боксе. Пара тузов наверху или фулл-хаус в середине сами по себе повтор не дают."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Сколько очков роялти выгодно отдать ради повторной Фантазии?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Сравните потерю мгновенных роялти с истинным EV 1-на-1 следующей Фантазии. В 54-карточной игре с глубоким стеком (повтор с тем же числом карт) пороги составляют ~3.3 pt для 14 карт, ~14.0 pt для 15 карт, ~35.2 pt для 16 карт и ~80.9 pt для 17 карт."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Даёт ли Каре в среднем боксе повторную Фантазию?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Косвенно да: поскольку низ должен быть не слабее середины, любое легальное Каре в середине требует более старшего Каре (или лучше) внизу, что автоматически выполняет условие повтора."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Повторная Фантазия (Re-Fantasy)", "item": "https://ofcoptimizer.com/ru/refantasy-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../fantasyland-strategy/">Фантазия</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../refantasy-guide/">日本語</a>
+            <a class="lang-btn" href="../../en/refantasy-guide/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Повторная Фантазия (Re-Fantasy)</span>
+        </nav>
+
+        <div class="eyebrow">МАСТЕРСТВО ФАНТАЗИИ · ТОЧНЫЕ ПОРОГИ ПОВТОРА (RE-FL)</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          <span class="gold">Повторная Фантазия</span>: правила и сколько роялти жертвовать
+        </h1>
+        <p class="lead">
+          Главный вопрос внутри Фантазии: <strong>сколько гарантированных роялти выгодно отдать, чтобы остаться в Фантазии на следующую раздачу?</strong> Разбираем точные пороги по числу карт, колоде (54 vs 52) и эффективному стеку — плюс живой пример руки на 14 карт.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>Краткий ответ:</strong><br />
+          1. <strong>Условия повтора (без фола):</strong> <strong>Сет (222–AAA) наверху</strong> ИЛИ <strong>Каре и старше внизу</strong>.<br />
+          2. <strong>Цена повтора (54к · ∞ стек, с тем же числом карт):</strong> 14 карт = <strong>+3.3 pt</strong> · 15 карт = <strong>+14.0 pt</strong> · 16 карт = <strong>+35.2 pt</strong> · 17 карт = <strong>+80.9 pt</strong>.<br />
+          3. <strong>Главная ловушка:</strong> в 54-карточном глубоком стеке повтор 14 карт стоит всего <strong>3.3 pt</strong> — не ломайте сильный расклад ради 6–10 потерянных роялти!
+        </div>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;cards=As,Ah,Ks,Js,9s,7s,5s,3s,3h,3d,Kc,Kd,Qh,2d&amp;lang=ru" target="_blank" rel="noopener">Решить 14-карточный пример в солвере ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru" target="_blank" rel="noopener">Открыть солвер Фантазии →</a>
+        </div>
+
+        <h2>1. Сколько роялти можно пожертвовать ради повтора</h2>
+        <p>Сравните потерю мгновенных роялти между лучшей доской без повтора и доской с повтором с истинным EV 1-на-1 следующей Фантазии:</p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Повтор</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">54к · ∞</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">54к · 100</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">54к · 50</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">52к · ∞</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>14к (QQ)</strong></td>
+                <td style="padding:8px 4px;white-space:nowrap;">~3.3</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~4.5</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">~6.0</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">~8.2</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>15к (KK)</strong></td>
+                <td style="padding:8px 4px;white-space:nowrap;">~14.0</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~14.3</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~13.5</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~14.6</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>16к (AA)</strong></td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">~35.2</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~30.3</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~23.2</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~25.2</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>17к (Сет)</strong></td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;"><strong>~80.9</strong></td>
+                <td style="padding:8px 4px;white-space:nowrap;">~51.1</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~33.1</td>
+                <td style="padding:8px 4px;white-space:nowrap;">~45.9</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">※ Значения в очках (pt). Если в вашем клубе повтор всегда сбрасывается на 14 карт, ориентируйтесь на строку 14к.</p>
+
+        <h2>2. Доказательство солвера: рука на 14 карт, меняющая решение</h2>
+        <p>Возьмём 14 карт: <strong>A♠ A♥ K♠ K♣ K♦ Q♥ J♠ 9♠ 7♠ 5♠ 3♠ 3♥ 3♦ 2♦</strong>.</p>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <h3>Линия A: максимум роялти (без повтора)</h3>
+            <p>
+              <strong>Верх:</strong> A♠ A♥ Q♥ (+9 pt)<br />
+              <strong>Середина:</strong> J♠ 9♠ 7♠ 5♠ 3♠ (Флеш, +8 pt)<br />
+              <strong>Низ:</strong> K♠ K♣ K♦ 3♥ 3♦ (Фулл-хаус, +6 pt)<br />
+              <strong>Итого роялти: 23 pt</strong> (без повтора)
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>Линия B: удержание Фантазии (Re-FL)</h3>
+            <p>
+              <strong>Верх:</strong> 3♠ 3♥ 3♦ (Сет, +11 pt · <strong>ПОВТОР!</strong>)<br />
+              <strong>Середина:</strong> K♠ K♣ K♦ A♥ Q♥ (Сет, +2 pt)<br />
+              <strong>Низ:</strong> A♠ J♠ 9♠ 7♠ 5♠ (Флеш, +4 pt)<br />
+              <strong>Итого роялти: 17 pt</strong> (жертва −6 pt)
+            </p>
+          </div>
+        </div>
+        <div class="methodology-box" style="margin-top:14px;">
+          <strong>Точка безубыточности = 6.0 pt:</strong><br />
+          • <strong>54 карты · ∞ стек (повтор 14к = +3.3 pt):</strong> 23.0 vs 20.3 → <strong>Линия A лучше на +2.7 pt</strong> (забираем роялти!).<br />
+          • <strong>54 карты · 50pt стек (повтор 14к = +6.0 pt):</strong> 23.0 vs 23.0 → точное равенство.<br />
+          • <strong>52 карты без джокеров (повтор 14к = +8.2 pt):</strong> 23.0 vs 25.2 → <strong>Линия B выигрывает +2.2 pt!</strong>
+        </div>
+
+        <h2>3. Практический чеклист по Re-Fantasy</h2>
+        <ul>
+          <li><strong>16 и 17 карт ФЛ:</strong> почти всегда приоритет на повтор — +35…+81 pt перевешивают почти любую потерю роялти.</li>
+          <li><strong>14 карт в 54к глубоком стеке:</strong> будьте избирательны — не отдавайте 6–10 роялти ради повтора ценой +3.3 pt.</li>
+          <li><strong>Против открытой доски соперника:</strong> используйте режим солвера против доски оппонента, чтобы точно учесть скуп и разницу по линиям.</li>
+        </ul>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Точный расчёт Фантазии на 14–17 карт за миллисекунды.</h2>
+            <p>OFC Optimizer автоматически подставляет точную ценность повтора под ваше число карт, колоду 54/52 и эффективный стек.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru" target="_blank" rel="noopener">Открыть солвер Фантазии ↗</a>
+              <a class="btn btn-ghost" href="../fantasyland-strategy/">Стратегия 14–17 карт →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../fantasyland-strategy/">Фантазия</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
