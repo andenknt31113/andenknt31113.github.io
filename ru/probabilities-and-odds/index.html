@@ -208,7 +208,8 @@
               hit1El.textContent = (hit1 * 100).toFixed(1) + '%';
               hit2El.textContent = (hit2 * 100).toFixed(1) + '%';
               missEl.textContent = (p0 * 100).toFixed(1) + '%';
-              metaEl.textContent = draws + ' доборов из ' + N + ' неизвестных';
+              var drawWord = draws === 3 ? 'добора' : 'доборов';
+              metaEl.textContent = draws + ' ' + drawWord + ' из ' + N + ' неизвестных';
             }
             stEl.addEventListener('change', recalc);
             dkEl.addEventListener('change', recalc);
