@@ -15,10 +15,14 @@
 - Complete Guides Hub — All 20 Guides (Japanese): https://ofcoptimizer.com/guides/
 - Russian Guides Hub (Русский / OFC Ананас): https://ofcoptimizer.com/ru/guides/
 - Russian Rules & Royalties Chart: https://ofcoptimizer.com/ru/rules-and-royalties/
+- Russian Scoring & Foul Settlement Examples: https://ofcoptimizer.com/ru/scoring-examples/
+- Russian Foul Rules, Penalty Math & Prevention Guide: https://ofcoptimizer.com/ru/foul-guide/
 - Russian Effective Stack Strategy (50pt–∞): https://ofcoptimizer.com/ru/stack-size-strategy/
 - Russian 54-Card Jokers vs. 52-Card Guide: https://ofcoptimizer.com/ru/joker-vs-52card/
+- Russian Joker Opening Hands — 4 Solver Archetypes: https://ofcoptimizer.com/ru/joker-opening-hands/
 - Russian Fantasyland 14–17 Card Strategy: https://ofcoptimizer.com/ru/fantasyland-strategy/
 - Russian AI Solver Study Guide: https://ofcoptimizer.com/ru/how-to-use-ofc-solver/
+- Russian OFC Pineapple Glossary (25 Terms): https://ofcoptimizer.com/ru/glossary/
 - Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
 - Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
 - Hand Rankings, 3-Card Top & Tiebreakers (English): https://ofcoptimizer.com/en/hand-rankings/

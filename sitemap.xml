@@ -91,38 +91,42 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/scoring-examples/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/scoring-examples/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/scoring-examples/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/scoring-examples/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/scoring-examples/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/scoring-examples/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/scoring-examples/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/scoring-examples/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/scoring-examples/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/scoring-examples/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/foul-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/foul-guide/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/foul-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/foul-guide/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/foul-guide/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/foul-guide/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/foul-guide/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/foul-guide/" />
   </url>
   <url>
@@ -181,20 +185,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/joker-opening-hands/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-opening-hands/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/joker-opening-hands/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-opening-hands/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
   </url>
   <url>
@@ -405,20 +411,22 @@
   </url>
   <url>
     <loc>https://ofcoptimizer.com/glossary/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/glossary/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/glossary/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/glossary/" />
   </url>
   <url>
     <loc>https://ofcoptimizer.com/en/glossary/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/glossary/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/glossary/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/glossary/" />
   </url>
   <url>
@@ -480,5 +488,45 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/scoring-examples/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/scoring-examples/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/scoring-examples/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/scoring-examples/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/scoring-examples/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/foul-guide/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/foul-guide/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/foul-guide/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/foul-guide/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/joker-opening-hands/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-opening-hands/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/glossary/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/glossary/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/glossary/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/glossary/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/glossary/" />
   </url>
 </urlset>

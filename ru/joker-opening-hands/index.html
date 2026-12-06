@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Стартовые руки с джокерами в Китайском покере Ананас (OFC): куда ставить JK? — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Куда ставить джокера на старте (S0) в 54-карточном Китайском покере Ананас — наверх, в середину или вниз? Разбор ключевых структур из солвера и почему в коротком стеке 50pt лучшая линия переворачивается."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/joker-opening-hands/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-opening-hands/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-opening-hands/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-opening-hands/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Стартовые руки с джокерами в OFC Ананас: Верх, Середина или Низ?" />
+    <meta
+      property="og:description"
+      content="Реальные расчёты солвера для джокер-стартов (например Ks Kh 6d 5d JK) в глубоком стеке ∞ против 50pt + интерактивные квизы."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/joker-opening-hands/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Старты с джокерами в OFC Ананас — разбор солвера" />
+    <meta
+      name="twitter:description"
+      content="Почему автоматическая постановка джокера наверх теряет до 2.6 pt EV и как 50pt стек переворачивает линию #1."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Стартовые руки с джокерами в Китайском покере Ананас (OFC): куда ставить JK?",
+        "description": "Разбор стартовых рук с джокером в 54-карточном OFC Ананас на основе расчётов солвера для глубокого стека и стека 50pt.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/joker-opening-hands/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Стартовые руки с джокерами", "item": "https://ofcoptimizer.com/ru/joker-opening-hands/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../joker-opening-hands/">日本語</a>
+            <a class="lang-btn" href="../../en/joker-opening-hands/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Стартовые руки с джокерами</span>
+        </nav>
+
+        <div class="eyebrow">РАЗБОР СОЛВЕРА · СТАРТЫ С ДЖОКЕРАМИ (54 КАРТЫ)</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Стартовые руки с джокером: <span class="gold">Верх, Середина или Низ?</span>
+        </h1>
+        <p class="lead">
+          Джокер в первых 5 картах меняет ожидание раздачи на +3…+28 pt — но рефлекторная привычка «всегда класть JK наверх» сжигает <strong>1.0–2.6 pt EV</strong> на типичных структурах. Разбираем главное правило и классический переворот по стеку.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>3 главных принципа для джокера на S0:</strong><br />
+          1. <strong>Есть фундамент внизу + глубокий стек (∞):</strong> JK наверх ради 16к AA (35.2pt) и 17к Сета (80.9pt).<br />
+          2. <strong>Разрозненная рука без пары (например K♥ 3♥ Q♠ 4♦ JK):</strong> ставьте <strong>JK вниз</strong> — это повышает и EV, и общий ФЛ%.<br />
+          3. <strong>В коротком стеке (50pt–60pt):</strong> перевод JK в середину/низ защищает от фола и стабильно фиксирует KK/QQ Фантазию.
+        </div>
+
+        <h2>1. Классический переворот по стеку: K♠ K♥ 6♦ 5♦ JK</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 5px;">Стек</th>
+                <th style="padding:8px 5px;">Линия #1 (Верх / Сер / Низ)</th>
+                <th style="padding:8px 5px;white-space:nowrap;">EV</th>
+                <th style="padding:8px 5px;white-space:nowrap;">ФЛ%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 5px;white-space:nowrap;"><strong>∞</strong></td>
+                <td style="padding:8px 5px;">В[<strong>JK</strong>] С[K♥K♠] Н[5♦6♦]</td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+15.61</td>
+                <td style="padding:8px 5px;white-space:nowrap;">53.7%</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;white-space:nowrap;">∞ (#2)</td>
+                <td style="padding:8px 5px;">В[K♥K♠] С[<strong>JK</strong>] Н[5♦6♦]</td>
+                <td style="padding:8px 5px;white-space:nowrap;">+13.02</td>
+                <td style="padding:8px 5px;white-space:nowrap;">76.0%</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;white-space:nowrap;"><strong>50pt</strong></td>
+                <td style="padding:8px 5px;">В[K♥K♠] С[<strong>JK</strong>] Н[5♦6♦]</td>
+                <td class="hi" style="padding:8px 5px;white-space:nowrap;">+13.19</td>
+                <td style="padding:8px 5px;white-space:nowrap;"><strong>79.0%</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 5px;white-space:nowrap;">50pt (#2)</td>
+                <td style="padding:8px 5px;">В[<strong>JK</strong>] С[K♥K♠] Н[5♦6♦]</td>
+                <td style="padding:8px 5px;white-space:nowrap;">+11.86</td>
+                <td style="padding:8px 5px;white-space:nowrap;">59.9%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <strong>Почему линия переворачивается:</strong> в глубоком стеке погоня за Сетом (80.9pt) и AA (35.2pt) с JK наверху бьёт KK наверху на <strong>+2.60 pt</strong>. При 50pt Сет теряет −59%, а KK почти не падает (−3%), поэтому <strong>79.0% Фантазии с KK наверху + JK в середине</strong> выходят вперёд на +1.33 pt.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Квиз (∞ стек) →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=50&amp;lang=ru" target="_blank" rel="noopener">Квиз (переворот 50pt) →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener">Проверить при 60pt ↗</a>
+        </div>
+
+        <h2>2. Разрозненный старт без пары: K♥ 3♥ Q♠ 4♦ JK</h2>
+        <p>
+          Типичная ошибка новичков — сразу положить JK наверх к K♥ или Q♠, оставив пустой низ. Солвер однозначно ставит <strong>джокера в нижний бокс</strong> вместе со связкой/мастью, а одиночного короля — наверх: низ надёжно закрывается, а риск фола падает почти вдвое.
+        </p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Kh,3h,Qs,4d,JK1&amp;j=1&amp;p=200&amp;lang=ru" target="_blank" rel="noopener">Решить квиз K♥ 3♥ Q♠ 4♦ JK →</a>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Тренируйте сложные джокер-споты в Тренажёре OFC Optimizer.</h2>
+            <p>
+              Фильтр темы «Дилемма джокера» отбирает самые дорогие раздачи с 1–2 джокерами на улицах S0–S3 с мгновенной оценкой ΔEV.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Открыть Задачу дня (RU) ↗</a>
+              <a class="btn btn-ghost" href="../scoring-examples/">Далее: примеры подсчёта очков →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../foul-guide/">Фолы</a>
+          <a href="../glossary/">Словарь</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

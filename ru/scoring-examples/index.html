@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Подсчёт очков в Китайском покере Ананас (OFC): 4 подробных примера — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Как считать очки в Китайском покере Ананас (OFC Pineapple): 4 пошаговых примера — проигрыш при победе на 2 линиях, чистый скуп (+6), фол одного игрока (−33 pt) и обоюдный фол + бесплатный 5-секундный калькулятор."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/scoring-examples/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/scoring-examples/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/scoring-examples/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/scoring-examples/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/scoring-examples/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Подсчёт очков в Китайском покере Ананас: 4 реальных примера" />
+    <meta
+      property="og:description"
+      content="Пошаговый расчёт линий, скупа (+3/+6), разницы роялти и штрафов за фол + бесплатный калькулятор очков за 5 секунд."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/scoring-examples/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Подсчёт очков OFC Ананас: 4 примера" />
+    <meta
+      name="twitter:description"
+      content="Разбираем скуп, роялти, одиночный и обоюдный фол по шагам."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Подсчёт очков в Китайском покере Ананас (OFC): 4 подробных примера",
+        "description": "Четыре практических примера взаиморасчёта 1-на-1 в Китайском покере Ананас: линии, скуп, роялти и фол.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/scoring-examples/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Примеры подсчёта очков", "item": "https://ofcoptimizer.com/ru/scoring-examples/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../scoring-examples/">日本語</a>
+            <a class="lang-btn" href="../../en/scoring-examples/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener">Калькулятор ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Примеры подсчёта очков</span>
+        </nav>
+
+        <div class="eyebrow">РАЗБОР ВЗАИМОРАСЧЁТА · 4 РЕАЛЬНЫХ ПРИМЕРА</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Подсчёт очков в <span class="gold">Китайском покере Ананас</span>: 4 примера
+        </h1>
+        <p class="lead">
+          Каждая раздача 1-на-1 считается в три шага: <strong>(1) очки за линии</strong>, <strong>(2) бонус за скуп (+3)</strong> и <strong>(3) разница роялти</strong>. Разбираем 4 ситуации, в которых чаще всего путаются за живым столом.
+        </p>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener">Калькулятор очков за 5 секунд ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../rules-and-royalties/">Таблица роялти →</a>
+        </div>
+
+        <h2>Пример 1: Победа на 2 линиях из 3 — и проигрыш −19 очков</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12.5px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 6px;">Бокс</th>
+                <th style="padding:8px 6px;">Игрок A</th>
+                <th style="padding:8px 6px;">Игрок B</th>
+                <th style="padding:8px 6px;white-space:nowrap;">Поб.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 6px;">Верх</td><td style="padding:8px 6px;">66 (+1)</td><td style="padding:8px 6px;"><strong>KKK (+21)</strong></td><td style="padding:8px 6px;">B</td></tr>
+              <tr><td style="padding:8px 6px;">Сер.</td><td style="padding:8px 6px;"><strong>Стрит A (+4)</strong></td><td style="padding:8px 6px;">Стрит 9 (+4)</td><td style="padding:8px 6px;">A</td></tr>
+              <tr><td style="padding:8px 6px;">Низ</td><td style="padding:8px 6px;"><strong>Флеш A (+4)</strong></td><td style="padding:8px 6px;">Флеш Q (+4)</td><td style="padding:8px 6px;">A</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="methodology-box" style="margin-top:0;">
+          1. <strong>Линии:</strong> A выигрывает 2–1 = <strong>A +1 pt</strong> · 2. <strong>Скуп:</strong> 0 · 3. <strong>Роялти:</strong> A (9) − B (29) = <strong>−20 pt</strong>.<br />
+          👉 <strong>Итог: Игрок B выигрывает +19 pt и заходит в Фантазию 17 карт!</strong>
+        </div>
+
+        <h2>Пример 2: Чистый скуп 3–0 (+6 pt) + роялти</h2>
+        <div class="flip-card gold" style="margin:14px 0 24px;">
+          <h3 style="margin-top:0;">A: Верх KK (+8) / Сер Сет (+2) / Низ Стрит (+2) = 12 роялти · B: 0 роялти</h3>
+          <p style="margin-bottom:0;">
+            • Линии (+3) + Скуп (+3) + Роялти (+12) = <strong>A +18 pt (+ Фантазия 15 карт)</strong>.
+          </p>
+        </div>
+
+        <h2>Пример 3: Фол одного игрока (−33 pt)</h2>
+        <div class="flip-card" style="margin:14px 0 24px;">
+          <h3 style="margin-top:0;">A: ФОЛ (QQ наверху сгорают) · B: Живая доска (AA +9 / ФХ +12 / ФХ +6 = 27 роялти)</h3>
+          <p style="margin-bottom:0;">
+            • A теряет все роялти и платит B: <strong>−6 (скуп) − 27 (роялти B) = −33 pt</strong>.
+          </p>
+        </div>
+
+        <h2>Пример 4: Обоюдный фол</h2>
+        <div class="flip-card" style="margin:14px 0 24px;">
+          <h3 style="margin-top:0;">Оба игрока нарушили порядок боксов</h3>
+          <p style="margin-bottom:0;">
+            • Все роялти обеих сторон сгорают, скупа нет — <strong>ничья 0 pt</strong>, никто не входит в Фантазию.
+          </p>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Считайте любые раздачи без ошибок за 5 секунд.</h2>
+            <p>
+              Быстрый калькулятор OFC Optimizer ведёт журнал всей сессии и сохраняет итог в PNG-карточку.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener">Открыть калькулятор очков ↗</a>
+              <a class="btn btn-ghost" href="../glossary/">Далее: словарь OFC Ананас →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../foul-guide/">Фолы</a>
+          <a href="../glossary/">Словарь</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
