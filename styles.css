@@ -1385,6 +1385,10 @@ select {
   .data-table th,
   .data-table td {
     padding: 9px 7px;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+  .data-table a {
     overflow-wrap: anywhere;
   }
   .data-table thead th {
@@ -1392,14 +1396,15 @@ select {
     letter-spacing: 0;
   }
   .data-table:has(th:nth-child(6)) {
-    font-size: 11px;
+    min-width: 540px !important;
+    font-size: 12px;
   }
   .data-table:has(th:nth-child(6)) th,
   .data-table:has(th:nth-child(6)) td {
-    padding: 7px 4px;
+    padding: 8px 8px;
   }
   .data-table:has(th:nth-child(6)) thead th {
-    font-size: 10px;
+    white-space: nowrap;
   }
 }
 
