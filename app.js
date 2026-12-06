@@ -868,7 +868,7 @@
             }),
             el('a', {
               className: 'btn btn-ghost btn-sm',
-              href: WEB_APP_URL,
+              href: lang === 'en' ? `${WEB_APP_URL}?lang=en` : WEB_APP_URL,
               target: '_blank',
               rel: 'noopener',
               text: t.quiz_web_cta
