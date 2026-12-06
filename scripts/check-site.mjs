@@ -268,6 +268,21 @@ for (const relHtml of htmlFiles) {
     cssVersionsByFile.set(relHtml, styleVerM[1] || '(none)');
   }
 
+  // Verify chart-img zoom targets have a matching lightbox modal with a11y defaults
+  if (/class="[^"]*\bchart-img\b[^"]*"/i.test(html)) {
+    if (!/\bid="lightbox"/i.test(html)) {
+      addError('ux', `${relHtml}: has .chart-img (zoom-in) without #lightbox modal`);
+    }
+  }
+  if (/\bid="lightbox"/i.test(html)) {
+    if (!/<div\b[^>]*\bid="lightbox"[^>]*\baria-hidden="true"/i.test(html)) {
+      addError('a11y', `${relHtml}: #lightbox modal should start with aria-hidden="true"`);
+    }
+    if (!/<img\b[^>]*\bid="lightbox-img"[^>]*\bsrc="/i.test(html)) {
+      addError('a11y', `${relHtml}: #lightbox-img should have a placeholder src attribute`);
+    }
+  }
+
   // Track <img data-chart="..." src="...?v=..."> cache-busters
   for (const tag of html.match(/<img\b[^>]*\bdata-chart\s*=\s*"[^"]+"[^>]*>/gi) || []) {
     const nameM = tag.match(/\bdata-chart\s*=\s*"([^"]+)"/i);

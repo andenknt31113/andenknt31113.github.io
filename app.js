@@ -993,11 +993,13 @@
     lightboxImg.src = src;
     lightboxImg.alt = alt || '';
     lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
   }
 
   function closeLightbox() {
     if (!lightbox) return;
     lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
   }
 
   if (lightbox) {

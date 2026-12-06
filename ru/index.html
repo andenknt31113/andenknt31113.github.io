@@ -35,7 +35,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <link rel="stylesheet" href="../styles.css?v=20261206-1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -564,8 +564,8 @@
       </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
-      <img id="lightbox-img" alt="" />
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Просмотр изображения">
+      <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
 
     <script>
@@ -573,12 +573,16 @@
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         if (!lightbox || !lightboxImg) return;
-        const close = () => lightbox.classList.remove('open');
+        const close = () => {
+          lightbox.classList.remove('open');
+          lightbox.setAttribute('aria-hidden', 'true');
+        };
         document.querySelectorAll('.hero-shot, .hero-shot-secondary, .feature-img, .chart-img').forEach((img) => {
           img.addEventListener('click', () => {
             lightboxImg.src = img.src;
             lightboxImg.alt = img.alt || '';
             lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
           });
         });
         lightbox.addEventListener('click', close);
