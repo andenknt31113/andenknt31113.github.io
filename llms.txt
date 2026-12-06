@@ -3,80 +3,81 @@
 > 100% offline Open Face Chinese (OFC) Pineapple Poker solver, Street 0–4 Hand Solver, AI full-hand reviewer, and exact Fantasyland optimizer for iOS and Web.
 
 ## Official URLs
-- Landing Page (Japanese): https://ofcoptimizer.com/
-- Landing Page (English): https://ofcoptimizer.com/en/
-- Landing Page (Russian / Русский): https://ofcoptimizer.com/ru/
-- Live Browser Web App (Free, no signup, PC & Android — JA / EN / RU): https://app.ofcoptimizer.com/
-- Live Browser Web App (Russian UI / Русский интерфейс): https://app.ofcoptimizer.com/?lang=ru
-- Free Daily OFC Spot (EN / RU Direct Deep Links): https://app.ofcoptimizer.com/?mode=daily&lang=en | https://app.ofcoptimizer.com/?mode=daily&lang=ru
-- Custom Effective Stack Demo (You 100pt / Opp 60pt → 60pt eff.): https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ks,Qs,Jh,Th&j=1&es=100,60&lang=en
-- Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
-- Complete Guides Hub — All 20 Guides (English): https://ofcoptimizer.com/en/guides/
-- Complete Guides Hub — All 20 Guides (Japanese): https://ofcoptimizer.com/guides/
-- Complete Guides Hub — All 20 Guides (Russian / Русский): https://ofcoptimizer.com/ru/guides/
-- Russian Beginner Guide & 3-Step Practice Plan: https://ofcoptimizer.com/ru/beginner-guide/
-- Russian Rules & Royalties Chart: https://ofcoptimizer.com/ru/rules-and-royalties/
-- Russian Hand Rankings, 3-Card Top & Tiebreakers: https://ofcoptimizer.com/ru/hand-rankings/
-- Russian Scoring & Foul Settlement Examples: https://ofcoptimizer.com/ru/scoring-examples/
-- Russian Foul Rules, Penalty Math & Prevention Guide: https://ofcoptimizer.com/ru/foul-guide/
-- Russian 3-Player OFC Rules & Pairwise Scoring: https://ofcoptimizer.com/ru/three-player-ofc/
-- Russian OFC Variations Compared (54c, 52c, Classic, 2-7, Turbo): https://ofcoptimizer.com/ru/ofc-variations/
-- Russian Opening 5-Card Strategy & Foul Rate Guide: https://ofcoptimizer.com/ru/opening-strategy/
-- Russian Joker Opening Hands — Principles & Stack Flips: https://ofcoptimizer.com/ru/joker-opening-hands/
-- Russian Mid-Game & Endgame Streets 1–4 Playbook: https://ofcoptimizer.com/ru/mid-game-and-endgame/
-- Russian Effective Stack Strategy (50pt–∞): https://ofcoptimizer.com/ru/stack-size-strategy/
-- Russian Position (IP/OOP), Dead Cards & Discards: https://ofcoptimizer.com/ru/position-and-dead-cards/
-- Russian 54-Card Jokers vs. 52-Card Guide: https://ofcoptimizer.com/ru/joker-vs-52card/
-- Russian Probabilities, Empirical Re-FL Rates & Outs Calculator: https://ofcoptimizer.com/ru/probabilities-and-odds/
-- Russian Fantasyland EV Benchmark Guide (50pt–∞ & 54c vs 52c): https://ofcoptimizer.com/ru/fantasyland-ev-guide/
-- Russian Fantasyland 14–17 Card Strategy: https://ofcoptimizer.com/ru/fantasyland-strategy/
-- Russian Re-Fantasy Rules & Royalty Break-Evens: https://ofcoptimizer.com/ru/refantasy-guide/
-- Russian Bankroll Management & Variance Calculator: https://ofcoptimizer.com/ru/bankroll-and-variance/
-- Russian AI Solver Study Guide: https://ofcoptimizer.com/ru/how-to-use-ofc-solver/
-- Russian OFC Pineapple Glossary: https://ofcoptimizer.com/ru/glossary/
-- Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
-- Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
-- Hand Rankings, 3-Card Top & Tiebreakers (English): https://ofcoptimizer.com/en/hand-rankings/
-- Hand Rankings, 3-Card Top & Tiebreakers (Japanese): https://ofcoptimizer.com/hand-rankings/
-- Scoring & Foul Settlement Examples (English): https://ofcoptimizer.com/en/scoring-examples/
-- Scoring & Foul Settlement Examples (Japanese): https://ofcoptimizer.com/scoring-examples/
-- Foul Rules, Penalty Math & Prevention Guide (English): https://ofcoptimizer.com/en/foul-guide/
-- Foul Rules, Penalty Math & Prevention Guide (Japanese): https://ofcoptimizer.com/foul-guide/
-- 3-Player OFC Rules, Pairwise Scoring & Strategy (English): https://ofcoptimizer.com/en/three-player-ofc/
-- 3-Player OFC Rules, Pairwise Scoring & Strategy (Japanese): https://ofcoptimizer.com/three-player-ofc/
-- OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (English): https://ofcoptimizer.com/en/ofc-variations/
-- OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (Japanese): https://ofcoptimizer.com/ofc-variations/
-- Opening 5-Card Strategy & Foul Rate Guide (English): https://ofcoptimizer.com/en/opening-strategy/
-- Opening 5-Card Strategy & Foul Rate Guide (Japanese): https://ofcoptimizer.com/opening-strategy/
-- Joker Opening Hands — 4 Solver Archetypes (English): https://ofcoptimizer.com/en/joker-opening-hands/
-- Joker Opening Hands — 4 Solver Archetypes (Japanese): https://ofcoptimizer.com/joker-opening-hands/
-- Mid-Game & Endgame Streets 1–4 Playbook (English): https://ofcoptimizer.com/en/mid-game-and-endgame/
-- Mid-Game & Endgame Streets 1–4 Playbook (Japanese): https://ofcoptimizer.com/mid-game-and-endgame/
-- Effective Stack Size Strategy 50pt–∞ (English): https://ofcoptimizer.com/en/stack-size-strategy/
-- Effective Stack Size Strategy 50pt–∞ (Japanese): https://ofcoptimizer.com/stack-size-strategy/
-- Position (IP/OOP), Dead Cards & Discard Strategy (English): https://ofcoptimizer.com/en/position-and-dead-cards/
-- Position (IP/OOP), Dead Cards & Discard Strategy (Japanese): https://ofcoptimizer.com/position-and-dead-cards/
-- Joker 54-Card vs. 52-Card Rules & EV Guide (English): https://ofcoptimizer.com/en/joker-vs-52card/
-- Joker 54-Card vs. 52-Card Rules & EV Guide (Japanese): https://ofcoptimizer.com/joker-vs-52card/
-- Probabilities, Empirical Re-FL Rates & Outs Calculator (English): https://ofcoptimizer.com/en/probabilities-and-odds/
-- Probabilities, Empirical Re-FL Rates & Outs Calculator (Japanese): https://ofcoptimizer.com/probabilities-and-odds/
-- Fantasyland EV Benchmark Guide (English): https://ofcoptimizer.com/en/fantasyland-ev-guide/
-- Fantasyland EV Benchmark Guide (Japanese): https://ofcoptimizer.com/fantasyland-ev-guide/
-- Fantasyland 14–17 Card Strategy Guide (English): https://ofcoptimizer.com/en/fantasyland-strategy/
-- Fantasyland 14–17 Card Strategy Guide (Japanese): https://ofcoptimizer.com/fantasyland-strategy/
-- Re-Fantasy (Staying in FL) Rules & Break-Evens (English): https://ofcoptimizer.com/en/refantasy-guide/
-- Re-Fantasy (Staying in FL) Rules & Break-Evens (Japanese): https://ofcoptimizer.com/refantasy-guide/
-- Bankroll Management & Variance Calculator (English): https://ofcoptimizer.com/en/bankroll-and-variance/
-- Bankroll Management & Variance Calculator (Japanese): https://ofcoptimizer.com/bankroll-and-variance/
-- How to Study OFC Pineapple With an AI Solver (English): https://ofcoptimizer.com/en/how-to-use-ofc-solver/
-- How to Study OFC Pineapple With an AI Solver (Japanese): https://ofcoptimizer.com/how-to-use-ofc-solver/
-- Beginner Guide & Free 3-Step Practice Plan (English): https://ofcoptimizer.com/en/beginner-guide/
-- Beginner Guide & Free 3-Step Practice Plan (Japanese): https://ofcoptimizer.com/beginner-guide/
-- OFC Pineapple Glossary — 25 Essential Terms (English): https://ofcoptimizer.com/en/glossary/
-- OFC Pineapple Glossary — 25 Essential Terms (Japanese): https://ofcoptimizer.com/glossary/
-- Official X (Twitter): https://x.com/ofcoptimizer
-- iOS App Store: https://apps.apple.com/app/id6757732173
-- Privacy Policy: https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html
+- [Landing Page (Japanese)](https://ofcoptimizer.com/)
+- [Landing Page (English)](https://ofcoptimizer.com/en/)
+- [Landing Page (Russian / Русский)](https://ofcoptimizer.com/ru/)
+- [Live Browser Web App (Free, no signup, PC & Android — JA / EN / RU)](https://app.ofcoptimizer.com/)
+- [Live Browser Web App (Russian UI / Русский интерфейс)](https://app.ofcoptimizer.com/?lang=ru)
+- [Free Daily OFC Spot (English)](https://app.ofcoptimizer.com/?mode=daily&lang=en)
+- [Free Daily OFC Spot (Russian)](https://app.ofcoptimizer.com/?mode=daily&lang=ru)
+- [Custom Effective Stack Demo (You 100pt / Opp 60pt → 60pt eff.)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ks,Qs,Jh,Th&j=1&es=100,60&lang=en)
+- [Free 5-Second OFC Score Calculator (Direct Deep Link)](https://app.ofcoptimizer.com/?mode=score&lang=en)
+- [Complete Guides Hub — All 20 Guides (English)](https://ofcoptimizer.com/en/guides/)
+- [Complete Guides Hub — All 20 Guides (Japanese)](https://ofcoptimizer.com/guides/)
+- [Complete Guides Hub — All 20 Guides (Russian / Русский)](https://ofcoptimizer.com/ru/guides/)
+- [Russian Beginner Guide & 3-Step Practice Plan](https://ofcoptimizer.com/ru/beginner-guide/)
+- [Russian Rules & Royalties Chart](https://ofcoptimizer.com/ru/rules-and-royalties/)
+- [Russian Hand Rankings, 3-Card Top & Tiebreakers](https://ofcoptimizer.com/ru/hand-rankings/)
+- [Russian Scoring & Foul Settlement Examples](https://ofcoptimizer.com/ru/scoring-examples/)
+- [Russian Foul Rules, Penalty Math & Prevention Guide](https://ofcoptimizer.com/ru/foul-guide/)
+- [Russian 3-Player OFC Rules & Pairwise Scoring](https://ofcoptimizer.com/ru/three-player-ofc/)
+- [Russian OFC Variations Compared (54c, 52c, Classic, 2-7, Turbo)](https://ofcoptimizer.com/ru/ofc-variations/)
+- [Russian Opening 5-Card Strategy & Foul Rate Guide](https://ofcoptimizer.com/ru/opening-strategy/)
+- [Russian Joker Opening Hands — Principles & Stack Flips](https://ofcoptimizer.com/ru/joker-opening-hands/)
+- [Russian Mid-Game & Endgame Streets 1–4 Playbook](https://ofcoptimizer.com/ru/mid-game-and-endgame/)
+- [Russian Effective Stack Strategy (50pt–∞)](https://ofcoptimizer.com/ru/stack-size-strategy/)
+- [Russian Position (IP/OOP), Dead Cards & Discards](https://ofcoptimizer.com/ru/position-and-dead-cards/)
+- [Russian 54-Card Jokers vs. 52-Card Guide](https://ofcoptimizer.com/ru/joker-vs-52card/)
+- [Russian Probabilities, Empirical Re-FL Rates & Outs Calculator](https://ofcoptimizer.com/ru/probabilities-and-odds/)
+- [Russian Fantasyland EV Benchmark Guide (50pt–∞ & 54c vs 52c)](https://ofcoptimizer.com/ru/fantasyland-ev-guide/)
+- [Russian Fantasyland 14–17 Card Strategy](https://ofcoptimizer.com/ru/fantasyland-strategy/)
+- [Russian Re-Fantasy Rules & Royalty Break-Evens](https://ofcoptimizer.com/ru/refantasy-guide/)
+- [Russian Bankroll Management & Variance Calculator](https://ofcoptimizer.com/ru/bankroll-and-variance/)
+- [Russian AI Solver Study Guide](https://ofcoptimizer.com/ru/how-to-use-ofc-solver/)
+- [Russian OFC Pineapple Glossary](https://ofcoptimizer.com/ru/glossary/)
+- [Rules & Complete Royalties Chart (English)](https://ofcoptimizer.com/en/rules-and-royalties/)
+- [Rules & Complete Royalties Chart (Japanese)](https://ofcoptimizer.com/rules-and-royalties/)
+- [Hand Rankings, 3-Card Top & Tiebreakers (English)](https://ofcoptimizer.com/en/hand-rankings/)
+- [Hand Rankings, 3-Card Top & Tiebreakers (Japanese)](https://ofcoptimizer.com/hand-rankings/)
+- [Scoring & Foul Settlement Examples (English)](https://ofcoptimizer.com/en/scoring-examples/)
+- [Scoring & Foul Settlement Examples (Japanese)](https://ofcoptimizer.com/scoring-examples/)
+- [Foul Rules, Penalty Math & Prevention Guide (English)](https://ofcoptimizer.com/en/foul-guide/)
+- [Foul Rules, Penalty Math & Prevention Guide (Japanese)](https://ofcoptimizer.com/foul-guide/)
+- [3-Player OFC Rules, Pairwise Scoring & Strategy (English)](https://ofcoptimizer.com/en/three-player-ofc/)
+- [3-Player OFC Rules, Pairwise Scoring & Strategy (Japanese)](https://ofcoptimizer.com/three-player-ofc/)
+- [OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (English)](https://ofcoptimizer.com/en/ofc-variations/)
+- [OFC Variations Compared — Progressive, 52c, Classic, 2-7, Turbo (Japanese)](https://ofcoptimizer.com/ofc-variations/)
+- [Opening 5-Card Strategy & Foul Rate Guide (English)](https://ofcoptimizer.com/en/opening-strategy/)
+- [Opening 5-Card Strategy & Foul Rate Guide (Japanese)](https://ofcoptimizer.com/opening-strategy/)
+- [Joker Opening Hands — 4 Solver Archetypes (English)](https://ofcoptimizer.com/en/joker-opening-hands/)
+- [Joker Opening Hands — 4 Solver Archetypes (Japanese)](https://ofcoptimizer.com/joker-opening-hands/)
+- [Mid-Game & Endgame Streets 1–4 Playbook (English)](https://ofcoptimizer.com/en/mid-game-and-endgame/)
+- [Mid-Game & Endgame Streets 1–4 Playbook (Japanese)](https://ofcoptimizer.com/mid-game-and-endgame/)
+- [Effective Stack Size Strategy 50pt–∞ (English)](https://ofcoptimizer.com/en/stack-size-strategy/)
+- [Effective Stack Size Strategy 50pt–∞ (Japanese)](https://ofcoptimizer.com/stack-size-strategy/)
+- [Position (IP/OOP), Dead Cards & Discard Strategy (English)](https://ofcoptimizer.com/en/position-and-dead-cards/)
+- [Position (IP/OOP), Dead Cards & Discard Strategy (Japanese)](https://ofcoptimizer.com/position-and-dead-cards/)
+- [Joker 54-Card vs. 52-Card Rules & EV Guide (English)](https://ofcoptimizer.com/en/joker-vs-52card/)
+- [Joker 54-Card vs. 52-Card Rules & EV Guide (Japanese)](https://ofcoptimizer.com/joker-vs-52card/)
+- [Probabilities, Empirical Re-FL Rates & Outs Calculator (English)](https://ofcoptimizer.com/en/probabilities-and-odds/)
+- [Probabilities, Empirical Re-FL Rates & Outs Calculator (Japanese)](https://ofcoptimizer.com/probabilities-and-odds/)
+- [Fantasyland EV Benchmark Guide (English)](https://ofcoptimizer.com/en/fantasyland-ev-guide/)
+- [Fantasyland EV Benchmark Guide (Japanese)](https://ofcoptimizer.com/fantasyland-ev-guide/)
+- [Fantasyland 14–17 Card Strategy Guide (English)](https://ofcoptimizer.com/en/fantasyland-strategy/)
+- [Fantasyland 14–17 Card Strategy Guide (Japanese)](https://ofcoptimizer.com/fantasyland-strategy/)
+- [Re-Fantasy (Staying in FL) Rules & Break-Evens (English)](https://ofcoptimizer.com/en/refantasy-guide/)
+- [Re-Fantasy (Staying in FL) Rules & Break-Evens (Japanese)](https://ofcoptimizer.com/refantasy-guide/)
+- [Bankroll Management & Variance Calculator (English)](https://ofcoptimizer.com/en/bankroll-and-variance/)
+- [Bankroll Management & Variance Calculator (Japanese)](https://ofcoptimizer.com/bankroll-and-variance/)
+- [How to Study OFC Pineapple With an AI Solver (English)](https://ofcoptimizer.com/en/how-to-use-ofc-solver/)
+- [How to Study OFC Pineapple With an AI Solver (Japanese)](https://ofcoptimizer.com/how-to-use-ofc-solver/)
+- [Beginner Guide & Free 3-Step Practice Plan (English)](https://ofcoptimizer.com/en/beginner-guide/)
+- [Beginner Guide & Free 3-Step Practice Plan (Japanese)](https://ofcoptimizer.com/beginner-guide/)
+- [OFC Pineapple Glossary — 25 Essential Terms (English)](https://ofcoptimizer.com/en/glossary/)
+- [OFC Pineapple Glossary — 25 Essential Terms (Japanese)](https://ofcoptimizer.com/glossary/)
+- [Official X (Twitter)](https://x.com/ofcoptimizer)
+- [iOS App Store](https://apps.apple.com/app/id6757732173)
+- [Privacy Policy](https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html)
 
 ## Core Capabilities
 - **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **plain-language detailed reasoning**, **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), spoiler-free playable quiz sharing (`?mode=quiz`), multi-step undo, and copyable Study Notes.
