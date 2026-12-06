@@ -38,6 +38,7 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/guides/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/guides/" />
   </url>
   <url>
@@ -47,6 +48,7 @@
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/guides/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/guides/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/guides/" />
   </url>
   <url>
@@ -56,6 +58,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/rules-and-royalties/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/rules-and-royalties/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
   </url>
   <url>
@@ -65,6 +68,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/rules-and-royalties/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/rules-and-royalties/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
   </url>
   <url>
@@ -218,6 +222,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
   </url>
   <url>
@@ -227,6 +232,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
   </url>
   <url>
@@ -254,6 +260,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-vs-52card/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-vs-52card/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
   </url>
   <url>
@@ -263,6 +270,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-vs-52card/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-vs-52card/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
   </url>
   <url>
@@ -308,6 +316,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-strategy/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
   </url>
   <url>
@@ -317,6 +326,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
   </url>
   <url>
@@ -362,6 +372,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
   </url>
   <url>
@@ -371,6 +382,7 @@
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
   </url>
   <url>
@@ -408,5 +420,65 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/glossary/" />
     <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/glossary/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/glossary/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/guides/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/guides/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/guides/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/guides/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/guides/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/rules-and-royalties/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/rules-and-royalties/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/rules-and-royalties/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/stack-size-strategy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/joker-vs-52card/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-vs-52card/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-vs-52card/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/fantasyland-strategy/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-strategy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
+  </url>
+  <url>
+    <loc>https://ofcoptimizer.com/ru/how-to-use-ofc-solver/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
   </url>
 </urlset>

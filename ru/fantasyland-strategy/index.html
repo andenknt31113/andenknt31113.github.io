@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Стратегия Фантазии (14–17 карт) и повторной Фантазии в OFC Ананас — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Как оптимально раскладывать 14–17 карт в Фантазии Китайского покера Ананас: сколько роялти выгодно пожертвовать ради повторной Фантазии по каждому стеку (50pt–∞) и 4-шаговый алгоритм + бесплатный точный солвер Фантазии за 5 мс."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-strategy/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/fantasyland-strategy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Стратегия Фантазии (14–17 карт) и повторной Фантазии в OFC Ананас" />
+    <meta
+      property="og:description"
+      content="Точка безубыточности повторной Фантазии для 14–17 карт, 4-шаговая методика раскладки и бесплатный точный солвер Фантазии в браузере."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/fantasyland-strategy/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Стратегия Фантазии 14–17 карт в OFC Ананас" />
+    <meta
+      name="twitter:description"
+      content="Когда жертвовать роялти ради повтора Фантазии в 54 и 52 картах + точный солвер за 5 мс."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Стратегия Фантазии (14–17 карт) и повторной Фантазии в OFC Ананас",
+        "description": "Практическое руководство по раскладке 14–17 карт в Фантазии и оценке стоимости повторной Фантазии в Китайском покере Ананас.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/fantasyland-strategy/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Всегда ли нужно жертвовать роялти ради повтора Фантазии?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Сравните потерю текущих роялти с истинной ценностью следующей Фантазии: например, в 54 картах при ∞ стеке 14-карточная Фантазия (QQ) стоит всего около 3.3pt, поэтому отдавать 8–10pt текущих роялти ради её повтора — убыточно. Зато 17-карточный Сет стоит ~80.9pt глубоко (~33.1pt при 50pt), и его повтор почти всегда приоритетнее."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Стратегия Фантазии 14–17 карт", "item": "https://ofcoptimizer.com/ru/fantasyland-strategy/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../fantasyland-strategy/">日本語</a>
+            <a class="lang-btn" href="../../en/fantasyland-strategy/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru" target="_blank" rel="noopener">Солвер ФЛ ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Стратегия Фантазии (14–17 карт)</span>
+        </nav>
+
+        <div class="eyebrow">МАСТЕРСТВО ФАНТАЗИИ · 14–17 КАРТ И ПОВТОРНАЯ ФАНТАЗИЯ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Как раскладывать <span class="gold">Фантазию (14–17 карт)</span> и когда повторять
+        </h1>
+        <p class="lead">
+          В Фантазии формируются главные свинг-раздачи OFC Ананас. Разбираем точный порог безубыточности повторной Фантазии для разных стеков и 4-шаговый алгоритм раскладки без ошибок.
+        </p>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru" target="_blank" rel="noopener">Открыть точный солвер Фантазии (бесплатно) ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../stack-size-strategy/">Таблица EV по стекам →</a>
+        </div>
+
+        <h2>1. Сколько роялти можно отдать ради повторной Фантазии?</h2>
+        <p>
+          Повторная Фантазия даётся за <strong>Сет (222+) наверху</strong> или <strong>Каре+ внизу</strong>. Принимайте решение по реальной ценности следующей Фантазии (с учётом ответной ФЛ соперника и кэпа стека):
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:13.5px;">
+            <thead>
+              <tr>
+                <th>Ваша Фантазия</th>
+                <th>54к (∞ стек)</th>
+                <th>54к (50pt стек)</th>
+                <th>52к (∞ стек)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>14 карт (QQ)</strong></td><td>~3.3 pt</td><td>~6.0 pt</td><td>~8.2 pt</td></tr>
+              <tr><td><strong>15 карт (KK)</strong></td><td>~14.0 pt</td><td>~13.5 pt</td><td>~14.6 pt</td></tr>
+              <tr><td><strong>16 карт (AA)</strong></td><td class="hi">~35.2 pt</td><td>~23.2 pt</td><td>~25.2 pt</td></tr>
+              <tr><td><strong>17 карт (Сет)</strong></td><td class="hi">~80.9 pt</td><td>~33.1 pt</td><td>~45.9 pt</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Четыре шага безошибочной раскладки 14–17 карт</h2>
+        <ol>
+          <li><strong>Шаг 1 — Проверьте наличие повтора (Каре+ внизу или Сет наверху):</strong> сначала найдите лучший вариант с повтором и зафиксируйте его суммарные роялти.</li>
+          <li><strong>Шаг 2 — Соберите альтернативу на максимум роялти без повтора:</strong> часто сильный Фулл-хаус / Флеш в середине + AA наверху дают намного больше очков, чем слабый повтор 14-карточной QQ.</li>
+          <li><strong>Шаг 3 — Сравните разницу с таблицей выше:</strong> если жертва роялти меньше истинного EV следующей Фантазии — берите повтор; если больше — забирайте роялти и скуп сейчас.</li>
+          <li><strong>Шаг 4 — Учитывайте открытую доску оппонента:</strong> если у соперника уже собрано сильное поле, используйте режим «Против оппонента» в солвере Фантазии OFC Optimizer, чтобы выиграть максимум линий и скуп.</li>
+        </ol>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Решайте любые руки Фантазии (13–17 карт) точно за 5–7 мс.</h2>
+            <p>
+              Удобная клавиатура 4×13 без прокрутки, 54 и 52 карты, режим «Макс. роялти» и «Против оппонента» — прямо в браузере и офлайн на iPhone.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru" target="_blank" rel="noopener">Открыть солвер Фантазии ↗</a>
+              <a class="btn btn-ghost" href="../how-to-use-ofc-solver/">Далее: как учиться с солвером →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../joker-vs-52card/">54 vs 52</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

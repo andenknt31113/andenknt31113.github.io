@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Как пользоваться ИИ-солвером по Китайскому покеру Ананас (ПК, Android, iOS) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Пошаговый план изучения Китайского покера Ананас с ИИ-солвером за 5 минут в день: как читать EV, ΔEV, ФЛ% и риск фола, задавать свои эффективные стеки (Вы/Оппонент), разбирать целые раздачи и установить веб-приложение на ПК и Android."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Как пользоваться ИИ-солвером OFC Ананас (ПК, Android и iPhone)" />
+    <meta
+      property="og:description"
+      content="4 привычки для быстрого роста винрейта, 5-минутная тренировка, произвольные стеки и установка OFC Optimizer на ПК, Android и iOS."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Как учиться с ИИ-солвером OFC Ананас" />
+    <meta
+      name="twitter:description"
+      content="Превратите расчёты EV, ФЛ% и риска фола в реальное преимущество за столом за 5 минут в день."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Как пользоваться ИИ-солвером по Китайскому покеру Ананас (ПК, Android, iOS)",
+        "description": "Пошаговая методика работы с ИИ-солвером OFC Pineapple: улицы S0–S4, произвольные эффективные стеки, ИИ-разбор всей раздачи и установка PWA.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/how-to-use-ofc-solver/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Можно ли бесплатно использовать солвер OFC Ананас на ПК или Android?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Откройте https://app.ofcoptimizer.com/?lang=ru в любом браузере без регистрации: доступны бесплатная Задача дня, 1 расчёт в Солвере раздач S0–S4 и 1 ИИ-разбор всей раздачи каждый день, безлимитная игра против ИИ и 5-секундный калькулятор очков."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как правильно читать ΔEV, шанс Фантазии и риск фола в солвере?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Сфокусируйтесь на ошибках с потерей ΔEV хуже −1.0 pt, а не на разнице в 0.1 pt. Сравнивайте отличия карт между линией #1 и вашим ходом и читайте текстовое объяснение ИИ."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Как пользоваться солвером OFC", "item": "https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../how-to-use-ofc-solver/">日本語</a>
+            <a class="lang-btn" href="../../en/how-to-use-ofc-solver/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Как пользоваться ИИ-солвером OFC</span>
+        </nav>
+
+        <div class="eyebrow">МЕТОДИКА ТРЕНИРОВОК · ИИ-СОЛВЕР И РАЗБОР РАЗДАЧ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Как учиться с <span class="gold">ИИ-солвером OFC Ананас</span> за 5 минут в день
+        </h1>
+        <p class="lead">
+          Беспорядочный ввод случайных рук редко приносит профит. Ниже — практический 5-минутный цикл работы с OFC Optimizer на ПК, Android и iPhone, чтобы системно убирать дорогие ошибки по EV.
+        </p>
+
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Открыть Солвер раздач (бесплатно) ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Решить Задачу дня →</a>
+        </div>
+
+        <h2>1. Четыре привычки, которые сразу повышают винрейт</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>1. Ищите ошибки от −1.0 pt ΔEV, не зубрите 0.1 pt</h3>
+            <p>
+              В выборке 66 стартовых спотов средняя разница между #1 и #2 составляет <strong>+1.45 pt (до +5.17 pt)</strong>. Устранение структурных ошибок на 1–3 очка сразу ощутимо меняет результат сессий.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>2. Читайте разбор «Почему #1?» и отличие карт</h3>
+            <p>
+              Нажмите на альтернативную линию, чтобы увидеть точные отличия карт и понятное объяснение на русском (перевес по ФЛ%, снижение фола, очки доски и роялти).
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>3. Выставляйте точные условия стола (включая свой стек)</h3>
+            <p>
+              <strong>36.4% стартов меняют линию по стеку</strong>. Задавайте 54 или 52 карты, открытые карты оппонента, позицию OOP/IP и точные стеки <strong>Вы / Оппонент (например 100pt vs 60pt → эфф. 60pt)</strong>. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Тест 60pt ↗</a>
+            </p>
+          </div>
+          <div class="flip-card gold">
+            <h3>4. Делитесь спотами как квизом без спойлеров</h3>
+            <p>
+              Экспортируйте любой спот в виде <strong>интерактивной ссылки-квиза (<code>?mode=quiz</code>)</strong> или PNG-карточки для Telegram и GipsyTeam, чтобы друзья могли сначала разложить руку сами.
+            </p>
+          </div>
+        </div>
+
+        <h2>2. Ежедневный цикл тренировки (5 минут)</h2>
+        <ol>
+          <li><strong>Минута 1 — Задача дня:</strong> разложите ежедневный спот вслепую и посмотрите свой ΔEV и объяснение.</li>
+          <li><strong>Минуты 2–4 — 1 раздача против ИИ + ИИ-разбор всей раздачи:</strong> оцените все 5 улиц (S0–S4) сразу и увидьте, где вы теряете больше всего (старт, средние улицы или добор на S3).</li>
+          <li><strong>Минута 5 — Сохраните 1 спорную руку из реальной игры:</strong> вставьте карты текстом (поддерживается формат «Верх / Середина / Низ»), сравните стеки и сохраните в закладки с заметкой.</li>
+        </ol>
+
+        <h2>3. Установка на iPhone, Android и ПК</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>Устройство</th>
+                <th>Быстрый запуск</th>
+                <th>Преимущество</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>iPhone / iPad</strong></td>
+                <td><a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">App Store ↗</a> (или Safari → «На экран Домой»)</td>
+                <td>100% офлайн-движок — работает в самолёте и живых клубах без задержек.</td>
+              </tr>
+              <tr>
+                <td><strong>Android</strong></td>
+                <td>Chrome → <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">app.ofcoptimizer.com ↗</a> → «Добавить на главный экран»</td>
+                <td>Полноэкранный режим без адресной строки и мгновенные локальные расчёты.</td>
+              </tr>
+              <tr>
+                <td><strong>Windows / Mac ПК</strong></td>
+                <td>Chrome / Edge → <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">app.ofcoptimizer.com ↗</a> → значок установки в адресной строке</td>
+                <td>Удобный широкий экран для разбора доски, кандидатов и графиков одновременно.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Запустите первый локальный расчёт прямо сейчас.</h2>
+            <p>
+              Без регистрации и ожидания сервера: Задача дня, Солвер раздач S0–S4, ИИ-разбор, игра с ИИ и калькулятор очков — бесплатно в браузере.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Открыть Солвер раздач ↗</a>
+              <a class="btn btn-ghost" href="../guides/">Все гайды на русском →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../joker-vs-52card/">54 vs 52</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

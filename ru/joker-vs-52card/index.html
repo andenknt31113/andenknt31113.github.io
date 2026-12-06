@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>54 карты с джокерами против 52 карт в Китайском покере Ананас (OFC) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Правила джокеров в Китайском покере Ананас (54 карты с 2 джокерами) и сравнение с классической колодой 52 карты: авто-понижение без фола, почему без джокеров Сет Фантазии падает на −43%, а QQ (14 карт) растёт на +153%."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/joker-vs-52card/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/joker-vs-52card/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/joker-vs-52card/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/joker-vs-52card/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="54 карты (2 джокера) против 52 карт в Китайском покере Ананас" />
+    <meta
+      property="og:description"
+      content="Три точных правила джокеров и сравнение истинного EV Фантазии 1-на-1 для 54 и 52 карт по всем стекам (50pt–∞)."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/joker-vs-52card/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="54 карты с джокерами vs 52 карты в OFC Ананас" />
+    <meta
+      name="twitter:description"
+      content="Без джокеров Сет Фантазии падает с 80.9 до 45.9pt (−43%), а QQ растёт с 3.3 до 8.2pt (+153%)."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "54 карты с джокерами против 52 карт в Китайском покере Ананас (OFC)",
+        "description": "Официальные правила джокеров и сравнение EV Фантазии 1-на-1 для 54-карточной и 52-карточной колоды в OFC Pineapple.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/joker-vs-52card/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Может ли джокер в Китайском покере Ананас вызвать фол?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет, если существует хотя бы одна допустимая трактовка без фола. Джокер автоматически понижается до самой сильной допустимой комбинации, сохраняющей порядок Низ ≥ Середина ≥ Верх."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как джокеры меняют ценность Фантазии 1-на-1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В колоде 52 карты (без джокеров) 17-карточный Сет падает с 80.9pt до 45.9pt (−43%), зато 14-карточная QQ растёт с 3.3pt до 8.2pt (+153%), потому что соперник гораздо реже ловит ответную Фантазию."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "54 карты против 52 карт", "item": "https://ofcoptimizer.com/ru/joker-vs-52card/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../joker-vs-52card/">日本語</a>
+            <a class="lang-btn" href="../../en/joker-vs-52card/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>54 карты (2 джокера) против 52 карт</span>
+        </nav>
+
+        <div class="eyebrow">СРАВНЕНИЕ КОЛОД · 54 КАРТЫ С ДЖОКЕРАМИ VS 52 КАРТЫ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Правила джокеров: <span class="gold">54 карты против 52 карт</span> в OFC Ананас
+        </h1>
+        <p class="lead">
+          В клубных приложениях (PPPoker, PokerBros) популярна колода 54 карты с 2 джокерами, а в классическом офлайне — 52 карты без джокеров. Два джокера полностью меняют математику Фантазии и стартовых рук.
+        </p>
+
+        <figure class="chart-card" style="margin:24px 0;">
+          <img
+            class="chart-img"
+            src="../../assets/chart-54-vs-52-ru.webp?v=20261206"
+            alt="Сравнение EV Фантазии 1-на-1: 54 карты с джокерами против 52 карт без джокеров"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption class="chart-caption">
+            Без 2 джокеров 17-карточный Сет падает с 80.9 до 45.9pt (−43%), а 14-карточная QQ вырастает с 3.3 до 8.2pt (+153%).
+          </figcaption>
+        </figure>
+
+        <h2>1. Три точных правила джокеров (54 карты)</h2>
+        <ul>
+          <li><strong>Полная дикая карта (дубликаты разрешены):</strong> каждый джокер может заменить любую карту, даже если эта карта уже лежит на вашей доске или у оппонента.</li>
+          <li><strong>Автоматическое понижение без фола:</strong> если максимальная комбинация с джокером обгоняет нижний бокс и вызывает фол, джокер автоматически «понижается» до самой сильной допустимой комбинации, сохраняя Низ ≥ Середина ≥ Верх.</li>
+          <li><strong>Нет пяти одинаковых:</strong> каре + джокер считается как каре с кикером туз.</li>
+        </ul>
+
+        <h2>2. Сравнение истинного EV Фантазии 1-на-1 (∞ стек)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:13.5px;">
+            <thead>
+              <tr>
+                <th>Вход в Фантазию</th>
+                <th>54 карты (2 JK)</th>
+                <th>52 карты (без JK)</th>
+                <th>Изменение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>QQ (14 карт)</strong></td><td>+3.3 pt</td><td class="hi">+8.2 pt</td><td class="hi">+153%</td></tr>
+              <tr><td><strong>KK (15 карт)</strong></td><td>+14.0 pt</td><td>+14.6 pt</td><td>+5%</td></tr>
+              <tr><td><strong>AA (16 карт)</strong></td><td>+35.2 pt</td><td>+25.2 pt</td><td>−28%</td></tr>
+              <tr><td><strong>Сет (17 карт)</strong></td><td class="hi">+80.9 pt</td><td>+45.9 pt</td><td>−43%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Переключайте 54 и 52 карты в один клик прямо в солвере.</h2>
+            <p>
+              OFC Optimizer поддерживает обе колоды с точным авто-понижением джокеров, всеми эффективными стеками (50pt–∞) и тренажёром спотов.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Сравнить 54к и 52к в солвере ↗</a>
+              <a class="btn btn-ghost" href="../fantasyland-strategy/">Далее: стратегия Фантазии →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../fantasyland-strategy/">Фантазия</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

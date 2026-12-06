@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Стратегия эффективного стека в Китайском покере Ананас (50pt, 100pt, 200pt, ∞) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="В Китайском покере Ананас глубина эффективного стека меняет лучшую линию в 36.4% стартовых рук. Узнайте, почему стек 50pt режет Сет Фантазии на −59% и повышает QQ (14 карт) на +83%, и проверьте произвольные стеки (например 60pt) в солвере."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/stack-size-strategy/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Стратегия эффективного стека в OFC Ананас (50pt–∞ и произвольные стеки)" />
+    <meta
+      property="og:description"
+      content="Почему 36.4% стартовых рук меняют лучшую линию между 50pt и ∞ стеком — точные таблицы EV Фантазии и живые тесты в солвере."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/stack-size-strategy/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Эффективный стек в OFC Ананас: 50pt vs ∞" />
+    <meta
+      name="twitter:description"
+      content="При 50pt Фантазия Сет падает на −59%, а QQ (14 карт) растёт на +83%. Подстраивайте стратегию под точный стек стола."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Стратегия эффективного стека в Китайском покере Ананас (50pt, 100pt, 200pt, ∞)",
+        "description": "Как кэп эффективного стека меняет истинное EV Фантазии 1-на-1 и оптимальные линии на улицах S0–S4 в OFC Pineapple.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/stack-size-strategy/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Меняет ли глубина эффективного стека оптимальную линию в OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, радикально. В выборке из 66 стартовых рук S0 лучшая линия (#1) меняется в 36.4% случаев между бесконечным стеком и стеком 50pt. Короткий стек обрезает потенциал длинных цепочек Фантазии, оставляя риск фола прежним."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Почему в стеке 50pt ценность Фантазии QQ (14 карт) выше, чем в глубоком стеке?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В 54-карточной игре с глубоким стеком слабая 14-карточная Фантазия часто сталкивается с ответной Фантазией оппонента (AA или Сет). Кэп 50pt ограничивает максимальный проигрыш от камбэка соперника, поднимая чистое EV QQ с 3.3pt до 6.0pt (+83%)."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Стратегия эффективного стека", "item": "https://ofcoptimizer.com/ru/stack-size-strategy/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="./" aria-current="page" style="color:var(--gold);">Стеки</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../stack-size-strategy/">日本語</a>
+            <a class="lang-btn" href="../../en/stack-size-strategy/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Стратегия эффективного стека (50pt–∞)</span>
+        </nav>
+
+        <div class="eyebrow">СТРАТЕГИЯ СТЕКОВ · 50PT / 100PT / 200PT / ∞ И ПРОИЗВОЛЬНЫЕ СТЕКИ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Как <span class="gold">эффективный стек</span> меняет стратегию в OFC Ананас
+        </h1>
+        <p class="lead">
+          Большинство игроков учат Китайский покер Ананас по привычкам глубокого стека — хотя в реальных клубах (PPPoker, PokerBros, живые матчи) эффективный стек часто составляет 50–100 очков. Разбираем, почему <strong>36.4% стартовых рук меняют лучшую линию</strong> при смене стека.
+        </p>
+
+        <figure class="chart-card" style="margin:24px 0;">
+          <img
+            class="chart-img"
+            src="../../assets/chart-stack-fl-ru.webp?v=20261206"
+            alt="Истинное EV Фантазии 1-на-1 по эффективному стеку в 54-карточном OFC Ананас"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption class="chart-caption">
+            54 карты (2 джокера), истинное EV Фантазии 1-на-1: при 50pt Сет (17к) падает с 80.9pt до 33.1pt (−59%), а QQ (14к) растёт с 3.3pt до 6.0pt (+83%).
+          </figcaption>
+        </figure>
+
+        <h2>1. Таблица истинного EV Фантазии 1-на-1 (54 карты, 2 джокера)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:13.5px;">
+            <thead>
+              <tr>
+                <th>Эффективный стек</th>
+                <th>QQ (14к)</th>
+                <th>KK (15к)</th>
+                <th>AA (16к)</th>
+                <th>Сет (17к)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>∞ Стек (без лимита)</strong></td><td>+3.3 pt</td><td>+14.0 pt</td><td>+35.2 pt</td><td class="hi">+80.9 pt</td></tr>
+              <tr><td><strong>200 pt</strong></td><td>+3.6 pt</td><td>+14.1 pt</td><td>+34.5 pt</td><td>+69.3 pt</td></tr>
+              <tr><td><strong>100 pt</strong></td><td>+4.5 pt</td><td>+14.3 pt</td><td>+30.3 pt</td><td>+51.1 pt</td></tr>
+              <tr><td><strong>50 pt (короткий стек)</strong></td><td class="hi">+6.0 pt</td><td>+13.5 pt</td><td>+23.2 pt</td><td>+33.1 pt</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>2. Произвольные стеки (например, Вы 100pt / Оппонент 60pt → эфф. 60pt)</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Точный расчёт под любой стек за столом</h3>
+            <p>
+              В OFC Optimizer не нужно округлять до 50pt или 100pt: введите <strong>стек Hero и стек оппонента</strong> в Солвере раздач, Тренажёре спотов или ИИ-разборе — солвер сам возьмёт эффективный стек <code>min(Вы, Опп)</code>, интерполирует EV и сразу покажет уведомление, если глубина стека меняет линию #1.
+            </p>
+            <p style="margin-top:12px;">
+              <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ks,Qs,Jh,Th&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener">Открыть спот с эфф. стеком 60pt ↗</a>
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>3 практических правила для короткого стека</h3>
+            <ul>
+              <li><strong>Не гонитесь за Сетом ценой высокого фола:</strong> потолок 17-карточной Фантазии обрезан, а штраф −6 + роялти оппонента остаётся полным.</li>
+              <li><strong>Цените надёжные QQ/KK наверху:</strong> в 50pt разница между QQ и AA сжимается в разы по сравнению с глубокой игрой.</li>
+              <li><strong>Проверяйте пограничные джокер-старты:</strong> руки вроде <code>Ks Kh JK1 6d 5d</code> резко меняют приоритет между 50pt, 60pt и ∞.</li>
+            </ul>
+            <p style="margin-top:10px;">
+              <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener">Проверить Ks Kh JK1 6d 5d при 60pt ↗</a>
+            </p>
+          </div>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Проверьте свои раздачи под реальный стек вашего клуба.</h2>
+            <p>
+              Переключайте 50pt / 100pt / 200pt / ∞ или задавайте точные стеки Вы и Оппонент за 1 клик — 100% локально в браузере и на iPhone.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Открыть Солвер раздач (RU) ↗</a>
+              <a class="btn btn-ghost" href="../joker-vs-52card/">Далее: 54 против 52 карт →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../joker-vs-52card/">54 vs 52</a>
+          <a href="../fantasyland-strategy/">Фантазия</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
