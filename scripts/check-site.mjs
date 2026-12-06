@@ -187,7 +187,7 @@ function validateAppDeepLink(rawUrl, sourceFile) {
     addError('deep-link', `${sourceFile}: unknown app mode "${mode}" in ${rawUrl}`);
   }
   const lang = u.searchParams.get('lang');
-  if (lang !== null && lang !== 'ja' && lang !== 'en') {
+  if (lang !== null && lang !== 'ja' && lang !== 'en' && lang !== 'ru') {
     addError('deep-link', `${sourceFile}: invalid lang "${lang}" in ${rawUrl}`);
   }
   const cardParams = ['h', 't', 'm', 'b', 'd', 'x', 'ot', 'om', 'ob', 'cards'];
@@ -241,6 +241,7 @@ for (const relHtml of htmlFiles) {
   const html = readText(relHtml);
   const isPublic = !PUBLIC_EXCLUDED_HTML.has(relHtml);
   const isEn = relHtml.startsWith('en/');
+  const isRu = relHtml.startsWith('ru/');
   const expectedCanonical = expectedCanonicalForHtml(relHtml);
 
   // <title>
@@ -283,7 +284,7 @@ for (const relHtml of htmlFiles) {
   if (isPublic) {
     // <html lang="...">
     const langM = html.match(/<html\b[^>]*\blang\s*=\s*"([^"]+)"/i);
-    const expectedLang = isEn ? 'en' : 'ja';
+    const expectedLang = isEn ? 'en' : isRu ? 'ru' : 'ja';
     if (!langM || langM[1] !== expectedLang) {
       addError('seo', `${relHtml}: <html lang="${langM?.[1] || ''}"> should be "${expectedLang}"`);
     }
@@ -332,10 +333,10 @@ for (const relHtml of htmlFiles) {
     }
 
     // Advisory: JA page with English-only og:title / og:description
-    if (!isEn && ogTitle && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(ogTitle)) {
+    if (!isEn && !isRu && ogTitle && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(ogTitle)) {
       addWarning('seo-i18n', `${relHtml}: JA page has non-Japanese og:title ("${ogTitle}")`);
     }
-    if (!isEn && ogDesc && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(ogDesc)) {
+    if (!isEn && !isRu && ogDesc && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(ogDesc)) {
       addWarning('seo-i18n', `${relHtml}: JA page has non-Japanese og:description`);
     }
 

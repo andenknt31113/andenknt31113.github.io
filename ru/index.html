@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="ru" data-default-lang="ru" data-asset-base="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>OFC Optimizer — Офлайн ИИ-солвер и тренажёр по Китайскому покеру Ананас (Web и iOS)</title>
+    <meta
+      name="description"
+      content="100% офлайн ИИ-солвер по OFC Pineapple (Китайский покер Ананас): 54 карты с 2 джокерами и 52 карты, расчёт EV под любой эффективный стек (50pt–∞ и произвольные стеки), ИИ-разбор всей раздачи, Задача дня и бесплатная веб-версия."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="OFC Optimizer — ИИ-солвер и тренажёр по Китайскому покеру Ананас" />
+    <meta
+      property="og:description"
+      content="Локальный солвер улиц S0–S4, 54 карты (2 джокера) и 52 карты, любые эффективные стеки (50pt–∞ и свои стеки Вы/Оппонент), ИИ-разбор раздач и бесплатная веб-версия без регистрации."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="OFC Optimizer — ИИ-солвер по Китайскому покеру Ананас" />
+    <meta
+      name="twitter:description"
+      content="Попробуйте бесплатную Задачу дня, солвер раздач S0–S4 и калькулятор очков OFC Ананас прямо в браузере без регистрации."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
+    <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "OFC Optimizer",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "iOS, Web",
+        "inLanguage": ["ja", "en", "ru"],
+        "url": "https://ofcoptimizer.com/ru/",
+        "downloadUrl": "https://apps.apple.com/app/id6757732173",
+        "description": "100% офлайн ИИ-солвер и тренажёр по Китайскому покеру Ананас (OFC Pineapple): улицы S0–S4, колоды 54 карты (2 джокера) и 52 карты, честная 1-на-1 ценность Фантазии под любые эффективные стеки (50pt–∞ и произвольные стеки), ИИ-разбор раздачи и бесплатное веб-приложение.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "OFC Optimizer",
+        "url": "https://ofcoptimizer.com/",
+        "logo": "https://ofcoptimizer.com/assets/logo-128.webp",
+        "sameAs": [
+          "https://x.com/ofcoptimizer",
+          "https://apps.apple.com/app/id6757732173"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "OFC Optimizer",
+        "url": "https://ofcoptimizer.com/ru/",
+        "inLanguage": "ru"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Можно ли пользоваться OFC Optimizer на ПК или Android на русском языке?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Веб-приложение по адресу https://app.ofcoptimizer.com/?lang=ru полностью переведено на русский язык и работает в браузере на ПК, Android и iPhone без регистрации: доступны Задача дня, солвер раздач S0–S4, ИИ-разбор всей раздачи и калькулятор очков."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Поддерживаются ли колоды 54 карты (с 2 джокерами) и 52 карты без джокеров?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Режимы 54 карты (2 джокера с правилами понижения) и 52 карты (без джокеров) имеют отдельные модели оценки и честные 1-на-1 таблицы ценности Фантазии — переключение происходит в один клик."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Можно ли задать произвольные стеки (например, у вас 100pt, у оппонента 60pt)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Помимо пресетов 50pt, 100pt, 200pt и ∞ стек, вы можете ввести свои стеки Вы / Оппонент — солвер автоматически вычислит эффективный стек min(Вы, Опп) и покажет, если на коротком стеке оптимальная линия меняется."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Работает ли солвер без интернета?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Расчёты выполняются локально прямо на устройстве (WASM в браузере и нативный C++ движок в iOS-приложении), без очередей на сервере и с поддержкой офлайн-запуска PWA и iOS."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#">
+          <img class="brand-icon" src="../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a href="#try">Попробовать</a>
+          <a href="#features">Функции</a>
+          <a href="#data">Данные ФЛ</a>
+          <a href="#pricing">Тарифы</a>
+          <a href="../en/guides/">Гайды (EN)</a>
+          <a class="nav-webapp" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store ↗</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../" data-lang="ja">日本語</a>
+            <a class="lang-btn" href="../en/" data-lang="en">EN</a>
+            <a class="lang-btn active" href="./" data-lang="ru" aria-current="page">RU</a>
+          </div>
+          <a
+            class="btn btn-gold btn-sm header-cta"
+            href="https://app.ofcoptimizer.com/?lang=ru"
+            target="_blank"
+            rel="noopener"
+          >Открыть Web-версию ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">WEB И iOS ИИ-СОЛВЕР · БЕЗ ОЧЕРЕДИ · НА РУССКОМ</div>
+            <h1 class="hero-title">
+              Решайте каждую улицу <span class="gold">Китайского покера Ананас.</span>
+            </h1>
+            <p class="hero-sub">
+              Полноценный солвер улиц S0–S4, разбор всей раздачи с ИИ, пресеты эффективного стека (50pt–∞) плюс ввод произвольных стеков Вы / Оппонент, а также колоды 54 карты (2 джокера) и 52 карты. Запускайте бесплатно прямо в браузере на ПК, Android или iPhone — и синхронизируйте Pro с 100% офлайн iOS-приложением.
+            </p>
+            <div class="hero-ctas">
+              <a
+                class="btn btn-gold"
+                href="https://app.ofcoptimizer.com/?lang=ru"
+                target="_blank"
+                rel="noopener"
+              >Открыть Web-версию бесплатно →</a>
+              <a
+                class="btn btn-ghost"
+                href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru"
+                target="_blank"
+                rel="noopener"
+              >Задача дня (бесплатно) →</a>
+            </div>
+            <div class="trust-pills">
+              <span class="trust-pill">100% на устройстве · Без очереди</span>
+              <span class="trust-pill">54 карты (2 джокера) и 52 карты</span>
+              <span class="trust-pill">Стеки 50pt–∞ + свои стеки (Вы / Опп)</span>
+              <span class="trust-pill">Единый Pro для Web и iPhone</span>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <div class="hero-phone-stack">
+              <img
+                class="hero-shot"
+                src="../assets/01-game-review-en.webp?v=20261201-1"
+                alt="Скриншот ИИ-разбора раздачи OFC Optimizer"
+                width="660"
+                height="1434"
+              />
+              <img
+                class="hero-shot-secondary"
+                src="../assets/02-flat-solver-pro-en.webp?v=20261201-1"
+                alt="Скриншот солвера раздач Pro OFC Optimizer"
+                width="660"
+                height="1434"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Instant Try in Russian -->
+      <section class="section" id="try">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">МГНОВЕННЫЙ ЗАПУСК БЕЗ РЕГИСТРАЦИИ</span>
+            <h2 class="section-title">Попробуйте солвер на реальных спотах прямо сейчас</h2>
+            <p class="section-desc">
+              Интерфейс, объяснения линий, копирование раздач и ввод карт текстом (включая «Верх / Середина / Низ») полностью работают на русском языке.
+            </p>
+          </div>
+          <div class="flip-grid">
+            <a
+              class="flip-card gold"
+              href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru"
+              target="_blank"
+              rel="noopener"
+              style="text-decoration:none;display:block;"
+            >
+              <h3>🎯 Задача дня OFC Ананас →</h3>
+              <p>Ежедневный спот из реальных игр с мгновенной оценкой ИИ по ΔEV, шансу Фантазии, риску фола и объяснением линии. Бесплатно каждый день.</p>
+            </a>
+            <a
+              class="flip-card"
+              href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ks,Qs,Jh,Th&amp;j=1&amp;es=100,60&amp;lang=ru"
+              target="_blank"
+              rel="noopener"
+              style="text-decoration:none;display:block;"
+            >
+              <h3>💰 Тест произвольного стека (Вы 100pt / Опп 60pt) →</h3>
+              <p>Откройте стартовую руку с эффективным стеком 60pt (интерполяция между пресетами) и сравните, как кэп стека меняет лучшую линию.</p>
+            </a>
+            <a
+              class="flip-card gold"
+              href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru"
+              target="_blank"
+              rel="noopener"
+              style="text-decoration:none;display:block;"
+            >
+              <h3>🧮 Калькулятор очков за 5 секунд →</h3>
+              <p>Быстрый подсчёт роялти, скупа, фолов и взаиморасчёта 1 на 1 для живой игры и онлайна (54 и 52 карты, экспорт PNG-карточки).</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Features -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">ВОЗМОЖНОСТИ</span>
+            <h2 class="section-title">Полный арсенал для серьёзного изучения OFC Ананас</h2>
+            <p class="section-desc">
+              Нажмите на любой скриншот для увеличения. Все расчёты идут локально на вашем устройстве — мгновенно в браузере (ПК, Android, iPhone) и 100% офлайн в iOS-приложении.
+            </p>
+          </div>
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/01-game-review-en.webp?v=20261201-1"
+                  alt="ИИ-разбор всей раздачи"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">AI GAME REVIEW</div>
+                <h3 class="feature-title">ИИ-разбор всей раздачи (S0–S4)</h3>
+                <p class="feature-desc">Оценка точности (%), суммарная потеря EV, разбор ошибок по улицам, сохранение реального стека матча и поиск ликов по истории.</p>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/02-flat-solver-pro-en.webp?v=20261201-1"
+                  alt="Солвер раздач Pro"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">HAND SOLVER PRO</div>
+                <h3 class="feature-title">Солвер обычных раздач (S0–S4)</h3>
+                <p class="feature-desc">Сравнение линий по EV, ФЛ% (QQ/KK/AA/Сет), риску фола, учёт доски оппонента, мёртвых карт, позиции OOP/IP и Deep Exact на S2–S4.</p>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/03-daily-spot-drills-en.webp?v=20261201-1"
+                  alt="Задачи дня и Pro-тренировки"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">SPOT DRILLS</div>
+                <h3 class="feature-title">Задача дня и тренировки спотов</h3>
+                <p class="feature-desc">Отобранные сложные споты для 54 и 52 карт, фильтры тем (джокеры, риск фола, смена линии по стеку), повтор своих ошибок и произвольные стеки.</p>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/04-compact-keyboard-en.webp?v=20261201-1"
+                  alt="Точный солвер Фантазии 14–17 карт"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">FANTASYLAND SOLVER</div>
+                <h3 class="feature-title">Точный солвер Фантазии (14–17 карт)</h3>
+                <p class="feature-desc">Мгновенный точный перебор за 5–7 мс с компактной клавиатурой 4×13, режимом против доски оппонента и учётом повторной Фантазии.</p>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/05-battle-home-en.webp?v=20261201-1"
+                  alt="Игра против ИИ офлайн"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">CPU BATTLE</div>
+                <h3 class="feature-title">Игра 1 на 1 против ИИ (с конечным стеком)</h3>
+                <p class="feature-desc">Тренируйтесь на 50pt / 100pt / 200pt или ∞ стеке против уровней от Новичка до Pro AI и сразу открывайте полный разбор каждой раздачи.</p>
+              </div>
+            </article>
+            <article class="feature-card">
+              <div class="feature-img-wrap">
+                <img
+                  class="feature-img"
+                  src="../assets/06-quick-score-calc-en.webp?v=20261201-1"
+                  alt="Калькулятор очков за 5 секунд"
+                  width="660"
+                  height="1434"
+                  loading="lazy"
+                />
+              </div>
+              <div class="feature-body">
+                <div class="feature-tag">SCORE CALCULATOR</div>
+                <h3 class="feature-title">Калькулятор очков и роялти</h3>
+                <p class="feature-desc">Мгновенный расчёт линий, скупа, фолов, роялти (54 и 52 карты), журнал матча и сохранение красивых карточек результатов.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FL Benchmarks -->
+      <section class="section" id="data">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">ИССЛЕДОВАНИЕ EV ФАНТАЗИИ</span>
+            <h2 class="section-title">Глубина стека и джокеры полностью меняют ценность Фантазии</h2>
+            <p class="section-desc">
+              Играть столы с кэпом 50pt или 52 карты (без джокеров) по интуиции глубокого стека 54 карт — значит терять EV на рискованной погоне за сетом наверху. В OFC Optimizer можно переключить стек в один клик или ввести точные стеки Вы / Оппонент.
+            </p>
+          </div>
+          <div class="charts-grid">
+            <figure class="chart-card" style="margin:0;">
+              <img
+                class="chart-img"
+                src="../assets/chart-stack-fl-en.webp?v=20261201-2"
+                alt="Ценность Фантазии 1 на 1 в 54-карточном OFC Ананас по эффективному стеку"
+                width="1400"
+                height="788"
+                loading="lazy"
+              />
+              <figcaption class="chart-caption">
+                54 карты (2 джокера), честная 1-на-1 ценность Фантазии: Сет (17 карт) падает с 80.9pt (∞) до 33.1pt (50pt, -59%), тогда как QQ (14 карт) растёт с 3.3pt до 6.0pt за счёт ограничения ответной Фантазии оппонента.
+              </figcaption>
+            </figure>
+            <figure class="chart-card" style="margin:0;">
+              <img
+                class="chart-img"
+                src="../assets/chart-54-vs-52-en.webp?v=20261201-2"
+                alt="Сравнение ценности Фантазии 54 карты с джокерами против 52 карт без джокеров"
+                width="1400"
+                height="788"
+                loading="lazy"
+              />
+              <figcaption class="chart-caption">
+                54 карты vs 52 карты (без джокеров): без 2 джокеров Сет (17 карт) снижается с 80.9pt до 45.9pt (-43%), а QQ (14 карт) вырастает с 3.3pt до 8.2pt, так как соперник реже отвечает Фантазией.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="methodology-box">
+            Методология (честная модель 1 на 1): точный солвер Фантазии + равновесная оценка heads-up с повторной Фантазией тем же числом карт (Сет наверху или Каре+ внизу), с вычетом ответной Фантазии оппонента и учётом кэпа эффективного стека. Стандартная ошибка при ∞ (54к): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Сет ±2.5 pt.
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section" id="pricing">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">ПРОЗРАЧНЫЕ ТАРИФЫ</span>
+            <h2 class="section-title">Начните бесплатно. Подключайте Pro, когда готовы к гринду.</h2>
+            <p class="section-desc">
+              Бесплатный старт не требует регистрации. Подписку Pro можно оформить прямо в браузере (ПК, Android, iPhone) или через App Store — 4 одинаковых тарифа (Навсегда / Год / Месяц / Неделя) с синхронизацией Web ⇔ iPhone.
+            </p>
+          </div>
+          <div class="pricing-grid">
+            <div class="price-card">
+              <div class="price-tier">
+                <h3>Бесплатно</h3>
+              </div>
+              <div class="price-main">$0</div>
+              <div class="price-sub">Без регистрации</div>
+              <ul class="price-list">
+                <li><span class="chk">✓</span><span>Солвер раздач: 1 бесплатный расчёт в день (без рекламы)</span></li>
+                <li><span class="chk">✓</span><span>ИИ-разбор всей раздачи: 1 раздача в день</span></li>
+                <li><span class="chk">✓</span><span>Ежедневная Задача дня + 3 тренировки спотов в день</span></li>
+                <li><span class="chk">✓</span><span>Солвер Фантазии (14–17 карт): 3 расчёта в день</span></li>
+                <li><span class="chk">✓</span><span>Безлимитная игра против ИИ и калькулятор очков</span></li>
+              </ul>
+              <div class="price-ctas">
+                <a class="btn btn-webapp-soft" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть бесплатно →</a>
+                <a class="btn btn-ghost" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">iPhone (App Store)</a>
+              </div>
+            </div>
+
+            <div class="price-card">
+              <div class="price-tier">
+                <h3>Standard</h3>
+                <span class="pill-tag">ТОЛЬКО iOS</span>
+              </div>
+              <div class="price-main">$6.99<small> / мес</small></div>
+              <div class="price-sub">Неделя $2.99 · Навсегда $99.99 (ориентир)</div>
+              <ul class="price-list">
+                <li><span class="chk">✓</span><span>Безлимитный точный солвер Фантазии (14–17 карт)</span></li>
+                <li><span class="chk">✓</span><span>Безлимитная тренировка Фантазии с ИИ</span></li>
+                <li><span class="chk">✓</span><span>Безлимитные подсказки в Фантазии при игре против ИИ</span></li>
+                <li><span class="chk">✓</span><span>Полное отсутствие рекламы</span></li>
+              </ul>
+              <div class="price-ctas">
+                <a class="btn btn-ghost" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">Открыть в App Store</a>
+              </div>
+            </div>
+
+            <div class="price-card featured">
+              <div class="price-tier">
+                <h3>Pro</h3>
+                <span class="badge-pro">ХИТ · WEB И iOS</span>
+              </div>
+              <div class="price-main">$39.99<small> / мес</small></div>
+              <div class="price-sub">Оплата прямо в браузере · Единый Pro на Web и iPhone</div>
+              <div class="pro-sku-list">
+                <div class="pro-sku-row"><span>Pro Навсегда</span><strong>$599.99 разово</strong></div>
+                <div class="pro-sku-row"><span>Pro Год (−19%)</span><strong>$389.99 / год</strong></div>
+                <div class="pro-sku-row"><span>Pro Месяц</span><strong>$39.99 / мес</strong></div>
+                <div class="pro-sku-row"><span>Pro Неделя</span><strong>$14.99 / нед</strong></div>
+              </div>
+              <ul class="price-list">
+                <li><span class="chk">✓</span><span>Безлимитный солвер раздач S0–S4 (54/52 карты, 50pt–∞ и свои стеки)</span></li>
+                <li><span class="chk">✓</span><span>Безлимитный ИИ-разбор раздач и повтор собственных ошибок</span></li>
+                <li><span class="chk">✓</span><span>Сильнейший соперник Pro AI и безлимитные задачи Pro</span></li>
+                <li><span class="chk">✓</span><span>Синхронизация 1 подписки Pro между Web и iPhone по 8-значному коду</span></li>
+                <li><span class="chk">✓</span><span>Включает все функции Standard и отключение рекламы</span></li>
+              </ul>
+              <div class="price-ctas">
+                <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?open=pro&amp;lang=ru" target="_blank" rel="noopener">Подключить Web Pro →</a>
+                <a class="btn btn-ghost" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store (iPhone)</a>
+              </div>
+            </div>
+          </div>
+          <p class="pricing-footnote">
+            Цены в USD указаны как ориентир. Web Pro (Навсегда / Год / Месяц / Неделя) оформляется в браузере после входа через Google; iOS-подписки оплачиваются через App Store. Отмена подписки доступна в любой момент в портале оплаты или настройках iOS. Тариф «Навсегда» не продлевается автоматически.
+          </p>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">FAQ</span>
+            <h2 class="section-title">Частые вопросы</h2>
+          </div>
+          <div class="faq-grid">
+            <div class="faq-item">
+              <h3>Можно ли пользоваться на ПК или Android на русском языке?</h3>
+              <p>Да. Веб-приложение по адресу app.ofcoptimizer.com/?lang=ru полностью переведено на русский, запускается в браузере на ПК, Android и iPhone без регистрации и поддерживает установку на экран «Домой» как PWA. Вход через Google синхронизирует историю раздач, сохранённые споты и доступ Pro между устройствами.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Поддерживаются ли 54 карты с 2 джокерами и 52 карты без джокеров?</h3>
+              <p>Да. Оба формата — 54 карты (2 джокера) и 52 карты (без джокеров) — работают в солвере раздач, таблицах ценности Фантазии, игре против ИИ, задачах и калькуляторе очков.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Чем отличается ввод произвольных стеков от обычных солверов?</h3>
+              <p>В реальной игре эффективный стек равен минимуму стеков (например, Вы 100pt / Опп 60pt → 60pt). В OFC Optimizer можно выбрать 50pt / 100pt / 200pt / ∞ или ввести точные стеки в солвере, ИИ-разборе и задачах — приложение сразу покажет, если на коротком стеке меняется оптимальная линия.</p>
+            </div>
+            <div class="faq-item">
+              <h3>Работает ли солвер без интернета?</h3>
+              <p>Да. Расчёты выполняются прямо на вашем устройстве без очередей на сервере — iOS-приложение полностью офлайн, а веб-версия кэширует движок и модели через PWA Service Worker.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-banner">
+            <h2>Меньше догадок. Больше EV в каждой раздаче.</h2>
+            <p>
+              Начните бесплатно без регистрации — прямо в браузере на ПК, Android или iPhone, либо в 100% офлайн iOS-приложении.
+            </p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a
+                class="btn btn-gold"
+                href="https://app.ofcoptimizer.com/?lang=ru"
+                target="_blank"
+                rel="noopener"
+              >Открыть Web-версию бесплатно →</a>
+              <a
+                class="btn btn-ghost"
+                href="https://apps.apple.com/app/id6757732173"
+                target="_blank"
+                rel="noopener"
+              >iPhone (App Store)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../en/guides/">Гайды (EN)</a>
+          <a href="../en/stack-size-strategy/">Стратегия стеков (EN)</a>
+          <a href="../en/fantasyland-ev-guide/">EV Фантазии (EN)</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Web-приложение ↗</a>
+          <a href="https://x.com/ofcoptimizer" target="_blank" rel="noopener">X (@ofcoptimizer)</a>
+          <a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store</a>
+          <a href="https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/privacy-policy.html" target="_blank" rel="noopener">Политика конфиденциальности</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Условия (Apple EULA)</a>
+          <a href="https://ofcoptimizer.com/ofc-fantasy-optimizer-legal/terms.html" target="_blank" rel="noopener">Условия (Web)</a>
+          <a href="mailto:support@ofcoptimizer.com">Поддержка</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр изображения">
+      <img id="lightbox-img" alt="" />
+    </div>
+
+    <script>
+      (() => {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        if (!lightbox || !lightboxImg) return;
+        const close = () => lightbox.classList.remove('open');
+        document.querySelectorAll('.hero-shot, .hero-shot-secondary, .feature-img, .chart-img').forEach((img) => {
+          img.addEventListener('click', () => {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt || '';
+            lightbox.classList.add('open');
+          });
+        });
+        lightbox.addEventListener('click', close);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') close();
+        });
+      })();
+    </script>
+  </body>
+</html>

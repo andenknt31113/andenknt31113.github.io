@@ -5,8 +5,11 @@
 ## Official URLs
 - Landing Page (Japanese): https://ofcoptimizer.com/
 - Landing Page (English): https://ofcoptimizer.com/en/
-- Live Browser Web App (Free, no signup, PC & Android): https://app.ofcoptimizer.com/
-- Free Daily OFC Spot (Direct Deep Link): https://app.ofcoptimizer.com/?mode=daily&lang=en
+- Landing Page (Russian / Русский): https://ofcoptimizer.com/ru/
+- Live Browser Web App (Free, no signup, PC & Android — JA / EN / RU): https://app.ofcoptimizer.com/
+- Live Browser Web App (Russian UI / Русский интерфейс): https://app.ofcoptimizer.com/?lang=ru
+- Free Daily OFC Spot (EN / RU Direct Deep Links): https://app.ofcoptimizer.com/?mode=daily&lang=en | https://app.ofcoptimizer.com/?mode=daily&lang=ru
+- Custom Effective Stack Demo (You 100pt / Opp 60pt → 60pt eff.): https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ks,Qs,Jh,Th&j=1&es=100,60&lang=en
 - Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
 - Complete Guides Hub — All 20 Guides (English): https://ofcoptimizer.com/en/guides/
 - Complete Guides Hub — All 20 Guides (Japanese): https://ofcoptimizer.com/guides/
@@ -58,7 +61,8 @@
 - **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **plain-language detailed reasoning**, **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), spoiler-free playable quiz sharing (`?mode=quiz`), multi-step undo, and copyable Study Notes.
 - **100% Offline Solver Engine (iOS & Browser)**: Runs directly on-device on iPhone/iPad and directly in your browser on Android, Windows, and Mac with home-screen app support (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server queue).
 - **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
-- **Effective Stack Presets**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables.
+- **Effective Stack Presets & Custom Stacks**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables, plus **custom Hero/Opponent stack input** (`min(Hero, Opp)` curve interpolation with shareable `&es=100,60` links and instant 0ms stack-flip alerts) across Hand Solver, AI Game Review, and Spot Drills.
+- **Languages**: Full native UI, explanations, card-text paste, dynamic OGP previews, and shareable PNG cards in **Japanese (`ja`), English (`en`), and Russian (`ru`)**.
 - **AI Full-Hand Review & Leak Finder**: Grades every street (S0–S4) after a battle with Accuracy %, total EV loss, blunder highlights, street-by-street leak analytics, and instant spot replay.
 - **Exact Fantasyland Solver (14–17 cards)**: Instant exact optimal placement with a 4×13 suited card keyboard.
 - **Free Daily Spot & Curated Pro Drills (54c & 52c)**: Solver-mined spots across Basic, Standard, and Master tiers (including 67 Joker-free 52-card curated spots) plus tactical theme filters and automatic mistake review.
