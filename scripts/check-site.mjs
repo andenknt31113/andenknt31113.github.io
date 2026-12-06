@@ -190,6 +190,11 @@ function validateAppDeepLink(rawUrl, sourceFile) {
   if (lang !== null && lang !== 'ja' && lang !== 'en' && lang !== 'ru') {
     addError('deep-link', `${sourceFile}: invalid lang "${lang}" in ${rawUrl}`);
   }
+  if (sourceFile.startsWith('en/') && lang !== 'en') {
+    addError('deep-link', `${sourceFile}: EN page app link must include lang=en (${rawUrl})`);
+  } else if (sourceFile.startsWith('ru/') && lang !== 'ru') {
+    addError('deep-link', `${sourceFile}: RU page app link must include lang=ru (${rawUrl})`);
+  }
   const cardParams = ['h', 't', 'm', 'b', 'd', 'x', 'ot', 'om', 'ob', 'cards'];
   const seenCards = new Set();
   for (const key of cardParams) {
