@@ -104,8 +104,32 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener">Калькулятор очков за 5 сек ↗</a>
         </div>
 
-        <h2>1. Основы, правила, подсчёт и форматы игры (8 гайдов)</h2>
-        <div class="flip-grid">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
+          <input
+            id="guide-search"
+            type="search"
+            placeholder="Поиск по гайдам (напр. фол, джокер, 50pt, 3-Max, ауты, банкролл)"
+            aria-label="Поиск по гайдам"
+            style="flex:1 1 260px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:14px;"
+          />
+          <span id="guide-count" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">Все 20 гайдов + тест</span>
+        </div>
+
+        <div id="guide-filter-bar" role="group" aria-label="Фильтр гайдов по темам" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">
+          <button type="button" class="btn btn-gold btn-sm" data-filter="all" aria-pressed="true">Все (21)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-filter="rules" aria-pressed="false">Правила и подсчёт (8)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-filter="strategy" aria-pressed="false">Стратегия S0–S4 (6)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-filter="fl" aria-pressed="false">Фантазия и инструменты (7)</button>
+        </div>
+
+        <div id="guide-empty" style="display:none;text-align:center;padding:28px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);margin-bottom:24px;">
+          <p style="margin:0 0 12px;color:var(--text-muted);">Подходящих гайдов не найдено.</p>
+          <button type="button" id="guide-reset" class="btn btn-ghost btn-sm">Сбросить фильтр</button>
+        </div>
+
+        <section data-theme="rules">
+          <h2 id="theme-rules">1. Основы, правила, подсчёт и форматы игры (8 гайдов)</h2>
+          <div class="flip-grid">
           <a class="flip-card gold" href="../beginner-guide/" style="text-decoration:none;display:block;">
             <h3>🍍 Гайд для новичков: как играть в OFC Ананас →</h3>
             <p>Ход раздачи за 60 секунд, 5 самых дорогих ошибок начинающих и бесплатный план тренировок из 3 шагов.</p>
@@ -139,9 +163,11 @@
             <p>Краткий справочник ключевых понятий: скуп, фол, роялти, Фантазия, повтор (Re-FL), контр-ФЛ, эффективный стек, мёртвые карты, IP/OOP и ΔEV.</p>
           </a>
         </div>
+        </section>
 
-        <h2>2. Стратегия улиц S0–S4, джокеры и стеки (6 гайдов)</h2>
-        <div class="flip-grid">
+        <section data-theme="strategy">
+          <h2 id="theme-strategy">2. Стратегия улиц S0–S4, джокеры и стеки (6 гайдов)</h2>
+          <div class="flip-grid">
           <a class="flip-card gold" href="../opening-strategy/" style="text-decoration:none;display:block;">
             <h3>🎯 Стартовая стратегия (первые 5 карт и риск фола) →</h3>
             <p>Данные по 66 спотам солвера: 5 правил улицы 0, почему игра «без фолов» теряет EV и интерактивные разборы.</p>
@@ -167,9 +193,11 @@
             <p>Три точных правила джокеров (авто-понижение без фола) и полная таблица EV: почему без джокеров Сет падает на −43%, а QQ растёт на +153%.</p>
           </a>
         </div>
+        </section>
 
-        <h2>3. Фантазия, математика, банкролл и ИИ-солвер (6 гайдов + тест)</h2>
-        <div class="flip-grid">
+        <section data-theme="fl">
+          <h2 id="theme-fl">3. Фантазия, математика, банкролл и ИИ-солвер (6 гайдов + тест)</h2>
+          <div class="flip-grid">
           <a class="flip-card gold" href="../fantasyland-ev-guide/" style="text-decoration:none;display:block;">
             <h3>📈 Таблица истинного EV Фантазии 1-на-1 (50pt–∞ и 54 vs 52) →</h3>
             <p>Полные таблицы и графики чистого EV Фантазии с учётом ответной Фантазии оппонента и кэпов стека.</p>
@@ -199,6 +227,71 @@
             <p>Откройте готовую стартовую руку (Вы 100pt / Опп 60pt → эфф. 60pt) в браузерном солвере и сравните линии с глубоким стеком.</p>
           </a>
         </div>
+        </section>
+
+        <script>
+          (function () {
+            var bar = document.getElementById('guide-filter-bar');
+            var searchEl = document.getElementById('guide-search');
+            var countEl = document.getElementById('guide-count');
+            var emptyEl = document.getElementById('guide-empty');
+            var resetEl = document.getElementById('guide-reset');
+            if (!bar) return;
+            var buttons = bar.querySelectorAll('button[data-filter]');
+            var sections = document.querySelectorAll('section[data-theme]');
+            var totalCards = document.querySelectorAll('section[data-theme] a.flip-card').length;
+            var currentTheme = 'all';
+            function render() {
+              var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+              for (var i = 0; i < buttons.length; i++) {
+                var btn = buttons[i];
+                var active = btn.getAttribute('data-filter') === currentTheme;
+                btn.className = active ? 'btn btn-gold btn-sm' : 'btn btn-ghost btn-sm';
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+              }
+              var totalVisible = 0;
+              for (var j = 0; j < sections.length; j++) {
+                var sec = sections[j];
+                var themeMatch = currentTheme === 'all' || sec.getAttribute('data-theme') === currentTheme;
+                var cards = sec.querySelectorAll('a.flip-card');
+                var secVisible = 0;
+                for (var c = 0; c < cards.length; c++) {
+                  var card = cards[c];
+                  var text = card.textContent.toLowerCase();
+                  var showCard = themeMatch && (!q || text.indexOf(q) !== -1);
+                  card.style.display = showCard ? 'block' : 'none';
+                  if (showCard) secVisible++;
+                }
+                sec.style.display = secVisible > 0 ? '' : 'none';
+                totalVisible += secVisible;
+              }
+              if (countEl) {
+                countEl.textContent =
+                  totalVisible === totalCards && !q && currentTheme === 'all'
+                    ? 'Все 20 гайдов + тест'
+                    : 'Найдено: ' + totalVisible + ' из ' + totalCards;
+              }
+              if (emptyEl) {
+                emptyEl.style.display = totalVisible === 0 ? 'block' : 'none';
+              }
+            }
+            for (var k = 0; k < buttons.length; k++) {
+              buttons[k].addEventListener('click', function () {
+                currentTheme = this.getAttribute('data-filter');
+                render();
+              });
+            }
+            if (searchEl) searchEl.addEventListener('input', render);
+            if (resetEl) {
+              resetEl.addEventListener('click', function () {
+                currentTheme = 'all';
+                if (searchEl) searchEl.value = '';
+                render();
+              });
+            }
+            render();
+          })();
+        </script>
 
         <section class="section" style="padding-bottom:12px;margin-top:32px;">
           <div class="cta-banner">
