@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Вероятности в Китайском покере Ананас, шансы Re-Fantasy и калькулятор аутов — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Точные вероятности Китайского покера Ананас (OFC Pineapple): шансы получить джокер (17.82% на S0 / 53.46% за раздачу), таблица аутов S1–S4, частота повтора Фантазии (54к 34.3%–78.3% vs 52к 11.1%–55.8%) и интерактивный калькулятор аутов."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/probabilities-and-odds/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/probabilities-and-odds/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Вероятности OFC Ананас, шансы повтора Фантазии и калькулятор аутов" />
+    <meta
+      property="og:description"
+      content="Шансы джокеров, таблица аутов S1–S4, эмпирическая частота Re-Fantasy (2 000 точных расчётов на ячейку) и бесплатный калькулятор аутов."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/probabilities-and-odds/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Вероятности OFC и интерактивный калькулятор аутов" />
+    <meta
+      name="twitter:description"
+      content="17-карточный Сет повторяет Фантазию в 78.3% (54к) против 55.8% (52к). Таблицы вероятностей + онлайн-калькулятор."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Вероятности в Китайском покере Ананас, шансы Re-Fantasy и калькулятор аутов",
+        "description": "Точные гипергеометрические вероятности, частоты джокеров, шансы доезда аутов S1–S4 и эмпирическая частота повторной Фантазии (2 000 точных расчётов) в OFC Pineapple.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/probabilities-and-odds/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какова вероятность получить джокер в 54-карточном OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На старте (5 карт) шанс получить хотя бы 1 джокер равен 17.82%, а оба джокера — 0.70%. За всю раздачу (17 карт) хотя бы 1 джокер приходит в 53.46% случаев, а оба джокера — в 9.50%."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какова точная вероятность повторить Фантазию (Re-Fantasy) с 14–17 карт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "По 2 000 точным расчётам солвера на ячейку (глубокий стек): в 54-карточной колоде оптимальная частота повтора составляет 34.3% (14к, макс. 37.8%), 50.2% (15к), 63.3% (16к) и 78.3% (17к). В 52-карточной колоде — 11.1%, 19.4%, 35.7% и 55.8%."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Вероятности и калькулятор аутов", "item": "https://ofcoptimizer.com/ru/probabilities-and-odds/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../rules-and-royalties/">Роялти</a>
+          <a href="../#pricing">Тарифы</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../probabilities-and-odds/">日本語</a>
+            <a class="lang-btn" href="../../en/probabilities-and-odds/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Вероятности и калькулятор аутов</span>
+        </nav>
+
+        <div class="eyebrow">КОМБИНАТОРИКА И СОЛВЕР · ТАБЛИЦЫ ШАНСОВ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          <span class="gold">Вероятности</span> OFC Ананас и калькулятор аутов
+        </h1>
+        <p class="lead">
+          Все ключевые вероятности Китайского покера Ананас на одной странице: <strong>интерактивный калькулятор аутов</strong>, точные шансы джокеров, таблица доезда на S1–S4 и <strong>эмпирическая частота повтора Фантазии</strong> (по 2 000 точным расчётам на каждую ячейку).
+        </p>
+
+        <h2>1. Интерактивный калькулятор аутов (до 4-й улицы)</h2>
+        <div class="flip-card gold" id="outs-calc" style="margin:16px 0 26px;">
+          <h3 style="margin-top:0;">⚡ Точная вероятность доезда (гипергеометрическая)</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 16px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Текущая улица</span>
+              <select id="oc-street" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="12|10">Перед S1 (12 карт добора)</option>
+                <option value="9|15" selected>Перед S2 (9 карт добора)</option>
+                <option value="6|20">Перед S3 (6 карт добора)</option>
+                <option value="3|25">Перед S4 (3 карты добора)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Колода</span>
+              <select id="oc-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="54" selected>54 карты (2 джокера)</option>
+                <option value="52">52 карты (без джокеров)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Живые ауты (1–20)</span>
+              <input id="oc-outs" type="number" min="1" max="20" value="4" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Доп. открытые карты (3-Max)</span>
+              <input id="oc-extra" type="number" min="0" max="20" value="0" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;" />
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 1 аут до S4</span>
+              <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
+              <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">9 доборов из 39 неизвестных</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 2 аута</span>
+              <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">21.3%</strong>
+              <span style="display:block;font-size:12px;color:var(--text-muted);">Для 2-карточных доездов</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Промах (0 аутов)</span>
+              <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
+              <span style="display:block;font-size:12px;color:var(--text-muted);">Базовый риск фола</span>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var stEl = document.getElementById('oc-street');
+            var dkEl = document.getElementById('oc-deck');
+            var outEl = document.getElementById('oc-outs');
+            var exEl = document.getElementById('oc-extra');
+            var hit1El = document.getElementById('oc-hit1');
+            var hit2El = document.getElementById('oc-hit2');
+            var missEl = document.getElementById('oc-miss');
+            var metaEl = document.getElementById('oc-meta');
+            function comb(n, k) {
+              if (k < 0 || k > n) return 0;
+              var r = 1;
+              for (var i = 1; i <= k; i++) r = (r * (n - k + i)) / i;
+              return r;
+            }
+            function recalc() {
+              var parts = stEl.value.split('|');
+              var draws = Number(parts[0]);
+              var baseSeen = Number(parts[1]);
+              var deck = Number(dkEl.value);
+              var extra = Math.max(0, Math.min(20, Number(exEl.value) || 0));
+              var N = Math.max(draws + 1, deck - baseSeen - extra);
+              var K = Math.max(1, Math.min(N, Number(outEl.value) || 1));
+              var total = comb(N, draws);
+              var p0 = comb(N - K, draws) / total;
+              var p1Exact = (comb(K, 1) * comb(N - K, draws - 1)) / total;
+              var hit1 = Math.max(0, Math.min(1, 1 - p0));
+              var hit2 = Math.max(0, Math.min(1, 1 - p0 - p1Exact));
+              hit1El.textContent = (hit1 * 100).toFixed(1) + '%';
+              hit2El.textContent = (hit2 * 100).toFixed(1) + '%';
+              missEl.textContent = (p0 * 100).toFixed(1) + '%';
+              metaEl.textContent = draws + ' доборов из ' + N + ' неизвестных';
+            }
+            stEl.addEventListener('change', recalc);
+            dkEl.addEventListener('change', recalc);
+            outEl.addEventListener('input', recalc);
+            exEl.addEventListener('input', recalc);
+            recalc();
+          })();
+        </script>
+
+        <h2>2. Частота повтора Фантазии (14–17 карт, 2 000 точных расчётов)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 3px;letter-spacing:0;">Вход</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">54к Re-FL</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">54к R</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">52к Re-FL</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">52к R</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 3px;white-space:nowrap;"><strong>14к (QQ)</strong></td><td class="hi" style="padding:8px 3px;white-space:nowrap;">34.3%</td><td style="padding:8px 3px;white-space:nowrap;">16.0</td><td style="padding:8px 3px;white-space:nowrap;">11.1%</td><td style="padding:8px 3px;white-space:nowrap;">12.5</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;"><strong>15к (KK)</strong></td><td class="hi" style="padding:8px 3px;white-space:nowrap;">50.2%</td><td style="padding:8px 3px;white-space:nowrap;">20.2</td><td style="padding:8px 3px;white-space:nowrap;">19.4%</td><td style="padding:8px 3px;white-space:nowrap;">15.9</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;"><strong>16к (AA)</strong></td><td class="hi" style="padding:8px 3px;white-space:nowrap;">63.3%</td><td style="padding:8px 3px;white-space:nowrap;">24.8</td><td style="padding:8px 3px;white-space:nowrap;">35.7%</td><td style="padding:8px 3px;white-space:nowrap;">20.3</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;"><strong>17к (Сет)</strong></td><td class="hi" style="padding:8px 3px;white-space:nowrap;"><strong>78.3%</strong></td><td class="hi" style="padding:8px 3px;white-space:nowrap;"><strong>29.7</strong></td><td style="padding:8px 3px;white-space:nowrap;"><strong>55.8%</strong></td><td style="padding:8px 3px;white-space:nowrap;">24.3</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">※ По 2 000 раздач на ячейку (точное решение ФЛ при ∞ стеке). При 17 картах в 54к частота 78.3% даёт в среднем <strong>~4.6 Фантазии подряд</strong> (против ~2.3 в 52к).</p>
+
+        <h2>3. Частота джокеров и стартовых рук</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Событие</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Шанс</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Частота</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 4px;">≥ 1 джокер в первых 5 картах (54к)</td><td class="hi" style="padding:8px 4px;white-space:nowrap;"><strong>17.82%</strong></td><td style="padding:8px 4px;">~1 из 5.6 раздач</td></tr>
+              <tr><td style="padding:8px 4px;">Оба джокера в первых 5 картах</td><td style="padding:8px 4px;white-space:nowrap;">0.70%</td><td style="padding:8px 4px;">~1 из 143 раздач</td></tr>
+              <tr><td style="padding:8px 4px;">≥ 1 джокер за все 17 карт (54к)</td><td class="hi" style="padding:8px 4px;white-space:nowrap;"><strong>53.46%</strong></td><td style="padding:8px 4px;">Больше половины рук</td></tr>
+              <tr><td style="padding:8px 4px;">Оба джокера за 17 карт</td><td style="padding:8px 4px;white-space:nowrap;">9.50%</td><td style="padding:8px 4px;">~1 из 10.5 раздач</td></tr>
+              <tr><td style="padding:8px 4px;">Пара и выше на старте (52к)</td><td style="padding:8px 4px;white-space:nowrap;">49.29%</td><td style="padding:8px 4px;">Пара 42.3% / 2 пары 4.8%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Превратите вероятности в точное чистое EV.</h2>
+            <p>Солвер OFC Optimizer объединяет ауты, мёртвые карты соперника, риск контр-ФЛ и кэп стека — бесплатно в браузере.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Открыть Задачу дня ↗</a>
+              <a class="btn btn-ghost" href="../fantasyland-ev-guide/">Таблица EV Фантазии →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../fantasyland-ev-guide/">EV Фантазии</a>
+          <a href="../position-and-dead-cards/">Мёртвые карты</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

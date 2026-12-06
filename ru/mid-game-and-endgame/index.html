@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Середина и концовка раздачи в OFC Ананас (улицы 1–4 по солверу) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Стратегия улиц 1–4 в Китайском покере Ананас (OFC Pineapple) на 3 точных примерах солвера: почему ранняя пара KK наверху на S1 теряет −1.02 pt, защита середины на S2 по стеку и закрытие слота на S3 (+3.06 pt)."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/mid-game-and-endgame/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/mid-game-and-endgame/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Середина и концовка OFC Ананас (улицы 1–4): 3 точных спота солвера" />
+    <meta
+      property="og:description"
+      content="Дисциплина низа на S1 (+1.02 pt), защита середины на S2 при 50pt и закрытие верхнего слота на S3 (+3.06 pt) — с интерактивными квизами."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/mid-game-and-endgame/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Улицы 1–4 в Китайском покере Ананас (OFC)" />
+    <meta
+      name="twitter:description"
+      content="Три проверенных спота солвера S1–S3, которые экономят по 1–3+ очка за раздачу."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Середина и концовка раздачи в OFC Ананас (улицы 1–4 по солверу)",
+        "description": "Практическое руководство по улицам 1–4 в Китайском покере Ананас с 3 точными расчётами солвера и интерактивными квизами.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/mid-game-and-endgame/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Всегда ли нужно сразу ставить пару KK на верхний бокс на 1-й улице?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Закрытие KK наверху при слабых середине и низе резко взвинчивает фол (в примере с 20.5% до 56.1%). Построение 4-карточного пикового флеш-дро внизу со сбросом K♥ выигрывает +1.02 pt (∞) и +1.36 pt (50pt)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какой слот лучше закрыть первым на 3-й улице — верх или низ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Если наверху уже лежит крупная пара (например, KK), закрытие 3-го слота верха бланком на S3 оставляет ОБЕ выкладки 4-й улицы для середины и низа — это приносит +3.06 pt в точном расчёте S3."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Середина и концовка (S1–S4)", "item": "https://ofcoptimizer.com/ru/mid-game-and-endgame/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../opening-strategy/">Улица 0</a>
+          <a href="../#pricing">Тарифы</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../mid-game-and-endgame/">日本語</a>
+            <a class="lang-btn" href="../../en/mid-game-and-endgame/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Середина и концовка (улицы 1–4)</span>
+        </nav>
+
+        <div class="eyebrow">УЛИЦЫ 1–4 · ТОЧНЫЕ РАСЧЁТЫ СОЛВЕРА</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Середина и концовка OFC:<br /><span class="gold">плейбук улиц 1–4</span>
+        </h1>
+        <p class="lead">
+          Даже идеальный старт легко потерять на <strong>улицах 1–4</strong>. На трёх проверенных спотах солвера разбираем три главных навыка: отказ от преждевременной пары наверху (S1), защиту середины по стеку (S2) и управление свободными слотами на S3.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
+          <strong>4 принципа улиц 1–4:</strong><br />
+          1. <strong>Улица 1 (7/13):</strong> сначала стройте фундамент низа и середины — не зажимайте KK наверху при слабых нижних боксах.<br />
+          2. <strong>Улица 2 (9/13):</strong> избегайте жадных ловушек; при стеке 50pt приоритет на пару в середине и надёжные 60%+ QQ ФЛ.<br />
+          3. <strong>Улица 3 (11/13):</strong> <strong>управление слотами решает всё.</strong> Закрывайте готовый верх бланком на S3, чтобы обе карты S4 шли в середину и низ.<br />
+          4. <strong>Улица 4 (13/13):</strong> сначала найдите все легальные раскладки без фола, затем посчитайте скуп (6 pt) и роялти против открытой доски оппонента.
+        </div>
+
+        <h2>1. Улица 1: ловушка ранней пары KK наверху (−1.02…−1.36 pt)</h2>
+        <p>
+          <strong>Доска:</strong> Вы <code>В[K♠] С[8♦7♣] Н[A♠9♠]</code> | Опп <code>В[Q♠] С[J♥T♦] Н[A♣A♦]</code><br />
+          <strong>Добор (3 карты):</strong> <code>K♥ 6♠ 3♠</code>
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Ход (2 на доску / 1 сброс)</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">EV</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Фол%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>∞ #1</strong></td>
+                <td style="padding:8px 4px;"><strong>3♠→Н, 6♠→Н</strong> (сбр K♥)</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">+4.05</td>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>20.5%</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;">∞ #2</td>
+                <td style="padding:8px 4px;">3♠→Н, K♥→В (сбр 6♠)</td>
+                <td style="padding:8px 4px;white-space:nowrap;">+3.03</td>
+                <td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">56.1%</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>50 #1</strong></td>
+                <td style="padding:8px 4px;"><strong>3♠→Н, 6♠→Н</strong> (сбр K♥)</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">+2.63</td>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>20.3%</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;">50 #2</td>
+                <td style="padding:8px 4px;">3♠→Н, K♥→В (сбр 6♠)</td>
+                <td style="padding:8px 4px;white-space:nowrap;">+1.26</td>
+                <td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">54.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Закрытие KK наверху при пустой середине взвинчивает фол с <strong>20.5% до 56.1%</strong>. Сброс K♥ и 4-карточный натсовый флеш-дро внизу выигрывают +1.02 pt (∞) и +1.36 pt (50pt).</p>
+        <div class="hero-ctas" style="margin-bottom:26px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=1&amp;t=Ks&amp;m=8d,7c&amp;b=As,9s&amp;d=Kh,6s,3s&amp;ot=Qs&amp;om=Jh,Td&amp;ob=Ac,Ad&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Решить квиз улицы 1 →</a>
+        </div>
+
+        <h2>2. Улица 2: защита середины и переворот при 50pt</h2>
+        <p>
+          <strong>Доска:</strong> Вы <code>В[Q♦Q♣] С[J♠9♥] Н[A♥8♥4♥]</code> (сбр 5♦) | Опп <code>В[K♠] С[T♣9♣7♦] Н[A♦A♣6♣]</code><br />
+          <strong>Добор:</strong> <code>Q♥ J♣ 2♥</code>
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Точный ход S2</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">EV</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">ФЛ%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>∞ #1</strong></td>
+                <td style="padding:8px 4px;">2♥→Н, Q♥→С (сбр J♣)</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">+0.26</td>
+                <td style="padding:8px 4px;white-space:nowrap;">46.0%</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;">∞ #3</td>
+                <td style="padding:8px 4px;">2♥→Н, J♣→С (сбр Q♥)</td>
+                <td style="padding:8px 4px;white-space:nowrap;">−0.54</td>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>60.5%</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>50 #1!</strong></td>
+                <td style="padding:8px 4px;"><strong>2♥→Н, J♣→С (сбр Q♥)</strong></td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">+0.84</td>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>60.5%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>При стеке 50pt 14-карточная Фантазия QQ вырастает на +83% (3.3 → 6.0 pt), поэтому надёжная пара JJ в середине + 4 червы внизу (60.5% ФЛ, 39.5% фол) становится уверенным #1.</p>
+        <div class="hero-ctas" style="margin-bottom:26px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Qd,Qc&amp;m=Js,9h&amp;b=Ah,8h,4h&amp;d=Qh,Jc,2h&amp;x=5d&amp;ot=Ks&amp;om=Tc,9c,7d&amp;ob=Ad,Ac,6c&amp;j=1&amp;p=50&amp;lang=ru" target="_blank" rel="noopener">Квиз улицы 2 (50pt) →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Qd,Qc&amp;m=Js,9h&amp;b=Ah,8h,4h&amp;d=Qh,Jc,2h&amp;x=5d&amp;ot=Ks&amp;om=Tc,9c,7d&amp;ob=Ad,Ac,6c&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Сравнить при ∞ →</a>
+        </div>
+
+        <h2>3. Улица 3: раннее закрытие 3-го слота верха (+3.06 pt!)</h2>
+        <p>
+          <strong>Доска:</strong> Вы <code>В[K♦K♣] С[T♠9♠7♦] Н[Q♠Q♦6♥6♣]</code> | Опп <code>В[A♠Q♥] С[J♦J♣5♥] Н[8♠8♥8♦2♣]</code><br />
+          <strong>Добор:</strong> <code>K♠ T♦ 4♠</code> (впереди только S4!)
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Точный ход S3</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">EV</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">ФЛ%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>∞ #1</strong></td>
+                <td style="padding:8px 4px;"><strong>4♠→В, T♦→С</strong> (сбр K♠)</td>
+                <td class="hi" style="padding:8px 4px;white-space:nowrap;">−14.68</td>
+                <td style="padding:8px 4px;white-space:nowrap;"><strong>63.2%</strong></td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;white-space:nowrap;">∞ #2</td>
+                <td style="padding:8px 4px;">T♦→С, K♠→Н (сбр 4♠)</td>
+                <td style="padding:8px 4px;white-space:nowrap;">−17.73</td>
+                <td style="padding:8px 4px;white-space:nowrap;">60.6%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Закрывая 3-й слот верха четвёркой на S3, вы оставляете на S4 <strong>1 слот в середине + 1 слот внизу</strong> — сохраняя ауты на фулл-хаус внизу и не тратя последнюю улицу на уже собранный верх (+3.06 pt!).</p>
+        <div class="hero-ctas" style="margin-bottom:26px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=3&amp;t=Kd,Kc&amp;m=Ts,9s,7d&amp;b=Qs,Qd,6h,6c&amp;d=Ks,Td,4s&amp;x=3c,2d&amp;ot=As,Qh&amp;om=Jd,Jc,5h&amp;ob=8s,8h,8d,2c&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Решить квиз улицы 3 →</a>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:28px;">
+          <div class="cta-banner">
+            <h2>Разбирайте все 5 улиц автоматически после каждой партии.</h2>
+            <p>Сыграйте бесплатно с ИИ в браузере и нажмите «ИИ-разбор», чтобы увидеть точные потери EV от улицы 0 до улицы 4.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle&amp;lang=ru" target="_blank" rel="noopener">Играть с ИИ + Разбор ↗</a>
+              <a class="btn btn-ghost" href="../position-and-dead-cards/">Позиция и мёртвые карты →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../opening-strategy/">Улица 0</a>
+          <a href="../position-and-dead-cards/">Мёртвые карты</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

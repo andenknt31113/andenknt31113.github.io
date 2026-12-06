@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Банкролл-менеджмент и дисперсия в Китайском покере Ананас (+ калькулятор) — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Сколько очков нужно в банкролле для Китайского покера Ананас (OFC Pineapple)? Интерактивный калькулятор бай-ина, свингов и безопасного банкролла для 54/52 карт, стеков 50pt–∞ и столов 1-на-1 / 3-Max."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/bankroll-and-variance/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/bankroll-and-variance/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Банкролл и дисперсия в OFC Ананас: онлайн-калькулятор" />
+    <meta
+      property="og:description"
+      content="Рассчитайте рекомендуемый бай-ин, типичный свинг за сессию, стоп-лосс и безопасный банкролл в очках под ваш формат."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/bankroll-and-variance/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Калькулятор банкролла и дисперсии OFC Ананас" />
+    <meta
+      name="twitter:description"
+      content="Интерактивный расчёт бай-ина, свинга и банкролла для 54к / 52к и стеков 50pt–∞."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Банкролл-менеджмент и дисперсия в Китайском покере Ананас (+ калькулятор)",
+        "description": "Руководство и интерактивный калькулятор банкролла, дисперсии и стоп-лосса для OFC Pineapple (54 и 52 карты, стеки 50pt–∞, 1-на-1 и 3-Max).",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/bankroll-and-variance/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Сколько очков нужно для безопасного банкролла в Китайском покере Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ориентир для регулярной игры: 800–1 200 очков в 54-карточном 1-на-1 без кэпа, 500–700 очков при кэпе 50pt и 1 200–1 600 очков для 3-Max на 54 картах."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как лучше всего снизить дисперсию в OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Играйте со стеком 50pt или 100pt (что снижает EV 17-карточного Сета до −59%), выбирайте 52 карты без джокеров (−43% к Сету ФЛ) и устраняйте лики в фолах до перехода на более дорогой куш."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Банкролл и дисперсия", "item": "https://ofcoptimizer.com/ru/bankroll-and-variance/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../#pricing">Тарифы</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../bankroll-and-variance/">日本語</a>
+            <a class="lang-btn" href="../../en/bankroll-and-variance/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Банкролл и дисперсия</span>
+        </nav>
+
+        <div class="eyebrow">БАНКРОЛЛ И ДИСПЕРСИЯ · ИНТЕРАКТИВНЫЙ КАЛЬКУЛЯТОР</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          <span class="gold">Банкролл и дисперсия</span> в OFC Ананас
+        </h1>
+        <p class="lead">
+          В Китайском покере лимиты считают «за куш» (за очко), но за одну сессию легко уйти на <strong>±100…300 очков</strong>. Рассчитайте бай-ин, стоп-лосс и безопасный банкролл под свою колоду, кэп стека и число игроков.
+        </p>
+
+        <h2>1. Онлайн-калькулятор банкролла и цены куша</h2>
+        <div class="flip-card gold" id="bankroll-calc" style="margin:16px 0 26px;">
+          <h3 style="margin-top:0;">⚡ Расчёт бай-ина, свинга и банкролла</h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 16px;">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Цена 1 очка / куша ($)</span>
+              <input id="bk-unit" type="number" min="0.1" step="0.5" value="1" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;" />
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Колода</span>
+              <select id="bk-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="54" selected>54 карты (2 джокера)</option>
+                <option value="52">52 карты (без джокеров)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Эффективный стек (кэп)</span>
+              <select id="bk-cap" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="50">50pt (короткий)</option>
+                <option value="100" selected>100pt (стандарт)</option>
+                <option value="200">200pt (глубокий)</option>
+                <option value="inf">Без кэпа (∞)</option>
+              </select>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+              <span>Формат стола</span>
+              <select id="bk-players" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:14px;">
+                <option value="2" selected>1-на-1 (Heads-Up)</option>
+                <option value="3">На троих (3-Max)</option>
+              </select>
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Бай-ин за стол</span>
+              <strong id="bk-buyin" style="font-size:20px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">100 pt</strong>
+              <span id="bk-buyin-val" style="display:block;font-size:12px;color:var(--text-muted);">$100</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Свинг за сессию</span>
+              <strong id="bk-swing" style="font-size:20px;color:var(--text);font-family:ui-monospace,Menlo,monospace;">±112 pt</strong>
+              <span id="bk-swing-val" style="display:block;font-size:12px;color:var(--text-muted);">±$112</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Стоп-лосс</span>
+              <strong id="bk-stop" style="font-size:20px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">−170 pt</strong>
+              <span id="bk-stop-val" style="display:block;font-size:12px;color:var(--text-muted);">−$170</span>
+            </div>
+            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Безопасный БР</span>
+              <strong id="bk-roll" style="font-size:20px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">800 pt</strong>
+              <span id="bk-roll-val" style="display:block;font-size:12px;color:var(--text-muted);">$800</span>
+            </div>
+          </div>
+        </div>
+        <script>
+          (function () {
+            var unitEl = document.getElementById('bk-unit');
+            var deckEl = document.getElementById('bk-deck');
+            var capEl = document.getElementById('bk-cap');
+            var playersEl = document.getElementById('bk-players');
+            var buyinEl = document.getElementById('bk-buyin');
+            var buyinValEl = document.getElementById('bk-buyin-val');
+            var swingEl = document.getElementById('bk-swing');
+            var swingValEl = document.getElementById('bk-swing-val');
+            var stopEl = document.getElementById('bk-stop');
+            var stopValEl = document.getElementById('bk-stop-val');
+            var rollEl = document.getElementById('bk-roll');
+            var rollValEl = document.getElementById('bk-roll-val');
+            function fmtMoney(n) {
+              var opts = n >= 100 ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 0, maximumFractionDigits: 2 };
+              return '$' + n.toLocaleString('en-US', opts);
+            }
+            function recalc() {
+              var unit = Math.max(0.01, Number(unitEl.value) || 1);
+              var deckF = deckEl.value === '54' ? 1.0 : 0.72;
+              var capRaw = capEl.value;
+              var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;
+              var pF = playersEl.value === '3' ? 1.45 : 1.0;
+              var baseBuyin = capRaw === 'inf' ? (deckEl.value === '54' ? 200 : 150) : Number(capRaw);
+              var buyinPts = Math.round(baseBuyin * (playersEl.value === '3' ? 1.5 : 1.0));
+              var swingPts = Math.round(140 * deckF * capF * pF);
+              var stopPts = Math.round((swingPts * 1.5) / 10) * 10;
+              var rollPts = Math.round((1000 * deckF * capF * pF) / 50) * 50;
+              buyinEl.textContent = buyinPts + ' pt';
+              buyinValEl.textContent = fmtMoney(buyinPts * unit);
+              swingEl.textContent = '±' + swingPts + ' pt';
+              swingValEl.textContent = '±' + fmtMoney(swingPts * unit);
+              stopEl.textContent = '−' + stopPts + ' pt';
+              stopValEl.textContent = '−' + fmtMoney(stopPts * unit);
+              rollEl.textContent = rollPts + ' pt';
+              rollValEl.textContent = fmtMoney(rollPts * unit);
+            }
+            unitEl.addEventListener('input', recalc);
+            deckEl.addEventListener('change', recalc);
+            capEl.addEventListener('change', recalc);
+            playersEl.addEventListener('change', recalc);
+            recalc();
+          })();
+        </script>
+
+        <h2>2. Типичные свинги за одну раздачу и серию Фантазий</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Событие</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">1-на-1</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">3-Max</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 4px;">Обычная раздача</td><td style="padding:8px 4px;white-space:nowrap;">±1…±8 pt</td><td style="padding:8px 4px;white-space:nowrap;">±2…±16 pt</td></tr>
+              <tr><td style="padding:8px 4px;">Одиночный фол</td><td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">−12…−35 pt</td><td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">−24…−65 pt</td></tr>
+              <tr><td style="padding:8px 4px;">Разовая QQ / KK ФЛ</td><td style="padding:8px 4px;white-space:nowrap;">+10…+35 pt</td><td style="padding:8px 4px;white-space:nowrap;">+20…+70 pt</td></tr>
+              <tr><td style="padding:8px 4px;"><strong>Серия 17к Сет ФЛ (54к)</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;"><strong>+50…+150+</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;"><strong>+100…+300+</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Закройте лики в стратегии бесплатно до игры на деньги.</h2>
+            <p>Даже ошибка на −1.5 pt за раздачу стоит −150 pt за 100 рук. Тренируйтесь с ИИ и Разбором раздач бесплатно в браузере.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle&amp;lang=ru" target="_blank" rel="noopener">Играть бесплатно с ИИ ↗</a>
+              <a class="btn btn-ghost" href="../stack-size-strategy/">Стратегия стеков →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../three-player-ofc/">3-Max</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

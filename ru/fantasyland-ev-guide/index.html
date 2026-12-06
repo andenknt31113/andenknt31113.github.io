@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Таблица EV Фантазии в OFC Ананас: стеки (50pt–∞) и 54 vs 52 карты — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Точные таблицы истинного EV Фантазии 1-на-1 для Китайского покера Ананас (OFC Pineapple) с учётом ответной Фантазии оппонента: стеки 50pt, 100pt, 200pt и ∞, а также сравнение 54 карт с джокерами и 52 карт."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/fantasyland-ev-guide/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-ev-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/fantasyland-ev-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Таблица истинного EV Фантазии 1-на-1: стеки 50pt–∞ и 54 vs 52 карты" />
+    <meta
+      property="og:description"
+      content="При стеке 50pt 17-карточный Сет падает на −59% (80.9→33.1pt), а 14-карточная QQ растёт на +83% (3.3→6.0pt). Полные таблицы и графики."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Таблица EV Фантазии OFC (стеки 50pt–∞ и 54 vs 52)" />
+    <meta
+      name="twitter:description"
+      content="Точные бенчмарки чистого EV Фантазии 1-на-1 с учётом ответной Фантазии оппонента."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Таблица EV Фантазии в OFC Ананас: стеки (50pt–∞) и 54 vs 52 карты",
+        "description": "Точные таблицы чистого EV Фантазии 1-на-1 в OFC Pineapple по глубине стека (50pt–∞) и типу колоды (54 карты с джокерами против 52 карт).",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/fantasyland-ev-guide/",
+        "image": "https://ofcoptimizer.com/assets/chart-stack-fl-ru.webp"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Сколько на самом деле стоит Фантазия 1-на-1 в 54-карточном OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "С учётом ответной Фантазии оппонента в глубоком стеке (∞, 54 карты с 2 джокерами, повтор с тем же числом карт): QQ (14 карт) = +3.3 pt, KK (15 карт) = +14.0 pt, AA (16 карт) = +35.2 pt, Сет (17 карт) = +80.9 pt."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как стек 50pt меняет стоимость Фантазии?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "При кэпе 50pt 17-карточный Сет падает на −59% (с 80.9 до 33.1 pt), AA падает на −34% (с 35.2 до 23.2 pt), а 14-карточная QQ вырастает на +83% (с 3.3 до 6.0 pt), поскольку кэп ограничивает ответную цепочку Фантазии соперника."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как отличается EV Фантазии в 52-карточной колоде без джокеров?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Без джокеров в глубоком стеке Сет (17 карт) падает на −43% (с 80.9 до 45.9 pt), а QQ (14 карт) вырастает на +153% (с 3.3 до 8.2 pt), так как сопернику намного сложнее выйти в ответную Фантазию."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Таблица EV Фантазии", "item": "https://ofcoptimizer.com/ru/fantasyland-ev-guide/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../#pricing">Тарифы</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../fantasyland-ev-guide/">日本語</a>
+            <a class="lang-btn" href="../../en/fantasyland-ev-guide/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Таблица EV Фантазии</span>
+        </nav>
+
+        <div class="eyebrow">БЕНЧМАРКИ EV СОЛВЕРА · 2026</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          Таблица EV Фантазии: <span class="gold">стеки 50pt–∞ и 54 vs 52 карты</span>
+        </h1>
+        <p class="lead">
+          Старые таблицы Фантазии считали только собственную цепочку игрока и предполагали бесконечный стек. На реальных столах 50–100pt или в 52-карточной колоде эти привычки сильно переоценивают погоню за Сетом и недооценивают QQ.
+        </p>
+
+        <div class="kpi-strip">
+          <div class="kpi-card">
+            <div class="kpi-val">−59%</div>
+            <div class="kpi-lbl">Падение Сета (17к) при стеке 50pt (80.9 → 33.1 pt)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">−43%</div>
+            <div class="kpi-lbl">Падение Сета без джокеров (80.9 → 45.9 pt)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">+83%</div>
+            <div class="kpi-lbl">Рост QQ (14к) при стеке 50pt (3.3 → 6.0 pt)</div>
+          </div>
+        </div>
+
+        <h2>1. 54 карты (2 джокера): истинное EV Фантазии 1-на-1 по стекам</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 3px;letter-spacing:0;">Вход</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">∞</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">200</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">100</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">50</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">Δ50</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">QQ (14к)</td><td style="padding:8px 3px;">3.3</td><td style="padding:8px 3px;">3.6</td><td style="padding:8px 3px;">4.5</td><td style="padding:8px 3px;">6.0</td><td class="hi" style="padding:8px 3px;white-space:nowrap;">+83%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">KK (15к)</td><td style="padding:8px 3px;">14.0</td><td style="padding:8px 3px;">14.1</td><td style="padding:8px 3px;">14.3</td><td style="padding:8px 3px;">13.5</td><td style="padding:8px 3px;white-space:nowrap;">−3%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">AA (16к)</td><td style="padding:8px 3px;">35.2</td><td style="padding:8px 3px;">34.5</td><td style="padding:8px 3px;">30.3</td><td style="padding:8px 3px;">23.2</td><td class="neg" style="padding:8px 3px;white-space:nowrap;">−34%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">Сет (17к)</td><td class="hi" style="padding:8px 3px;">80.9</td><td style="padding:8px 3px;">69.3</td><td style="padding:8px 3px;">51.1</td><td style="padding:8px 3px;">33.1</td><td class="neg" style="padding:8px 3px;white-space:nowrap;">−59%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="chart-card" style="margin:0 0 24px;">
+          <img
+            class="chart-img"
+            src="../../assets/chart-stack-fl-ru.webp?v=20261206"
+            alt="Истинное EV Фантазии 1-на-1 по эффективному стеку (54 карты, 2 джокера)"
+            width="1280"
+            height="720"
+          />
+          <figcaption class="chart-caption">
+            Нажмите на график для увеличения. При стеке 50pt разрыв между AA (23.2) и QQ (6.0) сжимается с 31.9 до 17.2 pt.
+          </figcaption>
+        </figure>
+
+        <h2>2. 54 карты (2 джокера) против 52 карт (без джокеров)</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 3px;letter-spacing:0;">Вход</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">54к ∞</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">52к ∞</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">52к 100</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">52к 50</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">Δ52к</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">QQ (14к)</td><td style="padding:8px 3px;">3.3</td><td class="hi" style="padding:8px 3px;">8.2</td><td style="padding:8px 3px;">8.4</td><td style="padding:8px 3px;">8.5</td><td class="hi" style="padding:8px 3px;white-space:nowrap;">+153%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">KK (15к)</td><td style="padding:8px 3px;">14.0</td><td style="padding:8px 3px;">14.6</td><td style="padding:8px 3px;">14.7</td><td style="padding:8px 3px;">14.3</td><td style="padding:8px 3px;white-space:nowrap;">+5%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">AA (16к)</td><td style="padding:8px 3px;">35.2</td><td style="padding:8px 3px;">25.2</td><td style="padding:8px 3px;">24.8</td><td style="padding:8px 3px;">21.8</td><td class="neg" style="padding:8px 3px;white-space:nowrap;">−28%</td></tr>
+              <tr><td style="padding:8px 3px;white-space:nowrap;">Сет (17к)</td><td class="hi" style="padding:8px 3px;">80.9</td><td style="padding:8px 3px;">45.9</td><td style="padding:8px 3px;">40.9</td><td style="padding:8px 3px;">30.6</td><td class="neg" style="padding:8px 3px;white-space:nowrap;">−43%</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="chart-card" style="margin:0 0 24px;">
+          <img
+            class="chart-img"
+            src="../../assets/chart-54-vs-52-ru.webp?v=20261206"
+            alt="Сравнение EV Фантазии 54 карты с джокерами против 52 карт без джокеров"
+            width="1280"
+            height="720"
+            loading="lazy"
+          />
+          <figcaption class="chart-caption">
+            Без двух джокеров Сет (17к) падает с 80.9 до 45.9 pt, а QQ (14к) подскакивает с 3.3 до 8.2 pt.
+          </figcaption>
+        </figure>
+
+        <h2>3. Методология (почему истинное EV ниже старых гайдов)</h2>
+        <div class="methodology-box" style="margin-top:0;">
+          Старые гайды («QQ = 23pt / Сет = 126pt+») не учитывают, что оппонент может войти в <strong>ответную Фантазию (контр-ФЛ)</strong> с обычной раздачи, пока вы играете Фантазию. OFC Optimizer моделирует полное равновесие 1-на-1 с точным солвером Фантазии, повтором с тем же числом карт (Сет наверху / Каре+ внизу) и точными кэпами стека. Стандартные ошибки (∞): 54к QQ ±0.4 / KK ±0.6 / AA ±0.8 / Сет ±2.5 pt; 52к QQ ±0.2 / KK ±0.3 / AA ±0.4 / Сет ±1.0 pt.
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:32px;">
+          <div class="cta-banner">
+            <h2>Переключайте стеки 50pt–∞ и колоды 54/52 в одно касание.</h2>
+            <p>Запускайте расчёты бесплатно в браузере на ПК, Android и iPhone — с поддержкой произвольных стеков Вы/Оппонент.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть OFC Optimizer (RU) ↗</a>
+              <a class="btn btn-ghost" href="../refantasy-guide/">Пороги повторной Фантазии →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../stack-size-strategy/">Стеки</a>
+          <a href="../joker-vs-52card/">54 vs 52</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенный график">
+      <img id="lightbox-img" alt="" />
+    </div>
+    <script>
+      (function () {
+        var lb = document.getElementById('lightbox');
+        var lbImg = document.getElementById('lightbox-img');
+        document.querySelectorAll('.chart-img').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.src;
+            lbImg.alt = img.alt;
+            lb.classList.add('open');
+          });
+        });
+        lb.addEventListener('click', function () { lb.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') lb.classList.remove('open'); });
+      })();
+    </script>
+  </body>
+</html>

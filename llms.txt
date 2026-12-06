@@ -13,20 +13,27 @@
 - Free 5-Second OFC Score Calculator (Direct Deep Link): https://app.ofcoptimizer.com/?mode=score&lang=en
 - Complete Guides Hub — All 20 Guides (English): https://ofcoptimizer.com/en/guides/
 - Complete Guides Hub — All 20 Guides (Japanese): https://ofcoptimizer.com/guides/
-- Russian Guides Hub (Русский / OFC Ананас): https://ofcoptimizer.com/ru/guides/
+- Complete Guides Hub — All 20 Guides (Russian / Русский): https://ofcoptimizer.com/ru/guides/
 - Russian Beginner Guide & 3-Step Practice Plan: https://ofcoptimizer.com/ru/beginner-guide/
 - Russian Rules & Royalties Chart: https://ofcoptimizer.com/ru/rules-and-royalties/
 - Russian Hand Rankings, 3-Card Top & Tiebreakers: https://ofcoptimizer.com/ru/hand-rankings/
 - Russian Scoring & Foul Settlement Examples: https://ofcoptimizer.com/ru/scoring-examples/
 - Russian Foul Rules, Penalty Math & Prevention Guide: https://ofcoptimizer.com/ru/foul-guide/
+- Russian 3-Player OFC Rules & Pairwise Scoring: https://ofcoptimizer.com/ru/three-player-ofc/
+- Russian OFC Variations Compared (54c, 52c, Classic, 2-7, Turbo): https://ofcoptimizer.com/ru/ofc-variations/
 - Russian Opening 5-Card Strategy & Foul Rate Guide: https://ofcoptimizer.com/ru/opening-strategy/
+- Russian Joker Opening Hands — Principles & Stack Flips: https://ofcoptimizer.com/ru/joker-opening-hands/
+- Russian Mid-Game & Endgame Streets 1–4 Playbook: https://ofcoptimizer.com/ru/mid-game-and-endgame/
 - Russian Effective Stack Strategy (50pt–∞): https://ofcoptimizer.com/ru/stack-size-strategy/
+- Russian Position (IP/OOP), Dead Cards & Discards: https://ofcoptimizer.com/ru/position-and-dead-cards/
 - Russian 54-Card Jokers vs. 52-Card Guide: https://ofcoptimizer.com/ru/joker-vs-52card/
-- Russian Joker Opening Hands — 4 Solver Archetypes: https://ofcoptimizer.com/ru/joker-opening-hands/
+- Russian Probabilities, Empirical Re-FL Rates & Outs Calculator: https://ofcoptimizer.com/ru/probabilities-and-odds/
+- Russian Fantasyland EV Benchmark Guide (50pt–∞ & 54c vs 52c): https://ofcoptimizer.com/ru/fantasyland-ev-guide/
 - Russian Fantasyland 14–17 Card Strategy: https://ofcoptimizer.com/ru/fantasyland-strategy/
 - Russian Re-Fantasy Rules & Royalty Break-Evens: https://ofcoptimizer.com/ru/refantasy-guide/
+- Russian Bankroll Management & Variance Calculator: https://ofcoptimizer.com/ru/bankroll-and-variance/
 - Russian AI Solver Study Guide: https://ofcoptimizer.com/ru/how-to-use-ofc-solver/
-- Russian OFC Pineapple Glossary (25 Terms): https://ofcoptimizer.com/ru/glossary/
+- Russian OFC Pineapple Glossary: https://ofcoptimizer.com/ru/glossary/
 - Rules & Complete Royalties Chart (English): https://ofcoptimizer.com/en/rules-and-royalties/
 - Rules & Complete Royalties Chart (Japanese): https://ofcoptimizer.com/rules-and-royalties/
 - Hand Rankings, 3-Card Top & Tiebreakers (English): https://ofcoptimizer.com/en/hand-rankings/

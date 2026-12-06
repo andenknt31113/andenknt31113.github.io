@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#070709" />
+    <title>Позиция (IP/OOP), мёртвые карты и сбросы в Китайском покере Ананас — OFC Optimizer</title>
+    <meta
+      name="description"
+      content="Почему позиция баттона (IP) даёт преимущество в OFC Ананас, точная гипергеометрическая таблица доезда живых аутов на S2–S4, правила блокер-сбросов и интерактивный квиз по мёртвым картам."
+    />
+    <link rel="canonical" href="https://ofcoptimizer.com/ru/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/position-and-dead-cards/" />
+    <link rel="alternate" hreflang="x-default" href="https://ofcoptimizer.com/en/position-and-dead-cards/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:locale:alternate" content="ja_JP" />
+    <meta property="og:title" content="Позиция (IP/OOP), мёртвые карты и сбросы в OFC Ананас" />
+    <meta
+      property="og:description"
+      content="Точная таблица вероятностей аутов S2–S4: одна мёртвая карта роняет 3 аута с 43.1% до 31.0%. Плюс живой квиз S2."
+    />
+    <meta property="og:url" content="https://ofcoptimizer.com/ru/position-and-dead-cards/" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ofcoptimizer" />
+    <meta name="twitter:title" content="Позиция, мёртвые карты и таблица аутов OFC" />
+    <meta
+      name="twitter:description"
+      content="Как 1–2 мёртвые карты меняют шансы доезда на S2–S4 и какие карты сбрасывать в закрытую."
+    />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
+    <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
+    <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="../../styles.css?v=20261201-2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Позиция (IP/OOP), мёртвые карты и сбросы в Китайском покере Ананас",
+        "description": "Роль позиции баттона (IP) против хода первым (OOP), точная таблица живых аутов S2–S4 и стратегия блокер-сбросов в OFC Pineapple.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "ru",
+        "author": { "@type": "Organization", "name": "OFC Optimizer" },
+        "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
+        "mainEntityOfPage": "https://ofcoptimizer.com/ru/position-and-dead-cards/",
+        "image": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206"
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Даёт ли ход вторым (позиция IP / баттон) преимущество в OFC Ананас?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Ход вторым позволяет увидеть 5 стартовых карт соперника на улице 0 (чтобы не лезть в мёртвые масти и ранги), а на улице 4 вы выкладываете последние 2 карты против уже полностью собранной доски оппонента."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Насколько сильно одна мёртвая карта снижает шанс доезда?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На улице 2 (осталось добрать 6 карт из 36 неизвестных) потеря 1 аута из 3 снижает вероятность доезда с 43.1% до 31.0% (−12.1%). На улице 3 (3 карты из 31) шанс падает с 27.1% до 18.7%."
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
+          { "@type": "ListItem", "position": 2, "name": "Гайды", "item": "https://ofcoptimizer.com/ru/guides/" },
+          { "@type": "ListItem", "position": 3, "name": "Позиция и мёртвые карты", "item": "https://ofcoptimizer.com/ru/position-and-dead-cards/" }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="../">
+          <img class="brand-icon" src="../../assets/logo-128.webp" alt="OFC Optimizer" width="34" height="34" />
+          <span class="brand-name">OFC Optimizer</span>
+        </a>
+        <nav class="nav-links" aria-label="Основная навигация">
+          <a class="nav-webapp" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня ↗</a>
+          <a href="../guides/">Гайды</a>
+          <a href="../opening-strategy/">Улица 0</a>
+          <a href="../#pricing">Тарифы</a>
+        </nav>
+        <div class="header-actions">
+          <div class="lang-toggle" role="group" aria-label="Язык">
+            <a class="lang-btn" href="../../position-and-dead-cards/">日本語</a>
+            <a class="lang-btn" href="../../en/position-and-dead-cards/">EN</a>
+            <a class="lang-btn active" href="./" aria-current="page">RU</a>
+          </div>
+          <a class="btn btn-gold btn-sm header-cta" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть веб ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="section" style="border-top:0;padding-top:36px;">
+      <div class="container article-wrap article-body">
+        <nav class="breadcrumb" aria-label="Навигация">
+          <a href="../">OFC Optimizer</a>
+          <span>/</span>
+          <a href="../guides/">Гайды</a>
+          <span>/</span>
+          <span>Позиция (IP/OOP), мёртвые карты и сбросы</span>
+        </nav>
+
+        <div class="eyebrow">ПРЕИМУЩЕСТВО ПО ИНФОРМАЦИИ · ПОЗИЦИЯ И ЖИВЫЕ АУТЫ</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
+          <span class="gold">Позиция (IP/OOP)</span>, мёртвые карты и стратегия сбросов
+        </h1>
+        <p class="lead">
+          Китайский покер Ананас — это дуэль с открытой информацией, а не пасьянс. Подсчёт живых аутов по доске оппонента и грамотные закрытые сбросы дают стабильный перевес на средних и поздних улицах.
+        </p>
+
+        <h2>1. Точная таблица вероятностей живых аутов (54 карты, 1-на-1)</h2>
+        <p>Точный шанс поймать хотя бы 1 живой аут со 2-й улицы (6 карт добора из 36) и с 3-й улицы (3 карты из 31):</p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Живые ауты</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">S2→S4 (6к)</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">S3→S4 (3к)</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Смысл</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>9 аутов</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;">84.8%</td><td class="hi" style="padding:8px 4px;white-space:nowrap;">65.7%</td><td style="padding:8px 4px;">Чистый флеш-дро (0 карт у оппа)</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>7 аутов</strong></td><td style="padding:8px 4px;white-space:nowrap;">75.6%</td><td style="padding:8px 4px;white-space:nowrap;">55.0%</td><td style="padding:8px 4px;">2 мёртвые карты уже срезают −10.7%</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>5 аутов</strong></td><td style="padding:8px 4px;white-space:nowrap;">62.2%</td><td style="padding:8px 4px;white-space:nowrap;">42.2%</td><td style="padding:8px 4px;">Ниже 50% на S3 — риск фола</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>4 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">53.5%</td><td style="padding:8px 4px;white-space:nowrap;">34.9%</td><td style="padding:8px 4px;">Фулл-дро / пара + джокеры</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>3 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">43.1%</td><td style="padding:8px 4px;white-space:nowrap;">27.1%</td><td style="padding:8px 4px;">Чистая покупка пары наверх</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>2 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">31.0%</td><td style="padding:8px 4px;white-space:nowrap;">18.7%</td><td style="padding:8px 4px;">1 мёртвая карта = −12.1% на S2</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>1 аут</strong></td><td style="padding:8px 4px;white-space:nowrap;">16.7%</td><td style="padding:8px 4px;white-space:nowrap;">9.7%</td><td style="padding:8px 4px;">Игра на 1 аут ведёт к фолам</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">※ Точные гипергеометрические вероятности. В 54-карточной колоде добавляйте +1/+2 аута за невышедших джокеров.</p>
+
+        <h2>2. Как играть в позиции (IP) и без позиции (OOP)</h2>
+        <div class="flip-grid">
+          <div class="flip-card gold">
+            <h3>Ход вторым (IP / баттон)</h3>
+            <p>
+              • Обходите масти и ранги, занятые на старте оппонента.<br />
+              • Блокируйте Q/K/A в закрытый сброс, если оппонент тянет Фантазию.<br />
+              • На S4 реагируйте точно на его готовую 13-карточную доску.
+            </p>
+          </div>
+          <div class="flip-card">
+            <h3>Ход первым (OOP)</h3>
+            <p>
+              На старте без информации держите гибкую структуру. На S2–S4, если оппонент близок к фолу, переключение на безопасную доску приносит лёгкие +6 pt и все ваши роялти.
+            </p>
+          </div>
+        </div>
+
+        <h2>3. Живой спот на мёртвые карты: 8♠ 8♥ уже вышли</h2>
+        <p>
+          В этом квизе 2-й улицы вам пришли <strong>8♣ 8♦</strong> — на первый взгляд заманчивая пара с потенциалом трипса. Но посмотрите на низ оппонента: <strong>8♠ и 8♥ уже лежат у него</strong>, живых восьмёрок в колоде больше нет! Проверьте себя в квизе:
+        </p>
+        <div class="hero-ctas" style="margin-top:14px;margin-bottom:26px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Решить квиз S2 по мёртвым картам →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;lang=ru" target="_blank" rel="noopener">Открыть расчёт в солвере ↗</a>
+        </div>
+
+        <section class="section" style="padding-bottom:12px;margin-top:28px;">
+          <div class="cta-banner">
+            <h2>Учитывайте доску соперника, сбросы и позицию в солвере.</h2>
+            <p>В OFC Optimizer можно задать открытые карты оппонента, ваши сбросы и позицию IP/OOP для точного расчёта EV.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Открыть солвер (RU) ↗</a>
+              <a class="btn btn-ghost" href="../mid-game-and-endgame/">Плейбук улиц 1–4 →</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© 2026 OFC Optimizer</div>
+        <div class="footer-links">
+          <a href="../">Главная (RU)</a>
+          <a href="../guides/">Все гайды</a>
+          <a href="../opening-strategy/">Улица 0</a>
+          <a href="../mid-game-and-endgame/">Улицы 1–4</a>
+          <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
