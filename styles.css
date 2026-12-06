@@ -1385,10 +1385,21 @@ select {
   .data-table th,
   .data-table td {
     padding: 9px 7px;
+    overflow-wrap: anywhere;
   }
   .data-table thead th {
     font-size: 11px;
     letter-spacing: 0;
+  }
+  .data-table:has(th:nth-child(6)) {
+    font-size: 11px;
+  }
+  .data-table:has(th:nth-child(6)) th,
+  .data-table:has(th:nth-child(6)) td {
+    padding: 7px 4px;
+  }
+  .data-table:has(th:nth-child(6)) thead th {
+    font-size: 10px;
   }
 }
 
