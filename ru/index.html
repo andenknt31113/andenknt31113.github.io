@@ -125,7 +125,7 @@
           <span class="brand-name">OFC Optimizer</span>
         </a>
         <nav class="nav-links" aria-label="Основная навигация">
-          <a href="#try">Попробовать</a>
+          <a href="#quiz">Квиз</a>
           <a href="#features">Функции</a>
           <a href="#data">Данные ФЛ</a>
           <a href="#pricing">Тарифы</a>
@@ -199,6 +199,20 @@
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Interactive Exact OFC Quiz -->
+      <section class="section" id="quiz">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-kicker">ИНТЕРАКТИВНЫЙ КВИЗ ПО OFC</span>
+            <h2 class="section-title">Обыграет ли ваша интуиция точный расчёт солвера?</h2>
+            <p class="section-desc">
+              Решите 3 реальных спота из Китайского покера Ананас прямо в браузере — мгновенная оценка по точному EV, вероятности Фантазии и риску фола на основе честной 1-на-1 таблицы ФЛ.
+            </p>
+          </div>
+          <div class="panel" id="quiz-root"></div>
         </div>
       </section>
 
@@ -568,6 +582,7 @@
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
 
+    <script src="../ru-quiz.js?v=20261206-1"></script>
     <script>
       (() => {
         const lightbox = document.getElementById('lightbox');

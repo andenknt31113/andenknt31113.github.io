@@ -501,13 +501,56 @@ for (const relCss of allFiles.filter((f) => f.endsWith('.css'))) {
   }
 }
 
+for (const relJs of allFiles.filter((f) => f.endsWith('.js') && !f.startsWith('scripts/'))) {
+  const jsText = readText(relJs);
+  try {
+    new vm.Script(jsText, { filename: relJs });
+  } catch (err) {
+    addError('js-syntax', `${relJs} syntax error: ${err.message}`);
+  }
+}
+
+if (fileExists('app.js') && fileExists('ru-quiz.js')) {
+  const extractQuizzes = (file) => {
+    const m = readText(file).match(/const QUIZZES = (\[[\s\S]*?\n  \]);/);
+    return m ? vm.runInNewContext(m[1]) : null;
+  };
+  try {
+    const mainQ = extractQuizzes('app.js');
+    const ruQ = extractQuizzes('ru-quiz.js');
+    if (!mainQ || !ruQ || mainQ.length !== ruQ.length) {
+      addError('i18n', 'ru-quiz.js QUIZZES count does not match app.js');
+    } else {
+      for (let i = 0; i < mainQ.length; i++) {
+        const a = mainQ[i];
+        const b = ruQ[i];
+        if (
+          a.id !== b.id ||
+          a.bestIdx !== b.bestIdx ||
+          JSON.stringify(a.myBoard) !== JSON.stringify(b.myBoard) ||
+          JSON.stringify(a.oppBoard) !== JSON.stringify(b.oppBoard) ||
+          JSON.stringify(a.draw) !== JSON.stringify(b.draw) ||
+          a.options.length !== b.options.length ||
+          a.options.some(
+            (o, j) =>
+              o.label !== b.options[j].label ||
+              o.ev !== b.options[j].ev ||
+              o.fl !== b.options[j].fl ||
+              o.foul !== b.options[j].foul ||
+              o.rank !== b.options[j].rank
+          )
+        ) {
+          addError('i18n', `ru-quiz.js quiz #${i + 1} (${b.id}) diverges from app.js (${a.id})`);
+        }
+      }
+    }
+  } catch (err) {
+    addError('i18n', `Failed to compare QUIZZES between app.js and ru-quiz.js: ${err.message}`);
+  }
+}
+
 if (fileExists('app.js')) {
   const appJs = readText('app.js');
-  try {
-    new vm.Script(appJs, { filename: 'app.js' });
-  } catch (err) {
-    addError('js-syntax', `app.js syntax error: ${err.message}`);
-  }
 
   // Verify every FEATURES[].shot has both -ja.webp and -en.webp
   for (const m of appJs.matchAll(/\bshot\s*:\s*['"]([a-z0-9-]+)['"]/gi)) {
