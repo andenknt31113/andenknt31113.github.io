@@ -762,8 +762,13 @@ if (fileExists('scripts/submit-indexnow.mjs')) {
 }
 
 // Check for unreferenced files in assets/
+const EXTERNAL_HOSTED_ASSETS = new Set([
+  'assets/screenshot-flat-solver-en.png',
+  'assets/screenshot-fantasy-solver-en.png',
+]);
 const corpus = textFiles.map((f) => readText(f)).join('\n');
 for (const asset of allFiles.filter((f) => f.startsWith('assets/'))) {
+  if (EXTERNAL_HOSTED_ASSETS.has(asset)) continue;
   const base = path.posix.basename(asset);
   const stem = base.replace(/-(ja|en)\.(?:webp|png)$/, '');
   if (!corpus.includes(base) && !corpus.includes(stem)) {
