@@ -34,7 +34,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261206-5" />
+    <link rel="stylesheet" href="../styles.css?v=20261208-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -398,19 +398,19 @@
         <h2 style="margin-top:32px;">あわせて読みたいガイド</h2>
         <div class="flip-grid">
           <a class="flip-card gold" href="../refantasy-guide/" style="text-decoration:none;display:block;">
-            <h3>🔁 リファンタジー（FL 継続）損益分岐点 →</h3>
+            <h3>リファンタジー（FL 継続）損益分岐点</h3>
             <p>14〜17 枚×スタック別に「何点ロイヤリティを捨てて継続すべきか」を厳密ハンドで解説。</p>
           </a>
           <a class="flip-card" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
-            <h3>💰 実効スタック別戦略（50pt〜∞）→</h3>
+            <h3>実効スタック別戦略（50pt〜∞）</h3>
             <p>50pt で Trips FL が -59% 低下し QQ が +83% 上昇する仕組みを実戦手へ落とし込む。</p>
           </a>
           <a class="flip-card" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
-            <h3>📊 チャイポ確率・オッズ＆アウツ計算ツール →</h3>
+            <h3>チャイポ確率・オッズ＆アウツ計算ツール</h3>
             <p>厳密 FL ソルバー実測の 14〜17 枚リファンタジー成功率（54 枚 vs 52 枚）を全公開。</p>
           </a>
           <a class="flip-card gold" href="../fantasyland-strategy/" style="text-decoration:none;display:block;">
-            <h3>⭐ ファンタジー 14〜17 枚の置き方コツ →</h3>
+            <h3>ファンタジー 14〜17 枚の置き方コツ</h3>
             <p>実戦で迷わない 4 ステップ配置手順と、ワンクリックで試せる練習ハンド付き。</p>
           </a>
         </div>
@@ -437,26 +437,61 @@
     </footer>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="グラフの拡大表示">
+      <button type="button" class="lightbox-close" aria-label="グラフの拡大表示を閉じる">×</button>
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
     <script>
       (function () {
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lightbox-img');
+        var closeBtn = lb && lb.querySelector('.lightbox-close');
+        var lastTrigger = null;
+        function openLb(img) {
+          lastTrigger = img || document.activeElement;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+          if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
+        }
         function closeLb() {
+          if (!lb.classList.contains('open')) return;
           lb.classList.remove('open');
           lb.setAttribute('aria-hidden', 'true');
+          if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
+            lastTrigger.focus();
+          }
+          lastTrigger = null;
         }
         document.querySelectorAll('.chart-img').forEach(function (img) {
-          img.addEventListener('click', function () {
-            lbImg.src = img.src;
-            lbImg.alt = img.alt;
-            lb.classList.add('open');
-            lb.setAttribute('aria-hidden', 'false');
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-haspopup', 'dialog');
+          img.addEventListener('click', function () { openLb(img); });
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLb(img);
+            }
           });
         });
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeLb();
+          });
+        }
         lb.addEventListener('click', closeLb);
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+        document.addEventListener('keydown', function (e) {
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLb();
+          } else if (e.key === 'Tab' && closeBtn) {
+            e.preventDefault();
+            closeBtn.focus();
+          }
+        });
       })();
     </script>
   </body>

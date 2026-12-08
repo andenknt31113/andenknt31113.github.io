@@ -34,7 +34,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261206-5" />
+    <link rel="stylesheet" href="../../styles.css?v=20261208-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -398,19 +398,19 @@
         <h2 style="margin-top:32px;">Related Guides</h2>
         <div class="flip-grid">
           <a class="flip-card gold" href="../refantasy-guide/" style="text-decoration:none;display:block;">
-            <h3>🔁 Re-Fantasy Rules & Break-Evens →</h3>
+            <h3>Re-Fantasy Rules & Break-Evens</h3>
             <p>Exact royalties-to-sacrifice thresholds across 14–17 cards and stack caps.</p>
           </a>
           <a class="flip-card" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
-            <h3>💰 Effective Stack Strategy (50pt–∞) →</h3>
+            <h3>Effective Stack Strategy (50pt–∞)</h3>
             <p>How -59% Trips drop and +83% QQ rise reshape Street 0–4 play at shallow caps.</p>
           </a>
           <a class="flip-card" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
-            <h3>📊 OFC Probabilities, Re-FL Rates & Outs Calc →</h3>
+            <h3>OFC Probabilities, Re-FL Rates & Outs Calc</h3>
             <p>Exact solver-measured 14–17 card Re-Fantasy repeat rates for 54-card vs. 52-card.</p>
           </a>
           <a class="flip-card gold" href="../fantasyland-strategy/" style="text-decoration:none;display:block;">
-            <h3>⭐ Fantasyland 14–17 Card Strategy →</h3>
+            <h3>Fantasyland 14–17 Card Strategy</h3>
             <p>Practical 4-step setting workflow with clickable live 14–15 card solver hands.</p>
           </a>
         </div>
@@ -437,26 +437,61 @@
     </footer>
 
     <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Enlarged chart">
+      <button type="button" class="lightbox-close" aria-label="Close enlarged chart">×</button>
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
     <script>
       (function () {
         var lb = document.getElementById('lightbox');
         var lbImg = document.getElementById('lightbox-img');
+        var closeBtn = lb && lb.querySelector('.lightbox-close');
+        var lastTrigger = null;
+        function openLb(img) {
+          lastTrigger = img || document.activeElement;
+          lbImg.src = img.src;
+          lbImg.alt = img.alt;
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+          if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
+        }
         function closeLb() {
+          if (!lb.classList.contains('open')) return;
           lb.classList.remove('open');
           lb.setAttribute('aria-hidden', 'true');
+          if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
+            lastTrigger.focus();
+          }
+          lastTrigger = null;
         }
         document.querySelectorAll('.chart-img').forEach(function (img) {
-          img.addEventListener('click', function () {
-            lbImg.src = img.src;
-            lbImg.alt = img.alt;
-            lb.classList.add('open');
-            lb.setAttribute('aria-hidden', 'false');
+          img.setAttribute('tabindex', '0');
+          img.setAttribute('role', 'button');
+          img.setAttribute('aria-haspopup', 'dialog');
+          img.addEventListener('click', function () { openLb(img); });
+          img.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openLb(img);
+            }
           });
         });
+        if (closeBtn) {
+          closeBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeLb();
+          });
+        }
         lb.addEventListener('click', closeLb);
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+        document.addEventListener('keydown', function (e) {
+          if (!lb.classList.contains('open')) return;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLb();
+          } else if (e.key === 'Tab' && closeBtn) {
+            e.preventDefault();
+            closeBtn.focus();
+          }
+        });
       })();
     </script>
   </body>

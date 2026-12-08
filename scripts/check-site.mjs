@@ -776,6 +776,35 @@ for (const asset of allFiles.filter((f) => f.startsWith('assets/'))) {
   }
 }
 
+// 5b. UI/UX & Accessibility invariants (focus-visible, reduced-motion, lightbox close button, 16px mobile inputs)
+if (fileExists('styles.css')) {
+  const css = readText('styles.css');
+  if (!/:focus-visible\s*\{/.test(css)) {
+    addError('a11y', 'styles.css is missing :focus-visible rules');
+  }
+  if (!/@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)/.test(css)) {
+    addError('a11y', 'styles.css is missing @media (prefers-reduced-motion: reduce) fallback');
+  }
+  if (/transition\s*:\s*all\b/.test(css)) {
+    addError('a11y', 'styles.css uses an all-property transition (specify explicit properties instead)');
+  }
+  if (/background-clip\s*:\s*text\b/.test(css)) {
+    addError('a11y', 'styles.css uses gradient-clipped text (prefer solid high-contrast brand color)');
+  }
+}
+for (const relHtml of htmlFiles) {
+  const html = readText(relHtml);
+  if (html.includes('id="lightbox"') && !html.includes('class="lightbox-close"')) {
+    addError('a11y', `${relHtml}: lightbox is missing a native <button class="lightbox-close">`);
+  }
+  for (const m of html.matchAll(/<(input|select)\b[^>]*>/gi)) {
+    const fsM = m[0].match(/font-size:\s*([0-9.]+)px/i);
+    if (fsM && Number.parseFloat(fsM[1]) < 16) {
+      addError('a11y', `${relHtml}: <${m[1].toLowerCase()}> has font-size ${fsM[1]}px (< 16px triggers iOS auto-zoom)`);
+    }
+  }
+}
+
 /* =========================================================================
  * 6. Optional Live Endpoint Verification (--live)
  * ========================================================================= */

@@ -17,26 +17,26 @@
       nav_data: 'FLデータ',
       nav_pricing: '料金',
       cta_store_short: 'Web版を開く ↗',
-      hero_eyebrow: 'WEB & iOS AI SOLVER · ZERO QUEUE',
+      hero_eyebrow: 'Web・iOS 対応 OFC ソルバー（待ち時間ゼロ）',
       hero_title: 'OFC Pineapple を、<br />勘から<span class="gold">「期待値」</span>へ。',
       hero_sub:
         '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別・54枚／52枚完全対応。PC・Android・スマホのブラウザからそのまま開始＆Web Pro 契約まで完結し、iPhone アプリとはアカウント連携で Pro を共有できます。',
       cta_download: 'iPhone アプリ（App Store）',
-      cta_open_webapp: 'Web 版をブラウザで今すぐ使う →',
-      cta_open_daily: '今日の 1 問をブラウザで体験 →',
+      cta_open_webapp: 'Web 版をブラウザで今すぐ使う',
+      cta_open_daily: '今日の 1 問をブラウザで体験',
       pill_offline: '回数無制限＆待ち時間ゼロ',
       pill_decks: '54枚（JK2枚）＆ 52枚（JKなし）',
       pill_stacks: '実効スタック 50pt〜∞ ＋ 任意スタック入力',
       pill_webapp: 'Web・iPhone 共通 Pro（アカウント連携）',
-      quiz_kicker: 'INTERACTIVE OFC QUIZ',
+      quiz_kicker: '厳密 OFC クイズ',
       quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
       quiz_desc:
         '実戦から厳選した 3 問をブラウザ上でそのまま解けます。すべて専用ソルバー＋最新 FL 価値テーブルで検証した期待値（EV）・FL 突入率・ファウル率を即時採点。',
-      feat_kicker: 'CORE FEATURES',
+      feat_kicker: '主要機能',
       feat_heading: '強くなるために必要な道具を、スマホにも PC にも。',
       feat_desc:
         '画像をタップすると拡大表示できます。ブラウザ版（PC・Android・スマホ）でも iPhone アプリ（100% オフライン）でも、サーバー待ち時間ゼロで瞬時に解析できます。',
-      data_kicker: 'SOLVER EV BENCHMARKS',
+      data_kicker: 'ソルバー実測データ',
       data_heading: 'スタック深さとジョーカー有無で、FL 価値は別物になる。',
       data_desc:
         '「スタック無限・54枚」の感覚のまま 50pt 卓や 52 枚（ジョーカーなし）卓を打つと、Trips 特攻で大きく期待値を落とします。アプリ内では 1 タップで卓条件を切替可能。',
@@ -46,7 +46,7 @@
         '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 80.9pt → 45.9pt（-43%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（8.2pt）の方が高くなります。',
       methodology_note:
         '計測条件（1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
-      price_kicker: 'TRANSPARENT PRICING',
+      price_kicker: '料金プラン',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
         '無料お試しは登録不要。Pro プランは Web ブラウザ（PC・Android・iPhone）からも iPhone アプリからも同じ 4 プラン（買い切り / 年額 / 月額 / 週間）を契約でき、1 つの契約をアカウント連携で Web ⇔ iPhone 間でそのまま共有できます。',
@@ -72,11 +72,12 @@
       quiz_ok_badge: '✓ 正解！ AI 最善 #1 と完全一致',
       quiz_miss_badge: (loss) => `惜しい！ 最善と -${loss} pt 差`,
       quiz_best_tag: '#1 最善',
-      quiz_next_btn: '次の問題へ →',
+      quiz_next_btn: '次の問題へ',
       quiz_retry_btn: 'もう一度選ぶ',
-      quiz_web_cta: 'Web版アプリで今すぐ操作 →',
-      quiz_app_cta: 'iOS アプリで「今日の 1 問」を解く →',
-      quiz_share_x: '結果を X でシェア'
+      quiz_web_cta: 'Web版アプリで操作 ↗',
+      quiz_app_cta: 'iOS アプリで「今日の 1 問」を解く ↗',
+      quiz_share_x: '結果を X でシェア',
+      lightbox_close: '画像の拡大表示を閉じる'
     },
     en: {
       page_title: 'OFC Pineapple AI Solver & Free Trainer (Web & iOS) — OFC Optimizer',
@@ -87,26 +88,26 @@
       nav_data: 'FL Data',
       nav_pricing: 'Pricing',
       cta_store_short: 'Open Web App ↗',
-      hero_eyebrow: 'WEB & iOS AI SOLVER · ZERO QUEUE',
+      hero_eyebrow: 'Web & iOS OFC Solver — Zero Server Queue',
       hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
       hero_sub:
         'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), and 54-card & 52-card support. Start free or upgrade to Pro directly in any PC, Android, or mobile browser—plus 100% offline iPhone app with cross-device Pro sync.',
       cta_download: 'iPhone App (App Store)',
-      cta_open_webapp: 'Launch Web App Free →',
-      cta_open_daily: 'Play Free Daily Spot →',
-      pill_offline: 'Zero Server Queue · Offline iOS',
+      cta_open_webapp: 'Launch Web App Free',
+      cta_open_daily: 'Play Free Daily Spot',
+      pill_offline: 'Zero Server Queue / Offline iOS',
       pill_decks: '54-Card (2 Jokers) & 52-Card',
       pill_stacks: 'Effective Stack 50pt–∞ + Custom Stacks',
       pill_webapp: 'Web & iPhone Unified Pro Sync',
-      quiz_kicker: 'INTERACTIVE OFC QUIZ',
+      quiz_kicker: 'Interactive OFC Quiz',
       quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
       quiz_desc:
         'Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.',
-      feat_kicker: 'CORE FEATURES',
+      feat_kicker: 'Core Features',
       feat_heading: 'Every Serious OFC Study Tool — On Mobile & Desktop.',
       feat_desc:
         'Tap any screen to zoom. Run instant, queue-free solves directly in your browser on PC, Android, or iPhone—or 100% offline in the iOS app.',
-      data_kicker: 'SOLVER EV BENCHMARKS',
+      data_kicker: 'Solver EV Benchmarks',
       data_heading: 'Stack Depth & Jokers Completely Reshape FL Value.',
       data_desc:
         'Playing 50pt tables or 52-card (No Joker) games with infinite-stack 54-card intuition bleeds EV on high-risk Trips chases. Switch presets in one tap inside the app.',
@@ -116,7 +117,7 @@
         '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.',
       methodology_note:
         'Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
-      price_kicker: 'TRANSPARENT PRICING',
+      price_kicker: 'Pricing',
       price_heading: 'Start Free. Upgrade to Pro When You Grind.',
       price_desc:
         'No signup needed to try free. Subscribe to Pro directly in your browser (PC, Android, or iPhone) or on the App Store—the exact same 4 plans (Lifetime / Annual / Monthly / Weekly), synced across Web & iPhone via Account Sync.',
@@ -142,11 +143,12 @@
       quiz_ok_badge: '✓ Spot On! Matches Exact #1 Best',
       quiz_miss_badge: (loss) => `Close! -${loss} pt EV vs Best`,
       quiz_best_tag: '#1 BEST',
-      quiz_next_btn: 'Next Spot →',
+      quiz_next_btn: 'Next Spot',
       quiz_retry_btn: 'Try Again',
-      quiz_web_cta: 'Try Live Web App →',
-      quiz_app_cta: 'Play Free Daily Spots in the iOS App →',
-      quiz_share_x: 'Share on X'
+      quiz_web_cta: 'Open Web App ↗',
+      quiz_app_cta: 'Play Daily Spots on iOS ↗',
+      quiz_share_x: 'Share on X',
+      lightbox_close: 'Close image preview'
     }
   };
 
@@ -461,7 +463,7 @@
           'CPU 対戦（入門〜標準 AI）無制限',
           '5 秒点数計算＆ 26 枚計算ツール無制限'
         ],
-        primaryCta: { label: 'Web 版をブラウザで今すぐ試す →', href: WEB_APP_URL, style: 'btn-webapp-soft' },
+        primaryCta: { label: 'Web 版をブラウザで今すぐ試す', href: WEB_APP_URL, style: 'btn-webapp-soft' },
         secondaryCta: { label: 'iPhone アプリ（App Store）', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
@@ -500,7 +502,7 @@
           'Web ⇔ iPhone アプリで 1 つの Pro 契約をアカウント共有',
           'Standard の全機能（ファンタジー無制限・広告なし）込み'
         ],
-        primaryCta: { label: 'Web 版で Pro を始める →', href: `${WEB_APP_URL}?open=pro`, style: 'btn-gold' },
+        primaryCta: { label: 'Web 版で Pro を始める', href: `${WEB_APP_URL}?open=pro`, style: 'btn-gold' },
         secondaryCta: { label: 'App Store（iPhone アプリ）で見る', href: APP_STORE_URL, style: 'btn-ghost' }
       }
     ],
@@ -521,7 +523,7 @@
           'Unlimited offline CPU battles (Beginner–Standard AI)',
           'Unlimited 5-second & 26-card Score Calculator'
         ],
-        primaryCta: { label: 'Launch Web App Free →', href: `${WEB_APP_URL}?lang=en`, style: 'btn-webapp-soft' },
+        primaryCta: { label: 'Launch Web App Free', href: `${WEB_APP_URL}?lang=en`, style: 'btn-webapp-soft' },
         secondaryCta: { label: 'iPhone App (App Store)', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
@@ -560,7 +562,7 @@
           'Share 1 Pro plan across Web & iPhone app via Account Sync',
           'Includes all Standard features & zero ads'
         ],
-        primaryCta: { label: 'Get Web Pro Now →', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
+        primaryCta: { label: 'Get Web Pro Now', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
         secondaryCta: { label: 'View on App Store (iPhone)', href: APP_STORE_URL, style: 'btn-ghost' }
       }
     ]
@@ -686,7 +688,7 @@
   }
 
   /* ---------------- Render: Quiz ---------------- */
-  function renderQuiz() {
+  function renderQuiz(focusTarget) {
     const root = document.getElementById('quiz-root');
     if (!root) return;
     const t = COPY[lang];
@@ -713,15 +715,44 @@
           {
             type: 'button',
             role: 'tab',
+            tabindex: idx === activeQuizIdx ? '0' : '-1',
             'aria-selected': idx === activeQuizIdx ? 'true' : 'false',
             'data-quiz-tab': item.id,
             className: cls,
             onClick: () => {
               activeQuizIdx = idx;
-              renderQuiz();
+              renderQuiz('tab');
+            },
+            onKeydown: (e) => {
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                activeQuizIdx = (idx + 1) % QUIZZES.length;
+                renderQuiz('tab');
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                activeQuizIdx = (idx - 1 + QUIZZES.length) % QUIZZES.length;
+                renderQuiz('tab');
+              } else if (e.key === 'Home') {
+                e.preventDefault();
+                activeQuizIdx = 0;
+                renderQuiz('tab');
+              } else if (e.key === 'End') {
+                e.preventDefault();
+                activeQuizIdx = QUIZZES.length - 1;
+                renderQuiz('tab');
+              }
             }
           },
-          [el('span', { className: 'tab-dot' }), el('span', { text: isJa ? item.tabJa : item.tabEn })]
+          [
+            ans !== undefined
+              ? el('span', {
+                  className: 'tab-state',
+                  'aria-hidden': 'true',
+                  text: ans === item.bestIdx ? '✓' : '△'
+                })
+              : null,
+            el('span', { text: isJa ? item.tabJa : item.tabEn })
+          ]
         )
       );
     });
@@ -778,7 +809,7 @@
             'data-quiz-opt': opt.label,
             onClick: () => {
               quizAnswers[q.id] = idx;
-              renderQuiz();
+              renderQuiz('result');
             }
           },
           [
@@ -826,7 +857,10 @@
       );
 
       const nextIdx = (activeQuizIdx + 1) % QUIZZES.length;
-      const resultBox = el('div', { className: 'quiz-result', 'data-testid': 'quiz-result' }, [
+      const resultBox = el(
+        'div',
+        { className: 'quiz-result', 'data-testid': 'quiz-result', tabindex: '-1', 'aria-live': 'polite' },
+        [
         el('div', { className: 'result-verdict' }, [
           el('span', {
             className: `verdict-badge ${isRight ? 'ok' : 'miss'}`,
@@ -839,7 +873,7 @@
               text: t.quiz_retry_btn,
               onClick: () => {
                 delete quizAnswers[q.id];
-                renderQuiz();
+                renderQuiz('first-opt');
               }
             }),
             el('button', {
@@ -848,7 +882,7 @@
               text: t.quiz_next_btn,
               onClick: () => {
                 activeQuizIdx = nextIdx;
-                renderQuiz();
+                renderQuiz(quizAnswers[QUIZZES[nextIdx].id] === undefined ? 'first-opt' : 'tab');
               }
             })
           ])
@@ -887,6 +921,17 @@
     }
 
     root.replaceChildren(...nodes);
+
+    if (focusTarget === 'tab') {
+      const activeTab = root.querySelector(`[data-quiz-tab="${q.id}"]`);
+      if (activeTab) activeTab.focus();
+    } else if (focusTarget === 'result') {
+      const resultEl = root.querySelector('[data-testid="quiz-result"]');
+      if (resultEl) resultEl.focus({ preventScroll: true });
+    } else if (focusTarget === 'first-opt') {
+      const firstOpt = root.querySelector('[data-quiz-opt]');
+      if (firstOpt) firstOpt.focus();
+    }
   }
 
   /* ---------------- Render: Features, Pricing, FAQ ---------------- */
@@ -905,7 +950,16 @@
               width: 660,
               height: 1434,
               loading: 'lazy',
-              onClick: (e) => openLightbox(e.currentTarget.src, e.currentTarget.alt)
+              tabindex: '0',
+              role: 'button',
+              'aria-haspopup': 'dialog',
+              onClick: (e) => openLightbox(e.currentTarget.src, e.currentTarget.alt, e.currentTarget),
+              onKeydown: (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  openLightbox(e.currentTarget.src, e.currentTarget.alt, e.currentTarget);
+                }
+              }
             })
           ]),
           el('div', { className: 'feature-body' }, [
@@ -987,25 +1041,70 @@
   /* ---------------- Lightbox ---------------- */
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
+  let lightboxTrigger = null;
+  let lightboxCloseBtn = null;
 
-  function openLightbox(src, alt) {
+  function ensureLightboxCloseBtn() {
+    if (!lightbox) return null;
+    if (!lightboxCloseBtn) {
+      lightboxCloseBtn = lightbox.querySelector('.lightbox-close');
+    }
+    if (!lightboxCloseBtn) {
+      lightboxCloseBtn = el('button', {
+        type: 'button',
+        className: 'lightbox-close',
+        text: '×'
+      });
+      lightbox.appendChild(lightboxCloseBtn);
+    }
+    lightboxCloseBtn.setAttribute('aria-label', COPY[lang].lightbox_close);
+    return lightboxCloseBtn;
+  }
+
+  function openLightbox(src, alt, trigger) {
     if (!lightbox || !lightboxImg) return;
+    lightboxTrigger = trigger || document.activeElement;
+    const closeBtn = ensureLightboxCloseBtn();
     lightboxImg.src = src;
     lightboxImg.alt = alt || '';
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
+    if (closeBtn) {
+      requestAnimationFrame(() => {
+        if (lightbox.classList.contains('open')) closeBtn.focus();
+      });
+    }
   }
 
   function closeLightbox() {
-    if (!lightbox) return;
+    if (!lightbox || !lightbox.classList.contains('open')) return;
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
+    if (lightboxTrigger && typeof lightboxTrigger.focus === 'function' && lightboxTrigger.isConnected) {
+      lightboxTrigger.focus();
+    }
+    lightboxTrigger = null;
   }
 
   if (lightbox) {
+    const closeBtn = ensureLightboxCloseBtn();
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeLightbox();
+      });
+    }
     lightbox.addEventListener('click', closeLightbox);
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const btn = ensureLightboxCloseBtn();
+        if (btn) btn.focus();
+      }
     });
   }
 
@@ -1042,6 +1141,7 @@
     renderFeatures();
     renderPricing();
     renderFaqs();
+    ensureLightboxCloseBtn();
   }
 
   /* ---------------- Init ---------------- */
@@ -1065,7 +1165,16 @@
   });
 
   document.querySelectorAll('.hero-shot, .hero-shot-secondary, .chart-img').forEach((img) => {
-    img.addEventListener('click', () => openLightbox(img.src, img.alt));
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-haspopup', 'dialog');
+    img.addEventListener('click', () => openLightbox(img.src, img.alt, img));
+    img.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(img.src, img.alt, img);
+      }
+    });
   });
 
   applyLang(lang);

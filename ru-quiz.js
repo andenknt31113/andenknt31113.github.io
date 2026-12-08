@@ -15,10 +15,10 @@
     ok_badge: '✓ Точно в цель! Совпадает с #1 солвера',
     miss_badge: (loss) => `Близко! Потеря −${loss} pt EV к лучшей линии`,
     best_tag: '#1 ЛУЧШАЯ',
-    next_btn: 'Следующий спот →',
+    next_btn: 'Следующий спот',
     retry_btn: 'Выбрать заново',
-    web_cta: 'Открыть Задачу дня (Web) →',
-    app_cta: 'iOS-приложение (App Store) →',
+    web_cta: 'Открыть Задачу дня (Web) ↗',
+    app_cta: 'iOS-приложение (App Store) ↗',
     share_x: 'Поделиться в X'
   };
 
@@ -263,7 +263,7 @@
     return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
   }
 
-  function renderQuiz() {
+  function renderQuiz(focusTarget) {
     const root = document.getElementById('quiz-root');
     if (!root) return;
     const q = QUIZZES[activeQuizIdx];
@@ -287,15 +287,44 @@
           {
             type: 'button',
             role: 'tab',
+            tabindex: idx === activeQuizIdx ? '0' : '-1',
             'aria-selected': idx === activeQuizIdx ? 'true' : 'false',
             'data-quiz-tab': item.id,
             className: cls,
             onClick: () => {
               activeQuizIdx = idx;
-              renderQuiz();
+              renderQuiz('tab');
+            },
+            onKeydown: (e) => {
+              if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                activeQuizIdx = (idx + 1) % QUIZZES.length;
+                renderQuiz('tab');
+              } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                activeQuizIdx = (idx - 1 + QUIZZES.length) % QUIZZES.length;
+                renderQuiz('tab');
+              } else if (e.key === 'Home') {
+                e.preventDefault();
+                activeQuizIdx = 0;
+                renderQuiz('tab');
+              } else if (e.key === 'End') {
+                e.preventDefault();
+                activeQuizIdx = QUIZZES.length - 1;
+                renderQuiz('tab');
+              }
             }
           },
-          [el('span', { className: 'tab-dot' }), el('span', { text: item.tab })]
+          [
+            ans !== undefined
+              ? el('span', {
+                  className: 'tab-state',
+                  'aria-hidden': 'true',
+                  text: ans === item.bestIdx ? '✓' : '△'
+                })
+              : null,
+            el('span', { text: item.tab })
+          ]
         )
       );
     });
@@ -352,7 +381,7 @@
             'data-quiz-opt': opt.label,
             onClick: () => {
               quizAnswers[q.id] = idx;
-              renderQuiz();
+              renderQuiz('result');
             }
           },
           [
@@ -400,7 +429,10 @@
       );
 
       const nextIdx = (activeQuizIdx + 1) % QUIZZES.length;
-      const resultBox = el('div', { className: 'quiz-result', 'data-testid': 'quiz-result' }, [
+      const resultBox = el(
+        'div',
+        { className: 'quiz-result', 'data-testid': 'quiz-result', tabindex: '-1', 'aria-live': 'polite' },
+        [
         el('div', { className: 'result-verdict' }, [
           el('span', {
             className: `verdict-badge ${isRight ? 'ok' : 'miss'}`,
@@ -413,7 +445,7 @@
               text: COPY.retry_btn,
               onClick: () => {
                 delete quizAnswers[q.id];
-                renderQuiz();
+                renderQuiz('first-opt');
               }
             }),
             el('button', {
@@ -422,7 +454,7 @@
               text: COPY.next_btn,
               onClick: () => {
                 activeQuizIdx = nextIdx;
-                renderQuiz();
+                renderQuiz(quizAnswers[QUIZZES[nextIdx].id] === undefined ? 'first-opt' : 'tab');
               }
             })
           ])
@@ -461,6 +493,17 @@
     }
 
     root.replaceChildren(...nodes);
+
+    if (focusTarget === 'tab') {
+      const activeTab = root.querySelector(`[data-quiz-tab="${q.id}"]`);
+      if (activeTab) activeTab.focus();
+    } else if (focusTarget === 'result') {
+      const resultEl = root.querySelector('[data-testid="quiz-result"]');
+      if (resultEl) resultEl.focus({ preventScroll: true });
+    } else if (focusTarget === 'first-opt') {
+      const firstOpt = root.querySelector('[data-quiz-opt]');
+      if (firstOpt) firstOpt.focus();
+    }
   }
 
   if (document.readyState === 'loading') {
