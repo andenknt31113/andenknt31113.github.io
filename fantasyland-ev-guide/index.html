@@ -42,7 +42,7 @@
         "headline": "OFC パイナップル ファンタジーランド（FL）期待値表：実効スタック別（50pt〜∞）＆ 54枚 vs 52枚",
         "description": "OFC Pineapple の1対1実戦ファンタジーランド期待値を実効スタック別および 54枚・52枚別に厳密計算したベンチマークガイド。",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-09",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -298,6 +298,79 @@
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=1&amp;p=inf" target="_blank" rel="noopener">A♠A♥A♣K♥2♦ を 54枚で解析 ↗</a>
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=0&amp;p=inf" target="_blank" rel="noopener">同じ 5 枚を 52枚（JKなし）で比較 ↗</a>
+        </div>
+
+        <h2>2.5. FL ルール別（Ultimate / Progressive / Classic）1対1実戦期待値比較</h2>
+        <p>
+          同じ 54 枚・52 枚でも、FL の継続・配布ルールが <strong>Ultimate（同枚数維持）</strong>・<strong>Progressive（初回 14–17 枚／継続 14 枚リセット）</strong>・<strong>Classic（一律 14 枚）</strong> のどれかで期待値勾配は劇的に変わります。特に 54 枚 Progressive では継続リセットにより Trips が <strong>80.9 → 27.4 pt（-66%）</strong> へ急落し、逆に QQ は <strong>3.3 → 8.2 pt（+153%）</strong> へ上昇します。
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>デッキ × FL ルール</th>
+                <th>QQ（14枚）</th>
+                <th>KK（15/14枚）</th>
+                <th>AA（16/14枚）</th>
+                <th>Trips（17/14枚）</th>
+                <th>50pt 卓（QQ〜Trips）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi"><strong>54枚 Ultimate（継続維持）</strong></td>
+                <td>3.3 pt</td>
+                <td>14.0 pt</td>
+                <td>35.2 pt</td>
+                <td class="hi">80.9 pt</td>
+                <td>6.0 / 13.5 / 23.2 / 33.1</td>
+              </tr>
+              <tr>
+                <td><strong>54枚 Progressive（継続 14枚）</strong></td>
+                <td class="hi">8.2 pt</td>
+                <td>14.5 pt</td>
+                <td>21.1 pt</td>
+                <td>27.4 pt</td>
+                <td>7.9 / 13.2 / 18.7 / 23.7</td>
+              </tr>
+              <tr>
+                <td><strong>54枚 Classic（一律 14枚）</strong></td>
+                <td class="hi">11.3 pt</td>
+                <td>11.3 pt</td>
+                <td>11.3 pt</td>
+                <td>11.3 pt</td>
+                <td>一律 10.3 pt</td>
+              </tr>
+              <tr>
+                <td class="hi"><strong>52枚 Ultimate（継続維持）</strong></td>
+                <td>8.2 pt</td>
+                <td>14.6 pt</td>
+                <td>25.2 pt</td>
+                <td class="hi">45.9 pt</td>
+                <td>8.5 / 14.3 / 21.8 / 30.6</td>
+              </tr>
+              <tr>
+                <td><strong>52枚 Progressive（継続 14枚）</strong></td>
+                <td>8.9 pt</td>
+                <td>13.9 pt</td>
+                <td>19.9 pt</td>
+                <td>25.9 pt</td>
+                <td>8.9 / 13.7 / 19.3 / 24.7</td>
+              </tr>
+              <tr>
+                <td><strong>52枚 Classic（一律 14枚）</strong></td>
+                <td class="hi">10.1 pt</td>
+                <td>10.1 pt</td>
+                <td>10.1 pt</td>
+                <td>10.1 pt</td>
+                <td>一律 9.9 pt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener">52枚 Classic で A♠A♥K♠K♥Q♣ を解析 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener">同じ 5 枚を Progressive で比較 ↗</a>
         </div>
 
         <h2>3. 実効スタックで EV 差が急接近する実戦スポット（ストリート 2）</h2>

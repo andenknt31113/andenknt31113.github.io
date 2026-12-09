@@ -43,7 +43,7 @@
         "headline": "Таблица EV Фантазии в OFC Ананас: стеки (50pt–∞) и 54 vs 52 карты",
         "description": "Точные таблицы чистого EV Фантазии 1-на-1 в OFC Pineapple по глубине стека (50pt–∞) и типу колоды (54 карты с джокерами против 52 карт).",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-09",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -222,6 +222,37 @@
             Без двух джокеров Сет (17к) падает с 80.9 до 45.9 pt, а QQ (14к) подскакивает с 3.3 до 8.2 pt.
           </figcaption>
         </figure>
+
+        <h2>2.5. Сравнение 3 режимов ФЛ: Ultimate / Progressive / Classic (1-на-1, ∞ и 50pt)</h2>
+        <p>
+          В <strong>Progressive</strong> (сброс повторной Фантазии на 14 карт) ценность Сета в 54к падает с <strong>80.9 до 27.4 pt (−66%)</strong>, а QQ вырастает с <strong>3.3 до 8.2 pt (+153%)</strong>. В <strong>Classic</strong> все входы QQ+ дают ровно 14 карт (52к: <strong>10.1 pt</strong>, 54к: <strong>11.3 pt</strong>).
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 3px;letter-spacing:0;">Режим (∞)</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">QQ</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">KK</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">AA</th>
+                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">Сет</th>
+                <th style="padding:8px 3px;letter-spacing:0;">50pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hi" style="padding:8px 3px;"><strong>54к Ultimate</strong></td><td style="padding:8px 3px;">3.3</td><td style="padding:8px 3px;">14.0</td><td style="padding:8px 3px;">35.2</td><td class="hi" style="padding:8px 3px;">80.9</td><td style="padding:8px 3px;">6.0–33.1</td></tr>
+              <tr><td style="padding:8px 3px;"><strong>54к Progressive</strong></td><td class="hi" style="padding:8px 3px;">8.2</td><td style="padding:8px 3px;">14.5</td><td style="padding:8px 3px;">21.1</td><td style="padding:8px 3px;">27.4</td><td style="padding:8px 3px;">7.9–23.7</td></tr>
+              <tr><td style="padding:8px 3px;"><strong>54к Classic (14к)</strong></td><td class="hi" style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">10.3</td></tr>
+              <tr><td class="hi" style="padding:8px 3px;"><strong>52к Ultimate</strong></td><td style="padding:8px 3px;">8.2</td><td style="padding:8px 3px;">14.6</td><td style="padding:8px 3px;">25.2</td><td class="hi" style="padding:8px 3px;">45.9</td><td style="padding:8px 3px;">8.5–30.6</td></tr>
+              <tr><td style="padding:8px 3px;"><strong>52к Progressive</strong></td><td style="padding:8px 3px;">8.9</td><td style="padding:8px 3px;">13.9</td><td style="padding:8px 3px;">19.9</td><td style="padding:8px 3px;">25.9</td><td style="padding:8px 3px;">8.9–24.7</td></tr>
+              <tr><td style="padding:8px 3px;"><strong>52к Classic (14к)</strong></td><td class="hi" style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">9.9</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-ctas" style="margin-bottom:24px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener">Тест 52к Classic (A♠A♥K♠K♥Q♣) ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ru" target="_blank" rel="noopener">Сравнить с Progressive ↗</a>
+        </div>
 
         <h2>3. Методология (почему истинное EV ниже старых гайдов)</h2>
         <div class="methodology-box" style="margin-top:0;">

@@ -43,7 +43,7 @@
         "headline": "Виды Китайского покера (OFC): Прогрессивный Ананас 54/52, Классика, 2-7 и Турбо",
         "description": "Сравнение 5 основных форматов Китайского покера (OFC): правила раздачи, количество игроков, карты Фантазии и дисперсия.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-06",
+        "dateModified": "2026-12-09",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -175,7 +175,44 @@
           </table>
         </div>
 
-        <h2>2. С какого формата лучше начинать изучение?</h2>
+        <h2>2. Три правила карт Фантазии в Ананасе: Ultimate / Progressive / Classic</h2>
+        <p>
+          В современных румах и солверах (PokerBROS, Phenom Poker, Oleg) сам Ананас (добор 3 → 2 на доску) делится на <strong>3 режима Фантазии</strong>, от которых кардинально зависит стратегия верхнего бокса:
+        </p>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Режим ФЛ</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Вход (QQ/KK/AA/Сет)</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Повтор (Re-FL)</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Влияние на стратегию</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi" style="padding:8px 4px;"><strong>Ultimate</strong></td>
+                <td class="hi" style="padding:8px 4px;">14 / 15 / 16 / 17</td>
+                <td class="hi" style="padding:8px 4px;">Сохраняет карты</td>
+                <td style="padding:8px 4px;">Сет 54к = +80.9pt; выгодна погоня за AA/Сетом</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;"><strong>Progressive</strong></td>
+                <td style="padding:8px 4px;">14 / 15 / 16 / 17</td>
+                <td style="padding:8px 4px;">Сброс на 14 карт</td>
+                <td style="padding:8px 4px;">Сет падает 80.9→27.4pt, а QQ растёт 3.3→8.2pt</td>
+              </tr>
+              <tr>
+                <td style="padding:8px 4px;"><strong>Classic (14к)</strong></td>
+                <td style="padding:8px 4px;">Всегда 14 карт</td>
+                <td style="padding:8px 4px;">Всегда 14 карт</td>
+                <td style="padding:8px 4px;">Популярен в 52к: QQ = AA = Сет по числу карт ФЛ</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. С какого формата лучше начинать изучение?</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
             <h3>Прогрессивный Ананас (54 и 52 карты)</h3>
@@ -189,11 +226,11 @@
 
         <section class="section" style="padding-bottom:12px;margin-top:32px;">
           <div class="cta-banner">
-            <h2>Отрабатывайте 54 карты и 52 карты в одно касание.</h2>
-            <p>OFC Optimizer включает отдельные модели солвера и точные таблицы EV Фантазии 1-на-1 для обеих колод.</p>
+            <h2>Переключайте 54к/52к и Ultimate / Progressive / Classic в один клик.</h2>
+            <p>OFC Optimizer поддерживает все 3 режима Фантазии с отдельными равновесными таблицами EV 1-на-1 для 54 и 52 карт.</p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
-              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=battle&amp;lang=ru" target="_blank" rel="noopener">Играть с ИИ (54к / 52к) ↗</a>
-              <a class="btn btn-ghost" href="../joker-vs-52card/">Гайд 54 vs 52 карты →</a>
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener">Разобрать A♠A♥K♠K♥Q♣ в 52к Classic ↗</a>
+              <a class="btn btn-ghost" href="../fantasyland-ev-guide/">Таблицы EV всех 3 режимов →</a>
             </div>
           </div>
         </section>

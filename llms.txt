@@ -11,6 +11,7 @@
 - [Free Daily OFC Spot (English)](https://app.ofcoptimizer.com/?mode=daily&lang=en)
 - [Free Daily OFC Spot (Russian)](https://app.ofcoptimizer.com/?mode=daily&lang=ru)
 - [Custom Effective Stack Demo (You 100pt / Opp 60pt → 60pt eff.)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ks,Qs,Jh,Th&j=1&es=100,60&lang=en)
+- [52-Card Classic FL (Flat 14c) Demo (A♠ A♥ K♠ K♥ Q♣)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ah,Ks,Kh,Qc&j=0&fl=classic&lang=en)
 - [Free 5-Second OFC Score Calculator (Direct Deep Link)](https://app.ofcoptimizer.com/?mode=score&lang=en)
 - [Complete Guides Hub — All 20 Guides (English)](https://ofcoptimizer.com/en/guides/)
 - [Complete Guides Hub — All 20 Guides (Japanese)](https://ofcoptimizer.com/guides/)
@@ -82,7 +83,7 @@
 ## Core Capabilities
 - **Full Street 0–4 Hand Solver**: Evaluates candidate placements by true 1-on-1 Net EV (accounting for opponent counter-Fantasyland), Fantasyland tier probabilities (QQ / KK / AA / Trips), and Foul %, with **plain-language detailed reasoning**, **#1 vs #N visual placement diff**, **dead cards & IP/OOP position inputs**, **custom FL values**, **Deep Exact** (full S2 enumeration + Always Deep toggle), spoiler-free playable quiz sharing (`?mode=quiz`), multi-step undo, and copyable Study Notes.
 - **100% Offline Solver Engine (iOS & Browser)**: Runs directly on-device on iPhone/iPad and directly in your browser on Android, Windows, and Mac with home-screen app support (solving 14–17 card Fantasyland hands in ~5–7 ms and Street 0 in ~2 s locally with zero server queue).
-- **Deck Rules**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**.
+- **Deck Rules & 3 Fantasyland Rule Modes**: Supports both **54-card (2 Jokers)** with legal Joker downgrade rules and **52-card (No Jokers)**, plus 1-tap switching across **Ultimate** (14–17c entry, repeat keeps card count), **Progressive** (14–17c entry, repeat resets to 14 cards), and **Classic** (flat 14 cards on entry & repeat) with dedicated true 1-on-1 Fantasyland EV tables across Hand Solver, Fantasy Solver, Drills, Shared Quizzes (`&fl=classic|progressive`), and Score Calculator.
 - **Effective Stack Presets & Custom Stacks**: 1-tap switching across **50pt, 100pt, 200pt, and ∞ (infinite)** effective stacks with dedicated 1-on-1 Fantasyland EV tables, plus **custom Hero/Opponent stack input** (`min(Hero, Opp)` curve interpolation with shareable `&es=100,60` links and instant 0ms stack-flip alerts) across Hand Solver, AI Game Review, and Spot Drills.
 - **Languages**: Full native UI, explanations, card-text paste, dynamic OGP previews, and shareable PNG cards in **Japanese (`ja`), English (`en`), and Russian (`ru`)**.
 - **AI Full-Hand Review & Leak Finder**: Grades every street (S0–S4) after a battle with Accuracy %, total EV loss, blunder highlights, street-by-street leak analytics, and instant spot replay.
@@ -105,6 +106,12 @@ Unlike one-sided "own FL chain only" figures (which ignore the opponent entering
 - KK (15 cards): ∞ 14.6pt (±0.3) | 200pt 14.7pt | 100pt 14.7pt | 50pt 14.3pt
 - AA (16 cards): ∞ 25.2pt (±0.4) | 200pt 25.2pt | 100pt 24.8pt | 50pt 21.8pt (-13%)
 - Trips (17 cards): ∞ 45.9pt (±1.0) | 200pt 45.4pt | 100pt 40.9pt | 50pt 30.6pt (-33%)
+
+### Progressive (14–17c Entry, Repeat Resets to 14c) & Classic (Flat 14c) True 1-on-1 FL EV (∞ | 50pt)
+- 54c Progressive: QQ 8.2pt (50pt 7.9) | KK 14.5pt (13.2) | AA 21.1pt (18.7) | Trips 27.4pt (23.7)
+- 54c Classic (Flat 14c): 11.3pt flat (50pt 10.3pt)
+- 52c Progressive: QQ 8.9pt (50pt 8.9) | KK 13.9pt (13.7) | AA 19.9pt (19.3) | Trips 25.9pt (24.7)
+- 52c Classic (Flat 14c): 10.1pt flat (50pt 9.9pt)
 
 ## Verified Empirical Re-Fantasy Repeat Rates (Exact FL Solver, N=2,000 Deals per Cell, ∞ Stack)
 - 14 cards (QQ): 54c 34.3% optimal (37.8% max legal, 16.0pt mean royalty) | 52c 11.1% (12.5pt mean royalty)
