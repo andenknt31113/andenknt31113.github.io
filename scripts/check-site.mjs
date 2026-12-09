@@ -195,8 +195,9 @@ function validateAppDeepLink(rawUrl, sourceFile) {
   } else if (sourceFile.startsWith('ru/') && lang !== 'ru') {
     addError('deep-link', `${sourceFile}: RU page app link must include lang=ru (${rawUrl})`);
   }
-  const cardParams = ['h', 't', 'm', 'b', 'd', 'x', 'ot', 'om', 'ob', 'cards'];
+  const cardParams = ['h', 't', 'm', 'b', 'd', 'x', 'ot', 'om', 'ob', 'ot2', 'om2', 'ob2', 'cards'];
   const seenCards = new Set();
+  let jkCount = 0;
   for (const key of cardParams) {
     const val = u.searchParams.get(key);
     if (!val) continue;
@@ -207,10 +208,17 @@ function validateAppDeepLink(rawUrl, sourceFile) {
         continue;
       }
       const norm = t.toUpperCase();
-      if (norm !== 'JK' && seenCards.has(norm)) {
-        addError('deep-link', `${sourceFile}: duplicate card "${t}" in ${rawUrl}`);
+      if (norm === 'JK') {
+        jkCount += 1;
+        if (jkCount > 2) {
+          addError('deep-link', `${sourceFile}: too many jokers (${jkCount} > 2) in ${rawUrl}`);
+        }
+      } else {
+        if (seenCards.has(norm)) {
+          addError('deep-link', `${sourceFile}: duplicate card "${t}" in ${rawUrl}`);
+        }
+        seenCards.add(norm);
       }
-      seenCards.add(norm);
     }
   }
 }
