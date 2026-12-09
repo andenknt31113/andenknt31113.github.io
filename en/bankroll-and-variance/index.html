@@ -221,7 +221,8 @@
               return '$' + n.toLocaleString('en-US', opts);
             }
             function recalc() {
-              var unit = Math.max(0.01, Number(unitEl.value) || 1);
+              var rawUnit = Number(unitEl.value);
+              var unit = Number.isFinite(rawUnit) && rawUnit > 0 ? Math.min(100000, Math.max(0.01, rawUnit)) : 1;
               var deckF = deckEl.value === '54' ? 1.0 : 0.72;
               var capRaw = capEl.value;
               var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;

@@ -220,7 +220,8 @@
               return Math.round(n).toLocaleString('ja-JP');
             }
             function recalc() {
-              var unit = Math.max(1, Number(unitEl.value) || 1);
+              var rawUnit = Number(unitEl.value);
+              var unit = Number.isFinite(rawUnit) && rawUnit > 0 ? Math.min(10000000, Math.max(1, rawUnit)) : 100;
               var deckF = deckEl.value === '54' ? 1.0 : 0.72;
               var capRaw = capEl.value;
               var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;

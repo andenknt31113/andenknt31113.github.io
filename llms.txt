@@ -14,7 +14,8 @@
 - [52-Card Classic FL (Flat 14c) Demo (A♠ A♥ K♠ K♥ Q♣)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ah,Ks,Kh,Qc&j=0&fl=classic&lang=en)
 - [52-Card Progressive FL (14c Repeat Reset) Demo (A♠ A♥ K♠ K♥ Q♣)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=As,Ah,Ks,Kh,Qc&j=0&fl=progressive&lang=en)
 - [3-Way (3-Max) 50pt Shallow-Stack Demo (4♠ 4♥ 4♦ 3♠ 3♣)](https://app.ofcoptimizer.com/?mode=flat&s=0&h=4s,4h,4d,3s,3c&j=1&p=50&pl=3&lang=en)
-- [Free 5-Second OFC Score Calculator (Direct Deep Link)](https://app.ofcoptimizer.com/?mode=score&lang=en)
+- [Free 5-Second OFC Score Calculator — HU & 3-Way (Direct Deep Link)](https://app.ofcoptimizer.com/?mode=score&lang=en)
+- [Free 3-Way (3-Player) OFC Score Calculator (Direct Deep Link)](https://app.ofcoptimizer.com/?mode=score&pl=3&lang=en)
 - [Complete Guides Hub — All 20 Guides (English)](https://ofcoptimizer.com/en/guides/)
 - [Complete Guides Hub — All 20 Guides (Japanese)](https://ofcoptimizer.com/guides/)
 - [Complete Guides Hub — All 20 Guides (Russian / Русский)](https://ofcoptimizer.com/ru/guides/)
@@ -93,7 +94,7 @@
 - **Exact Fantasyland Solver (14–17 cards)**: Instant exact optimal placement with a 4×13 suited card keyboard.
 - **Free Daily Spot & Curated Pro Drills (54c & 52c)**: Solver-mined spots across Basic, Standard, and Master tiers (including 67 Joker-free 52-card curated spots) plus tactical theme filters and automatic mistake review.
 - **Optional Google Sign-In & Cloud Sync (Web)**: Optional Google account login on `app.ofcoptimizer.com` automatically syncs match history and saved solver spots (with notes & JSON export/import) across devices, and unlocks direct Web Pro billing.
-- **5-Second Live Score Calculator**: Instant H2H row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing.
+- **5-Second Live Score Calculator (HU & 3-Way)**: Instant 2-player (26-card / quick rank) and 3-player pairwise A/B/C (39-card / quick rank) row/scoop/royalty/foul settlement with running match ledger and PNG scorecard sharing (`?mode=score&pl=3`).
 
 ## Verified 1-on-1 (Heads-Up) Fantasyland EV Benchmarks (Accounting for Opponent Counter-FL & Stack Caps)
 Unlike one-sided "own FL chain only" figures (which ignore the opponent entering Fantasyland back from regular play), OFC Optimizer solves the true 1-on-1 equilibrium net value of entering Fantasyland (same-card Re-Fantasy: Top Trips or Bottom Quads+ only):
