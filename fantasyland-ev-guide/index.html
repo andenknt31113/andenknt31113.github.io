@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>OFC パイナップル ファンタジーランド（FL）期待値表：実効スタック別（50pt〜∞）＆ 54枚 vs 52枚 — OFC Optimizer</title>
+    <title>OFC パイナップル ファンタジーランド（FL）期待値表：実効スタック別（50pt〜∞）・3 ルール・3-Way — OFC Optimizer</title>
     <meta
       name="description"
-      content="OFC Pineapple（オープンフェイスチャイニーズポーカー）の1対1実戦ファンタジーランド（FL）期待値表。相手の反撃FLまで差し引いた実効スタック別（50pt/100pt/200pt/∞）と 54枚 vs 52枚（ジョーカーなし）比較、実戦スポットの変化を解説。"
+      content="OFC Pineapple（オープンフェイスチャイニーズポーカー）の 1 対 1 および 3-Way（3 人卓）実戦ファンタジーランド（FL）期待値表。Ultimate / Progressive / Classic の 3 ルール × 実効スタック別（50pt/100pt/200pt/∞）× 54 枚／52 枚の全実測値と、3-Way 浅スタック QQ 価値反転を解説。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/fantasyland-ev-guide/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/fantasyland-ev-guide/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="OFC パイナップル ファンタジーランド期待値表：1対1実戦・実効スタック別＆54枚 vs 52枚" />
+    <meta property="og:title" content="OFC パイナップル FL 期待値表：Ultimate / Progressive / Classic ＆ 3-Way（50pt〜∞）" />
     <meta
       property="og:description"
-      content="相手の反撃FL込みで計算すると、50pt卓では Trips（17枚）FLが 80.9→33.1pt（-59%）へ急落する一方、QQ（14枚）は 3.3→6.0pt へ上昇。54枚 vs 52枚の全数値を公開。"
+      content="54 枚・52 枚 × Ultimate / Progressive / Classic × 実効スタック（50pt〜∞）の 1 対 1 ＆ 3-Way（3 人卓）FL 期待値全表と浅スタック QQ 価値反転を公開。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/fantasyland-ev-guide/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261201-2" />
@@ -39,8 +39,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "OFC パイナップル ファンタジーランド（FL）期待値表：実効スタック別（50pt〜∞）＆ 54枚 vs 52枚",
-        "description": "OFC Pineapple の1対1実戦ファンタジーランド期待値を実効スタック別および 54枚・52枚別に厳密計算したベンチマークガイド。",
+        "headline": "OFC パイナップル ファンタジーランド（FL）期待値表：実効スタック別（50pt〜∞）・3 ルール・3-Way",
+        "description": "OFC Pineapple の 1 対 1 および 3-Way（3 人卓）実戦ファンタジーランド期待値を、Ultimate / Progressive / Classic × 実効スタック（50pt〜∞）× 54 枚・52 枚で厳密計算したベンチマークガイド。",
         "datePublished": "2026-11-25",
         "dateModified": "2026-12-09",
         "inLanguage": "ja",
@@ -76,7 +76,15 @@
             "name": "52枚（ジョーカーなし）だとファンタジーランド価値はどう変わりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ジョーカー 2 枚が抜けるとスタック無限の 1対1 実戦価値は Trips が 80.9pt → 45.9pt（-43%）、AA が 35.2pt → 25.2pt（-28%）と急落する一方、相手も通常ハンドから反撃 FLに入りにくくなるため QQ（14枚）は 3.3pt → 8.2pt へ逆転上昇します。"
+              "text": "ジョーカー 2 枚が抜けるとスタック無限の 1対1 実戦価値（Ultimate）は Trips が 80.9pt → 45.9pt（-43%）、AA が 35.2pt → 25.2pt（-28%）と急落する一方、相手も通常ハンドから反撃 FLに入りにくくなるため QQ（14枚）は 3.3pt → 8.2pt へ逆転上昇します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "3-Way（3 人卓）のファンタジーランド期待値はどう変わりますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "3 人卓では相手 2 人から同時に清算できるため、FL 価値は概ね 1 対 1 の 1.8〜2.0 倍になります（54 枚 Ultimate ∞ の Trips は 161.84pt、52 枚 Classic ∞ は 20.18pt）。特に 54 枚 Ultimate では浅スタックほど相手の反撃 FL 連鎖がキャップで止まるため、14 枚 QQ は 5.74pt（∞）/ 5.13pt（200pt）から 10.08pt（50pt）へ反転上昇します。"
             }
           }
         ]
@@ -136,10 +144,10 @@
 
         <div class="eyebrow">SOLVER EV BENCHMARKS · 2026</div>
         <h1 class="hero-title" style="margin-bottom:14px;">
-          OFC パイナップル ファンタジーランド（FL）期待値表：<span class="gold">実効スタック別＆54枚 vs 52枚</span>
+          OFC パイナップル ファンタジーランド（FL）期待値表：<span class="gold">3 ルール・実効スタック・3-Way 完全版</span>
         </h1>
         <p class="hero-sub" style="max-width:740px;">
-          広く語られている OFC Pineapple のファンタジーランド期待値は「スタック無限・54枚（ジョーカー2枚）」が前提です。実際の 50pt〜100pt キャップ卓や 52枚（ジョーカーなし）卓にそのまま当てはめると、Trips 特攻のしすぎで大きく期待値を落とします。
+          広く語られている OFC Pineapple のファンタジーランド期待値は「スタック無限・54 枚・Ultimate・2 人卓」が前提です。実際の 50pt〜100pt キャップ卓、52 枚（ジョーカーなし）、Progressive / Classic ルール、3-Way（3 人卓）にそのまま当てはめると大きく期待値を落とします。全 24 セル超の実測値を一覧公開します。
         </p>
 
         <div class="kpi-strip">
@@ -157,7 +165,7 @@
           </div>
         </div>
 
-        <h2>1. 54枚（ジョーカー2枚）1対1実戦 FL 期待値表（実効スタック別）</h2>
+        <h2>1. 54枚 Ultimate（継続維持）1対1実戦 FL 期待値表（実効スタック別）</h2>
         <p>
           OFC Optimizer では、従来の「自分の FL 連鎖だけ足す計算」ではなく、<strong>自分が FL を打っている裏で相手も通常ハンドから FL に入り返す「反撃 FL」</strong>と<strong>実効スタック上限</strong>の両方を織り込んだ 1 対 1（ヘッズアップ）の実戦純期待値を使います。そのため、14 枚 QQ は意外と薄く（+3.3pt）、浅い 50pt 卓では Trips（17 枚）の上振れが大きく削られる一方で、相手の反撃連鎖も止まるため QQ の価値が逆に上がります。
         </p>
@@ -228,7 +236,7 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50" target="_blank" rel="noopener">同じ 5 枚を 50pt 卓で比較 ↗</a>
         </div>
 
-        <h2>2. 54枚（JK2枚）vs 52枚（JKなし）1対1実戦 FL 比較表</h2>
+        <h2>2. 54枚 vs 52枚（JKなし）Ultimate 1対1実戦 FL 比較表</h2>
         <p>
           ジョーカー 2 枚が抜けた 52 枚ルールでは、トップ Trips やボトム Quads による長い連鎖が減るため、<strong>Trips（17 枚）は 80.9pt → 45.9pt（-43%）</strong>、<strong>AA（16 枚）は 35.2pt → 25.2pt（-28%）</strong>へ大きく低下します。一方で相手も通常ハンドから反撃 FL を引きにくくなるため、<strong>14 枚 QQ は 54 枚（3.3pt）より 52 枚（8.2pt）の方が価値が高い</strong>という逆転現象が起きます。
         </p>
@@ -300,70 +308,109 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=0&amp;p=inf" target="_blank" rel="noopener">同じ 5 枚を 52枚（JKなし）で比較 ↗</a>
         </div>
 
-        <h2>2.5. FL ルール別（Ultimate / Progressive / Classic）1対1実戦期待値比較</h2>
+        <h2>3. Progressive / Classic 1対1実戦 FL 期待値表（54枚・52枚 × 50pt〜∞）</h2>
         <p>
-          同じ 54 枚・52 枚でも、FL の継続・配布ルールが <strong>Ultimate（同枚数維持）</strong>・<strong>Progressive（初回 14–17 枚／継続 14 枚リセット）</strong>・<strong>Classic（一律 14 枚）</strong> のどれかで期待値勾配は劇的に変わります。特に 54 枚 Progressive では継続リセットにより Trips が <strong>80.9 → 27.4 pt（-66%）</strong> へ急落し、逆に QQ は <strong>3.3 → 8.2 pt（+153%）</strong> へ上昇します。
+          Oleg / PokerBROS 基準で継続（Re-FL）時に一律 14 枚へ戻る <strong>Progressive</strong> と、初回・継続とも一律 14 枚の <strong>Classic</strong> では、54 枚・52 枚ともに上位ティアの勾配が大きく平坦化します。特に 54 枚 Progressive（∞）では Trips が <strong>80.9 → 27.39 pt（-66%）</strong> へ急落する一方、QQ は <strong>3.3 → 8.24 pt（+153%）</strong> へ上昇します。
         </p>
+        <h3>3A. Progressive（初回 14–17 枚・継続 14 枚リセット）1対1期待値</h3>
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>デッキ × FL ルール</th>
-                <th>QQ（14枚）</th>
-                <th>KK（15/14枚）</th>
-                <th>AA（16/14枚）</th>
-                <th>Trips（17/14枚）</th>
-                <th>50pt 卓（QQ〜Trips）</th>
+                <th>デッキ / 卓</th>
+                <th>QQ</th>
+                <th>KK</th>
+                <th>AA</th>
+                <th>Trips</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="hi"><strong>54枚 Ultimate（継続維持）</strong></td>
-                <td>3.3 pt</td>
-                <td>14.0 pt</td>
-                <td>35.2 pt</td>
-                <td class="hi">80.9 pt</td>
-                <td>6.0 / 13.5 / 23.2 / 33.1</td>
+                <td class="hi">54枚 · ∞</td>
+                <td class="hi">8.24</td>
+                <td>14.45</td>
+                <td>21.14</td>
+                <td class="hi">27.39</td>
               </tr>
               <tr>
-                <td><strong>54枚 Progressive（継続 14枚）</strong></td>
-                <td class="hi">8.2 pt</td>
-                <td>14.5 pt</td>
-                <td>21.1 pt</td>
-                <td>27.4 pt</td>
-                <td>7.9 / 13.2 / 18.7 / 23.7</td>
+                <td>54枚 · 200pt</td>
+                <td>8.24</td>
+                <td>14.45</td>
+                <td>21.13</td>
+                <td>27.39</td>
               </tr>
               <tr>
-                <td><strong>54枚 Classic（一律 14枚）</strong></td>
-                <td class="hi">11.3 pt</td>
-                <td>11.3 pt</td>
-                <td>11.3 pt</td>
-                <td>11.3 pt</td>
-                <td>一律 10.3 pt</td>
+                <td>54枚 · 100pt</td>
+                <td>8.18</td>
+                <td>14.31</td>
+                <td>20.83</td>
+                <td>26.94</td>
               </tr>
               <tr>
-                <td class="hi"><strong>52枚 Ultimate（継続維持）</strong></td>
-                <td>8.2 pt</td>
-                <td>14.6 pt</td>
-                <td>25.2 pt</td>
-                <td class="hi">45.9 pt</td>
-                <td>8.5 / 14.3 / 21.8 / 30.6</td>
+                <td>54枚 · 50pt</td>
+                <td>7.91</td>
+                <td>13.23</td>
+                <td>18.67</td>
+                <td>23.71</td>
               </tr>
               <tr>
-                <td><strong>52枚 Progressive（継続 14枚）</strong></td>
-                <td>8.9 pt</td>
-                <td>13.9 pt</td>
-                <td>19.9 pt</td>
-                <td>25.9 pt</td>
-                <td>8.9 / 13.7 / 19.3 / 24.7</td>
+                <td class="hi">52枚 · ∞</td>
+                <td class="hi">8.88</td>
+                <td>13.93</td>
+                <td>19.94</td>
+                <td class="hi">25.94</td>
               </tr>
               <tr>
-                <td><strong>52枚 Classic（一律 14枚）</strong></td>
-                <td class="hi">10.1 pt</td>
-                <td>10.1 pt</td>
-                <td>10.1 pt</td>
-                <td>10.1 pt</td>
-                <td>一律 9.9 pt</td>
+                <td>52枚 · 200pt</td>
+                <td>8.88</td>
+                <td>13.93</td>
+                <td>19.94</td>
+                <td>25.94</td>
+              </tr>
+              <tr>
+                <td>52枚 · 100pt</td>
+                <td>8.88</td>
+                <td>13.93</td>
+                <td>19.93</td>
+                <td>25.92</td>
+              </tr>
+              <tr>
+                <td>52枚 · 50pt</td>
+                <td>8.85</td>
+                <td>13.74</td>
+                <td>19.29</td>
+                <td>24.66</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3B. Classic（初回・継続とも一律 14 枚・QQ+ 共通）1対1期待値</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>デッキ（一律 14 枚）</th>
+                <th>∞</th>
+                <th>200pt</th>
+                <th>100pt</th>
+                <th>50pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi">54枚 Classic</td>
+                <td class="hi">11.27</td>
+                <td>11.27</td>
+                <td>11.17</td>
+                <td>10.27</td>
+              </tr>
+              <tr>
+                <td class="hi">52枚 Classic</td>
+                <td class="hi">10.09</td>
+                <td>10.09</td>
+                <td>10.06</td>
+                <td>9.94</td>
               </tr>
             </tbody>
           </table>
@@ -373,7 +420,198 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener">同じ 5 枚を Progressive で比較 ↗</a>
         </div>
 
-        <h2>3. 実効スタックで EV 差が急接近する実戦スポット（ストリート 2）</h2>
+        <h2>4. 3-Way（3 人卓）FL 期待値表（54枚・52枚 × 3 ルール × 50pt〜∞）</h2>
+        <p>
+          3 人卓（3-Max）では相手 2 人と同時清算するため、FL 突入時の総期待値は概ね 1 対 1 の <strong>1.8〜2.0 倍</strong>へ拡大します（全員 17 枚 FL でも 17×3＝51 枚で 52 枚・54 枚とも同一デッキに完全収容）。数値はすべて 3 人ゼロサム均衡および有限スタック厳密検証（各ティア 150,000 軌跡）の実測値です。
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:20px;">
+          <strong>注目インサイト：3-Way 54 枚 Ultimate の「浅スタック QQ 価値反転」</strong><br />
+          3-Way 54 枚 Ultimate ではスタックが浅くなるほど Trips（17 枚）が <strong>161.84 → 60.56 pt（-63%）</strong> へ急落する一方、<strong>QQ（14 枚）だけは 5.74 pt（∞）／5.13 pt（200pt）→ 7.55 pt（100pt）→ 10.08 pt（50pt）</strong> と逆に大きく上昇します（∞ 比 +76%、200pt 比 約 2.0 倍）。深い卓では残り 2 人の少なくとも 1 人が反撃 FL に入る確率が約 60% に跳ね上がり反撃連鎖が QQ を削る一方、50pt 卓では反撃連鎖がキャップで止まり、自分の 1 局目即時清算（2 人分）だけほぼ満額回収できるためです。
+        </div>
+
+        <h3>4A. 3-Way Ultimate（継続維持）FL 期待値</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>デッキ / 卓</th>
+                <th>QQ</th>
+                <th>KK</th>
+                <th>AA</th>
+                <th>Trips</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi">54枚 · ∞</td>
+                <td>5.74</td>
+                <td>28.07</td>
+                <td>69.27</td>
+                <td class="hi">161.84</td>
+              </tr>
+              <tr>
+                <td>54枚 · 200pt</td>
+                <td>5.13</td>
+                <td>26.47</td>
+                <td>62.51</td>
+                <td>121.03</td>
+              </tr>
+              <tr>
+                <td>54枚 · 100pt</td>
+                <td>7.55</td>
+                <td>26.64</td>
+                <td>54.39</td>
+                <td>91.36</td>
+              </tr>
+              <tr>
+                <td>54枚 · 50pt</td>
+                <td class="hi">10.08</td>
+                <td>24.59</td>
+                <td>41.99</td>
+                <td class="neg">60.56</td>
+              </tr>
+              <tr>
+                <td class="hi">52枚 · ∞</td>
+                <td>15.34</td>
+                <td>29.16</td>
+                <td>50.76</td>
+                <td class="hi">92.23</td>
+              </tr>
+              <tr>
+                <td>52枚 · 200pt</td>
+                <td>15.62</td>
+                <td>29.30</td>
+                <td>50.48</td>
+                <td>89.58</td>
+              </tr>
+              <tr>
+                <td>52枚 · 100pt</td>
+                <td>15.47</td>
+                <td>28.66</td>
+                <td>47.99</td>
+                <td>77.77</td>
+              </tr>
+              <tr>
+                <td>52枚 · 50pt</td>
+                <td>15.33</td>
+                <td>26.73</td>
+                <td>40.88</td>
+                <td>57.82</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4B. 3-Way Progressive（継続 14 枚リセット）FL 期待値</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>デッキ / 卓</th>
+                <th>QQ</th>
+                <th>KK</th>
+                <th>AA</th>
+                <th>Trips</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi">54枚 · ∞</td>
+                <td class="hi">15.37</td>
+                <td>28.99</td>
+                <td>41.73</td>
+                <td class="hi">54.13</td>
+              </tr>
+              <tr>
+                <td>54枚 · 200pt</td>
+                <td>13.61</td>
+                <td>27.23</td>
+                <td>39.11</td>
+                <td>51.31</td>
+              </tr>
+              <tr>
+                <td>54枚 · 100pt</td>
+                <td>13.35</td>
+                <td>26.03</td>
+                <td>37.99</td>
+                <td>49.75</td>
+              </tr>
+              <tr>
+                <td>54枚 · 50pt</td>
+                <td>12.86</td>
+                <td>24.32</td>
+                <td>34.95</td>
+                <td>45.11</td>
+              </tr>
+              <tr>
+                <td class="hi">52枚 · ∞</td>
+                <td class="hi">16.92</td>
+                <td>27.79</td>
+                <td>39.84</td>
+                <td class="hi">51.64</td>
+              </tr>
+              <tr>
+                <td>52枚 · 200pt</td>
+                <td>16.71</td>
+                <td>27.62</td>
+                <td>39.51</td>
+                <td>51.38</td>
+              </tr>
+              <tr>
+                <td>52枚 · 100pt</td>
+                <td>16.48</td>
+                <td>27.07</td>
+                <td>39.18</td>
+                <td>50.64</td>
+              </tr>
+              <tr>
+                <td>52枚 · 50pt</td>
+                <td>15.70</td>
+                <td>25.75</td>
+                <td>36.45</td>
+                <td>46.58</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4C. 3-Way Classic（一律 14 枚・QQ+ 共通）FL 期待値</h3>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>デッキ（一律 14 枚）</th>
+                <th>∞</th>
+                <th>200pt</th>
+                <th>100pt</th>
+                <th>50pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="hi">54枚 Classic 3-Way</td>
+                <td class="hi">21.35</td>
+                <td>20.88</td>
+                <td>20.05</td>
+                <td>17.95</td>
+              </tr>
+              <tr>
+                <td class="hi">52枚 Classic 3-Way</td>
+                <td class="hi">20.18</td>
+                <td>20.11</td>
+                <td>20.00</td>
+                <td>19.16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3" target="_blank" rel="noopener">3-Way 50pt で 4♠4♥4♦3♠3♣ を解析 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../three-player-ofc/">3 人卓ルール＆戦略ガイド →</a>
+        </div>
+
+        <h2>5. 実効スタックで EV 差が急接近する実戦スポット（ストリート 2）</h2>
         <p>
           同じ盤面・同じドロー（54枚）でも、実効スタックが変わると QQ 確定ラインの評価が大きく跳ね上がる実戦スポットです。
         </p>
@@ -451,16 +689,16 @@
           </div>
         </div>
 
-        <h2>4. 計測条件（なぜ他サイトより値が低いのか？）</h2>
+        <h2>6. 計測条件（なぜ他サイトより値が低いのか？）</h2>
         <div class="methodology-box" style="margin-top:0;">
-          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer は厳密 FL ソルバーと 1対1 対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）で、相手の反撃 FL と実効スタック上限まで差し引いた実戦純期待値を採用しています。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt、52枚 QQ ±0.2 / KK ±0.3 / AA ±0.4 / Trips ±1.0 pt。
+          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer は厳密 FL ソルバーとゼロサム均衡シミュレーション（リファンタジー条件：トップ Trips / ボトム Quads+ のみ継続）により、Ultimate / Progressive / Classic の 3 ルール、54 枚 / 52 枚、実効スタック上限、さらに 3-Way（相手 2 人分の総当たり清算・各ティア 150,000 軌跡検証）まで織り込んだ実戦純期待値を算出しています。誤差目安（1対1・Ultimate ∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt、52枚 QQ ±0.2 / KK ±0.3 / AA ±0.4 / Trips ±1.0 pt。
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">
           <div class="cta-banner">
             <h2>卓条件に合わせた最適解を、1 タップで。</h2>
             <p>
-              実効スタック（50pt / 100pt / 200pt / ∞）と 54枚 / 52枚ルールを 1 タップで切替可能。PC・Android・スマホのブラウザからそのまま無料体験＆Web Pro 契約まで完結し、iPhone アプリは 100% オフラインで動作します。
+              実効スタック（50pt〜∞＋任意入力）・54枚 / 52枚・<strong>Ultimate / Progressive / Classic</strong>・<strong>HU（2 人卓）/ 3-Way（3 人卓）</strong>を 1 タップで切替可能。PC・Android・スマホのブラウザからそのまま無料体験＆Web Pro 契約まで完結し、iPhone アプリは 100% オフラインで動作します。
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a class="btn btn-gold" href="https://app.ofcoptimizer.com/" target="_blank" rel="noopener">Web 版をブラウザで今すぐ使う →</a>

@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>Таблица EV Фантазии в OFC Ананас: стеки (50pt–∞) и 54 vs 52 карты — OFC Optimizer</title>
+    <title>Таблица EV Фантазии OFC Ананас: Ultimate, Progressive, Classic и 3-Way (50pt–∞) — OFC Optimizer</title>
     <meta
       name="description"
-      content="Точные таблицы истинного EV Фантазии 1-на-1 для Китайского покера Ананас (OFC Pineapple) с учётом ответной Фантазии оппонента: стеки 50pt, 100pt, 200pt и ∞, а также сравнение 54 карт с джокерами и 52 карт."
+      content="Точные таблицы истинного EV Фантазии 1-на-1 и 3-Way (на троих) для Китайского покера Ананас: режимы Ultimate, Progressive (сброс 14к) и Classic (14к), стеки 50pt–∞, колоды 54 и 52 карты, плюс феномен роста QQ на коротком стеке в 3-Way."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:title" content="Таблица истинного EV Фантазии 1-на-1: стеки 50pt–∞ и 54 vs 52 карты" />
+    <meta property="og:title" content="Таблица EV Фантазии OFC: Ultimate / Progressive / Classic и 3-Way (50pt–∞)" />
     <meta
       property="og:description"
-      content="При стеке 50pt 17-карточный Сет падает на −59% (80.9→33.1pt), а 14-карточная QQ растёт на +83% (3.3→6.0pt). Полные таблицы и графики."
+      content="Полные таблицы EV Фантазии 1-на-1 и 3-Way (3-Max) для 54 и 52 карт, режимов Ultimate / Progressive / Classic и стеков 50pt–∞."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/fantasyland-ev-guide/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261206" />
@@ -40,8 +40,8 @@
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Таблица EV Фантазии в OFC Ананас: стеки (50pt–∞) и 54 vs 52 карты",
-        "description": "Точные таблицы чистого EV Фантазии 1-на-1 в OFC Pineapple по глубине стека (50pt–∞) и типу колоды (54 карты с джокерами против 52 карт).",
+        "headline": "Таблица EV Фантазии OFC Ананас: Ultimate, Progressive, Classic и 3-Way (50pt–∞)",
+        "description": "Точные таблицы чистого EV Фантазии 1-на-1 и 3-Way (3-Max) в OFC Pineapple для режимов Ultimate, Progressive и Classic, стеков 50pt–∞ и колод 54 / 52 карты.",
         "datePublished": "2026-12-06",
         "dateModified": "2026-12-09",
         "inLanguage": "ru",
@@ -77,7 +77,15 @@
             "name": "Как отличается EV Фантазии в 52-карточной колоде без джокеров?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Без джокеров в глубоком стеке Сет (17 карт) падает на −43% (с 80.9 до 45.9 pt), а QQ (14 карт) вырастает на +153% (с 3.3 до 8.2 pt), так как сопернику намного сложнее выйти в ответную Фантазию."
+              "text": "В режиме Ultimate без джокеров в глубоком стеке Сет (17 карт) падает на −43% (с 80.9 до 45.9 pt), а QQ (14 карт) вырастает на +153% (с 3.3 до 8.2 pt), так как сопернику намного сложнее выйти в ответную Фантазию."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как меняется EV Фантазии в 3-Way (стол на троих / 3-Max)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В 3-Way расчёт идёт сразу против двух оппонентов, поэтому EV Фантазии вырастает примерно в 1.8–2.0 раза (Сет в 54к Ultimate ∞ = 161.84 pt; 52к Classic ∞ = 20.18 pt). В 54к Ultimate на коротких стеках происходит инверсия ценности QQ: пока Сет падает на −63% (161.84 → 60.56 pt), QQ (14 карт) вырастает с 5.74 pt (∞) / 5.13 pt (200pt) до 10.08 pt при стеке 50pt."
             }
           }
         ]
@@ -131,10 +139,10 @@
 
         <div class="eyebrow">БЕНЧМАРКИ EV СОЛВЕРА · 2026</div>
         <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:14px;">
-          Таблица EV Фантазии: <span class="gold">стеки 50pt–∞ и 54 vs 52 карты</span>
+          Таблица EV Фантазии: <span class="gold">3 режима ФЛ, стеки и 3-Way</span>
         </h1>
         <p class="lead">
-          Старые таблицы Фантазии считали только собственную цепочку игрока и предполагали бесконечный стек. На реальных столах 50–100pt или в 52-карточной колоде эти привычки сильно переоценивают погоню за Сетом и недооценивают QQ.
+          Старые таблицы Фантазии считали только собственную цепочку игрока и предполагали 1-на-1, 54 карты Ultimate и бесконечный стек. На реальных столах 50–100pt, в 52-карточной колоде, в режимах Progressive / Classic или в 3-Way (на троих) эти привычки дорого стоят. Ниже — полные измеренные таблицы.
         </p>
 
         <div class="kpi-strip">
@@ -152,7 +160,7 @@
           </div>
         </div>
 
-        <h2>1. 54 карты (2 джокера): истинное EV Фантазии 1-на-1 по стекам</h2>
+        <h2>1. 54 карты Ultimate (повтор сохраняет карты): EV 1-на-1 по стекам</h2>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:12px;">
             <thead>
@@ -187,7 +195,7 @@
           </figcaption>
         </figure>
 
-        <h2>2. 54 карты (2 джокера) против 52 карт (без джокеров)</h2>
+        <h2>2. 54 карты против 52 карт (Ultimate, 1-на-1)</h2>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:12px;">
             <thead>
@@ -223,29 +231,51 @@
           </figcaption>
         </figure>
 
-        <h2>2.5. Сравнение 3 режимов ФЛ: Ultimate / Progressive / Classic (1-на-1, ∞ и 50pt)</h2>
+        <h2>3. Таблицы EV 1-на-1 для Progressive и Classic (54к / 52к × 50pt–∞)</h2>
         <p>
-          В <strong>Progressive</strong> (сброс повторной Фантазии на 14 карт) ценность Сета в 54к падает с <strong>80.9 до 27.4 pt (−66%)</strong>, а QQ вырастает с <strong>3.3 до 8.2 pt (+153%)</strong>. В <strong>Classic</strong> все входы QQ+ дают ровно 14 карт (52к: <strong>10.1 pt</strong>, 54к: <strong>11.3 pt</strong>).
+          В <strong>Progressive</strong> (повтор сбрасывается на 14 карт) ценность Сета в 54к падает с <strong>80.9 до 27.39 pt (−66%)</strong>, а QQ вырастает с <strong>3.3 до 8.24 pt (+153%)</strong>. В <strong>Classic</strong> все входы QQ+ и повторы дают ровно 14 карт.
         </p>
+
+        <h3>3A. Progressive (вход 14–17к · повтор 14к) — 1-на-1</h3>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:12px;">
             <thead>
               <tr>
-                <th style="padding:8px 3px;letter-spacing:0;">Режим (∞)</th>
-                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">QQ</th>
-                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">KK</th>
-                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">AA</th>
-                <th style="padding:8px 3px;letter-spacing:0;white-space:nowrap;">Сет</th>
-                <th style="padding:8px 3px;letter-spacing:0;">50pt</th>
+                <th style="padding:8px 4px;letter-spacing:0;">Колода / Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">QQ</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">KK</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">AA</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Сет</th>
               </tr>
             </thead>
             <tbody>
-              <tr><td class="hi" style="padding:8px 3px;"><strong>54к Ultimate</strong></td><td style="padding:8px 3px;">3.3</td><td style="padding:8px 3px;">14.0</td><td style="padding:8px 3px;">35.2</td><td class="hi" style="padding:8px 3px;">80.9</td><td style="padding:8px 3px;">6.0–33.1</td></tr>
-              <tr><td style="padding:8px 3px;"><strong>54к Progressive</strong></td><td class="hi" style="padding:8px 3px;">8.2</td><td style="padding:8px 3px;">14.5</td><td style="padding:8px 3px;">21.1</td><td style="padding:8px 3px;">27.4</td><td style="padding:8px 3px;">7.9–23.7</td></tr>
-              <tr><td style="padding:8px 3px;"><strong>54к Classic (14к)</strong></td><td class="hi" style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">11.3</td><td style="padding:8px 3px;">10.3</td></tr>
-              <tr><td class="hi" style="padding:8px 3px;"><strong>52к Ultimate</strong></td><td style="padding:8px 3px;">8.2</td><td style="padding:8px 3px;">14.6</td><td style="padding:8px 3px;">25.2</td><td class="hi" style="padding:8px 3px;">45.9</td><td style="padding:8px 3px;">8.5–30.6</td></tr>
-              <tr><td style="padding:8px 3px;"><strong>52к Progressive</strong></td><td style="padding:8px 3px;">8.9</td><td style="padding:8px 3px;">13.9</td><td style="padding:8px 3px;">19.9</td><td style="padding:8px 3px;">25.9</td><td style="padding:8px 3px;">8.9–24.7</td></tr>
-              <tr><td style="padding:8px 3px;"><strong>52к Classic (14к)</strong></td><td class="hi" style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">10.1</td><td style="padding:8px 3px;">9.9</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">54к · ∞</td><td class="hi" style="padding:8px 4px;">8.24</td><td style="padding:8px 4px;">14.45</td><td style="padding:8px 4px;">21.14</td><td class="hi" style="padding:8px 4px;">27.39</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 200pt</td><td style="padding:8px 4px;">8.24</td><td style="padding:8px 4px;">14.45</td><td style="padding:8px 4px;">21.13</td><td style="padding:8px 4px;">27.39</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 100pt</td><td style="padding:8px 4px;">8.18</td><td style="padding:8px 4px;">14.31</td><td style="padding:8px 4px;">20.83</td><td style="padding:8px 4px;">26.94</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 50pt</td><td style="padding:8px 4px;">7.91</td><td style="padding:8px 4px;">13.23</td><td style="padding:8px 4px;">18.67</td><td style="padding:8px 4px;">23.71</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">52к · ∞</td><td class="hi" style="padding:8px 4px;">8.88</td><td style="padding:8px 4px;">13.93</td><td style="padding:8px 4px;">19.94</td><td class="hi" style="padding:8px 4px;">25.94</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 200pt</td><td style="padding:8px 4px;">8.88</td><td style="padding:8px 4px;">13.93</td><td style="padding:8px 4px;">19.94</td><td style="padding:8px 4px;">25.94</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 100pt</td><td style="padding:8px 4px;">8.88</td><td style="padding:8px 4px;">13.93</td><td style="padding:8px 4px;">19.93</td><td style="padding:8px 4px;">25.92</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 50pt</td><td style="padding:8px 4px;">8.85</td><td style="padding:8px 4px;">13.74</td><td style="padding:8px 4px;">19.29</td><td style="padding:8px 4px;">24.66</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3B. Classic (всегда 14 карт на любой QQ+) — 1-на-1</h3>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Колода (14к)</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">∞</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">200pt</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">100pt</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">50pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">54к Classic</td><td class="hi" style="padding:8px 4px;">11.27</td><td style="padding:8px 4px;">11.27</td><td style="padding:8px 4px;">11.17</td><td style="padding:8px 4px;">10.27</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">52к Classic</td><td class="hi" style="padding:8px 4px;">10.09</td><td style="padding:8px 4px;">10.09</td><td style="padding:8px 4px;">10.06</td><td style="padding:8px 4px;">9.94</td></tr>
             </tbody>
           </table>
         </div>
@@ -254,15 +284,98 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ru" target="_blank" rel="noopener">Сравнить с Progressive ↗</a>
         </div>
 
-        <h2>3. Методология (почему истинное EV ниже старых гайдов)</h2>
+        <h2>4. Таблицы EV Фантазии для 3-Way (стол на троих / 3-Max)</h2>
+        <p>
+          За столом на троих (3-Max) расчёт идёт сразу против двух оппонентов, поэтому суммарное EV Фантазии увеличивается примерно в <strong>1.8–2.0 раза</strong> (даже при трёх 17-карточных Фантазиях используется 51 ≤ 52 карты). Все значения проверены на баланс с нулевой суммой по 150 000 траекторий на тир.
+        </p>
+
+        <div class="methodology-box" style="margin-top:0;margin-bottom:20px;">
+          <strong>Ключевой эффект — инверсия ценности QQ на коротком стеке (3-Way 54к Ultimate):</strong><br />
+          При укорочении стека в 3-Way 54к Ultimate ценность Сета (17к) падает на <strong>−63% (161.84 → 60.56 pt)</strong>, а <strong>QQ (14к) наоборот растёт: 5.74 pt (∞) / 5.13 pt (200pt) → 7.55 pt (100pt) → 10.08 pt (50pt)</strong> (+76% к ∞ и почти 2× к 200pt). В глубоком стеке шанс ответной Фантазии хотя бы у одного из двух оппонентов подскакивает до ~60%, съедая EV вашей QQ, тогда как кэп 50pt обрывает ответные цепочки соперников, сохраняя почти всю мгновенную прибыль с двух мест.
+        </div>
+
+        <h3>4A. 3-Way Ultimate (повтор сохраняет карты)</h3>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Колода / Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">QQ</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">KK</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">AA</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Сет</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">54к · ∞</td><td style="padding:8px 4px;">5.74</td><td style="padding:8px 4px;">28.07</td><td style="padding:8px 4px;">69.27</td><td class="hi" style="padding:8px 4px;">161.84</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 200pt</td><td style="padding:8px 4px;">5.13</td><td style="padding:8px 4px;">26.47</td><td style="padding:8px 4px;">62.51</td><td style="padding:8px 4px;">121.03</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 100pt</td><td style="padding:8px 4px;">7.55</td><td style="padding:8px 4px;">26.64</td><td style="padding:8px 4px;">54.39</td><td style="padding:8px 4px;">91.36</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 50pt</td><td class="hi" style="padding:8px 4px;">10.08</td><td style="padding:8px 4px;">24.59</td><td style="padding:8px 4px;">41.99</td><td class="neg" style="padding:8px 4px;">60.56</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">52к · ∞</td><td style="padding:8px 4px;">15.34</td><td style="padding:8px 4px;">29.16</td><td style="padding:8px 4px;">50.76</td><td class="hi" style="padding:8px 4px;">92.23</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 200pt</td><td style="padding:8px 4px;">15.62</td><td style="padding:8px 4px;">29.30</td><td style="padding:8px 4px;">50.48</td><td style="padding:8px 4px;">89.58</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 100pt</td><td style="padding:8px 4px;">15.47</td><td style="padding:8px 4px;">28.66</td><td style="padding:8px 4px;">47.99</td><td style="padding:8px 4px;">77.77</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 50pt</td><td style="padding:8px 4px;">15.33</td><td style="padding:8px 4px;">26.73</td><td style="padding:8px 4px;">40.88</td><td style="padding:8px 4px;">57.82</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4B. 3-Way Progressive (повтор сбрасывается на 14 карт)</h3>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Колода / Стек</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">QQ</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">KK</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">AA</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">Сет</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">54к · ∞</td><td class="hi" style="padding:8px 4px;">15.37</td><td style="padding:8px 4px;">28.99</td><td style="padding:8px 4px;">41.73</td><td class="hi" style="padding:8px 4px;">54.13</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 200pt</td><td style="padding:8px 4px;">13.61</td><td style="padding:8px 4px;">27.23</td><td style="padding:8px 4px;">39.11</td><td style="padding:8px 4px;">51.31</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 100pt</td><td style="padding:8px 4px;">13.35</td><td style="padding:8px 4px;">26.03</td><td style="padding:8px 4px;">37.99</td><td style="padding:8px 4px;">49.75</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">54к · 50pt</td><td style="padding:8px 4px;">12.86</td><td style="padding:8px 4px;">24.32</td><td style="padding:8px 4px;">34.95</td><td style="padding:8px 4px;">45.11</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">52к · ∞</td><td class="hi" style="padding:8px 4px;">16.92</td><td style="padding:8px 4px;">27.79</td><td style="padding:8px 4px;">39.84</td><td class="hi" style="padding:8px 4px;">51.64</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 200pt</td><td style="padding:8px 4px;">16.71</td><td style="padding:8px 4px;">27.62</td><td style="padding:8px 4px;">39.51</td><td style="padding:8px 4px;">51.38</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 100pt</td><td style="padding:8px 4px;">16.48</td><td style="padding:8px 4px;">27.07</td><td style="padding:8px 4px;">39.18</td><td style="padding:8px 4px;">50.64</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;">52к · 50pt</td><td style="padding:8px 4px;">15.70</td><td style="padding:8px 4px;">25.75</td><td style="padding:8px 4px;">36.45</td><td style="padding:8px 4px;">46.58</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4C. 3-Way Classic (всегда 14 карт)</h3>
+        <div class="data-table-wrap">
+          <table class="data-table" style="min-width:0;font-size:12px;">
+            <thead>
+              <tr>
+                <th style="padding:8px 4px;letter-spacing:0;">Колода (14к)</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">∞</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">200pt</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">100pt</th>
+                <th style="padding:8px 4px;letter-spacing:0;white-space:nowrap;">50pt</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">54к Classic 3-Way</td><td class="hi" style="padding:8px 4px;">21.35</td><td style="padding:8px 4px;">20.88</td><td style="padding:8px 4px;">20.05</td><td style="padding:8px 4px;">17.95</td></tr>
+              <tr><td class="hi" style="padding:8px 4px;white-space:nowrap;">52к Classic 3-Way</td><td class="hi" style="padding:8px 4px;">20.18</td><td style="padding:8px 4px;">20.11</td><td style="padding:8px 4px;">20.00</td><td style="padding:8px 4px;">19.16</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="hero-ctas" style="margin-bottom:24px;">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;lang=ru" target="_blank" rel="noopener">Тест 3-Way 50pt (4♠4♥4♦3♠3♣) ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../three-player-ofc/">Гайд по игре на троих (3-Max) →</a>
+        </div>
+
+        <h2>5. Методология (почему истинное EV ниже старых гайдов)</h2>
         <div class="methodology-box" style="margin-top:0;">
-          Старые гайды («QQ = 23pt / Сет = 126pt+») не учитывают, что оппонент может войти в <strong>ответную Фантазию (контр-ФЛ)</strong> с обычной раздачи, пока вы играете Фантазию. OFC Optimizer моделирует полное равновесие 1-на-1 с точным солвером Фантазии, повтором с тем же числом карт (Сет наверху / Каре+ внизу) и точными кэпами стека. Стандартные ошибки (∞): 54к QQ ±0.4 / KK ±0.6 / AA ±0.8 / Сет ±2.5 pt; 52к QQ ±0.2 / KK ±0.3 / AA ±0.4 / Сет ±1.0 pt.
+          Старые гайды («QQ = 23pt / Сет = 126pt+») не учитывают, что оппоненты могут войти в <strong>ответную Фантазию (контр-ФЛ)</strong> с обычной раздачи, пока вы играете Фантазию. OFC Optimizer рассчитывает полное равновесие с нулевой суммой при помощи точного солвера Фантазии (повтор: Сет наверху / Каре+ внизу) для всех 3 режимов (Ultimate / Progressive / Classic), колод 54 и 52 карты, кэпов стека и 3-Way столов (150 000 траекторий на тир). Стандартные ошибки (1-на-1 Ultimate ∞): 54к QQ ±0.4 / KK ±0.6 / AA ±0.8 / Сет ±2.5 pt; 52к QQ ±0.2 / KK ±0.3 / AA ±0.4 / Сет ±1.0 pt.
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:32px;">
           <div class="cta-banner">
-            <h2>Переключайте стеки 50pt–∞ и колоды 54/52 в одно касание.</h2>
-            <p>Запускайте расчёты бесплатно в браузере на ПК, Android и iPhone — с поддержкой произвольных стеков Вы/Оппонент.</p>
+            <h2>Переключайте стеки 50pt–∞, 3 режима ФЛ и HU / 3-Way в одно касание.</h2>
+            <p>Запускайте расчёты бесплатно в браузере на ПК, Android и iPhone — с поддержкой 54/52 карт, Ultimate / Progressive / Classic, 3-Way (3-Max) и произвольных стеков Вы/Оппонент.</p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Открыть OFC Optimizer (RU) ↗</a>
               <a class="btn btn-ghost" href="../refantasy-guide/">Пороги повторной Фантазии →</a>

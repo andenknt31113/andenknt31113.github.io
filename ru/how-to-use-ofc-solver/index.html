@@ -7,7 +7,7 @@
     <title>Как пользоваться ИИ-солвером по Китайскому покеру Ананас (ПК, Android, iOS) — OFC Optimizer</title>
     <meta
       name="description"
-      content="Пошаговый план изучения Китайского покера Ананас с ИИ-солвером за 5 минут в день: как читать EV, ΔEV, ФЛ% и риск фола, задавать свои эффективные стеки (Вы/Оппонент), разбирать целые раздачи и установить веб-приложение на ПК и Android."
+      content="Пошаговый план изучения Китайского покера Ананас с ИИ-солвером за 5 минут в день: улучшенная точность S0 в обычном режиме, 3 режима ФЛ (Ultimate / Progressive / Classic), HU и 3-Way (3-Max), стеки Вы/Оппонент и установка на ПК и Android."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/how-to-use-ofc-solver/" />
@@ -69,7 +69,7 @@
             "name": "Как правильно читать ΔEV, шанс Фантазии и риск фола в солвере?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Сфокусируйтесь на ошибках с потерей ΔEV хуже −1.0 pt, а не на разнице в 0.1 pt. Сравнивайте отличия карт между линией #1 и вашим ходом и читайте текстовое объяснение ИИ."
+              "text": "Сфокусируйтесь на ошибках с потерей ΔEV хуже −1.0 pt, а не на разнице в 0.1 pt. Выставляйте точные условия стола (54/52к, Ultimate / Progressive / Classic, HU или 3-Way, стеки) и сравнивайте отличия карт между линией #1 и вашим ходом."
             }
           }
         ]
@@ -149,17 +149,22 @@
             </p>
           </div>
           <div class="flip-card">
-            <h3>3. Выставляйте точные условия стола (режим ФЛ, стеки, 54к/52к)</h3>
+            <h3>3. Выставляйте точные условия стола (режим ФЛ, HU / 3-Way, стеки, 54/52к)</h3>
             <p>
-              <strong>36.4% стартов меняют линию по стеку</strong>, а выбор режима Фантазии (<strong>Ultimate / Progressive сброс 14к / Classic 14к</strong>) и колоды 54/52 меняет стратегию верхнего бокса. Задайте режим ФЛ, открытые карты оппонента, OOP/IP и стеки <strong>Вы / Оппонент</strong>. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52к Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Тест 60pt ↗</a>
+              <strong>36.4% стартов меняют линию по стеку</strong>, а выбор режима ФЛ (<strong>Ultimate / Progressive сброс 14к / Classic 14к</strong>), колоды 54/52 или стола <strong>HU vs 3-Way (две чужие доски, UTG/MP/BTN)</strong> меняет оптимальную линию. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52к Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Тест 60pt ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
             <h3>4. Делитесь спотами как квизом без спойлеров</h3>
             <p>
-              Экспортируйте любой спот в виде <strong>интерактивной ссылки-квиза (<code>?mode=quiz</code> с поддержкой <code>&amp;fl=classic|progressive</code>)</strong> или PNG-карточки для Telegram и GipsyTeam, чтобы друзья могли сначала разложить руку сами.
+              Экспортируйте любой спот в виде <strong>интерактивной ссылки-квиза (<code>?mode=quiz</code> с поддержкой <code>&amp;fl=classic|progressive</code> и <code>&amp;pl=3</code>)</strong> или PNG-карточки для Telegram и GipsyTeam, чтобы друзья могли сначала разложить руку сами.
             </p>
           </div>
+        </div>
+
+        <div class="methodology-box" style="margin-top:18px;">
+          <strong>Точность обычного режима S0 и когда нужен Deep Exact:</strong><br />
+          Адаптивный 3-фазный поиск на улице S0 сократил среднюю ошибку обычного режима (относительно точного 192d эталона) на <strong>−51% в 54к (0.076 → 0.037 pt)</strong> и на <strong>−57% в 52к (0.130 → 0.056 pt)</strong> при <strong>0/80 ошибок >=1.0 pt</strong>, а на 70 неизвестных спотах Classic показал <strong>0.049 pt (Web) / 0.040 pt (iOS)</strong> (0/70 >=1.0 pt). Используйте быстрый обычный режим для повседневного разбора, а Deep Exact включайте для самых близких решений.
         </div>
 
         <h2>2. Ежедневный цикл тренировки (5 минут)</h2>

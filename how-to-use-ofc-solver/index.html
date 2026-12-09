@@ -7,7 +7,7 @@
     <title>OFC ソルバー＆AI 練習アプリの使い方完全ガイド（PC・Android・iPhone 対応）— OFC Optimizer</title>
     <meta
       name="description"
-      content="OFC パイナップル（チャイポ）を AI ソルバーで効率よく上達するための完全ガイド。初手 S0〜終盤 S4 の入力方法、純 EV・FL 率・ファウル率・#1 vs #2 差分の読み方、50pt〜∞ スタック切替、AI 1 局レビュー、PC・Android ホーム画面追加手順まで徹底解説。"
+      content="OFC パイナップル（チャイポ）を AI ソルバーで効率よく上達するための完全ガイド。適応型 3 段階探索で精度向上した初手 S0〜S4 入力、FL 3 ルール（Ultimate / Progressive / Classic）、HU / 3-Way（3 人卓）、実効スタック 50pt〜∞、AI 1 局レビューまで徹底解説。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/how-to-use-ofc-solver/" />
@@ -74,10 +74,10 @@
           },
           {
             "@type": "Question",
-            "name": "ソルバーを自分の卓のルール（52 枚や 50pt 上限）に合わせられますか？",
+            "name": "ソルバーを自分の卓のルール（52 枚・Progressive / Classic・3 人卓・50pt 上限）に合わせられますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）、さらに実効スタック（50pt / 100pt / 200pt / ∞）やカスタム FL 価値、相手の公開盤面（デッドカード）、先手 OOP / 後手 IP まで 1 タップで切り替えて解析できます。"
+              "text": "はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）、FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）、HU（2 人卓）と 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）、実効スタック（50pt〜∞＋任意入力）やカスタム FL 価値まで 1 タップで切り替えて解析できます。"
             }
           }
         ]
@@ -157,17 +157,22 @@
             </p>
           </div>
           <div class="flip-card">
-            <h3>③ 卓条件（FL 3 ルール・任意スタック・54枚/52枚・相手盤面）を必ず合わせる</h3>
+            <h3>③ 卓条件（FL 3 ルール・HU/3-Way・任意スタック・54/52 枚）を必ず合わせる</h3>
             <p>
-              同じ手札でも <strong>50pt vs ∞ で 36.4% の局面が逆転</strong>し、54 枚 vs 52 枚や <strong>FL ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>でも最適解が大きく変わります。4 プリセット＋<strong>任意スタック（例：100pt vs 60pt）</strong>・ジョーカー有無・FL 3 モード・相手の見え札・先手 OOP / 後手 IP を合わせて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic デモ ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt デモ ↗</a>
+              同じ手札でも <strong>50pt vs ∞ で 36.4% の局面が逆転</strong>し、54 枚 vs 52 枚・<strong>FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>・<strong>HU（2 人卓）vs 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）</strong>でも最適解が大きく変わります。ルールチップから 1 タップで条件を揃えて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
             <h3>④ 迷った局面は「答え隠しクイズ」で仲間に共有</h3>
             <p>
-              解析結果から 1 タップで<strong>答えを隠したプレイ可能クイズ URL（<code>?mode=quiz</code>・<code>&amp;fl=classic|progressive</code> 対応）</strong>や X 用テキスト・画像を作成できます。勉強会や SNS で議論すると記憶定着率が段違いに上がります。
+              解析結果から 1 タップで<strong>答えを隠したプレイ可能クイズ URL（<code>?mode=quiz</code>・<code>&amp;fl=classic|progressive</code>・<code>&amp;pl=3</code> 対応）</strong>や X 用テキスト・画像を作成できます。勉強会や SNS で議論すると記憶定着率が段違いに上がります。
             </p>
           </div>
+        </div>
+
+        <div class="methodology-box" style="margin-top:18px;">
+          <strong>通常モード（S0 精度強化）と Deep Exact の使い分け：</strong><br />
+          最新の適応型 3 段階探索により、通常モードのままでも 192d 厳密基準に対する初手 S0 平均損失を <strong>54 枚で 0.076 → 0.037 pt（-51%）</strong>・<strong>52 枚で 0.130 → 0.056 pt（-57%）</strong>（1.0pt 以上の大ミス 0/80）、未知の Classic 70 局でも Web <strong>0.049 pt</strong> / iOS <strong>0.040 pt</strong>（1.0pt 以上 0/70）まで圧縮しました。普段の研究は高速な通常モードで回し、僅差の勝負所だけ「精密再計算（Deep Exact）」で深掘りするのが効率的です。
         </div>
 
         <h2>2. 毎日 5 分で強くなる 3 ステップ勉強ルーティン</h2>

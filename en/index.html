@@ -7,7 +7,7 @@
     <title>OFC Pineapple AI Solver &amp; Free Trainer (Web &amp; iOS) — OFC Optimizer</title>
     <meta
       name="description"
-      content="100% offline Open Face Chinese (OFC) Pineapple Poker solver for iOS and Web. Full Street 0–4 Hand Solver, AI full-hand review, effective stack FL values (50pt–∞), 54-card &amp; 52-card modes, and a free live Web App."
+      content="100% offline Open Face Chinese (OFC) Pineapple Poker solver for iOS and Web. Full Street 0–4 Hand Solver, 1-tap Ultimate / Progressive / Classic FL rules, HU &amp; 3-Way (3-Max) support, effective stack FL tables (50pt–∞), 54c &amp; 52c decks, and AI hand review."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="OFC Optimizer — 100% Offline OFC Pineapple Solver" />
     <meta
       property="og:description"
-      content="Solve every street (S0–S4) of Open Face Chinese Pineapple offline. 54-card &amp; 52-card rules, effective stack FL values (50pt–∞), AI hand review, and a free live Web App for PC &amp; Android."
+      content="Solve every street (S0–S4) of OFC Pineapple locally. 54c &amp; 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, HU &amp; 3-Way (3-Max) tables, effective stack FL values (50pt–∞), and AI hand review."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/en/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
@@ -46,7 +46,7 @@
         "inLanguage": ["ja", "en", "ru"],
         "url": "https://ofcoptimizer.com/en/",
         "downloadUrl": "https://apps.apple.com/app/id6757732173",
-        "description": "100% offline Open Face Chinese (OFC) Pineapple Poker solver for Street 0–4 flat play, 54-card and 52-card decks, true 1-on-1 effective stack FL benchmarks, AI hand review, and a free live browser Web App.",
+        "description": "100% offline Open Face Chinese (OFC) Pineapple Poker solver for Street 0–4 flat play, 54-card and 52-card decks, Ultimate / Progressive / Classic FL rules, HU and 3-Way (3-Max) support, effective stack FL benchmarks, AI hand review, and a free live browser Web App.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -91,10 +91,10 @@
           },
           {
             "@type": "Question",
-            "name": "Does OFC Optimizer support 52-card (No Joker) OFC Pineapple?",
+            "name": "Does OFC Optimizer support 52-card, Progressive / Classic FL rules, and 3-Way (3-Max) tables?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Both 54-card (2 Jokers) and 52-card (No Jokers) modes have dedicated evaluation models and true 1-on-1 Fantasyland EV tables switchable in one tap."
+              "text": "Yes. Switch in one tap between 54-card (2 Jokers) and 52-card (No Jokers), Ultimate (keep count) / Progressive (14c reset) / Classic (flat 14c) Fantasyland rules, and Heads-Up (2-Max) or 3-Way (3-Max, two opponent boards & UTG/MP/BTN seats) with dedicated FL EV tables."
             }
           },
           {
@@ -152,7 +152,7 @@
               Solve Every Street of <span class="gold">OFC Pineapple.</span>
             </h1>
             <p class="hero-sub" data-i18n="hero_sub">
-              Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), 54-card &amp; 52-card decks, and 1-tap Ultimate / Progressive / Classic Fantasyland rules. Start free or upgrade to Pro directly in any PC, Android, or mobile browser—plus 100% offline iPhone app with cross-device Pro sync.
+              Full Street 0–4 Hand Solver (upgraded with adaptive 3-phase Street 0 accuracy), AI Hand Review, Effective Stack presets (50pt–∞), 54c &amp; 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, and HU &amp; 3-Way (3-Max) support. Start free or upgrade to Pro in any browser—plus 100% offline iPhone app with unified Pro sync.
             </p>
             <div class="hero-ctas">
               <a
@@ -173,7 +173,7 @@
             <div class="trust-pills">
               <span class="trust-pill" data-i18n="pill_offline">Zero Server Queue · Offline iOS</span>
               <span class="trust-pill" data-i18n="pill_decks">54c &amp; 52c · Ultimate / Progressive / Classic FL</span>
-              <span class="trust-pill" data-i18n="pill_stacks">Effective Stack 50pt–∞ + Custom Stacks</span>
+              <span class="trust-pill" data-i18n="pill_stacks">HU &amp; 3-Way (3-Max) · Effective Stacks 50pt–∞</span>
               <span class="trust-pill" data-i18n="pill_webapp">Web &amp; iPhone Unified Pro Sync</span>
             </div>
           </div>
@@ -273,7 +273,7 @@
           </div>
           <div class="guide-callout">
             <div class="guide-callout-text">
-              <strong>Full Benchmark Tables &amp; Stack-Cap Breakdown</strong>: Complete 50pt–∞ EV tables, 54-card vs 52-card comparisons, and a Street-2 stack-cap case study.
+              <strong>Full Benchmark Tables &amp; 3-Way Breakdown</strong>: Complete 50pt–∞ EV tables across Ultimate / Progressive / Classic, 3-Way (3-Max) FL values &amp; shallow-stack QQ inversion, and a Street-2 case study.
             </div>
             <a class="btn btn-ghost btn-sm" href="fantasyland-ev-guide/">Read Fantasyland EV Guide</a>
           </div>
@@ -337,11 +337,11 @@
             </a>
             <a class="flip-card gold" href="three-player-ofc/" style="text-decoration:none;display:block;">
               <h3>3-Player OFC Rules &amp; Pairwise Scoring</h3>
-              <p>Worked 3-way zero-sum scorecard, 51-card stub depletion (3/1 left), double foul penalties, and 4 shifts.</p>
+              <p>Worked 3-way zero-sum scorecard, 51-card stub depletion (3/1 left), double foul penalties, and 3-Way solver guide.</p>
             </a>
             <a class="flip-card" href="ofc-variations/" style="text-decoration:none;display:block;">
-              <h3>OFC Variations Compared (Pineapple, 2-7, Classic)</h3>
-              <p>Side-by-side comparison of Progressive 54c, 52c No-Joker, Classic OFC, 2-7 Pineapple, and Turbo.</p>
+              <h3>OFC Variations Compared (Ultimate, Progressive, Classic)</h3>
+              <p>5 major OFC variants plus Ultimate (keep count), Progressive (14c reset), and Classic (flat 14c) FL rules.</p>
             </a>
             <a class="flip-card gold" href="opening-strategy/" style="text-decoration:none;display:block;">
               <h3>Opening 5-Card Strategy &amp; Foul Guide</h3>
@@ -376,8 +376,8 @@
               <p>How many immediate royalties to sacrifice across 14–17 cards and stacks, with an exact 14-card flip hand.</p>
             </a>
             <a class="flip-card gold" href="fantasyland-ev-guide/" style="text-decoration:none;display:block;">
-              <h3>Fantasyland EV Benchmarks (50pt–∞)</h3>
-              <p>True 1-on-1 Fantasyland EV tables (accounting for opponent counter-FL &amp; stack caps) plus 54c vs 52c &amp; stack-cap shifts.</p>
+              <h3>Fantasyland EV Benchmarks (3 Rules &amp; 3-Way)</h3>
+              <p>Complete 50pt–∞ FL EV tables for Ultimate / Progressive / Classic across 54c &amp; 52c—both 1-on-1 and 3-Way (3-Max).</p>
             </a>
             <a class="flip-card" href="joker-vs-52card/" style="text-decoration:none;display:block;">
               <h3>Joker Rules: 54-Card vs. 52-Card</h3>
@@ -496,6 +496,6 @@
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
 
-    <script src="../app.js?v=20261209-1"></script>
+    <script src="../app.js?v=20261209-2"></script>
   </body>
 </html>

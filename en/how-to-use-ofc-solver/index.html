@@ -7,7 +7,7 @@
     <title>How to Use an OFC Pineapple AI Solver to Plug Leaks Fast (PC, Android &amp; iOS) — OFC Optimizer</title>
     <meta
       name="description"
-      content="Complete workflow for studying Open Face Chinese (OFC) Pineapple with an AI solver: entering Street 0–4 hands, reading Net EV / ΔEV / FL% / Foul%, matching 50pt–∞ stack caps &amp; dead cards, running AI Full-Hand Reviews, and installing the web app on PC &amp; Android."
+      content="Complete workflow for studying Open Face Chinese (OFC) Pineapple with an AI solver: upgraded normal-mode Street 0–4 accuracy, 1-tap Ultimate / Progressive / Classic FL rules, HU &amp; 3-Way (3-Max) tables, 50pt–∞ stacks, AI Full-Hand Reviews, and PC &amp; Android setup."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/how-to-use-ofc-solver/" />
@@ -74,10 +74,10 @@
           },
           {
             "@type": "Question",
-            "name": "Can I customize the OFC solver for 52-card games, 50pt stack caps, and dead cards?",
+            "name": "Can I customize the OFC solver for 52-card games, Progressive / Classic FL, 3-Way tables, and 50pt stack caps?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Switch between 54-card (2 Jokers) and 52-card (No Jokers), toggle 50pt / 100pt / 200pt / ∞ effective stacks or custom FL values, enter opponent exposed cards, and set OOP vs. IP position in one tap."
+              "text": "Yes. Switch in one tap between 54-card and 52-card decks, Ultimate / Progressive (14c reset) / Classic (flat 14c) FL rules, HU (2-Max) and 3-Way (3-Max, two opponent boards & UTG/MP/BTN seats), 50pt–∞ or custom effective stacks, and custom FL values."
             }
           }
         ]
@@ -157,17 +157,22 @@
             </p>
           </div>
           <div class="flip-card">
-            <h3>3. Match Your Exact Table Rules (FL 3 Modes, Custom Stacks, 54c/52c)</h3>
+            <h3>3. Match Your Exact Table Rules (FL 3 Modes, HU / 3-Way, Stacks, 54c/52c)</h3>
             <p>
-              <strong>36.4% of opening hands flip #1 across stack depths</strong>, and switching between <strong>Ultimate / Progressive (14c repeat) / Classic (flat 14c)</strong> or 54c vs. 52c completely reshapes Top-row equity. Match your FL rule mode, exact <strong>Hero vs. Opponent stacks</strong>, deck type, exposed cards, and OOP/IP seat before drawing conclusions. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52c Classic demo ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">60pt stack demo ↗</a>
+              <strong>36.4% of opening hands flip #1 across stack depths</strong>, and switching <strong>Ultimate / Progressive (14c repeat) / Classic (flat 14c)</strong>, 54c vs. 52c, or <strong>HU vs. 3-Way (3-Max: two opponent boards &amp; UTG/MP/BTN)</strong> reshapes optimal play. Match every setting in one tap before drawing conclusions. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52c Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">60pt stack ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
             <h3>4. Share Tough Spots as Spoiler-Free Quizzes</h3>
             <p>
-              Export any solved spot as a clickable <strong>spoiler-free <code>?mode=quiz</code> link (preserving <code>&amp;fl=classic|progressive</code>)</strong> or X Quiz card so your study group can place the cards blind before seeing the solver ranking.
+              Export any solved spot as a clickable <strong>spoiler-free <code>?mode=quiz</code> link (preserving <code>&amp;fl=classic|progressive</code> and <code>&amp;pl=3</code>)</strong> or X Quiz card so your study group can place the cards blind before seeing the solver ranking.
             </p>
           </div>
+        </div>
+
+        <div class="methodology-box" style="margin-top:18px;">
+          <strong>Upgraded Normal-Mode S0 Accuracy vs. Deep Exact:</strong><br />
+          With adaptive 3-phase Street 0 search, Normal mode now cuts benchmark mean regret (vs. 192d exact ground truth) by <strong>-51% on 54c (0.076 → 0.037 pt)</strong> and <strong>-57% on 52c (0.130 → 0.056 pt)</strong> with <strong>0/80 >=1.0 pt blunders</strong>—and scores <strong>0.049 pt Web / 0.040 pt iOS</strong> (0/70 >=1.0 pt) across 70 unseen Classic spots. Use fast Normal mode for everyday volume and trigger Deep Exact only on close razor-thin decisions.
         </div>
 
         <h2>2. The 5-Minute Daily Study Routine</h2>

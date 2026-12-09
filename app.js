@@ -20,13 +20,13 @@
       hero_eyebrow: 'Web・iOS 対応 OFC ソルバー（待ち時間ゼロ）',
       hero_title: 'OFC Pineapple を、<br />勘から<span class="gold">「期待値」</span>へ。',
       hero_sub:
-        '初手 S0 から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別・54枚／52枚・FL 3 ルール（Ultimate / Progressive / Classic）完全対応。PC・Android・スマホのブラウザからそのまま開始＆Web Pro 契約まで完結し、iPhone アプリとはアカウント連携で Pro を共有できます。',
+        '初手 S0（適応型 3 段階探索で通常モード精度を大幅強化）から最終 S4 までの通常ハンドソルバー、AI 1局レビュー、実効スタック（50pt〜∞）別・54枚／52枚・FL 3 ルール（Ultimate / Progressive / Classic）・HU／3-Way（3 人卓）完全対応。PC・Android・スマホのブラウザからそのまま開始＆Web Pro 契約まで完結し、iPhone アプリとはアカウント連携で Pro を共有できます。',
       cta_download: 'iPhone アプリ（App Store）',
       cta_open_webapp: 'Web 版をブラウザで今すぐ使う',
       cta_open_daily: '今日の 1 問をブラウザで体験',
       pill_offline: '回数無制限＆待ち時間ゼロ',
       pill_decks: '54枚＆52枚 ・ Ultimate / Progressive / Classic FL',
-      pill_stacks: '実効スタック 50pt〜∞ ＋ 任意スタック入力',
+      pill_stacks: 'HU / 3-Way（3人卓）＆ 実効スタック 50pt〜∞',
       pill_webapp: 'Web・iPhone 共通 Pro（アカウント連携）',
       quiz_kicker: '厳密 OFC クイズ',
       quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
@@ -91,13 +91,13 @@
       hero_eyebrow: 'Web & iOS OFC Solver — Zero Server Queue',
       hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
       hero_sub:
-        'Full Street 0–4 Hand Solver, Street-by-Street AI Hand Review, Effective Stack presets (50pt–∞), 54-card & 52-card decks, and 1-tap Ultimate / Progressive / Classic Fantasyland rules. Start free or upgrade to Pro directly in any PC, Android, or mobile browser—plus 100% offline iPhone app with cross-device Pro sync.',
+        'Full Street 0–4 Hand Solver (upgraded with adaptive 3-phase Street 0 accuracy), AI Hand Review, Effective Stack presets (50pt–∞), 54c & 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, and HU & 3-Way (3-Max) support. Start free or upgrade to Pro in any browser—plus 100% offline iPhone app with unified Pro sync.',
       cta_download: 'iPhone App (App Store)',
       cta_open_webapp: 'Launch Web App Free',
       cta_open_daily: 'Play Free Daily Spot',
       pill_offline: 'Zero Server Queue / Offline iOS',
       pill_decks: '54c & 52c · Ultimate / Progressive / Classic FL',
-      pill_stacks: 'Effective Stack 50pt–∞ + Custom Stacks',
+      pill_stacks: 'HU & 3-Way (3-Max) · Effective Stacks 50pt–∞',
       pill_webapp: 'Web & iPhone Unified Pro Sync',
       quiz_kicker: 'Interactive OFC Quiz',
       quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
@@ -402,10 +402,10 @@
       shot: '02-flat-solver-pro',
       tagJa: 'HAND SOLVER PRO',
       tagEn: 'HAND SOLVER PRO',
-      titleJa: '全ストリート通常ハンドソルバー（54枚 / 52枚）',
-      titleEn: 'Full Street 0–4 Hand Solver (54c & 52c)',
-      descJa: '実効スタック（50pt / 100pt / 200pt / ∞）とジョーカー有無を 1 タップ切替。精密再計算（Deep Exact）・自分の配置採点・上位候補の EV / FL 率 / ファウル率を並列比較。',
-      descEn: 'Switch Effective Stack (50pt–∞) and 54-card / 52-card rules in one tap. Compare top lines by EV, FL%, and Foul%, plus Deep Exact and Grade My Line.'
+      titleJa: '全ストリート通常ハンドソルバー（HU / 3-Way・FL 3 ルール）',
+      titleEn: 'Full Street 0–4 Hand Solver (HU / 3-Way & 3 FL Rules)',
+      descJa: '54枚/52枚・Ultimate / Progressive / Classic・HU / 3-Way（相手 2 人盤面・UTG/MP/BTN）・実効スタック（50pt〜∞＋任意入力）を 1 タップ切替。適応型 3 段階探索で通常モード S0 平均誤差を約半減、Deep Exact にも対応。',
+      descEn: 'Switch 54c/52c, Ultimate / Progressive / Classic FL, HU / 3-Way (2 opponent boards & UTG/MP/BTN), and 50pt–∞ stacks in one tap. Adaptive 3-phase search cuts normal-mode Street 0 regret in half, plus Deep Exact.'
     },
     {
       shot: '03-daily-spot-drills',
@@ -496,7 +496,7 @@
           { label: 'Pro 週間', val: '¥1,980 / 週' }
         ],
         items: [
-          '通常ハンドソルバー（S0〜S4・54枚/52枚・全スタック）回数無制限＆待ち時間ゼロ',
+          '通常ハンドソルバー（S0〜S4・54枚/52枚・FL 3 ルール・HU/3-Way・全スタック）回数無制限＆待ち時間ゼロ',
           'AI 1 局レビュー＆実戦ミス自動復習無制限',
           'Pro 限定「Pro AI」最上位 AI 対戦＆実戦プロドリル無制限',
           'Web ⇔ iPhone アプリで 1 つの Pro 契約をアカウント共有',
@@ -556,7 +556,7 @@
           { label: 'Pro Weekly', val: '$14.99 / wk' }
         ],
         items: [
-          'Unlimited Hand Solver (S0–S4, 54c & 52c, 50pt–∞) with zero server queue',
+          'Unlimited Hand Solver (S0–S4, 54c/52c, 3 FL rules, HU/3-Way, 50pt–∞) with zero server queue',
           'Unlimited AI Full-Hand Reviews & mistake replay',
           'Pro-exclusive "Pro AI" opponent & unlimited Pro Spot Drills',
           'Share 1 Pro plan across Web & iPhone app via Account Sync',
@@ -575,8 +575,8 @@
         a: 'はい。PC や Android スマホのブラウザからそのまま操作できる Web 版アプリを公開しています。無料お試しは登録不要ですぐ開始でき、スマホは「ホーム画面に追加」でアプリ感覚で使えます。Google ログインするとスマホ⇔PC の対局履歴・保存局面の自動同期に加え、ブラウザからそのまま Web Pro プラン（買い切り ¥88,000 / 年額 ¥58,000 / 月額 ¥5,980 / 週間 ¥1,980・回数無制限＆待ち時間ゼロ）を契約して利用できます（iOS アプリ版との Pro 共有にも対応）。'
       },
       {
-        q: '52 枚（ジョーカーなし）ルールにも対応していますか？',
-        a: 'はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）の両方に対応しています。通常ハンドソルバー・FL 価値テーブル・CPU 対戦・ファンタジー解析すべて 1 タップで切替できます。'
+        q: '52 枚（ジョーカーなし）や Progressive / Classic・3 人卓（3-Way）にも対応していますか？',
+        a: 'はい。54 枚（ジョーカー 2 枚）と 52 枚（ジョーカーなし）の両デッキに加え、Ultimate（継続維持）・Progressive（継続 14 枚リセット）・Classic（一律 14 枚）の 3 つの FL ルール、さらに HU（2 人卓）と 3-Way（3 人卓：相手 2 人盤面入力・UTG/MP/BTN・専用 3-Way FL 価値表）を 1 タップで切り替えられます。'
       },
       {
         q: 'オフライン環境でもソルバーは動きますか？',
@@ -597,8 +597,8 @@
         a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices, and upgrade directly to Web Pro ($599.99 lifetime · $389.99/yr · $39.99/mo · $14.99/wk — unlimited solves, zero server queue, and cross-platform sync with the iOS app).'
       },
       {
-        q: 'Does it support 52-card (No Joker) OFC Pineapple?',
-        a: 'Yes! Both 54-card (2 Jokers) and 52-card (No Jokers) are supported across the Hand Solver, dedicated FL value tables, AI CPU battles, and the exact Fantasy Solver.'
+        q: 'Does it support 52-card, Progressive / Classic FL rules, and 3-Way (3-Max) tables?',
+        a: 'Yes! Switch in one tap between 54-card (2 Jokers) and 52-card (No Jokers), Ultimate (keep count) / Progressive (14c reset) / Classic (flat 14c) Fantasyland rules, and HU (2-Max) or 3-Way (3-Max, two opponent boards, UTG/MP/BTN seats, and dedicated 3-Way FL EV tables).'
       },
       {
         q: 'Does the solver work offline without internet?',
