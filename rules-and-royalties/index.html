@@ -224,10 +224,24 @@
             var botEl = document.getElementById('rc-bot');
             var totalEl = document.getElementById('rc-total');
             var flEl = document.getElementById('rc-fl');
+            var midRankMap = { '0': 2, '2': 3, '4': 4, '8': 5, '12': 6, '20': 7, '30': 8, '50': 9 };
+            var botRankMap = { '0': 3, '2': 4, '4': 5, '6': 6, '10': 7, '15': 8, '25': 9 };
             function update() {
               var t = topEl.value.split('|');
               var b = botEl.value.split('|');
-              var sum = Number(t[0]) + Number(midEl.value) + Number(b[0]);
+              var midVal = midEl.value;
+              var topFoul = t[1] === 'fl17' && midVal === '0';
+              var midFoul = (midRankMap[midVal] || 0) > (botRankMap[b[0]] || 0);
+              if (topFoul || midFoul) {
+                totalEl.textContent = '0 pt';
+                totalEl.style.color = '#fda4af';
+                flEl.style.color = '#fda4af';
+                flEl.textContent = '⚠ ファウル（ボトム ≧ ミドル ≧ トップ違反：ロイヤリティ・FL 無効）';
+                return;
+              }
+              totalEl.style.color = 'var(--gold)';
+              flEl.style.color = '#34d399';
+              var sum = Number(t[0]) + Number(midVal) + Number(b[0]);
               totalEl.textContent = '+' + sum + ' pt';
               var tags = [];
               if (t[1] === 'fl14') tags.push('次局 FL 14 枚突入');
@@ -333,7 +347,7 @@
 
         <h2>5. ジョーカー（ワイルドカード）の扱い</h2>
         <div class="methodology-box" style="margin-top:0;">
-          54 枚ルールではジョーカー 2 枚が任意のカード（既に盤面にあるカードと同じスート・ランクを含む）として機能します。また、ある段でジョーカーを最も強い役として読むと上の段より弱くなってファウルしてしまう場合でも、<strong>ファウルを回避できる最も強い合法役へ自動的に降格</strong>して評価されます。
+          54 枚ルールではジョーカー 2 枚が任意のカード（既に盤面にあるカードと同じスート・ランクを含む）として機能します。また、ある段でジョーカーを最も強い役として読むと下の段より強くなってファウルしてしまう場合でも、<strong>ファウルを回避できる最も強い合法役へ自動的に降格</strong>して評価されます。
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">

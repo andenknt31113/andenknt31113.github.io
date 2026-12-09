@@ -219,9 +219,9 @@
               var draws = Number(parts[0]);
               var baseSeen = Number(parts[1]);
               var deck = Number(dkEl.value);
-              var extra = Math.max(0, Math.min(20, Number(exEl.value) || 0));
+              var extra = Math.max(0, Math.min(20, Math.round(Number(exEl.value) || 0)));
               var N = Math.max(draws + 1, deck - baseSeen - extra);
-              var K = Math.max(1, Math.min(N, Number(outEl.value) || 1));
+              var K = Math.max(1, Math.min(N, Math.round(Number(outEl.value) || 1)));
               var total = comb(N, draws);
               var p0 = comb(N - K, draws) / total;
               var p1Exact = (comb(K, 1) * comb(N - K, draws - 1)) / total;

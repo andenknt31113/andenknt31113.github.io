@@ -224,10 +224,24 @@
             var botEl = document.getElementById('rc-bot');
             var totalEl = document.getElementById('rc-total');
             var flEl = document.getElementById('rc-fl');
+            var midRankMap = { '0': 2, '2': 3, '4': 4, '8': 5, '12': 6, '20': 7, '30': 8, '50': 9 };
+            var botRankMap = { '0': 3, '2': 4, '4': 5, '6': 6, '10': 7, '15': 8, '25': 9 };
             function update() {
               var t = topEl.value.split('|');
               var b = botEl.value.split('|');
-              var sum = Number(t[0]) + Number(midEl.value) + Number(b[0]);
+              var midVal = midEl.value;
+              var topFoul = t[1] === 'fl17' && midVal === '0';
+              var midFoul = (midRankMap[midVal] || 0) > (botRankMap[b[0]] || 0);
+              if (topFoul || midFoul) {
+                totalEl.textContent = '0 pt';
+                totalEl.style.color = '#fda4af';
+                flEl.style.color = '#fda4af';
+                flEl.textContent = '⚠ FOUL (Bottom ≥ Middle ≥ Top violated: 0 royalties, no FL)';
+                return;
+              }
+              totalEl.style.color = 'var(--gold)';
+              flEl.style.color = '#34d399';
+              var sum = Number(t[0]) + Number(midVal) + Number(b[0]);
               totalEl.textContent = '+' + sum + ' pt';
               var tags = [];
               if (t[1] === 'fl14') tags.push('Fantasyland Entry (14 cards)');

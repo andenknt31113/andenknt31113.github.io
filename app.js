@@ -429,19 +429,19 @@
       shot: '05-battle-home',
       tagJa: 'OFFLINE PRO CPU BATTLE',
       tagEn: 'OFFLINE PRO CPU BATTLE',
-      titleJa: 'オフライン最強 AI 対戦（入門〜Pro AI）',
-      titleEn: 'Offline AI Battles (Beginner to Pro AI)',
-      descJa: '通信ゼロでサクサク打てる実戦卓。54枚・52枚対応、対局履歴やブックマークからいつでも AI 1 局レビューへ直行。',
-      descEn: 'Play fast offline matches across 54-card & 52-card rules, bookmark tough hands, and launch full AI reviews with one tap.'
+      titleJa: 'オフライン最強 AI 対戦（HU・3-Way / 入門〜Pro AI）',
+      titleEn: 'Offline AI Battles (HU & 3-Way · Beginner to Pro AI)',
+      descJa: '通信ゼロでサクサク打てる実戦卓。HU・3-Way、54枚・52枚対応、対局履歴やブックマークからいつでも AI 1 局レビューへ直行。',
+      descEn: 'Play fast offline matches across HU & 3-Way, 54-card & 52-card rules, bookmark tough hands, and launch full AI reviews with one tap.'
     },
     {
       shot: '06-quick-score-calc',
       tagJa: '5-SECOND LIVE SETTLEMENT',
       tagEn: '5-SECOND LIVE SETTLEMENT',
-      titleJa: '実卓 5 秒簡易役入力＆ 26 枚点数計算',
-      titleEn: '5-Second Quick Calc & 26-Card Scorer',
-      descJa: 'リアル卓・ホームゲームでの点数計算ミスをゼロに。役を選ぶだけの 5 秒モードと 26 枚カード直接入力モードの両方を搭載。',
-      descEn: 'Eliminate home-game scoring errors with both 5-second quick rank entry and full 26-card board verification.'
+      titleJa: '実卓 5 秒簡易役入力＆ HU / 3-Way 点数計算',
+      titleEn: '5-Second Quick Calc & HU / 3-Way Scorer',
+      descJa: 'リアル卓・ホームゲームでの点数計算ミスをゼロに。役を選ぶだけの 5 秒モードと 26 枚（HU）／ 39 枚（3-Way）直接入力モードの両方を搭載。',
+      descEn: 'Eliminate home-game scoring errors with both 5-second quick rank entry and full 26-card (HU) / 39-card (3-Way) board verification.'
     }
   ];
 
@@ -461,7 +461,7 @@
           '今日の 1 問（毎日無料）＋ ドリル 1 日 3 問',
           'ファンタジーソルバー＆練習 1 日 3 回',
           'CPU 対戦（入門〜標準 AI）無制限',
-          '5 秒点数計算＆ 26 枚計算ツール無制限'
+          '5 秒点数計算＆ HU / 3-Way フル盤面計算無制限'
         ],
         primaryCta: { label: 'Web 版をブラウザで今すぐ試す', href: WEB_APP_URL, style: 'btn-webapp-soft' },
         secondaryCta: { label: 'iPhone アプリ（App Store）', href: APP_STORE_URL, style: 'btn-ghost' }
@@ -521,7 +521,7 @@
           'Free Daily Spot + 3 Spot Drills/day',
           'Fantasy Solver & Training: 3/day',
           'Unlimited offline CPU battles (Beginner–Standard AI)',
-          'Unlimited 5-second & 26-card Score Calculator'
+          'Unlimited 5-second & HU / 3-Way Score Calculator'
         ],
         primaryCta: { label: 'Launch Web App Free', href: `${WEB_APP_URL}?lang=en`, style: 'btn-webapp-soft' },
         secondaryCta: { label: 'iPhone App (App Store)', href: APP_STORE_URL, style: 'btn-ghost' }

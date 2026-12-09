@@ -52,6 +52,7 @@ const FORBIDDEN_PATTERNS = [
   { label: 'local dev IP (127.0.0.1)', re: /\b127\.0\.0\.1\b/g },
   { label: 'legacy repo slug (ofc-fantasy-optimizer)', re: /ofc-fantasy-optimizer(?!-legal)/gi },
   { label: 'broken Japanese street typo (街/町)', re: /[街町]/g },
+  { label: 'backwards Joker auto-demotion direction (上の段より強く/弱く)', re: /上の段より(?:強く|弱く)/g },
   { label: 'stale pre-v3.0 FL figure (126.4 / 64.5 / 38.0 / 42.0 / 58.5 pt)', re: /\b(?:126\.4|64\.5|38\.0|42\.0|58\.5)\s*(?:pts?|点)/gi },
   { label: 'stale v3.0 EV/flip figure (71.2% / 4.77 / 7.41 / 15.64 / 13.71 / 2.27pt / 6.18pt)', re: /\b(?:71\.2%|4\.77\s*pts?|7\.41\s*pts?|15\.64|13\.71|13\.66|13\.03|2\.27\s*pts?|6\.18\s*pts?)\b/gi },
   { label: 'stale pre-v3.0 QQ=23.2pt figure', re: /QQ[^.\n]{0,20}23\.2/gi },
@@ -208,10 +209,16 @@ function validateAppDeepLink(rawUrl, sourceFile) {
         continue;
       }
       const norm = t.toUpperCase();
-      if (norm === 'JK') {
+      if (norm === 'JK' || norm === 'JK1' || norm === 'JK2') {
         jkCount += 1;
         if (jkCount > 2) {
           addError('deep-link', `${sourceFile}: too many jokers (${jkCount} > 2) in ${rawUrl}`);
+        }
+        if (norm !== 'JK') {
+          if (seenCards.has(norm)) {
+            addError('deep-link', `${sourceFile}: duplicate card "${t}" in ${rawUrl}`);
+          }
+          seenCards.add(norm);
         }
       } else {
         if (seenCards.has(norm)) {
