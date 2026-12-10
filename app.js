@@ -1067,6 +1067,7 @@
     const closeBtn = ensureLightboxCloseBtn();
     lightboxImg.src = src;
     lightboxImg.alt = alt || '';
+    lightbox.inert = false;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     if (closeBtn) {
@@ -1078,15 +1079,20 @@
 
   function closeLightbox() {
     if (!lightbox || !lightbox.classList.contains('open')) return;
+    const trigger = lightboxTrigger;
+    lightboxTrigger = null;
+    if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
+      trigger.focus();
+    } else if (document.activeElement && lightbox.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+      document.activeElement.blur();
+    }
     lightbox.classList.remove('open');
     lightbox.setAttribute('aria-hidden', 'true');
-    if (lightboxTrigger && typeof lightboxTrigger.focus === 'function' && lightboxTrigger.isConnected) {
-      lightboxTrigger.focus();
-    }
-    lightboxTrigger = null;
+    lightbox.inert = true;
   }
 
   if (lightbox) {
+    lightbox.inert = true;
     const closeBtn = ensureLightboxCloseBtn();
     if (closeBtn) {
       closeBtn.addEventListener('click', (e) => {

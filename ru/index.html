@@ -598,10 +598,12 @@
         const closeBtn = lightbox && lightbox.querySelector('.lightbox-close');
         if (!lightbox || !lightboxImg) return;
         let lastTrigger = null;
+        lightbox.inert = true;
         const open = (img) => {
           lastTrigger = img || document.activeElement;
           lightboxImg.src = img.src;
           lightboxImg.alt = img.alt || '';
+          lightbox.inert = false;
           lightbox.classList.add('open');
           lightbox.setAttribute('aria-hidden', 'false');
           if (closeBtn) {
@@ -612,12 +614,16 @@
         };
         const close = () => {
           if (!lightbox.classList.contains('open')) return;
+          const trigger = lastTrigger;
+          lastTrigger = null;
+          if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
+            trigger.focus();
+          } else if (document.activeElement && lightbox.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
           lightbox.classList.remove('open');
           lightbox.setAttribute('aria-hidden', 'true');
-          if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
-            lastTrigger.focus();
-          }
-          lastTrigger = null;
+          lightbox.inert = true;
         };
         document.querySelectorAll('.hero-shot, .hero-shot-secondary, .feature-img, .chart-img').forEach((img) => {
           img.setAttribute('tabindex', '0');
