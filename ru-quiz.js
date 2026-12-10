@@ -19,7 +19,8 @@
     retry_btn: 'Выбрать заново',
     web_cta: 'Открыть Задачу дня (Web) ↗',
     app_cta: 'iOS-приложение (App Store) ↗',
-    share_x: 'Поделиться в X'
+    share_x: 'Поделиться в X',
+    tablist_aria: 'Точный квиз по OFC'
   };
 
   /* ---------------- Verified Quiz Data (True 1-on-1 FL Table) ---------------- */
@@ -271,7 +272,7 @@
     const isAnswered = picked !== undefined;
     const solvedCorrect = QUIZZES.filter((item) => quizAnswers[item.id] === item.bestIdx).length;
 
-    const tabList = el('div', { className: 'quiz-tab-list', role: 'tablist' });
+    const tabList = el('div', { className: 'quiz-tab-list', role: 'tablist', 'aria-label': COPY.tablist_aria });
     QUIZZES.forEach((item, idx) => {
       const ans = quizAnswers[item.id];
       const cls = [

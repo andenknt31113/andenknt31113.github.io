@@ -699,7 +699,7 @@
 
     const solvedCorrect = QUIZZES.filter((item) => quizAnswers[item.id] === item.bestIdx).length;
 
-    const tabList = el('div', { className: 'quiz-tab-list', role: 'tablist' });
+    const tabList = el('div', { className: 'quiz-tab-list', role: 'tablist', 'aria-label': t.quiz_kicker });
     QUIZZES.forEach((item, idx) => {
       const ans = quizAnswers[item.id];
       const cls = [
@@ -1003,7 +1003,7 @@
           el(
             'ul',
             { className: 'price-list' },
-            p.items.map((txt) => el('li', null, [el('span', { className: 'chk', text: '✓' }), el('span', { text: txt })]))
+            p.items.map((txt) => el('li', null, [el('span', { className: 'chk', 'aria-hidden': 'true', text: '✓' }), el('span', { text: txt })]))
           ),
           el('div', { className: 'price-ctas' }, [
             el('a', {

@@ -847,6 +847,15 @@ for (const relHtml of htmlFiles) {
     }
   }
 }
+for (const jsFile of ['app.js', 'ru-quiz.js']) {
+  if (!fileExists(jsFile)) continue;
+  const src = readText(jsFile);
+  for (const m of src.matchAll(/\{[^{}]*\brole\s*:\s*['"]tablist['"][^{}]*\}/g)) {
+    if (!/aria-label/i.test(m[0])) {
+      addError('a11y', `${jsFile}: role="tablist" container is missing an aria-label`);
+    }
+  }
+}
 
 /* =========================================================================
  * 6. Optional Live Endpoint Verification (--live)
