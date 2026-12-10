@@ -7,7 +7,7 @@
     <title>OFC Pineapple Foul Rules, Penalty Math &amp; Prevention Guide — OFC Optimizer</title>
     <meta
       name="description"
-      content="Exact Open Face Chinese (OFC) Pineapple foul rules, heads-up and 3-player foul payout formulas (-6 pts + opponent royalties), Joker auto-demotion edge cases, and why optimal Street 0 play still fouls 24.7% of the time."
+      content="Exact Open Face Chinese (OFC) Pineapple foul rules, heads-up and 3-player foul payout formulas (6 pts + opponent royalties), Joker auto-demotion edge cases, and why optimal Street 0 play still fouls 24.7% of the time."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/foul-guide/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/foul-guide/" />
@@ -35,7 +35,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261201-2" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261208-2" />
+    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -140,7 +140,7 @@
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>Quick Answer:</strong><br />
           1. <strong>Rule:</strong> Your finished 13 cards must satisfy <strong>Bottom ≥ Middle ≥ Top</strong>.<br />
-          2. <strong>Penalty:</strong> Your own royalties drop to 0, and you pay a valid opponent <strong>-6 pts + 100% of their royalties</strong> (if both foul, 0 pts).<br />
+          2. <strong>Penalty:</strong> Your own royalties drop to 0, and you pay a valid opponent <strong>6 pts + 100% of their royalties</strong> (net −6 pts − their royalties; if both foul, 0 pts).<br />
           3. <strong>Strategy:</strong> Playing for 0% fouls loses massive EV—optimal 54-card deep-stack Street 0 lines average a <strong>24.7% foul rate</strong>.
         </div>
 
@@ -225,7 +225,7 @@
               </tr>
               <tr>
                 <td>3-player table (only you foul)</td>
-                <td>Pay <strong>both</strong> valid opponents (-6 pts − their royalties each)</td>
+                <td>Pay <strong>both</strong> valid opponents 6 pts + their royalties each (net −6 pts − royalties per opponent)</td>
                 <td>Fouling is roughly twice as painful 3-handed</td>
               </tr>
             </tbody>
