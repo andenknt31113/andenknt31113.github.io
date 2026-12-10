@@ -188,7 +188,7 @@
           nameEn: 'Lock 100% QQ Fantasyland',
           moveJa: 'Q♦→TOP, 9♠→BOT（捨て J♥）',
           moveEn: 'Q♦→TOP, 9♠→BOT (disc J♥)',
-          ev: 22.1,
+          ev: 22.03,
           fl: 100.0,
           foul: 0.0,
           rank: 5,
@@ -201,7 +201,7 @@
           nameEn: 'Discard Q♦ & Complete 9s Full of Jacks!',
           moveJa: '9♠→BOT, J♥→BOT（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→BOT (disc Q♦)',
-          ev: 36.95,
+          ev: 36.94,
           fl: 55.0,
           foul: 0.0,
           rank: 1,
@@ -214,7 +214,7 @@
           nameEn: 'Keep 9-Trips Bottom, J♥ Middle (disc Q♦)',
           moveJa: '9♠→BOT, J♥→MID（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→MID (disc Q♦)',
-          ev: 29.35,
+          ev: 29.3,
           fl: 55.0,
           foul: 0.0,
           rank: 2,
@@ -222,12 +222,12 @@
           noteEn: 'AA 42.2% · Misses FH'
         }
       ],
-      flipNoteJa: '実効 50pt 卓では？ AA FL 価値が 35.2pt → 23.2pt に下がり QQ が 3.3pt → 6.0pt に上がるため、[A] が 5位→2位（+24.36pt）へ急浮上し、[B]（+32.09pt）との差は +14.85pt → +7.73pt までほぼ半減します。',
-      flipNoteEn: 'At 50pt Effective Stack: AA FL drops from 35.2pt to 23.2pt while QQ rises from 3.3pt to 6.0pt—jumping [A] from #5 to #2 (+24.36pt) and nearly halving [B]’s lead (+32.09pt) from +14.85pt to +7.73pt!',
+      flipNoteJa: '実効 50pt 卓では？ AA FL 価値が 35.2pt → 23.2pt に下がり QQ が 3.3pt → 6.0pt に上がるため、[A] が 5位→2位（+24.73pt）へ急浮上し、[B]（+32.27pt）との差は +14.91pt → +7.54pt までほぼ半減します。',
+      flipNoteEn: 'At 50pt Effective Stack: AA FL drops from 35.2pt to 23.2pt while QQ rises from 3.3pt to 6.0pt—jumping [A] from #5 to #2 (+24.73pt) and nearly halving [B]’s lead (+32.27pt) from +14.91pt to +7.54pt!',
       explainJa:
-        '1対1の実戦価値では QQ FL（3.3pt）と AA FL（35.2pt）に 10 倍以上の差があります。[A] は QQ を 100% 確定させる代わりに AA の権利とボトムフルハウス（+6pt）を両方捨ててしまいます。[B] はファウル率 0.0% のままフルハウスを完成させつつ、最終 S4 で 42.2% の AA・12.8% の QQ を引けるため +14.85pt 差で圧勝します。',
+        '1対1の実戦価値では QQ FL（3.3pt）と AA FL（35.2pt）に 10 倍以上の差があります。[A] は QQ を 100% 確定させる代わりに AA の権利とボトムフルハウス（+6pt）を両方捨ててしまいます。[B] はファウル率 0.0% のままフルハウスを完成させつつ、最終 S4 で 42.2% の AA・12.8% の QQ を引けるため +14.91pt 差で圧勝します。',
       explainEn:
-        'In true 1-on-1 play, AA FL (35.2pt) is worth over 10× more than QQ FL (3.3pt). [A] locks QQ but surrenders both AA FL equity and a +6pt Bottom Full House. [B] secures the Full House with 0.0% foul risk while keeping 42.2% AA + 12.8% QQ outs on Street 4—crushing [A] by +14.85pt!',
+        'In true 1-on-1 play, AA FL (35.2pt) is worth over 10× more than QQ FL (3.3pt). [A] locks QQ but surrenders both AA FL equity and a +6pt Bottom Full House. [B] secures the Full House with 0.0% foul risk while keeping 42.2% AA + 12.8% QQ outs on Street 4—crushing [A] by +14.91pt!',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 1対1実戦 FL テーブル',
       methodEn: 'Exact S3 Solver · 54-Card · True 1-on-1 FL Table'
     },
@@ -265,7 +265,7 @@
           nameEn: 'Put Higher 4♦ on Top + 33 in Middle',
           moveJa: '4♦→TOP, 3♥→MID（捨て 2♠）',
           moveEn: '4♦→TOP, 3♥→MID (disc 2♠)',
-          ev: -17.03,
+          ev: -15.67,
           fl: 0.0,
           foul: 16.1,
           rank: 2,
@@ -278,7 +278,7 @@
           nameEn: 'Put the Smaller 2♠ on Top + 33 in Middle!',
           moveJa: '2♠→TOP, 3♥→MID（捨て 4♦）',
           moveEn: '2♠→TOP, 3♥→MID (disc 4♦)',
-          ev: -15.98,
+          ev: -14.69,
           fl: 0.0,
           foul: 16.1,
           rank: 1,
@@ -291,20 +291,20 @@
           nameEn: 'Cut Foul Risk in Half (8.1% Ultra-Safe)',
           moveJa: '2♠→TOP, 4♦→MID（捨て 3♥）',
           moveEn: '2♠→TOP, 4♦→MID (disc 3♥)',
-          ev: -17.46,
+          ev: -16.12,
           fl: 0.0,
           foul: 8.1,
           rank: 3,
-          noteJa: 'Foul 8.1% · EV -1.48pt 損',
-          noteEn: 'Foul 8.1% · -1.48pt EV'
+          noteJa: 'Foul 8.1% · EV -1.43pt 損',
+          noteEn: 'Foul 8.1% · -1.43pt EV'
         }
       ],
       flipNoteJa: 'なぜ 2♠ が 4♦ に勝つ？ ミドルが 33 止まりのとき、JK 9♦ 4♦ は 44 にするとファウルするため A ハイ止まり（相手の A♥K♠ に負け）。一方 JK 9♦ 2♠ なら JK が「2」に化けて 22 ワンペアになり、ミドル 33 未満を保ったまま相手の A♥K♠ を撃破できます！',
       flipNoteEn: 'Why does 2♠ beat 4♦? When Middle stays Pair of 3s, JK 9♦ 4♦ CANNOT make 44 (foul!) and drops to A-high—losing to Opponent’s A♥ K♠. With 2♠, the Joker becomes a 2 to form Pair of 2s (22 < 33), legally beating A♥ K♠!',
       explainJa:
-        'ファウル率は [A][B] どちらも 16.1% で完全一致しますが、ミドルが 33 で止まった局面で「JK を 22 にダウングレードして相手のトップ A♥K♠ を抜ける」 [B] が +1.05pt の厳密優位。ファウル率を 8.1% に半減させる [C] もミドル 33 を捨てる損が大きく -1.48pt 劣ります。',
+        'ファウル率は [A][B] どちらも 16.1% で完全一致しますが、ミドルが 33 で止まった局面で「JK を 22 にダウングレードして相手のトップ A♥K♠ を抜ける」 [B] が +0.98pt の厳密優位。ファウル率を 8.1% に半減させる [C] もミドル 33 を捨てる損が大きく -1.43pt 劣ります。',
       explainEn:
-        'Both [A] and [B] share the exact same 16.1% foul rate, yet [B] gains +1.05pt because Joker + 2♠ creates a legal Pair of 2s underneath Middle 33—stealing Top from Opponent’s A♥ K♠. Even halving foul risk in [C] (8.1%) loses -1.48pt by giving up Middle 33.',
+        'Both [A] and [B] share the exact same 16.1% foul rate, yet [B] gains +0.98pt because Joker + 2♠ creates a legal Pair of 2s underneath Middle 33—stealing Top from Opponent’s A♥ K♠. Even halving foul risk in [C] (8.1%) loses -1.43pt by giving up Middle 33.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット',
       methodEn: 'Exact S3 Solver · 54-Card · Master Spot'
     },
@@ -338,16 +338,16 @@
       options: [
         {
           label: 'A',
-          nameJa: 'Q♣ をトップへ（QQ 以上 FL 64.5% 確保）',
-          nameEn: 'Snap Q♣ to Top (64.5% FL Lock)',
+          nameJa: 'Q♣ をトップへ（QQ 以上 FL 64.7% 確保）',
+          nameEn: 'Snap Q♣ to Top (64.7% FL Lock)',
           moveJa: '6♦→MID, Q♣→TOP（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→TOP (disc 2♥)',
-          ev: 12.2,
-          fl: 64.5,
-          foul: 5.9,
+          ev: 14.18,
+          fl: 64.7,
+          foul: 4.9,
           rank: 3,
-          noteJa: '50pt卓では #2 (+11.52pt) へ急接近',
-          noteEn: 'Jumps to #2 at 50pt (+11.52pt)'
+          noteJa: '50pt卓では #2 (+13.91pt) へ急接近',
+          noteEn: 'Jumps to #2 at 50pt (+13.91pt)'
         },
         {
           label: 'B',
@@ -355,12 +355,12 @@
           nameEn: 'Discard Q♣! Keep 2 Top Slots Open for KK/AA',
           moveJa: '6♦→MID, 2♥→MID（捨て Q♣）',
           moveEn: '6♦→MID, 2♥→MID (disc Q♣)',
-          ev: 14.09,
+          ev: 16.08,
           fl: 57.5,
           foul: 4.0,
           rank: 1,
-          noteJa: 'AA 30.4% · KK 20.6%',
-          noteEn: 'AA 30.4% · KK 20.6%'
+          noteJa: 'AA 30.5% · KK 20.6%',
+          noteEn: 'AA 30.5% · KK 20.6%'
         },
         {
           label: 'C',
@@ -368,20 +368,20 @@
           nameEn: 'Place Q♣ in Middle for Safety',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
-          ev: 10.57,
+          ev: 12.54,
           fl: 45.9,
           foul: 11.2,
           rank: 4,
-          noteJa: '-3.52pt 悪手（Foul 11.2%）',
-          noteEn: '-3.52pt Blunder (11.2% Foul)'
+          noteJa: '-3.54pt 悪手（Foul 11.2%）',
+          noteEn: '-3.54pt Blunder (11.2% Foul)'
         }
       ],
-      flipNoteJa: '【スタック別比較】無限スタックでは [B] Q♣捨て（+14.09pt）が [A]（+12.20pt・3位）に +1.89pt 圧勝します。一方、実効 50pt 卓では AA 価値が 35.2→23.2pt に縮み QQ が 3.3→6.0pt に上がるため、[A] が 2 位（+11.52pt）へ浮上し [B]（+12.13pt）との差が +0.61pt まで急接近します。',
-      flipNoteEn: 'Stack Comparison: At ∞ stack, discarding Q♣ [B] (+14.09pt) beats [A] (+12.20pt, #3) by +1.89pt. On a 50pt table, AA shrinks (35.2→23.2pt) while QQ rises (3.3→6.0pt)—lifting [A] to #2 (+11.52pt) and slashing the gap to [B] (+12.13pt) down to just +0.61pt!',
+      flipNoteJa: '【スタック別比較】無限スタックでは [B] Q♣捨て（+16.08pt）が [A]（+14.18pt・3位）に +1.90pt 圧勝します。一方、実効 50pt 卓では AA 価値が 35.2→23.2pt に縮み QQ が 3.3→6.0pt に上がるため、[A] が 2 位（+13.91pt）へ浮上し [B]（+14.53pt）との差が +0.62pt まで急接近します。',
+      flipNoteEn: 'Stack Comparison: At ∞ stack, discarding Q♣ [B] (+16.08pt) beats [A] (+14.18pt, #3) by +1.90pt. On a 50pt table, AA shrinks (35.2→23.2pt) while QQ rises (3.3→6.0pt)—lifting [A] to #2 (+13.91pt) and slashing the gap to [B] (+14.53pt) down to just +0.62pt!',
       explainJa:
-        '1対1の実戦価値では AA FL（35.2pt）と QQ FL（3.3pt）に 31.9pt もの大差があるため、Q♣ を捨てて S3/S4 の A・K 受けを最大化する [B]（AA 30.4%・KK 20.6%）が [A] を +1.89pt 上回ります。ミドルに Q♣ を置く [C] はボトム 9-7 ツーペアを超えやすくファウル率が 11.2% に跳ね上がり -3.52pt 損します。',
+        '1対1の実戦価値では AA FL（35.2pt）と QQ FL（3.3pt）に 31.9pt もの大差があるため、Q♣ を捨てて S3/S4 の A・K 受けを最大化する [B]（AA 30.5%・KK 20.6%）が [A] を +1.90pt 上回ります。ミドルに Q♣ を置く [C] はボトム 9-7 ツーペアを超えやすくファウル率が 11.2% に跳ね上がり -3.54pt 損します。',
       explainEn:
-        'In true 1-on-1 EV, AA FL (35.2pt) dwarfs QQ FL (3.3pt) by 31.9pt, so tossing Q♣ to keep 2 Top slots open for A/K draws [B] (AA 30.4%, KK 20.6%) beats [A] by +1.89pt. Putting Q♣ in Middle [C] increases foul risk to 11.2% underneath Bottom 9-7 two pair, costing -3.52pt.',
+        'In true 1-on-1 EV, AA FL (35.2pt) dwarfs QQ FL (3.3pt) by 31.9pt, so tossing Q♣ to keep 2 Top slots open for A/K draws [B] (AA 30.5%, KK 20.6%) beats [A] by +1.90pt. Putting Q♣ in Middle [C] increases foul risk to 11.2% underneath Bottom 9-7 two pair, costing -3.54pt.',
       methodJa: 'S2–S4 厳密計算 (Exact S2) · スタック無限 vs 実効 50pt',
       methodEn: 'Exact S2–S4 Solver · ∞ Stack vs 50pt Stack'
     }
