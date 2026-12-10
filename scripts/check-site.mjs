@@ -298,8 +298,36 @@ for (const relHtml of htmlFiles) {
     if (!/<div\b[^>]*\bid="lightbox"[^>]*\baria-hidden="true"/i.test(html)) {
       addError('a11y', `${relHtml}: #lightbox modal should start with aria-hidden="true"`);
     }
+    if (!/<div\b[^>]*\bid="lightbox"[^>]*\binert\b/i.test(html)) {
+      addError('a11y', `${relHtml}: #lightbox modal should start with inert while closed`);
+    }
     if (!/<img\b[^>]*\bid="lightbox-img"[^>]*\bsrc="/i.test(html)) {
       addError('a11y', `${relHtml}: #lightbox-img should have a placeholder src attribute`);
+    }
+    const closeLbStart = html.search(/function\s+closeLb\s*\(\)\s*\{/);
+    if (closeLbStart !== -1) {
+      const openBrace = html.indexOf('{', closeLbStart);
+      let depth = 0;
+      let endIdx = -1;
+      for (let i = openBrace; i < html.length; i += 1) {
+        if (html[i] === '{') depth += 1;
+        else if (html[i] === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            endIdx = i;
+            break;
+          }
+        }
+      }
+      const body = endIdx !== -1 ? html.slice(openBrace + 1, endIdx) : '';
+      const focusIdx = body.indexOf('.focus(');
+      const hideIdx = body.indexOf("setAttribute('aria-hidden', 'true')");
+      if (focusIdx === -1 || hideIdx === -1 || focusIdx > hideIdx) {
+        addError('a11y', `${relHtml}: closeLb() must move focus before setting aria-hidden="true"`);
+      }
+      if (!/\.inert\s*=\s*true/.test(body)) {
+        addError('a11y', `${relHtml}: closeLb() must set lb.inert = true`);
+      }
     }
   }
 

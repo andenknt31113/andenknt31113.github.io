@@ -747,7 +747,7 @@
       </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="グラフの拡大表示">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="グラフの拡大表示">
       <button type="button" class="lightbox-close" aria-label="グラフの拡大表示を閉じる">×</button>
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
@@ -761,18 +761,24 @@
           lastTrigger = img || document.activeElement;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
+          lb.inert = false;
+          lb.removeAttribute('inert');
           lb.classList.add('open');
           lb.setAttribute('aria-hidden', 'false');
           if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
         }
         function closeLb() {
           if (!lb.classList.contains('open')) return;
+          var trigger = lastTrigger;
+          lastTrigger = null;
+          if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
+            trigger.focus();
+          } else if (document.activeElement && lb.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
           lb.classList.remove('open');
           lb.setAttribute('aria-hidden', 'true');
-          if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
-            lastTrigger.focus();
-          }
-          lastTrigger = null;
+          lb.inert = true;
         }
         document.querySelectorAll('.chart-img').forEach(function (img) {
           img.setAttribute('tabindex', '0');

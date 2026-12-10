@@ -145,9 +145,9 @@
 
         <h2>1. Три точных правила джокеров (54 карты)</h2>
         <ul>
-          <li><strong>Полная дикая карта (дубликаты разрешены):</strong> каждый джокер может заменить любую карту, даже если эта карта уже лежит на вашей доске или у оппонента.</li>
+          <li><strong>Дикая карта (дубликаты в других боксах разрешены, в том же боксе — нет):</strong> каждый джокер может заменить любую карту, даже если она уже лежит в другом боксе или у оппонента (кроме точного дубликата карты того же ранга и масти в пределах одного бокса).</li>
           <li><strong>Автоматическое понижение без фола:</strong> если максимальная комбинация с джокером обгоняет нижний бокс и вызывает фол, джокер автоматически «понижается» до самой сильной допустимой комбинации, сохраняя Низ ≥ Середина ≥ Верх.</li>
-          <li><strong>Нет пяти одинаковых:</strong> каре + джокер считается как каре с кикером туз.</li>
+          <li><strong>Нет пяти одинаковых:</strong> каре + джокер считается как каре с кикером туз (а при каре тузов — с кикером король).</li>
         </ul>
 
         <h2>2. Сравнение истинного EV Фантазии 1-на-1 (∞ стек)</h2>
@@ -199,7 +199,7 @@
       </div>
     </footer>
 
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Увеличенный график">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" inert aria-label="Увеличенный график">
       <button type="button" class="lightbox-close" aria-label="Закрыть увеличенный график">×</button>
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
@@ -213,18 +213,24 @@
           lastTrigger = img || document.activeElement;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
+          lb.inert = false;
+          lb.removeAttribute('inert');
           lb.classList.add('open');
           lb.setAttribute('aria-hidden', 'false');
           if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
         }
         function closeLb() {
           if (!lb.classList.contains('open')) return;
+          var trigger = lastTrigger;
+          lastTrigger = null;
+          if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
+            trigger.focus();
+          } else if (document.activeElement && lb.contains(document.activeElement) && typeof document.activeElement.blur === 'function') {
+            document.activeElement.blur();
+          }
           lb.classList.remove('open');
           lb.setAttribute('aria-hidden', 'true');
-          if (lastTrigger && typeof lastTrigger.focus === 'function' && lastTrigger.isConnected) {
-            lastTrigger.focus();
-          }
-          lastTrigger = null;
+          lb.inert = true;
         }
         document.querySelectorAll('.chart-img').forEach(function (img) {
           img.setAttribute('tabindex', '0');
