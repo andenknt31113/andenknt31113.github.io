@@ -61,7 +61,7 @@
             "name": "初手でジョーカーを引いたら毎回トップに置くのが正解ですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "いいえ。ミドル・ボトムの土台がない未ペア手（例：K♥3♥Q♠4♦JK）では、トップに K♥・ボトムに Q♠JK を置く方がトップ JK より +0.74 pt（∞）〜+1.50 pt 以上（50pt）期待値が高く、FL 率自体も 34.2% → 46.9% へ跳ね上がります。"
+              "text": "いいえ。ミドル・ボトムの土台がない未ペア手（例：K♥3♥Q♠4♦JK）では、トップに K♥・ボトムに Q♠JK を置く方がトップ JK より +1.18 pt（∞）〜+1.37 pt 以上（50pt）期待値が高く、FL 率自体も 37.2% → 46.2% へ跳ね上がります。"
             }
           },
           {
@@ -69,7 +69,7 @@
             "name": "初手に高ペア（KKなど）とジョーカーを同時に引いたらどちらをトップに置きますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "スタック深さで最適解が逆転します。K♠K♥6♦5♦JK では、スタック ∞ なら Top[JK] Mid[KK]（+15.61 pt）が Top[KK] Mid[JK]（+13.02 pt）を +2.60 pt 上回りますが、50pt 卓では AA/Trips FL の価値が圧縮されるため Top[KK] Mid[JK]（+13.19 pt、FL 79.0%）が +1.33 pt 逆転勝ちします。"
+              "text": "スタック深さで最適解が逆転します。K♠K♥6♦5♦JK では、スタック ∞ なら Top[JK] Mid[KK]（+15.95 pt）が Top[KK] Mid[JK]（+13.93 pt）を +2.02 pt 上回りますが、50pt 卓では AA/Trips FL の価値が圧縮されるため Top[KK] Mid[JK]（+13.47 pt、FL 76.5%）が Top[JK]（+10.09 pt）を +3.38 pt 逆転勝ちします。"
             }
           },
           {
@@ -77,7 +77,7 @@
             "name": "初手にジョーカーを 2 枚（ダブルジョーカー）引いたときはどう置きますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A♠9♦4♣JK1 JK2 の実測では、スタック ∞ は Top[A♠JK] Mid[4♣] Bot[9♦JK]（+27.88 pt、AA FL 66.7%）が最善ですが、50pt 卓では Top[A♠] Mid[4♣JK] Bot[9♦JK]（+21.43 pt、ファウル率 5.7%）が +0.52 pt 上回ります。"
+              "text": "A♠9♦4♣JK1 JK2 の実測では、スタック ∞ は Top[A♠JK] Mid[4♣] Bot[9♦JK]（+26.45 pt、AA FL 63.1%）が最善ですが、50pt 卓では Top[A♠] Mid[4♣JK] Bot[9♦JK]（+20.83 pt、ファウル率 6.6%）が +1.02 pt 上回ります。"
             }
           }
         ]
@@ -166,39 +166,39 @@
                 <td><strong>∞（深）</strong></td>
                 <td class="hi">#1 最善</td>
                 <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
-                <td class="hi">+15.61&nbsp;pt</td>
-                <td>53.7%（AA 26.7% / Trips 9.4%）</td>
-                <td>23.4%</td>
+                <td class="hi">+15.95&nbsp;pt</td>
+                <td>52.9%（AA 26.1% / Trips 10.4%）</td>
+                <td>23.1%</td>
               </tr>
               <tr>
                 <td>∞（深）</td>
-                <td>#2（-2.60）</td>
+                <td>#2（-2.02）</td>
                 <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
-                <td>+13.02&nbsp;pt</td>
-                <td>76.0%（KK 70.3% / Trips 5.7%）</td>
-                <td>24.0%</td>
+                <td>+13.93&nbsp;pt</td>
+                <td>74.2%（KK 67.4% / Trips 6.8%）</td>
+                <td>25.8%</td>
               </tr>
               <tr>
                 <td><strong>50 pt（浅）</strong></td>
                 <td class="hi">#1 逆転！</td>
                 <td>Top[K♥K♠] Mid[<strong>JK</strong>] Bot[5♦6♦]</td>
-                <td class="hi">+13.19&nbsp;pt</td>
-                <td><strong>79.0%</strong>（KK 75.2% / Trips 3.8%）</td>
-                <td>21.0%</td>
+                <td class="hi">+13.47&nbsp;pt</td>
+                <td><strong>76.5%</strong>（KK 71.6% / Trips 4.9%）</td>
+                <td>23.5%</td>
               </tr>
               <tr>
                 <td>50 pt（浅）</td>
-                <td>#2（-1.33）</td>
+                <td>#5（-3.38）</td>
                 <td>Top[<strong>JK</strong>] Mid[K♥K♠] Bot[5♦6♦]</td>
-                <td>+11.86&nbsp;pt</td>
-                <td>59.9%（AA 29.4% / Trips 6.3%）</td>
-                <td>19.4%</td>
+                <td>+10.09&nbsp;pt</td>
+                <td>57.9%（AA 30.2% / Trips 6.3%）</td>
+                <td>21.6%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          <strong>なぜ逆転するのか：</strong>∞ 卓では AA（35.2 pt）と Trips（80.9 pt）が圧倒的に高いため、FL 率が 53.7% に下がっても Top[JK] が <strong>+2.60 pt</strong> 圧勝します。一方 50pt 卓では Trips が -59%・AA が -34% 縮小するのに対し KK はほぼ下がらない（-3%）ため、<strong>79.0% で FL を確定させる Top[KK] Mid[JK]</strong> が +1.33 pt 逆転します。
+          <strong>なぜ逆転するのか：</strong>∞ 卓では AA（35.2 pt）と Trips（80.9 pt）が圧倒的に高いため、FL 率が 52.9% に下がっても Top[JK] が <strong>+2.02 pt</strong> 圧勝します。一方 50pt 卓では Trips が -59%・AA が -34% 縮小するのに対し KK はほぼ下がらない（-3%）ため、<strong>76.5% で FL を確定させる Top[KK] Mid[JK]</strong> が Top[JK] に対して +3.38 pt 逆転（2 位に対しても +2.39 pt）します。
         </p>
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Ks,Kh,6d,5d,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">∞ 卓でクイズ挑戦（答え隠し）→</a>
@@ -226,39 +226,39 @@
                 <td><strong>∞（深）</strong></td>
                 <td class="hi">#1 最善</td>
                 <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
-                <td class="hi">+3.58&nbsp;pt</td>
-                <td><strong>46.9%</strong>（KK 34.5%）</td>
-                <td>21.2%</td>
+                <td class="hi">+3.96&nbsp;pt</td>
+                <td><strong>46.2%</strong>（KK 33.3%）</td>
+                <td>18.1%</td>
               </tr>
               <tr>
                 <td>∞（深）</td>
-                <td>#2（-0.74）</td>
-                <td>Top[<strong>JK</strong>] Mid[4♦Q♠] Bot[3♥K♥]</td>
-                <td>+2.84&nbsp;pt</td>
-                <td>34.2%（AA 25.6%）</td>
-                <td>17.1%</td>
+                <td>#2（-1.18）</td>
+                <td>Top[<strong>JK</strong>] Mid[3♥4♦] Bot[Q♠K♥]</td>
+                <td>+2.79&nbsp;pt</td>
+                <td>37.2%（AA 28.2%）</td>
+                <td>19.0%</td>
               </tr>
               <tr>
                 <td><strong>50 pt（浅）</strong></td>
                 <td class="hi">#1 最善</td>
                 <td>Top[K♥] Mid[3♥4♦] Bot[<strong>Q♠JK</strong>]</td>
-                <td class="hi">+4.30&nbsp;pt</td>
-                <td><strong>47.7%</strong>（KK 38.6%）</td>
-                <td>19.1%</td>
+                <td class="hi">+5.39&nbsp;pt</td>
+                <td><strong>47.2%</strong>（KK 35.9%）</td>
+                <td>16.6%</td>
               </tr>
               <tr>
                 <td>50 pt（浅）</td>
-                <td>#2（-1.50）</td>
-                <td>Top[Q♠] Mid[3♥K♥] Bot[<strong>4♦JK</strong>]</td>
-                <td>+2.80&nbsp;pt</td>
-                <td>47.1%（QQ 36.0%）</td>
-                <td>15.4%</td>
+                <td>#2（-1.37）</td>
+                <td>Top[K♥] Mid[3♥Q♠] Bot[<strong>4♦JK</strong>]</td>
+                <td>+4.01&nbsp;pt</td>
+                <td>44.4%（KK 35.1%）</td>
+                <td>18.4%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          <strong>ここがポイント：</strong>ボトムに <code>Q♠JK</code> を置くと、その時点でボトムの QQ 以上（フラッシュ／スリーカード候補付き）が確保され、トップ K♥ から KK FL を<strong>46.9%</strong>もの高確率で安全に狙えます。逆にトップへ JK を置くとミドル・ボトムの両方がスカスカになり、FL 率まで 34.2% へ激減します。
+          <strong>ここがポイント：</strong>ボトムに <code>Q♠JK</code> を置くと、その時点でボトムの QQ 以上（フラッシュ／スリーカード候補付き）が確保され、トップ K♥ から KK FL を<strong>46.2%</strong>もの高確率で安全に狙えます。逆にトップへ JK を置くとミドル・ボトムの両方がスカスカになり、FL 率まで 37.2% へ激減します。
         </p>
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=Kh,3h,Qs,4d,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">この未ペア JK ハンドをクイズで解く →</a>
@@ -285,39 +285,39 @@
                 <td><strong>∞（深）</strong></td>
                 <td class="hi">#1 最善</td>
                 <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
-                <td class="hi">+6.85&nbsp;pt</td>
-                <td><strong>42.0%</strong>（AA 24.7%）</td>
-                <td>18.7%</td>
+                <td class="hi">+8.58&nbsp;pt</td>
+                <td><strong>45.0%</strong>（AA 26.3%）</td>
+                <td>19.1%</td>
               </tr>
               <tr>
                 <td>∞（深）</td>
-                <td>#2（-0.99）</td>
+                <td>#2（-1.58）</td>
                 <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
-                <td>+5.86&nbsp;pt</td>
-                <td>33.1%</td>
-                <td><strong>11.7%</strong></td>
+                <td>+7.00&nbsp;pt</td>
+                <td>33.0%</td>
+                <td><strong>11.8%</strong></td>
               </tr>
               <tr>
                 <td><strong>50 pt（浅）</strong></td>
                 <td class="hi">#1 逆転！</td>
                 <td>Top[—] Mid[4♣5♣] Bot[<strong>7♠8♠JK</strong>]</td>
-                <td class="hi">+6.46&nbsp;pt</td>
-                <td>32.9%</td>
-                <td><strong>11.8%</strong></td>
+                <td class="hi">+7.02&nbsp;pt</td>
+                <td>32.6%</td>
+                <td><strong>11.9%</strong></td>
               </tr>
               <tr>
                 <td>50 pt（浅）</td>
-                <td>#3（-1.19）</td>
+                <td>#2（-0.31）</td>
                 <td>Top[<strong>JK</strong>] Mid[4♣5♣] Bot[7♠8♠]</td>
-                <td>+5.27&nbsp;pt</td>
-                <td>42.9%</td>
-                <td>18.3%</td>
+                <td>+6.71&nbsp;pt</td>
+                <td>45.4%</td>
+                <td>17.9%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          <strong>ここがポイント：</strong>∞ 卓では <code>4♣5♣</code> と <code>7♠8♠</code> の両方からストレート／フラッシュ完成が見込めるため Top[JK] が +0.99 pt リードします。しかし 50pt 卓では <code>Bot[7♠8♠JK]</code> にしてボトムのストレート／フラッシュ／ストフラを早期確定させ、ファウル率を 18.3% → 11.8% へ削る方が <strong>+1.19 pt</strong> も上回ります。
+          <strong>ここがポイント：</strong>∞ 卓では <code>4♣5♣</code> と <code>7♠8♠</code> の両方からストレート／フラッシュ完成が見込めるため Top[JK] が +1.58 pt リードします。しかし 50pt 卓では <code>Bot[7♠8♠JK]</code> にしてボトムのストレート／フラッシュ／ストフラを早期確定させ、ファウル率を 17.9% → 11.9% へ削る方が <strong>+0.31 pt</strong> 逆転します。
         </p>
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=7s,4c,8s,5c,JK1&amp;j=1&amp;p=inf" target="_blank" rel="noopener">∞ 卓でクイズ挑戦 →</a>
@@ -345,39 +345,39 @@
                 <td><strong>∞（深）</strong></td>
                 <td class="hi">#1 最善</td>
                 <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
-                <td class="hi">+27.88&nbsp;pt</td>
-                <td><strong>68.2%</strong>（AA 66.7%）</td>
-                <td>7.3%</td>
+                <td class="hi">+26.45&nbsp;pt</td>
+                <td><strong>65.1%</strong>（AA 63.1%）</td>
+                <td>9.4%</td>
               </tr>
               <tr>
                 <td>∞（深）</td>
-                <td>#2（-0.81）</td>
+                <td>#2（-0.28）</td>
                 <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
-                <td>+27.06&nbsp;pt</td>
-                <td>60.6%（AA 51.3%）</td>
-                <td><strong>5.2%</strong></td>
+                <td>+26.18&nbsp;pt</td>
+                <td>58.2%（AA 50.7%）</td>
+                <td><strong>6.3%</strong></td>
               </tr>
               <tr>
                 <td><strong>50 pt（浅）</strong></td>
                 <td class="hi">#1 逆転！</td>
                 <td>Top[A♠] Mid[<strong>4♣JK</strong>] Bot[<strong>9♦JK</strong>]</td>
-                <td class="hi">+21.43&nbsp;pt</td>
-                <td>61.2%（AA 50.4%）</td>
-                <td><strong>5.7%</strong></td>
+                <td class="hi">+20.83&nbsp;pt</td>
+                <td>59.0%（AA 50.0%）</td>
+                <td><strong>6.6%</strong></td>
               </tr>
               <tr>
                 <td>50 pt（浅）</td>
-                <td>#2（-0.52）</td>
+                <td>#2（-1.02）</td>
                 <td>Top[<strong>A♠JK</strong>] Mid[4♣] Bot[<strong>9♦JK</strong>]</td>
-                <td>+20.91&nbsp;pt</td>
-                <td>67.9%（AA 66.4%）</td>
-                <td>6.9%</td>
+                <td>+19.81&nbsp;pt</td>
+                <td>64.7%（AA 62.7%）</td>
+                <td>9.0%</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p>
-          <strong>ここがポイント：</strong>∞ 卓では 16 枚 AA FL（35.2 pt）を 66.7% で確定させる <code>Top[A♠JK]</code> が +0.81 pt 勝ちますが、50pt 卓では AA FL の価値が 23.2 pt へ下がるため、<strong>ミドルとボトムの両方に JK を配して高ロイヤリティ＋超低ファウル（5.7%）を取りつつ 61.2% FL を狙う</strong>配置が逆転します。
+          <strong>ここがポイント：</strong>∞ 卓では 16 枚 AA FL（35.2 pt）を 63.1% で確定させる <code>Top[A♠JK]</code> が +0.28 pt 勝ちますが、50pt 卓では AA FL の価値が 23.2 pt へ下がるため、<strong>ミドルとボトムの両方に JK を配して高ロイヤリティ＋超低ファウル（6.6%）を取りつつ 59.0% FL を狙う</strong>配置が +1.02 pt 逆転します。
         </p>
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,9d,4c,JK1,JK2&amp;j=1&amp;p=inf" target="_blank" rel="noopener">ダブル JK を ∞ 卓で解く →</a>
