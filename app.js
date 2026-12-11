@@ -945,7 +945,7 @@
           el('div', { className: 'feature-img-wrap' }, [
             el('img', {
               className: 'feature-img',
-              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp?v=20261201-1`,
+              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp?v=20261211`,
               alt: isJa ? f.titleJa : f.titleEn,
               width: 660,
               height: 1434,
@@ -1132,7 +1132,7 @@
 
     document.querySelectorAll('[data-shot]').forEach((img) => {
       const name = img.getAttribute('data-shot');
-      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261201-1`;
+      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261211`;
     });
     document.querySelectorAll('[data-chart]').forEach((img) => {
       const name = img.getAttribute('data-chart');
