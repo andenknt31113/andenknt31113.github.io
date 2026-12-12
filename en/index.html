@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>OFC Pineapple AI Solver &amp; Free Trainer (Web &amp; iOS) — OFC Optimizer</title>
+    <title>OFC Solver &amp; Free Pineapple Poker Trainer | OFC Optimizer</title>
     <meta
       name="description"
-      content="100% offline Open Face Chinese (OFC) Pineapple Poker solver for iOS and Web. Full Street 0–4 Hand Solver, 1-tap Ultimate / Progressive / Classic FL rules, HU &amp; 3-Way (3-Max) support, effective stack FL tables (50pt–∞), 54c &amp; 52c decks, and AI hand review."
+      content="Compare card placements in Open Face Chinese Poker. Try a free OFC Pineapple solver, practice with a daily puzzle and review each street on the web or iPhone."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="OFC Optimizer — 100% Offline OFC Pineapple Solver" />
+    <meta property="og:title" content="OFC Solver &amp; Free Pineapple Poker Trainer | OFC Optimizer" />
     <meta
       property="og:description"
-      content="Solve every street (S0–S4) of OFC Pineapple locally. 54c &amp; 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, HU &amp; 3-Way (3-Max) tables, effective stack FL values (50pt–∞), and AI hand review."
+      content="Compare card placements in Open Face Chinese Poker. Try a free OFC Pineapple solver, practice with a daily puzzle and review each street on the web or iPhone."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/en/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261211" />
@@ -36,6 +36,20 @@
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <style>
+      .hero-links { display: flex; gap: 20px; margin-bottom: 16px; }
+      .hero-links a { padding: 10px 0; text-decoration: underline; text-underline-offset: 4px; }
+      .hero-links a:first-child { color: var(--gold); }
+      .hero .hero-ctas { margin-bottom: 4px; }
+      @media (max-width: 480px) {
+        .hero { padding: 26px 0 36px; }
+        .hero .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .hero .btn { padding: 12px 6px; }
+        .hero-links { justify-content: space-around; font-size: 14px; gap: 8px; }
+        .hero .trust-pills { display: grid; grid-template-columns: 1fr 1fr; }
+        .hero .trust-pill { text-align: center; padding-inline: 4px; }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -46,7 +60,7 @@
         "inLanguage": ["ja", "en", "ru"],
         "url": "https://ofcoptimizer.com/en/",
         "downloadUrl": "https://apps.apple.com/app/id6757732173",
-        "description": "100% offline Open Face Chinese (OFC) Pineapple Poker solver for Street 0–4 flat play, 54-card and 52-card decks, Ultimate / Progressive / Classic FL rules, HU and 3-Way (3-Max) support, effective stack FL benchmarks, AI hand review, and a free live browser Web App.",
+        "description": "Compare card placements in Open Face Chinese Poker. Try a free OFC Pineapple solver, practice with a daily puzzle and review each street on the web or iPhone.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -83,26 +97,42 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "What can I practice for free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each day you get one hand analysis, one full hand review and a new puzzle. You can also play unlimited hands against the free computer opponents."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Can I use OFC Optimizer on PC or Android?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. You can open the free, no-signup Web App at https://app.ofcoptimizer.com/?lang=en right in your PC or Android browser to run Hand Solver solves, AI Hand Reviews, and offline-capable CPU battles."
+              "text": "Yes. Open the web app in your browser. You can practice without an account or sign in with Google to sync your saved hands."
             }
           },
           {
             "@type": "Question",
-            "name": "Does OFC Optimizer support 52-card, Progressive / Classic FL rules, and 3-Way (3-Max) tables?",
+            "name": "Can I practice without jokers?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Switch in one tap between 54-card (2 Jokers) and 52-card (No Jokers), Ultimate (keep count) / Progressive (14c reset) / Classic (flat 14c) Fantasyland rules, and Heads-Up (2-Max) or 3-Way (3-Max, two opponent boards & UTG/MP/BTN seats) with dedicated FL EV tables."
+              "text": "Yes. Choose a 52-card deck or add two jokers. You can play heads-up or three-handed with Classic, Progressive or Ultimate Fantasyland rules."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the iOS OFC solver work completely offline?",
+            "name": "Can I review a hand offline?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The iOS app runs its solver engine directly on-device, so it works 100% offline on flights and in live poker rooms with zero server wait."
+              "text": "Yes. The iPhone app runs the solver on your device. The web version needs a connection to check free usage or your subscription."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use Pro on both web and iPhone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Link your accounts in Settings to use the same Pro plan on both. You only need one purchase."
             }
           }
         ]
@@ -147,34 +177,38 @@
       <section class="hero">
         <div class="container hero-grid">
           <div>
-            <div class="eyebrow" data-i18n="hero_eyebrow">Web &amp; iOS OFC Solver — Zero Server Queue</div>
+            <div class="eyebrow" data-i18n="hero_eyebrow">Open Face Chinese Poker · Pineapple</div>
             <h1 class="hero-title" data-i18n-html="hero_title">
-              Solve Every Street of <span class="gold">OFC Pineapple.</span>
+              Find the best placement with the <span class="gold">OFC solver.</span>
             </h1>
             <p class="hero-sub" data-i18n="hero_sub">
-              Full Street 0–4 Hand Solver (upgraded with adaptive 3-phase Street 0 accuracy), AI Hand Review, Effective Stack presets (50pt–∞), 54c &amp; 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, and HU &amp; 3-Way (3-Max) support. Start free or upgrade to Pro in any browser—plus 100% offline iPhone app with unified Pro sync.
+              Enter a hand you played to see how many points each move was worth. Get one free solve and one hand review per day. No signup required.
             </p>
             <div class="hero-ctas">
               <a
                 class="btn btn-gold"
-                href="https://app.ofcoptimizer.com/?lang=en"
+                href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en"
                 target="_blank"
                 rel="noopener"
                 data-i18n="cta_open_webapp"
-              >Launch Web App Free</a>
+              >Try the solver</a>
               <a
                 class="btn btn-ghost"
                 href="https://apps.apple.com/app/id6757732173"
                 target="_blank"
                 rel="noopener"
                 data-i18n="cta_download"
-              >iPhone App (App Store)</a>
+              >iPhone app</a>
+            </div>
+            <div class="hero-links">
+              <a href="#quiz">Try a sample hand</a>
+              <a href="#pricing">Compare plans</a>
             </div>
             <div class="trust-pills">
-              <span class="trust-pill" data-i18n="pill_offline">Zero Server Queue · Offline iOS</span>
-              <span class="trust-pill" data-i18n="pill_decks">54c &amp; 52c · Ultimate / Progressive / Classic FL</span>
-              <span class="trust-pill" data-i18n="pill_stacks">HU &amp; 3-Way (3-Max) · Effective Stacks 50pt–∞</span>
-              <span class="trust-pill" data-i18n="pill_webapp">Web &amp; iPhone Unified Pro Sync</span>
+              <span class="trust-pill" data-i18n="pill_offline">Offline on iPhone</span>
+              <span class="trust-pill" data-i18n="pill_decks">52 or 54 cards</span>
+              <span class="trust-pill" data-i18n="pill_stacks">2 or 3 players</span>
+              <span class="trust-pill" data-i18n="pill_webapp">3 Fantasyland rules</span>
             </div>
           </div>
           <div class="hero-visual">
@@ -204,10 +238,10 @@
       <section class="section" id="quiz">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker" data-i18n="quiz_kicker">Interactive OFC Quiz</span>
-            <h2 class="section-title" data-i18n="quiz_heading">Can Your OFC Intuition Beat Exact Enumeration?</h2>
+            <span class="section-kicker" data-i18n="quiz_kicker">Free OFC trainer</span>
+            <h2 class="section-title" data-i18n="quiz_heading">Would you give up a guaranteed trip to Fantasyland?</h2>
             <p class="section-desc" data-i18n="quiz_desc">
-              Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.
+              Choose where to place two cards and which one to discard. See how each play changes your expected points, foul risk and chance of reaching Fantasyland.
             </p>
           </div>
           <div class="panel" id="quiz-root"></div>
@@ -218,10 +252,10 @@
       <section class="section" id="features">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker" data-i18n="feat_kicker">Core Features</span>
-            <h2 class="section-title" data-i18n="feat_heading">Every Serious OFC Study Tool — On Mobile &amp; Desktop.</h2>
+            <span class="section-kicker" data-i18n="feat_kicker">How to practice</span>
+            <h2 class="section-title" data-i18n="feat_heading">Replay the decision that cost you the most</h2>
             <p class="section-desc" data-i18n="feat_desc">
-              Tap any screen to zoom. Run instant, queue-free solves directly in your browser on PC, Android, or iPhone—or 100% offline in the iOS app.
+              Play a hand against the computer, review all five streets and try a different placement. Tap a screenshot to see the details.
             </p>
           </div>
           <div class="features-grid" id="features-grid"></div>
@@ -233,9 +267,9 @@
         <div class="container">
           <div class="section-head">
             <span class="section-kicker" data-i18n="data_kicker">Solver EV Benchmarks</span>
-            <h2 class="section-title" data-i18n="data_heading">Stack Depth &amp; Jokers Completely Reshape FL Value.</h2>
+            <h2 class="section-title" data-i18n="data_heading">What is Fantasyland worth in your game?</h2>
             <p class="section-desc" data-i18n="data_desc">
-              Playing 50pt tables or 52-card (No Joker) games with infinite-stack 54-card intuition bleeds EV on high-risk Trips chases. Switch presets in one tap inside the app.
+              In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 80.9 to 33.1 points when we capped the stack at 50 points. Compare the rules you play below.
             </p>
           </div>
           <div class="charts-grid">
@@ -285,9 +319,9 @@
         <div class="container">
           <div class="section-head">
             <span class="section-kicker" data-i18n="price_kicker">Pricing</span>
-            <h2 class="section-title" data-i18n="price_heading">Start Free. Upgrade to Pro When You Grind.</h2>
+            <h2 class="section-title" data-i18n="price_heading">What do you want to practice?</h2>
             <p class="section-desc" data-i18n="price_desc">
-              No signup needed to try free. Subscribe to Pro directly in your browser (PC, Android, or iPhone) or on the App Store—the exact same 4 plans (Lifetime / Annual / Monthly / Weekly), synced across Web &amp; iPhone via Account Sync.
+              Start free. Standard gives you unlimited Fantasyland practice on iPhone. Choose Pro for unlimited hand analysis and reviews, then link your account to use it on the web and iPhone.
             </p>
           </div>
           <div class="pricing-grid" id="pricing-grid"></div>
@@ -313,7 +347,7 @@
         <div class="container">
           <div class="section-head">
             <span class="section-kicker">Strategy Library</span>
-            <h2 class="section-title">Free OFC Pineapple Guides &amp; Calculators (20 Free)</h2>
+            <h2 class="section-title">20 free OFC guides and calculators</h2>
             <p class="section-desc">
               20 free solver-verified references and interactive calculators covering royalties, hand rankings, 3-handed scoring, variants, Joker openings, Streets 1–4, exact probabilities, bankroll variance, AI solver study workflow, and a 25-term glossary.
             </p>
@@ -410,25 +444,26 @@
       <section class="section">
         <div class="container">
           <div class="cta-banner">
-            <h2 data-i18n="final_title">Stop Guessing. Start Studying EV.</h2>
+            <h2 data-i18n="final_title">Have a hand in mind?</h2>
             <p data-i18n="final_desc">
-              Free to start, no account required. Use directly in any PC, Android, or mobile browser with direct Web Pro upgrades—or study 100% offline on iPhone.
+              Enter your cards and compare placements for free. You can also practice with the daily puzzle.
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a
                 class="btn btn-gold"
-                href="https://app.ofcoptimizer.com/?lang=en"
+                href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en"
                 target="_blank"
                 rel="noopener"
                 data-i18n="cta_open_webapp"
-              >Launch Web App Free</a>
+              >Try the solver</a>
+              <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play the daily puzzle</a>
               <a
                 class="btn btn-ghost"
                 href="https://apps.apple.com/app/id6757732173"
                 target="_blank"
                 rel="noopener"
                 data-i18n="cta_download"
-              >iPhone App (App Store)</a>
+              >iPhone app</a>
             </div>
           </div>
         </div>
@@ -496,6 +531,7 @@
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
 
-    <script src="../app.js?v=20261211"></script>
+    <script src="../app.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261212-1"></script>
   </body>
 </html>

@@ -80,7 +80,7 @@
       lightbox_close: '画像の拡大表示を閉じる'
     },
     en: {
-      page_title: 'OFC Pineapple AI Solver & Free Trainer (Web & iOS) — OFC Optimizer',
+      page_title: 'OFC Solver & Free Pineapple Poker Trainer | OFC Optimizer',
       nav_webapp: 'Web App ↗',
       nav_appstore: 'App Store ↗',
       nav_quiz: 'Free Quiz',
@@ -88,29 +88,29 @@
       nav_data: 'FL Data',
       nav_pricing: 'Pricing',
       cta_store_short: 'Open Web App ↗',
-      hero_eyebrow: 'Web & iOS OFC Solver — Zero Server Queue',
-      hero_title: 'Solve Every Street of <span class="gold">OFC Pineapple.</span>',
+      hero_eyebrow: 'Open Face Chinese Poker · Pineapple',
+      hero_title: 'Find the best placement with the <span class="gold">OFC solver.</span>',
       hero_sub:
-        'Full Street 0–4 Hand Solver (upgraded with adaptive 3-phase Street 0 accuracy), AI Hand Review, Effective Stack presets (50pt–∞), 54c & 52c decks, 1-tap Ultimate / Progressive / Classic FL rules, and HU & 3-Way (3-Max) support. Start free or upgrade to Pro in any browser—plus 100% offline iPhone app with unified Pro sync.',
-      cta_download: 'iPhone App (App Store)',
-      cta_open_webapp: 'Launch Web App Free',
+        'Enter a hand you played to see how many points each move was worth. Get one free solve and one hand review per day. No signup required.',
+      cta_download: 'iPhone app',
+      cta_open_webapp: 'Try the solver',
       cta_open_daily: 'Play Free Daily Spot',
-      pill_offline: 'Zero Server Queue / Offline iOS',
-      pill_decks: '54c & 52c · Ultimate / Progressive / Classic FL',
-      pill_stacks: 'HU & 3-Way (3-Max) · Effective Stacks 50pt–∞',
-      pill_webapp: 'Web & iPhone Unified Pro Sync',
-      quiz_kicker: 'Interactive OFC Quiz',
-      quiz_heading: 'Can Your OFC Intuition Beat Exact Enumeration?',
+      pill_offline: 'Offline on iPhone',
+      pill_decks: '52 or 54 cards',
+      pill_stacks: '2 or 3 players',
+      pill_webapp: '3 Fantasyland rules',
+      quiz_kicker: 'Free OFC trainer',
+      quiz_heading: 'Would you give up a guaranteed trip to Fantasyland?',
       quiz_desc:
-        'Play 3 real solver-mined spots right in your browser. Instant grading with exact EV, Fantasyland %, and Foul % computed by our exact solver.',
-      feat_kicker: 'Core Features',
-      feat_heading: 'Every Serious OFC Study Tool — On Mobile & Desktop.',
+        'Choose where to place two cards and which one to discard. See how each play changes your expected points, foul risk and chance of reaching Fantasyland.',
+      feat_kicker: 'How to practice',
+      feat_heading: 'Replay the decision that cost you the most',
       feat_desc:
-        'Tap any screen to zoom. Run instant, queue-free solves directly in your browser on PC, Android, or iPhone—or 100% offline in the iOS app.',
+        'Play a hand against the computer, review all five streets and try a different placement. Tap a screenshot to see the details.',
       data_kicker: 'Solver EV Benchmarks',
-      data_heading: 'Stack Depth & Jokers Completely Reshape FL Value.',
+      data_heading: 'What is Fantasyland worth in your game?',
       data_desc:
-        'Playing 50pt tables or 52-card (No Joker) games with infinite-stack 54-card intuition bleeds EV on high-risk Trips chases. Switch presets in one tap inside the app.',
+        'In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 80.9 to 33.1 points when we capped the stack at 50 points. Compare the rules you play below.',
       chart1_cap:
         '54-Card (2 Jokers) 1-on-1 FL EV by effective stack: 17-card Trips drops from 80.9pt (∞) to 33.1pt (50pt, -59%), while 14-card QQ actually rises from 3.3pt to 6.0pt as caps limit opponent counter-FL.',
       chart2_cap:
@@ -118,15 +118,15 @@
       methodology_note:
         'Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
       price_kicker: 'Pricing',
-      price_heading: 'Start Free. Upgrade to Pro When You Grind.',
+      price_heading: 'What do you want to practice?',
       price_desc:
-        'No signup needed to try free. Subscribe to Pro directly in your browser (PC, Android, or iPhone) or on the App Store—the exact same 4 plans (Lifetime / Annual / Monthly / Weekly), synced across Web & iPhone via Account Sync.',
+        'Start free. Standard gives you unlimited Fantasyland practice on iPhone. Choose Pro for unlimited hand analysis and reviews, then link your account to use it on the web and iPhone.',
       pricing_footnote:
         'Displayed USD / JPY prices are reference tiers. Web Pro (Lifetime / Annual / Monthly / Weekly) bills directly in the browser after Google Sign-In; iOS plans bill via App Store (local currency & tax rules). Cancel subscriptions anytime in the Web Billing Portal or iOS Settings. Lifetime plans never auto-renew.',
       faq_heading: 'Frequently Asked Questions',
-      final_title: 'Stop Guessing. Start Studying EV.',
+      final_title: 'Have a hand in mind?',
       final_desc:
-        'Free to start, no account required. Use directly in any PC, Android, or mobile browser with direct Web Pro upgrades—or study 100% offline on iPhone.',
+        'Enter your cards and compare placements for free. You can also practice with the daily puzzle.',
       footer_privacy: 'Privacy Policy',
       footer_terms: 'Terms of Use (Apple EULA)',
       footer_terms_web: 'Terms of Use (Web)',
@@ -394,18 +394,18 @@
       tagJa: 'AI GAME REVIEW',
       tagEn: 'AI GAME REVIEW',
       titleJa: '1 局まるごと AI レビュー',
-      titleEn: 'Full-Hand AI Game Review',
+      titleEn: 'Review a complete hand',
       descJa: '対局直後に S0〜S4 の全ストリートを自動採点。精度スコア・総 EV 損失・悪手ハイライトを 1 画面で確認し、弱点をそのまま再挑戦できます。',
-      descEn: 'Grade every street S0–S4 right after a hand with Accuracy %, total EV loss, blunder highlights, and instant mistake replay.'
+      descEn: 'See which street cost you the most expected points. Replay that decision with the same cards.'
     },
     {
       shot: '02-flat-solver-pro',
       tagJa: 'HAND SOLVER PRO',
       tagEn: 'HAND SOLVER PRO',
       titleJa: '全ストリート通常ハンドソルバー（HU / 3-Way・FL 3 ルール）',
-      titleEn: 'Full Street 0–4 Hand Solver (HU / 3-Way & 3 FL Rules)',
+      titleEn: 'Compare placements on any street',
       descJa: '54枚/52枚・Ultimate / Progressive / Classic・HU / 3-Way（相手 2 人盤面・UTG/MP/BTN）・実効スタック（50pt〜∞＋任意入力）を 1 タップ切替。適応型 3 段階探索で通常モード S0 平均誤差を約半減、Deep Exact にも対応。',
-      descEn: 'Switch 54c/52c, Ultimate / Progressive / Classic FL, HU / 3-Way (2 opponent boards & UTG/MP/BTN), and 50pt–∞ stacks in one tap. Adaptive 3-phase search cuts normal-mode Street 0 regret in half, plus Deep Exact.'
+      descEn: 'Set the deck, stack and Fantasyland rules to match your game. Enter the cards you can see and compare the expected points for each play.'
     },
     {
       shot: '03-daily-spot-drills',
@@ -414,7 +414,7 @@
       titleJa: '今日の 1 問＆実戦プロドリル',
       titleEn: 'Free Daily Spot & Pro Drills',
       descJa: 'AI 同士の対局から抽出した勝負所だけを収録。初級・中級・上級と実戦ミスの自動復習デッキで短時間トレーニング。',
-      descEn: 'Curated high-leverage spots mined from solver-vs-solver play across Basic, Standard, and Master tiers—plus automatic mistake decks.'
+      descEn: 'Solve a new puzzle every day. Pro drills let you revisit missed decisions and practice by difficulty.'
     },
     {
       shot: '04-compact-keyboard',
@@ -523,7 +523,7 @@
           'Unlimited offline CPU battles (Beginner–Standard AI)',
           'Unlimited 5-second & HU / 3-Way Score Calculator'
         ],
-        primaryCta: { label: 'Launch Web App Free', href: `${WEB_APP_URL}?lang=en`, style: 'btn-webapp-soft' },
+        primaryCta: { label: 'Try the hand solver', href: `${WEB_APP_URL}?mode=flat&lang=en`, style: 'btn-webapp-soft' },
         secondaryCta: { label: 'iPhone App (App Store)', href: APP_STORE_URL, style: 'btn-ghost' }
       },
       {
@@ -547,7 +547,7 @@
         badge: 'POPULAR · WEB & iOS',
         price: '$39.99',
         unit: '/ mo',
-        sub: 'Direct Web checkout · Sync one Pro plan across Web & iPhone',
+        sub: 'One plan for web and iPhone',
         featured: true,
         skus: [
           { label: 'Pro Lifetime', val: '$599.99 once' },
@@ -562,7 +562,7 @@
           'Share 1 Pro plan across Web & iPhone app via Account Sync',
           'Includes all Standard features & zero ads'
         ],
-        primaryCta: { label: 'Get Web Pro Now', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
+        primaryCta: { label: 'View Pro plans on the web', href: `${WEB_APP_URL}?open=pro&lang=en`, style: 'btn-gold' },
         secondaryCta: { label: 'View on App Store (iPhone)', href: APP_STORE_URL, style: 'btn-ghost' }
       }
     ]
@@ -593,24 +593,24 @@
     ],
     en: [
       {
-        q: 'Can I use it on PC or Android?',
-        a: 'Yes! You can open our Web App directly in your PC or Android browser—free trials work with no signup, and you can tap "Add to Home Screen" on mobile to launch it like a native app. Sign in with Google to sync your hand history and saved spots across devices, and upgrade directly to Web Pro ($599.99 lifetime · $389.99/yr · $39.99/mo · $14.99/wk — unlimited solves, zero server queue, and cross-platform sync with the iOS app).'
+        q: 'What can I practice for free?',
+        a: 'Each day you get one hand analysis, one full hand review and a new puzzle. You can also play unlimited hands against the free computer opponents.'
       },
       {
-        q: 'Does it support 52-card, Progressive / Classic FL rules, and 3-Way (3-Max) tables?',
-        a: 'Yes! Switch in one tap between 54-card (2 Jokers) and 52-card (No Jokers), Ultimate (keep count) / Progressive (14c reset) / Classic (flat 14c) Fantasyland rules, and HU (2-Max) or 3-Way (3-Max, two opponent boards, UTG/MP/BTN seats, and dedicated 3-Way FL EV tables).'
+        q: 'Can I use OFC Optimizer on PC or Android?',
+        a: 'Yes. Open the web app in your browser. You can practice without an account or sign in with Google to sync your saved hands.'
       },
       {
-        q: 'Does the solver work offline without internet?',
-        a: 'Yes—our iOS app runs 100% offline with an offline engine directly on your iPhone, with zero server wait time on flights or in live poker rooms.'
+        q: 'Can I practice without jokers?',
+        a: 'Yes. Choose a 52-card deck or add two jokers. You can play heads-up or three-handed with Classic, Progressive or Ultimate Fantasyland rules.'
       },
       {
-        q: 'What does the Pro Lifetime ($599.99 / ¥88,000) license cover?',
-        a: 'One-time purchase for all Pro features (unlimited Hand Solver, AI Hand Review, Pro AI battles, Pro Spot Drills, Fantasy Solver, no ads) with zero recurring fees. Available directly on Web (via Google Sign-In) or on the iOS App Store, and shareable across Web & iPhone via Account Sync.'
+        q: 'Can I review a hand offline?',
+        a: 'Yes. The iPhone app runs the solver on your device. The web version needs a connection to check free usage or your subscription.'
       },
       {
-        q: 'Can I test the solver accuracy before subscribing?',
-        a: 'Absolutely. You get 1 free Hand Solver solve per day (no ad wall), 1 free AI Full-Hand Review per day, the free Daily Spot, unlimited offline CPU battles, and 3 Fantasy solves/day right after download.'
+        q: 'Can I use Pro on both web and iPhone?',
+        a: 'Yes. Link your accounts in Settings to use the same Pro plan on both. You only need one purchase.'
       }
     ]
   };
