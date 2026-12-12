@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>OFC Pineapple Scoring &amp; Royalties Chart (Top/Mid/Bot + Free Calculator) — OFC Optimizer</title>
+    <title>OFC Point Chart &amp; Royalties Calculator — OFC Optimizer</title>
     <meta
       name="description"
-      content="OFC Pineapple scoring and point chart: complete Top (66–AAA), Middle, and Bottom royalties table, scoop &amp; foul penalties, Progressive Fantasyland entry/repeat rules, plus an instant board royalty calculator and free 5-second score calculator."
+      content="In Pineapple OFC, QQ on top earns 7 points. A flush earns 8 in the middle or 4 on the bottom. Look up all three rows and calculate royalties, scoops and fouls."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/rules-and-royalties/" />
@@ -18,32 +18,49 @@
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="OFC Pineapple Scoring &amp; Royalties Chart (Top/Mid/Bot + Free Calculator)" />
+    <meta property="og:title" content="OFC Point Chart &amp; Royalties Calculator" />
     <meta
       property="og:description"
-      content="Full Top (66–AAA), Middle, and Bottom royalties chart, foul penalties, Fantasyland entry/repeat rules, and instant free calculators."
+      content="In Pineapple OFC, QQ on top earns 7 points. A flush earns 8 in the middle or 4 on the bottom. Look up all three rows and calculate royalties, scoops and fouls."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/en/rules-and-royalties/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261211" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ofcoptimizer" />
-    <meta name="twitter:title" content="OFC Pineapple Scoring &amp; Royalties Chart (+ Free Calculator)" />
+    <meta name="twitter:title" content="OFC Point Chart &amp; Royalties Calculator" />
     <meta
       name="twitter:description"
-      content="Bookmarkable OFC Pineapple scoring reference + instant royalty calculator, 5-second H2H scorer, and Daily Spot quiz."
+      content="In Pineapple OFC, QQ on top earns 7 points. A flush earns 8 in the middle or 4 on the bottom. Look up all three rows and calculate royalties, scoops and fouls."
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261211" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <style>
+      .score-jumps { display: flex; flex-wrap: wrap; gap: 0 12px; }
+      .score-jumps a { color: var(--gold); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+      .score-jumps + h2 { margin-top: 12px; }
+      .article-body :is(h2, .flip-card)[id] { scroll-margin-top: 112px; }
+      .article-body .data-table { min-width: 0; }
+      .article-body .data-table :is(th, td) { padding: 8px 12px; }
+      .article-body .data-table tbody th { border-bottom: 1px solid var(--border); }
+      .article-body .data-table tbody tr:last-child th { border-bottom: 0; }
+      .article-body .data-table td.hi { color: var(--gold); }
+      #queens-example { scroll-margin-top: 112px; }
+      #mini-royalty-calc select { width: 100%; min-width: 0; }
+      @media (max-width: 480px) {
+        .article-body .data-table :is(th, td) { padding: 8px 6px; }
+        .score-jumps { column-gap: 10px; }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "OFC Pineapple Scoring & Royalties Chart (Top/Mid/Bot + Free Calculator)",
-        "description": "Complete reference for Open Face Chinese (OFC) Pineapple Poker scoring, Top/Middle/Bottom royalties chart, foul penalties, and Fantasyland entry and repeat conditions.",
+        "headline": "OFC Point Chart & Royalties Calculator",
+        "description": "In Pineapple OFC, QQ on top earns 7 points. A flush earns 8 in the middle or 4 on the bottom. Look up all three rows and calculate royalties, scoops and fouls.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-12",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -135,34 +152,63 @@
           <span>Rules &amp; Royalties Chart</span>
         </nav>
 
-        <div class="eyebrow">COMPLETE REFERENCE · OFC PINEAPPLE</div>
-        <h1 class="hero-title" style="font-size:clamp(1.85rem,4vw,2.65rem);margin-bottom:14px;">
-          OFC Pineapple <span class="gold">Scoring &amp; Royalties Chart</span>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin:0 0 12px;">
+          <span class="gold">OFC point chart</span> &amp; royalties calculator
         </h1>
-        <p class="lead">
-          Everything you need at the table in one clean reference: how Open Face Chinese (OFC) Pineapple is dealt, complete Top / Middle / Bottom royalty tables, scoop &amp; foul scoring, Progressive Fantasyland entry and repeat rules, plus free browser tools.
-        </p>
+        <p>In Pineapple OFC, <strong>QQ on top earns 7 points</strong>. A flush earns <strong>8 in the middle</strong> or <strong>4 on the bottom</strong>. You keep these bonuses even if you lose the row, as long as your board is valid.</p>
+        <nav class="score-jumps" aria-label="Scoring shortcuts">
+          <a href="#lower-points">Middle &amp; bottom</a>
+          <a href="#mini-royalty-calc">Calculator</a>
+          <a href="#settlement">Scoring</a>
+        </nav>
 
-        <div class="hero-ctas" style="margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Open Free 5-Sec Score Calculator ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot Free →</a>
+        <h2 id="top-points">Top row royalties</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" aria-labelledby="top-points">
+            <thead>
+              <tr><th scope="col">Rank</th><th scope="col">Pair</th><th scope="col">Trips</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">A</th><td class="hi">+9&nbsp;pt</td><td>+22&nbsp;pt</td></tr>
+              <tr><th scope="row">K</th><td class="hi">+8&nbsp;pt</td><td>+21&nbsp;pt</td></tr>
+              <tr><th scope="row">Q</th><td class="hi">+7&nbsp;pt</td><td>+20&nbsp;pt</td></tr>
+              <tr><th scope="row">J</th><td>+6&nbsp;pt</td><td>+19&nbsp;pt</td></tr>
+              <tr><th scope="row">T</th><td>+5&nbsp;pt</td><td>+18&nbsp;pt</td></tr>
+              <tr><th scope="row">9</th><td>+4&nbsp;pt</td><td>+17&nbsp;pt</td></tr>
+              <tr><th scope="row">8</th><td>+3&nbsp;pt</td><td>+16&nbsp;pt</td></tr>
+              <tr><th scope="row">7</th><td>+2&nbsp;pt</td><td>+15&nbsp;pt</td></tr>
+              <tr><th scope="row">6</th><td>+1&nbsp;pt</td><td>+14&nbsp;pt</td></tr>
+              <tr><th scope="row">5</th><td>0&nbsp;pt</td><td>+13&nbsp;pt</td></tr>
+              <tr><th scope="row">4</th><td>0&nbsp;pt</td><td>+12&nbsp;pt</td></tr>
+              <tr><th scope="row">3</th><td>0&nbsp;pt</td><td>+11&nbsp;pt</td></tr>
+              <tr><th scope="row">2</th><td>0&nbsp;pt</td><td>+10&nbsp;pt</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>High card pays zero. Straights and flushes do not count on top. Under <a href="#fantasy">Progressive Fantasyland rules</a>, QQ, KK, AA and trips qualify for 14, 15, 16 and 17 cards respectively. <a href="#queens-example">When should you pass on queens?</a></p>
+
+        <h2 id="lower-points">Middle and bottom rows</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" aria-labelledby="lower-points">
+            <thead>
+              <tr><th scope="col">Hand</th><th scope="col">Middle</th><th scope="col">Bottom</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Two pair or lower</th><td>0&nbsp;pt</td><td>0&nbsp;pt</td></tr>
+              <tr><th scope="row">Three of a Kind</th><td><strong>+2&nbsp;pt</strong></td><td>0&nbsp;pt</td></tr>
+              <tr><th scope="row">Straight</th><td><strong>+4&nbsp;pt</strong></td><td>+2&nbsp;pt</td></tr>
+              <tr><th scope="row">Flush</th><td><strong>+8&nbsp;pt</strong></td><td>+4&nbsp;pt</td></tr>
+              <tr><th scope="row">Full House</th><td><strong>+12&nbsp;pt</strong></td><td>+6&nbsp;pt</td></tr>
+              <tr><th scope="row">Four of a Kind</th><td><strong>+20&nbsp;pt</strong></td><td>+10&nbsp;pt</td></tr>
+              <tr><th scope="row">Straight Flush</th><td><strong>+30&nbsp;pt</strong></td><td>+15&nbsp;pt</td></tr>
+              <tr><th scope="row">Royal Flush</th><td><strong>+50&nbsp;pt</strong></td><td>+25&nbsp;pt</td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <h2>1. OFC Pineapple in 30 Seconds</h2>
-        <ul>
-          <li><strong>Build 3 poker hands (13 cards):</strong> Top (3 cards), Middle (5 cards), and Bottom (5 cards).</li>
-          <li><strong>Street 0 (Opening):</strong> Each player is dealt 5 cards and sets all 5 face up (no discard).</li>
-          <li><strong>Streets 1–4:</strong> On each of the next 4 streets, draw 3 cards, <strong>place 2 face up, and discard 1 face down</strong> until all 13 slots are full.</li>
-          <li><strong>No Fouling:</strong> Your final board must satisfy <strong>Bottom ≥ Middle ≥ Top</strong>. Breaking hand order results in a <strong>Foul</strong>, voiding your entire board and royalties.</li>
-        </ul>
-
-        <h2>2. Complete Royalties Chart &amp; Instant Calculator</h2>
-        <p>
-          Royalties are bonus points awarded for strong hands on any valid (non-fouled) board, even if your opponent beats you on that row.
-        </p>
-
         <div class="flip-card gold" id="mini-royalty-calc" style="margin:18px 0 24px;">
-          <h3 style="margin-top:0;">⚡ Instant Board Royalty Calculator</h3>
+          <h2 style="margin-top:0;">OFC royalty calculator</h2>
+          <p>Choose one hand per row. Check the order yourself when two rows share a hand category or fall in a zero-point group.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
             <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
               <span>Top Row (3 Cards)</span>
@@ -178,7 +224,17 @@
                 <option value="8|fl15">KK (+8 pt · FL 15c)</option>
                 <option value="9|fl16">AA (+9 pt · FL 16c)</option>
                 <option value="10|fl17">222 (+10 pt · FL 17c / Repeat)</option>
+                <option value="11|fl17">333 (+11 pt · FL 17c / Repeat)</option>
+                <option value="12|fl17">444 (+12 pt · FL 17c / Repeat)</option>
+                <option value="13|fl17">555 (+13 pt · FL 17c / Repeat)</option>
+                <option value="14|fl17">666 (+14 pt · FL 17c / Repeat)</option>
                 <option value="15|fl17">777 (+15 pt · FL 17c / Repeat)</option>
+                <option value="16|fl17">888 (+16 pt · FL 17c / Repeat)</option>
+                <option value="17|fl17">999 (+17 pt · FL 17c / Repeat)</option>
+                <option value="18|fl17">TTT (+18 pt · FL 17c / Repeat)</option>
+                <option value="19|fl17">JJJ (+19 pt · FL 17c / Repeat)</option>
+                <option value="20|fl17">QQQ (+20 pt · FL 17c / Repeat)</option>
+                <option value="21|fl17">KKK (+21 pt · FL 17c / Repeat)</option>
                 <option value="22|fl17">AAA (+22 pt · FL 17c / Repeat)</option>
               </select>
             </label>
@@ -214,7 +270,7 @@
               <strong id="rc-total" style="font-size:26px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">+21 pt</strong>
               <span id="rc-fl" style="margin-left:8px;font-size:12px;font-weight:700;color:#34d399;">★ Fantasyland Entry (14 cards)</span>
             </div>
-            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">HU &amp; 3-Way 5-Sec Calculator ↗</a>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Score a 2- or 3-player hand ↗</a>
           </div>
         </div>
         <script>
@@ -258,71 +314,20 @@
           })();
         </script>
 
-        <h3>Top Row (3 Cards) Royalties</h3>
-        <p>Only High Card, One Pair, and Three of a Kind exist on the 3-card Top row (no Straights or Flushes).</p>
-        <div class="data-table-wrap">
-          <table class="data-table" style="min-width:0;">
-            <thead>
-              <tr>
-                <th>Top Hand (3 Cards)</th>
-                <th style="white-space:nowrap;">Points</th>
-                <th>Fantasyland</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>66 (One Pair)</td><td style="white-space:nowrap;">+1&nbsp;pt</td><td>—</td></tr>
-              <tr><td>77</td><td style="white-space:nowrap;">+2&nbsp;pt</td><td>—</td></tr>
-              <tr><td>88</td><td style="white-space:nowrap;">+3&nbsp;pt</td><td>—</td></tr>
-              <tr><td>99</td><td style="white-space:nowrap;">+4&nbsp;pt</td><td>—</td></tr>
-              <tr><td>TT</td><td style="white-space:nowrap;">+5&nbsp;pt</td><td>—</td></tr>
-              <tr><td>JJ</td><td style="white-space:nowrap;">+6&nbsp;pt</td><td>—</td></tr>
-              <tr><td><strong>QQ</strong></td><td style="white-space:nowrap;"><strong>+7&nbsp;pt</strong></td><td><strong>Entry 14 cards</strong></td></tr>
-              <tr><td><strong>KK</strong></td><td style="white-space:nowrap;"><strong>+8&nbsp;pt</strong></td><td><strong>Entry 15 cards</strong></td></tr>
-              <tr><td><strong>AA</strong></td><td style="white-space:nowrap;"><strong>+9&nbsp;pt</strong></td><td><strong>Entry 16 cards</strong></td></tr>
-              <tr><td>222 (Trips)</td><td style="white-space:nowrap;">+10&nbsp;pt</td><td><strong>Entry 17 / Repeat</strong></td></tr>
-              <tr><td>333–666</td><td style="white-space:nowrap;">+11–+14 pt</td><td><strong>Entry 17 / Repeat</strong></td></tr>
-              <tr><td>777–KKK</td><td style="white-space:nowrap;">+15–+21 pt</td><td><strong>Entry 17 / Repeat</strong></td></tr>
-              <tr><td><strong>AAA</strong></td><td style="white-space:nowrap;"><strong>+22&nbsp;pt</strong></td><td><strong>Entry 17 / Repeat</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <p><strong>Example.</strong> With QQ on top, a flush in the middle and a full house on the bottom, you earn <strong>7 + 8 + 6 = 21 points</strong> in royalties. If you win two rows and lose one against a player with 12 royalties, your net score is <strong>1 + 21 − 12 = +10</strong>.</p>
 
-        <h3>Middle (5 Cards) &amp; Bottom (5 Cards) Royalties</h3>
-        <p>Middle row pays <strong>double</strong> Bottom royalties and starts paying from Three of a Kind (+2 pts).</p>
-        <div class="data-table-wrap">
-          <table class="data-table" style="min-width:0;">
-            <thead>
-              <tr>
-                <th>5-Card Hand</th>
-                <th>Middle Row</th>
-                <th>Bottom Row</th>
-                <th>Fantasyland Repeat</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>Three of a Kind</td><td><strong>+2&nbsp;pt</strong></td><td>0&nbsp;pt</td><td>—</td></tr>
-              <tr><td>Straight</td><td><strong>+4&nbsp;pt</strong></td><td>+2&nbsp;pt</td><td>—</td></tr>
-              <tr><td>Flush</td><td><strong>+8&nbsp;pt</strong></td><td>+4&nbsp;pt</td><td>—</td></tr>
-              <tr><td>Full House</td><td><strong>+12&nbsp;pt</strong></td><td>+6&nbsp;pt</td><td>—</td></tr>
-              <tr><td>Four of a Kind</td><td><strong>+20&nbsp;pt</strong></td><td>+10&nbsp;pt</td><td><strong>Yes (on Bottom)</strong></td></tr>
-              <tr><td>Straight Flush</td><td><strong>+30&nbsp;pt</strong></td><td>+15&nbsp;pt</td><td><strong>Yes (on Bottom)</strong></td></tr>
-              <tr><td>Royal Flush</td><td><strong>+50&nbsp;pt</strong></td><td>+25&nbsp;pt</td><td><strong>Yes (on Bottom)</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2>3. Scoring, Scoops &amp; Foul Penalties</h2>
+        <h2 id="settlement">How to score a hand</h2>
         <div class="flip-grid">
           <div class="flip-card">
-            <h3>Valid vs. Valid Board</h3>
+            <h3>Two valid boards</h3>
             <p>
-              <strong>1. Row points:</strong> +1 pt for each row won (Top, Middle, Bottom; 0 for ties).<br />
-              <strong>2. Scoop bonus:</strong> Win all 3 rows for an extra <strong>+3 pts</strong> (total <strong>+6 pts</strong> before royalties).<br />
-              <strong>3. Royalty net:</strong> Add your total royalties minus your opponent's total royalties.
+              Score +1 for each row you win, −1 for each row you lose and 0 for a tie.
+              Winning all three rows earns a 3-point scoop bonus for <strong>+6 before royalties</strong>.
+              Add your royalties and subtract your opponent’s.
             </p>
           </div>
           <div class="flip-card gold">
-            <h3>Foul Penalty</h3>
+            <h3>Foul penalty</h3>
             <p>
               If one player fouls, they score 0 royalties and pay the valid player <strong>6 pts (scoop) + all of the valid player's royalties</strong>.<br />
               If both players foul, the hand is a <strong>0-pt tie</strong>.
@@ -330,22 +335,41 @@
           </div>
         </div>
         <div class="hero-ctas" style="margin-top:16px;margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Calculate Live Table Scores in 5 Seconds (Free) ↗</a>
-          <a class="btn btn-ghost btn-sm" href="../scoring-examples/">See 4 Worked Scoring Examples →</a>
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Calculate the final score ↗</a>
+          <a class="btn btn-ghost btn-sm" href="../scoring-examples/">See four scoring examples →</a>
         </div>
 
-        <h2>4. Progressive Fantasyland Entry, Repeat &amp; True EV</h2>
+        <h2>How to play Pineapple OFC</h2>
+        <ul>
+          <li><strong>Build 3 poker hands (13 cards):</strong> Top (3 cards), Middle (5 cards), and Bottom (5 cards).</li>
+          <li><strong>Street 0 (Opening):</strong> Each player is dealt 5 cards and sets all 5 face up (no discard).</li>
+          <li><strong>Streets 1–4:</strong> On each of the next 4 streets, draw 3 cards, <strong>place 2 face up, and discard 1 face down</strong> until all 13 slots are full.</li>
+          <li><strong>No Fouling:</strong> Your final board must satisfy <strong>Bottom ≥ Middle ≥ Top</strong>. Breaking hand order results in a <strong>Foul</strong>, voiding your entire board and royalties.</li>
+        </ul>
+
+        <h2 id="fantasy">Progressive Fantasyland rules</h2>
         <ul>
           <li><strong>Entry:</strong> Top QQ = 14 cards, KK = 15 cards, AA = 16 cards, Three of a Kind = 17 cards (set all 13 cards at once face down).</li>
           <li><strong>Repeat (Re-Fantasy):</strong> Complete <strong>Three of a Kind on Top</strong> OR <strong>Four of a Kind+ on Bottom</strong> without fouling.</li>
-          <li><strong>54-Card (2 Jokers) vs. 52-Card (No Jokers):</strong> Jokers dramatically increase repeat odds—in deep-stack 1-on-1 play, 17-card Trips FL drops from <strong>80.9 pts</strong> (54-card) to <strong>45.9 pts</strong> (52-card).</li>
+          <li>In the Progressive format used here, a repeat gets 14 cards. Ultimate keeps the previous count. Check your table’s <a href="../ofc-variations/">Fantasyland rules</a>.</li>
         </ul>
-        <p>
-          Want exact stack-dependent EV tables (50pt / 100pt / 200pt / ∞)? Read our
-          <a href="../fantasyland-ev-guide/" style="color:var(--gold);font-weight:700;">Fantasyland EV Guide &amp; Benchmarks</a>.
-        </p>
+        <h3 id="queens-example">Should you always take the 7 points for queens?</h3>
+        <p>Try this 52-card Pineapple hand with no jokers. Heads-up, uncapped stack, last to act on street 3. You have A♣ Q♥ on top and 9♥ 9♣ J♦ on the bottom. You draw <strong>9♠ Q♦ J♥</strong> with one draw still to come.</p>
+        <p>Your middle is 8♠ 8♦ 8♣ 4♦. Your opponent has K♠ 6♥ 2♦ on top, 7♦ 7♣ 5♠ 5♣ 2♥ in the middle and J♠ T♥ 8♥ on the bottom. Your earlier discards were 6♦ and 4♥.</p>
+        <p>Put 9♠ on the bottom. Do you take Q♦ on top for queens or J♥ on the bottom for a full house?</p>
+        <details class="flip-card">
+          <summary style="cursor:pointer;color:var(--gold);font-weight:700;">Compare the two plays</summary>
+          <p style="margin-top:12px;"><strong>Classic Pineapple.</strong> All entries get 14 cards. Queens lead by 2.01 expected points (+26.77 vs. +24.76).</p>
+          <p><strong>Progressive.</strong> The full house leads by 2.03 (+27.59 vs. +25.56). Leaving a slot beside A♣ Q♥ keeps the chance to make aces for a 16-card Fantasyland.</p>
+          <p>These estimates include future Fantasyland value for this hand. The royalty for queens stays at 7 in both games. <a href="../fantasyland-ev-guide/">How Fantasyland value works</a></p>
+        </details>
+        <p style="margin-top:16px;">Open the full deal with both boards and prior discards. Loading it is free. You get one free solve per day.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en&amp;s=3&amp;pos=ip&amp;j=0&amp;pl=2&amp;p=inf&amp;fl=progressive&amp;t=Ac,Qh&amp;m=8s,8d,8c,4d&amp;b=9h,9c,Jd&amp;ot=Ks,6h,2d&amp;om=7d,7c,5s,5c,2h&amp;ob=Js,Th,8h&amp;d=9s,Qd,Jh&amp;x=6d,4h" target="_blank" rel="noopener">Try Progressive ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en&amp;s=3&amp;pos=ip&amp;j=0&amp;pl=2&amp;p=inf&amp;fl=classic&amp;t=Ac,Qh&amp;m=8s,8d,8c,4d&amp;b=9h,9c,Jd&amp;ot=Ks,6h,2d&amp;om=7d,7c,5s,5c,2h&amp;ob=Js,Th,8h&amp;d=9s,Qd,Jh&amp;x=6d,4h" target="_blank" rel="noopener">Try Classic ↗</a>
+        </div>
 
-        <h2>5. Joker Wildcard Rules (54-Card Mode)</h2>
+        <h2>How jokers work in a 54-card deck</h2>
         <div class="methodology-box" style="margin-top:0;">
           In 54-card Joker OFC, each Joker acts as any card (even duplicating a rank/suit already placed on another row, though not an exact duplicate within the same row). If the highest interpretation of a Joker would cause a foul against an adjacent row, the Joker automatically demotes to the strongest legal hand that preserves Bottom ≥ Middle ≥ Top.
         </div>
@@ -354,7 +378,7 @@
           <div class="cta-banner">
             <h2>Ready to Test Your OFC Instincts?</h2>
             <p>
-              Play Today's Daily Spot free in your browser (no account required), calculate live hands in 5 seconds, or study offline on iPhone.
+              Try a free daily puzzle in your browser or review hands on iPhone after your session.
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Play Today's Daily Spot Free →</a>
