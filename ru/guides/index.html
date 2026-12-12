@@ -91,12 +91,12 @@
           <span>Гайды по OFC Ананас</span>
         </nav>
 
-        <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ · ВСЕ 20 ГАЙДОВ ПО OFC АНАНАС НА РУССКОМ</div>
+        <div class="eyebrow">БИБЛИОТЕКА ЗНАНИЙ · 21 ГАЙД ПО OFC АНАНАС НА РУССКОМ</div>
         <h1 class="hero-title" style="font-size:clamp(1.7rem,4vw,2.55rem);margin-bottom:14px;">
           Гайды по <span class="gold">Китайскому покеру Ананас</span> на базе солвера
         </h1>
         <p class="lead">
-          Полная библиотека из <strong>20 бесплатных руководств и онлайн-калькуляторов</strong> по OFC Pineapple на русском языке — с точными цифрами модели 1-на-1, графиками EV Фантазии и интерактивными спотами прямо в веб-солвере.
+          Здесь собраны <strong>бесплатные руководства и онлайн-калькуляторы</strong> по OFC Pineapple на русском языке — с точными цифрами модели 1-на-1, графиками EV Фантазии и интерактивными спотами прямо в веб-солвере.
         </p>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -112,13 +112,13 @@
             aria-label="Поиск по гайдам"
             style="flex:1 1 260px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:16px;"
           />
-          <span id="guide-count" role="status" aria-live="polite" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">Все 20 гайдов + тест</span>
+          <span id="guide-count" role="status" aria-live="polite" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">21 гайд + тест</span>
         </div>
 
         <div id="guide-filter-bar" role="group" aria-label="Фильтр гайдов по темам" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">
-          <button type="button" class="btn btn-gold btn-sm" data-filter="all" aria-pressed="true">Все (21)</button>
+          <button type="button" class="btn btn-gold btn-sm" data-filter="all" aria-pressed="true">Все (22)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="rules" aria-pressed="false">Правила и подсчёт (8)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-filter="strategy" aria-pressed="false">Стратегия S0–S4 (6)</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-filter="strategy" aria-pressed="false">Стратегия S0–S4 (7)</button>
           <button type="button" class="btn btn-ghost btn-sm" data-filter="fl" aria-pressed="false">Фантазия и инструменты (7)</button>
         </div>
 
@@ -166,13 +166,17 @@
         </section>
 
         <section data-theme="strategy">
-          <h2 id="theme-strategy">2. Стратегия улиц S0–S4, джокеры и стеки (6 гайдов)</h2>
+          <h2 id="theme-strategy">2. Стратегия улиц S0–S4, джокеры и стеки (7 гайдов)</h2>
           <div class="flip-grid">
           <a class="flip-card gold" href="../opening-strategy/" style="text-decoration:none;display:block;">
             <h3>Стартовая стратегия (первые 5 карт и риск фола)</h3>
             <p>Данные по 66 спотам солвера: 5 правил улицы 0, почему игра «без фолов» теряет EV и интерактивные разборы.</p>
           </a>
-          <a class="flip-card gold" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
+          <a class="flip-card gold" href="../joker-on-top/" style="text-decoration:none;display:block;">
+              <h3>Почему двойка рядом с джокером лучше четвёрки?</h3>
+              <p>Две раздачи с джокером наверху. Сначала выберите кикер, затем решите, стоит ли сбрасывать даму ради королей или тузов.</p>
+            </a>
+            <a class="flip-card gold" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
             <h3>Стартовые руки с джокером: 3 принципа и стек-флипы</h3>
             <p>Куда ставить джокер на первых 5 картах в глубоком и 50pt стеке: разбор классического флипа K♠K♥6♦5♦JK и двойного джокера.</p>
           </a>
@@ -268,7 +272,7 @@
               if (countEl) {
                 countEl.textContent =
                   totalVisible === totalCards && !q && currentTheme === 'all'
-                    ? 'Все 20 гайдов + тест'
+                    ? '21 гайд + тест'
                     : 'Найдено: ' + totalVisible + ' из ' + totalCards;
               }
               if (emptyEl) {

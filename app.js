@@ -74,7 +74,7 @@
       quiz_best_tag: '#1 最善',
       quiz_next_btn: '次の問題へ',
       quiz_retry_btn: 'もう一度選ぶ',
-      quiz_web_cta: 'Web版アプリで操作 ↗',
+      quiz_web_cta: 'この盤面をソルバーで開く ↗',
       quiz_app_cta: 'iOS アプリで「今日の 1 問」を解く ↗',
       quiz_share_x: '結果を X でシェア',
       lightbox_close: '画像の拡大表示を閉じる'
@@ -145,7 +145,7 @@
       quiz_best_tag: '#1 BEST',
       quiz_next_btn: 'Next Spot',
       quiz_retry_btn: 'Try Again',
-      quiz_web_cta: 'Open Web App ↗',
+      quiz_web_cta: 'Open this hand in the solver ↗',
       quiz_app_cta: 'Play Daily Spots on iOS ↗',
       quiz_share_x: 'Share on X',
       lightbox_close: 'Close image preview'
@@ -156,6 +156,7 @@
   const QUIZZES = [
     {
       id: 'pro-d1-s3-08',
+      streetNumber: 3, position: 'ip', discards: ['6d', '4h'],
       tabJa: 'Q1 · S3（QQ 確定 vs FH）',
       tabEn: 'Q1 · S3 (QQ Lock vs FH)',
       deckJa: '54枚（JK2枚）',
@@ -188,9 +189,9 @@
           nameEn: 'Lock 100% QQ Fantasyland',
           moveJa: 'Q♦→TOP, 9♠→BOT（捨て J♥）',
           moveEn: 'Q♦→TOP, 9♠→BOT (disc J♥)',
-          ev: 22.03,
-          fl: 100.0,
-          foul: 0.0,
+          ev: 21.85,
+          fl: 100,
+          foul: 0,
           rank: 5,
           noteJa: 'QQ 100%',
           noteEn: 'QQ 100%'
@@ -201,12 +202,12 @@
           nameEn: 'Discard Q♦ & Complete 9s Full of Jacks!',
           moveJa: '9♠→BOT, J♥→BOT（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→BOT (disc Q♦)',
-          ev: 36.94,
-          fl: 55.0,
-          foul: 0.0,
+          ev: 37.28,
+          fl: 57.9,
+          foul: 0,
           rank: 1,
-          noteJa: 'AA 42.2% · FH +6pt',
-          noteEn: 'AA 42.2% · FH +6pt'
+          noteJa: 'AA 44.6% · FH +6',
+          noteEn: 'AA 44.6% · FH +6'
         },
         {
           label: 'C',
@@ -214,25 +215,24 @@
           nameEn: 'Keep 9-Trips Bottom, J♥ Middle (disc Q♦)',
           moveJa: '9♠→BOT, J♥→MID（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→MID (disc Q♦)',
-          ev: 29.3,
-          fl: 55.0,
-          foul: 0.0,
-          rank: 2,
-          noteJa: 'AA 42.2% · FH 逃す',
-          noteEn: 'AA 42.2% · Misses FH'
+          ev: 30.28,
+          fl: 57.9,
+          foul: 0,
+          rank: 3,
+          noteJa: 'AA 44.6%',
+          noteEn: 'AA 44.6%'
         }
       ],
-      flipNoteJa: '実効 50pt 卓では？ AA FL 価値が 35.2pt → 23.2pt に下がり QQ が 3.3pt → 6.0pt に上がるため、[A] が 5位→2位（+24.73pt）へ急浮上し、[B]（+32.27pt）との差は +14.91pt → +7.54pt までほぼ半減します。',
-      flipNoteEn: 'At 50pt Effective Stack: AA FL drops from 35.2pt to 23.2pt while QQ rises from 3.3pt to 6.0pt—jumping [A] from #5 to #2 (+24.73pt) and nearly halving [B]’s lead (+32.27pt) from +14.91pt to +7.54pt!',
-      explainJa:
-        '1対1の実戦価値では QQ FL（3.3pt）と AA FL（35.2pt）に 10 倍以上の差があります。[A] は QQ を 100% 確定させる代わりに AA の権利とボトムフルハウス（+6pt）を両方捨ててしまいます。[B] はファウル率 0.0% のままフルハウスを完成させつつ、最終 S4 で 42.2% の AA・12.8% の QQ を引けるため +14.91pt 差で圧勝します。',
-      explainEn:
-        'In true 1-on-1 play, AA FL (35.2pt) is worth over 10× more than QQ FL (3.3pt). [A] locks QQ but surrenders both AA FL equity and a +6pt Bottom Full House. [B] secures the Full House with 0.0% foul risk while keeping 42.2% AA + 12.8% QQ outs on Street 4—crushing [A] by +14.91pt!',
+      flipNoteJa: '50点上限でもBが優位。Aは+24.55点、Bは+32.32点で、差は15.43点から7.77点に縮まる。',
+      flipNoteEn: 'A 50-point cap narrows the gap from 15.43 to 7.77 points. B still leads at +32.32 versus +24.55 for A.',
+      explainJa: 'Q♦を捨てて9♠とJ♥をボトムへ。今すぐフルハウスが完成し、トップの最後の1枠でAAやQQも狙える。Aはファンタジー確定でも、ボトムの得点とAAの可能性を失う。',
+      explainEn: 'Discard Q♦ and put 9♠ and J♥ on the bottom. That locks in a full house and leaves a top slot for an ace or queen. A guarantees Fantasyland but gives up the full house and the chance to make aces.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 1対1実戦 FL テーブル',
       methodEn: 'Exact S3 Solver · 54-Card · True 1-on-1 FL Table'
     },
     {
       id: 'pro-d3-s3-02',
+      streetNumber: 3, position: 'oop', discards: ['5h', '4s'],
       tabJa: 'Q2 · S3（JK の横に 2♠ vs 4♦）',
       tabEn: 'Q2 · S3 (JK + 2♠ vs 4♦)',
       deckJa: '54枚（JK2枚）',
@@ -265,12 +265,12 @@
           nameEn: 'Put Higher 4♦ on Top + 33 in Middle',
           moveJa: '4♦→TOP, 3♥→MID（捨て 2♠）',
           moveEn: '4♦→TOP, 3♥→MID (disc 2♠)',
-          ev: -15.67,
-          fl: 0.0,
-          foul: 16.1,
+          ev: -18.15,
+          fl: 0,
+          foul: 16.2,
           rank: 2,
-          noteJa: 'Foul 16.1%',
-          noteEn: 'Foul 16.1%'
+          noteJa: '4♦ · 3♥',
+          noteEn: '4♦ · 3♥'
         },
         {
           label: 'B',
@@ -278,38 +278,37 @@
           nameEn: 'Put the Smaller 2♠ on Top + 33 in Middle!',
           moveJa: '2♠→TOP, 3♥→MID（捨て 4♦）',
           moveEn: '2♠→TOP, 3♥→MID (disc 4♦)',
-          ev: -14.69,
-          fl: 0.0,
-          foul: 16.1,
+          ev: -17.44,
+          fl: 0,
+          foul: 16.2,
           rank: 1,
-          noteJa: 'JK が 22 を作れる！',
-          noteEn: 'JK forms 22 < 33!'
+          noteJa: '22 < 33',
+          noteEn: '22 < 33'
         },
         {
           label: 'C',
-          nameJa: 'ファウル半減（8.1%）の超安全ライン',
-          nameEn: 'Cut Foul Risk in Half (8.1% Ultra-Safe)',
+          nameJa: 'ファウル半減（7.5%）の超安全ライン',
+          nameEn: 'Cut Foul Risk in Half (7.5% Ultra-Safe)',
           moveJa: '2♠→TOP, 4♦→MID（捨て 3♥）',
           moveEn: '2♠→TOP, 4♦→MID (disc 3♥)',
-          ev: -16.12,
-          fl: 0.0,
-          foul: 8.1,
-          rank: 3,
-          noteJa: 'Foul 8.1% · EV -1.43pt 損',
-          noteEn: 'Foul 8.1% · -1.43pt EV'
+          ev: -18.8,
+          fl: 0,
+          foul: 7.5,
+          rank: 4,
+          noteJa: '−1.36 pt',
+          noteEn: '−1.36 pt'
         }
       ],
-      flipNoteJa: 'なぜ 2♠ が 4♦ に勝つ？ ミドルが 33 止まりのとき、JK 9♦ 4♦ は 44 にするとファウルするため A ハイ止まり（相手の A♥K♠ に負け）。一方 JK 9♦ 2♠ なら JK が「2」に化けて 22 ワンペアになり、ミドル 33 未満を保ったまま相手の A♥K♠ を撃破できます！',
-      flipNoteEn: 'Why does 2♠ beat 4♦? When Middle stays Pair of 3s, JK 9♦ 4♦ CANNOT make 44 (foul!) and drops to A-high—losing to Opponent’s A♥ K♠. With 2♠, the Joker becomes a 2 to form Pair of 2s (22 < 33), legally beating A♥ K♠!',
-      explainJa:
-        'ファウル率は [A][B] どちらも 16.1% で完全一致しますが、ミドルが 33 で止まった局面で「JK を 22 にダウングレードして相手のトップ A♥K♠ を抜ける」 [B] が +0.98pt の厳密優位。ファウル率を 8.1% に半減させる [C] もミドル 33 を捨てる損が大きく -1.43pt 劣ります。',
-      explainEn:
-        'Both [A] and [B] share the exact same 16.1% foul rate, yet [B] gains +0.98pt because Joker + 2♠ creates a legal Pair of 2s underneath Middle 33—stealing Top from Opponent’s A♥ K♠. Even halving foul risk in [C] (8.1%) loses -1.43pt by giving up Middle 33.',
+      flipNoteJa: 'ミドルが33で止まったら、トップの22は成立する。44はミドルより強くなるので使えない。',
+      flipNoteEn: 'If the middle finishes with threes, a pair of twos fits on top. Fours would outrank the middle.',
+      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.2%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.71点高い。',
+      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.2% of the time. B gains 0.71 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット',
       methodEn: 'Exact S3 Solver · 54-Card · Master Spot'
     },
     {
       id: 'pro-d3-s2-11',
+      streetNumber: 2, position: 'ip', discards: ['Qh'],
       tabJa: 'Q3 · S2（トップ JK ＋ Q♣）',
       tabEn: 'Q3 · S2 (Top JK + Q♣)',
       deckJa: '54枚（JK2枚）',
@@ -338,16 +337,16 @@
       options: [
         {
           label: 'A',
-          nameJa: 'Q♣ をトップへ（QQ 以上 FL 64.7% 確保）',
-          nameEn: 'Snap Q♣ to Top (64.7% FL Lock)',
+          nameJa: 'Q♣ をトップへ（FL 66.2%）',
+          nameEn: 'Place Q♣ on Top (66.2% FL)',
           moveJa: '6♦→MID, Q♣→TOP（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→TOP (disc 2♥)',
-          ev: 14.18,
-          fl: 64.7,
-          foul: 4.9,
+          ev: 16.07,
+          fl: 66.2,
+          foul: 5.6,
           rank: 3,
-          noteJa: '50pt卓では #2 (+13.91pt) へ急接近',
-          noteEn: 'Jumps to #2 at 50pt (+13.91pt)'
+          noteJa: '50pt · +14.93',
+          noteEn: '50pt · +14.93'
         },
         {
           label: 'B',
@@ -355,12 +354,12 @@
           nameEn: 'Discard Q♣! Keep 2 Top Slots Open for KK/AA',
           moveJa: '6♦→MID, 2♥→MID（捨て Q♣）',
           moveEn: '6♦→MID, 2♥→MID (disc Q♣)',
-          ev: 16.08,
-          fl: 57.5,
-          foul: 4.0,
+          ev: 18.01,
+          fl: 57.1,
+          foul: 3.9,
           rank: 1,
-          noteJa: 'AA 30.5% · KK 20.6%',
-          noteEn: 'AA 30.5% · KK 20.6%'
+          noteJa: 'AA 31.9% · KK 21.0%',
+          noteEn: 'AA 31.9% · KK 21.0%'
         },
         {
           label: 'C',
@@ -368,20 +367,18 @@
           nameEn: 'Place Q♣ in Middle for Safety',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
-          ev: 12.54,
-          fl: 45.9,
-          foul: 11.2,
+          ev: 13.74,
+          fl: 43.9,
+          foul: 8.7,
           rank: 4,
-          noteJa: '-3.54pt 悪手（Foul 11.2%）',
-          noteEn: '-3.54pt Blunder (11.2% Foul)'
+          noteJa: '−4.27 pt',
+          noteEn: '−4.27 pt'
         }
       ],
-      flipNoteJa: '【スタック別比較】無限スタックでは [B] Q♣捨て（+16.08pt）が [A]（+14.18pt・3位）に +1.90pt 圧勝します。一方、実効 50pt 卓では AA 価値が 35.2→23.2pt に縮み QQ が 3.3→6.0pt に上がるため、[A] が 2 位（+13.91pt）へ浮上し [B]（+14.53pt）との差が +0.62pt まで急接近します。',
-      flipNoteEn: 'Stack Comparison: At ∞ stack, discarding Q♣ [B] (+16.08pt) beats [A] (+14.18pt, #3) by +1.90pt. On a 50pt table, AA shrinks (35.2→23.2pt) while QQ rises (3.3→6.0pt)—lifting [A] to #2 (+13.91pt) and slashing the gap to [B] (+14.53pt) down to just +0.62pt!',
-      explainJa:
-        '1対1の実戦価値では AA FL（35.2pt）と QQ FL（3.3pt）に 31.9pt もの大差があるため、Q♣ を捨てて S3/S4 の A・K 受けを最大化する [B]（AA 30.5%・KK 20.6%）が [A] を +1.90pt 上回ります。ミドルに Q♣ を置く [C] はボトム 9-7 ツーペアを超えやすくファウル率が 11.2% に跳ね上がり -3.54pt 損します。',
-      explainEn:
-        'In true 1-on-1 EV, AA FL (35.2pt) dwarfs QQ FL (3.3pt) by 31.9pt, so tossing Q♣ to keep 2 Top slots open for A/K draws [B] (AA 30.5%, KK 20.6%) beats [A] by +1.90pt. Putting Q♣ in Middle [C] increases foul risk to 11.2% underneath Bottom 9-7 two pair, costing -3.54pt.',
+      flipNoteJa: '50点上限ではBが+15.38点、Aが+14.93点。差は1.94点から0.45点に縮まる。',
+      flipNoteEn: 'With a 50-point cap, B scores +15.38 and A scores +14.93. The gap drops from 1.94 to 0.45 points.',
+      explainJa: '6♦と2♥をミドルに置き、Q♣を捨てる。トップに2枠を残してKKやAAを狙える。Aはファンタジーに入る確率が高く、Bは入ったときの価値も含めた期待値で勝る。',
+      explainEn: 'Place 6♦ and 2♥ in the middle and discard Q♣. Two open slots on top keep kings and aces in play. A reaches Fantasyland more often. B has higher expected points because the stronger entries are worth more.',
       methodJa: 'S2–S4 厳密計算 (Exact S2) · スタック無限 vs 実効 50pt',
       methodEn: 'Exact S2–S4 Solver · ∞ Stack vs 50pt Stack'
     }
@@ -770,7 +767,8 @@
       ]),
       renderBoardRow(t.quiz_row_top, q.myBoard.top, 3),
       renderBoardRow(t.quiz_row_mid, q.myBoard.mid, 5),
-      renderBoardRow(t.quiz_row_bot, q.myBoard.bot, 5)
+      renderBoardRow(t.quiz_row_bot, q.myBoard.bot, 5),
+      renderBoardRow(isJa ? '捨て札' : 'Discards', q.discards, q.discards.length)
     ]);
 
     const oppBox = el('div', { className: 'board-box' }, [
@@ -901,14 +899,14 @@
               text: t.quiz_share_x
             }),
             el('a', {
-              className: 'btn btn-ghost btn-sm',
-              href: lang === 'en' ? `${WEB_APP_URL}?lang=en` : WEB_APP_URL,
+              className: 'btn btn-gold btn-sm',
+              href: ofcQuizLink(WEB_APP_URL, q, lang),
               target: '_blank',
               rel: 'noopener',
               text: t.quiz_web_cta
             }),
             el('a', {
-              className: 'btn btn-gold btn-sm',
+              className: 'btn btn-ghost btn-sm',
               href: APP_STORE_URL,
               target: '_blank',
               rel: 'noopener',
