@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>チャイポ点数表（ロイヤリティ早見表）＆ルール完全ガイド【無料計算ツール付き】— OFC Optimizer</title>
+    <title>ちゃいぽ点数表｜トップ・ミドル・ボトムの早見表と無料点数計算 — OFC Optimizer</title>
     <meta
       name="description"
-      content="チャイポ（ちゃいぽ / チャイニーズポーカー / OFC パイナップル）の完全点数表（トップ66〜AAA・ミドル・ボトムのロイヤリティ早見表）、スクープ・ファウル清算、ファンタジーランド（14〜17枚）突入＆継続条件を1ページで即確認。無料ロイヤリティ計算ツール＆5秒清算アプリ付き。"
+      content="チャイポ（OFC）のロイヤリティを一覧で確認。トップのQQは7点、KKは8点、AAは9点。フラッシュはミドル8点、ボトム4点です。3段の合計や、スクープ・ファウルを含む対戦の点数を無料で計算できます。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/rules-and-royalties/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/rules-and-royalties/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="チャイポ点数表（ロイヤリティ早見表）＆ルール完全ガイド【無料計算ツール付き】" />
+    <meta property="og:title" content="ちゃいぽ点数表｜トップ・ミドル・ボトムの早見表と無料点数計算" />
     <meta
       property="og:description"
-      content="トップ66〜AAA・ミドル・ボトムの完全点数表、ファウル清算、ファンタジーランド突入・継続条件をスマホで見やすく整理。無料計算ツール＆5秒点数清算へ直結。"
+      content="チャイポ（OFC）のロイヤリティを一覧で確認。トップのQQは7点、KKは8点、AAは9点。フラッシュはミドル8点、ボトム4点です。3段の合計や、スクープ・ファウルを含む対戦の点数を無料で計算できます。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/rules-and-royalties/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261211" />
@@ -36,14 +36,20 @@
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <style>
+      .score-jumps { display: flex; flex-wrap: wrap; gap: 0 12px; }
+      .score-jumps a { color: var(--gold); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+      .score-jumps + h2 { margin-top: 12px; }
+      .article-body :is(h2, .flip-card)[id] { scroll-margin-top: 112px; }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "チャイポ点数表（ロイヤリティ早見表）＆ルール完全ガイド",
-        "description": "オープンフェイスチャイニーズポーカー（OFC Pineapple / チャイポ）のルール、トップ・ミドル・ボトムのロイヤリティ点数表、ファウル清算、ファンタジーランド条件をまとめた完全リファレンス。",
+        "headline": "ちゃいぽ点数表｜トップ・ミドル・ボトムの早見表と無料点数計算",
+        "description": "チャイポ（OFC）のロイヤリティを一覧で確認。トップのQQは7点、KKは8点、AAは9点。フラッシュはミドル8点、ボトム4点です。3段の合計や、スクープ・ファウルを含む対戦の点数を無料で計算できます。",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-05",
+        "dateModified": "2026-12-12",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -135,34 +141,72 @@
           <span>ルール＆ロイヤリティ点数表</span>
         </nav>
 
-        <div class="eyebrow">COMPLETE REFERENCE · OFC PINEAPPLE</div>
-        <h1 class="hero-title" style="font-size:clamp(1.52rem,4vw,2.55rem);margin-bottom:14px;">
-          チャイポ（OFC パイナップル）<br /><span class="gold">点数表＆ルール完全ガイド</span>
+        <h1 class="hero-title" style="font-size:clamp(1.55rem,4vw,2.55rem);margin:0 0 12px;">
+          <span class="gold">ちゃいぽ点数表</span>（OFC）
         </h1>
-        <p class="lead">
-          オープンフェイスチャイニーズポーカー（OFC Pineapple）の基本進行、トップ・ミドル・ボトムのロイヤリティ早見表、スクープ・ファウル清算、ファンタジーランドの突入＆継続条件までを 1 ページに凝縮しました。リアル卓での点数確認や初心者ガイドとしてブックマークして使えます。
-        </p>
+        <p>チャイポのトップは <strong>QQで7点、KKで8点、AAで9点</strong>。ファウルしなければ、負けた段のロイヤリティ（役のボーナス点）も加算します。</p>
+        <nav class="score-jumps" aria-label="点数表の目次">
+          <a href="#lower-points">ミドル・ボトム</a>
+          <a href="#mini-royalty-calc">合計を計算</a>
+          <a href="#settlement">清算方法</a>
+        </nav>
 
-        <div class="hero-ctas" style="margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算ツールを開く ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の 1 問（毎日無料）に挑戦 →</a>
+        <h2 id="top-points">トップの点数表（3枚）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" aria-labelledby="top-points" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>役</th>
+                <th style="white-space:nowrap;">点数</th>
+                <th>FL（次局）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>66</td><td style="white-space:nowrap;">+1&nbsp;pt</td><td>—</td></tr>
+              <tr><td>77</td><td style="white-space:nowrap;">+2&nbsp;pt</td><td>—</td></tr>
+              <tr><td>88</td><td style="white-space:nowrap;">+3&nbsp;pt</td><td>—</td></tr>
+              <tr><td>99</td><td style="white-space:nowrap;">+4&nbsp;pt</td><td>—</td></tr>
+              <tr><td>TT</td><td style="white-space:nowrap;">+5&nbsp;pt</td><td>—</td></tr>
+              <tr><td>JJ</td><td style="white-space:nowrap;">+6&nbsp;pt</td><td>—</td></tr>
+              <tr><td><strong>QQ</strong></td><td style="white-space:nowrap;"><strong>+7&nbsp;pt</strong></td><td><strong>突入 14 枚</strong></td></tr>
+              <tr><td><strong>KK</strong></td><td style="white-space:nowrap;"><strong>+8&nbsp;pt</strong></td><td><strong>突入 15 枚</strong></td></tr>
+              <tr><td><strong>AA</strong></td><td style="white-space:nowrap;"><strong>+9&nbsp;pt</strong></td><td><strong>突入 16 枚</strong></td></tr>
+              <tr><td>222</td><td style="white-space:nowrap;">+10&nbsp;pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
+              <tr><td>333〜666</td><td style="white-space:nowrap;">+11〜+14 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
+              <tr><td>777〜KKK</td><td style="white-space:nowrap;">+15〜+21 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
+              <tr><td><strong>AAA</strong></td><td style="white-space:nowrap;"><strong>+22&nbsp;pt</strong></td><td><strong>突入 17 枚 / 継続</strong></td></tr>
+            </tbody>
+          </table>
         </div>
 
-        <h2>1. 30 秒でわかる OFC パイナップルの進行ルール</h2>
-        <ul>
-          <li><strong>3 段（13 枚）のボードを作る：</strong>トップ 3 枚・ミドル 5 枚・ボトム 5 枚にカードを配置します。</li>
-          <li><strong>初手（ストリート 0）：</strong>配られた 5 枚をすべて好きな段に配置します（捨て札なし）。</li>
-          <li><strong>2〜5 巡目（ストリート 1〜4）：</strong>毎回 3 枚引き、<strong>2 枚を配置・1 枚を裏向きで捨てる</strong>を 4 回繰り返して計 13 枚を完成させます。</li>
-          <li><strong>絶対条件（ファウル禁止）：</strong>完成時に <strong>ボトム ≥ ミドル ≥ トップ</strong> の強さ順になっていなければなりません。逆転すると<strong>ファウル（バースト）</strong>となり、自分の役とロイヤリティがすべて無効になります。</li>
-        </ul>
+        <h2 id="lower-points">ミドル・ボトムの点数表（各5枚）</h2>
+        <div class="data-table-wrap">
+          <table class="data-table" aria-labelledby="lower-points" style="min-width:0;">
+            <thead>
+              <tr>
+                <th>役（5 枚）</th>
+                <th>ミドル</th>
+                <th>ボトム</th>
+                <th>FL継続</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>スリーカード</td><td><strong>+2&nbsp;pt</strong></td><td>0&nbsp;pt</td><td>—</td></tr>
+              <tr><td>ストレート</td><td><strong>+4&nbsp;pt</strong></td><td>+2&nbsp;pt</td><td>—</td></tr>
+              <tr><td>フラッシュ</td><td><strong>+8&nbsp;pt</strong></td><td>+4&nbsp;pt</td><td>—</td></tr>
+              <tr><td>フルハウス</td><td><strong>+12&nbsp;pt</strong></td><td>+6&nbsp;pt</td><td>—</td></tr>
+              <tr><td>フォーカード</td><td><strong>+20&nbsp;pt</strong></td><td>+10&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
+              <tr><td>ストレートフラッシュ</td><td><strong>+30&nbsp;pt</strong></td><td>+15&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
+              <tr><td>ロイヤルフラッシュ</td><td><strong>+50&nbsp;pt</strong></td><td>+25&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
 
-        <h2>2. ロイヤリティ点数表（完全版）＋ 即時計算ツール</h2>
-        <p>
-          ロイヤリティは「特定の強い役を作ったときにもらえるボーナス点」です。ファウルしていなければ、その段で負けていても自分のロイヤリティは加算されます。
-        </p>
+        <p>トップではストレートとフラッシュは成立しません。ミドルはストレート以上ならボトムの2倍で、スリーカードにも2点がつきます。</p>
+        <p>FLはファンタジーランドの略です。配られる枚数と継続条件は卓のルールで変わります。<a href="#fantasy" style="color:var(--gold);">この表のFL条件を見る</a></p>
 
         <div class="flip-card gold" id="mini-royalty-calc" style="margin:18px 0 24px;">
-          <h3 style="margin-top:0;">⚡ 自分のボードのロイヤリティを今すぐ計算</h3>
+          <h2 style="margin-top:0;">3段のロイヤリティを計算</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
             <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
               <span>トップ（3 枚）</span>
@@ -214,7 +258,7 @@
               <strong id="rc-total" style="font-size:26px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">+21 pt</strong>
               <span id="rc-fl" style="margin-left:8px;font-size:12px;font-weight:700;color:#34d399;">★ 次局 FL 14 枚突入</span>
             </div>
-            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">HU・3-Way 点数清算を 5 秒で計算 ↗</a>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">2人・3人の点数を無料で計算 ↗</a>
           </div>
         </div>
         <script>
@@ -258,65 +302,25 @@
           })();
         </script>
 
-        <h3>トップ（3 枚）のロイヤリティ</h3>
-        <p>※トップは 3 枚のためストレート・フラッシュは成立せず、ハイカード・ワンペア・スリーカードの 3 種のみです。</p>
-        <div class="data-table-wrap">
-          <table class="data-table" style="min-width:0;">
-            <thead>
-              <tr>
-                <th>役（トップ 3 枚）</th>
-                <th style="white-space:nowrap;">点数</th>
-                <th>ファンタジーランド</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>66（ワンペア）</td><td style="white-space:nowrap;">+1&nbsp;pt</td><td>—</td></tr>
-              <tr><td>77</td><td style="white-space:nowrap;">+2&nbsp;pt</td><td>—</td></tr>
-              <tr><td>88</td><td style="white-space:nowrap;">+3&nbsp;pt</td><td>—</td></tr>
-              <tr><td>99</td><td style="white-space:nowrap;">+4&nbsp;pt</td><td>—</td></tr>
-              <tr><td>TT</td><td style="white-space:nowrap;">+5&nbsp;pt</td><td>—</td></tr>
-              <tr><td>JJ</td><td style="white-space:nowrap;">+6&nbsp;pt</td><td>—</td></tr>
-              <tr><td><strong>QQ</strong></td><td style="white-space:nowrap;"><strong>+7&nbsp;pt</strong></td><td><strong>突入 14 枚</strong></td></tr>
-              <tr><td><strong>KK</strong></td><td style="white-space:nowrap;"><strong>+8&nbsp;pt</strong></td><td><strong>突入 15 枚</strong></td></tr>
-              <tr><td><strong>AA</strong></td><td style="white-space:nowrap;"><strong>+9&nbsp;pt</strong></td><td><strong>突入 16 枚</strong></td></tr>
-              <tr><td>222（スリーカード）</td><td style="white-space:nowrap;">+10&nbsp;pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td>333〜666</td><td style="white-space:nowrap;">+11〜+14 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td>777〜KKK</td><td style="white-space:nowrap;">+15〜+21 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td><strong>AAA</strong></td><td style="white-space:nowrap;"><strong>+22&nbsp;pt</strong></td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-            </tbody>
-          </table>
+        <p>例：トップがQQ、ミドルがフラッシュ、ボトムがフルハウスなら、ロイヤリティは <strong>7＋8＋6＝21点</strong> です。対戦の清算では、ここから相手のロイヤリティを引き、各段の勝敗とスクープの点数を加えます。</p>
+        <div class="hero-ctas" style="margin-bottom:28px;">
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily" target="_blank" rel="noopener">今日の1問で配置を練習 →</a>
         </div>
 
-        <h3>ミドル（5 枚）＆ ボトム（5 枚）のロイヤリティ</h3>
-        <p>※ミドルはボトムの <strong>2 倍</strong> の点数になり、さらにスリーカード（+2 pt）からロイヤリティが付きます。</p>
-        <div class="data-table-wrap">
-          <table class="data-table" style="min-width:0;">
-            <thead>
-              <tr>
-                <th>役（5 枚）</th>
-                <th>ミドル（5枚）</th>
-                <th>ボトム（5枚）</th>
-                <th>ファンタジー継続</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>スリーカード</td><td><strong>+2&nbsp;pt</strong></td><td>0&nbsp;pt</td><td>—</td></tr>
-              <tr><td>ストレート</td><td><strong>+4&nbsp;pt</strong></td><td>+2&nbsp;pt</td><td>—</td></tr>
-              <tr><td>フラッシュ</td><td><strong>+8&nbsp;pt</strong></td><td>+4&nbsp;pt</td><td>—</td></tr>
-              <tr><td>フルハウス</td><td><strong>+12&nbsp;pt</strong></td><td>+6&nbsp;pt</td><td>—</td></tr>
-              <tr><td>フォーカード</td><td><strong>+20&nbsp;pt</strong></td><td>+10&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
-              <tr><td>ストレートフラッシュ</td><td><strong>+30&nbsp;pt</strong></td><td>+15&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
-              <tr><td>ロイヤルフラッシュ</td><td><strong>+50&nbsp;pt</strong></td><td>+25&nbsp;pt</td><td><strong>ボトムで継続</strong></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h2>チャイポの基本ルール</h2>
+        <ul>
+          <li><strong>3 段（13 枚）のボードを作る：</strong>トップ 3 枚・ミドル 5 枚・ボトム 5 枚にカードを配置します。</li>
+          <li><strong>初手（ストリート 0）：</strong>配られた 5 枚をすべて好きな段に配置します（捨て札なし）。</li>
+          <li><strong>2〜5 巡目（ストリート 1〜4）：</strong>毎回 3 枚引き、<strong>2 枚を配置・1 枚を裏向きで捨てる</strong>を 4 回繰り返して計 13 枚を完成させます。</li>
+          <li><strong>絶対条件（ファウル禁止）：</strong>完成時に <strong>ボトム ≥ ミドル ≥ トップ</strong> の強さ順になっていなければなりません。逆転すると<strong>ファウル（バースト）</strong>となり、自分の役とロイヤリティがすべて無効になります。</li>
+        </ul>
 
-        <h2>3. スコア清算・スクープ・ファウルの計算方法</h2>
+        <h2 id="settlement">勝敗・スクープ・ファウルの計算方法</h2>
         <div class="flip-grid">
           <div class="flip-card">
             <h3>通常清算（両者ファウルなし）</h3>
             <p>
-              <strong>① 行ポイント：</strong>トップ・ミドル・ボトムをそれぞれ比較し、勝った段ごとに <strong>+1 pt</strong>（引き分け 0 pt）。<br />
+              <strong>① 行ポイント：</strong>トップ・ミドル・ボトムをそれぞれ比較し、勝ちなら <strong>+1 pt</strong>、負けなら <strong>−1 pt</strong>（引き分け 0 pt）。<br />
               <strong>② スクープボーナス：</strong>3 段すべて勝つとさらに <strong>+3 pt</strong>（行ポイントと合わせて <strong>+6 pt</strong>）。<br />
               <strong>③ ロイヤリティ差：</strong>「自分のロイヤリティ合計 − 相手のロイヤリティ合計」を加算します。
             </p>
@@ -334,7 +338,7 @@
           <a class="btn btn-ghost btn-sm" href="../scoring-examples/">点数計算＆ファウル実例 4 選を見る →</a>
         </div>
 
-        <h2>4. ファンタジーランド（FL）突入・継続条件と期待値</h2>
+        <h2 id="fantasy">ファンタジーランド（FL）突入・継続条件と期待値</h2>
         <ul>
           <li><strong>突入条件：</strong>通常局でファウルせずにトップへ <strong>QQ 以上</strong> を作ると、次局は手札を一括配布される「ファンタジーランド」に突入します（QQ=14枚 / KK=15枚 / AA=16枚 / Trips=17枚）。</li>
           <li><strong>継続（リファンタジー）条件：</strong>ファンタジー局でファウルせずに<strong>「トップでスリーカード」</strong>または<strong>「ボトムでフォーカード以上」</strong>を作ると、次局もファンタジーが継続します。</li>
@@ -345,7 +349,7 @@
           <a href="../fantasyland-ev-guide/" style="color:var(--gold);font-weight:700;">ファンタジーランド期待値表ガイド</a> で詳しく公開しています。
         </p>
 
-        <h2>5. ジョーカー（ワイルドカード）の扱い</h2>
+        <h2>ジョーカー（ワイルドカード）の扱い</h2>
         <div class="methodology-box" style="margin-top:0;">
           54 枚ルールではジョーカー 2 枚が任意のカード（別の段に置かれたカードと同じスート・ランクを含む／同一段内の完全重複のみ不可）として機能します。また、ある段でジョーカーを最も強い役として読むと下の段より強くなってファウルしてしまう場合でも、<strong>ファウルを回避できる最も強い合法役へ自動的に降格</strong>して評価されます。
         </div>
