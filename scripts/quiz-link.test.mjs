@@ -1,8 +1,11 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import vm from 'node:vm';
 
+const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
 const build = vm.runInNewContext(read('quiz-link.js') + '\nofcQuizLink', { URL, URLSearchParams });
 // Original public examples, including dead cards from the matching archived deals.
@@ -45,4 +48,33 @@ test('LP answers match the displayed plays from the 54-card Ultimate solver (202
       quiz.options.forEach(({ev,fl,foul,rank}, j) => assert.deepEqual([ev,fl,foul,rank], expected[i][j]));
     });
   }
+});
+
+test('all prefilled flat/quiz deep links across HTML and llms.txt specify an explicit fl mode', () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      if (ent.name === '.git' || ent.name === 'node_modules') continue;
+      const full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (ent.name.endsWith('.html') || ent.name === 'llms.txt') files.push(full);
+    }
+  };
+  walk(ROOT_DIR);
+  const missing = [];
+  const validFl = new Set(['ultimate', 'progressive', 'classic']);
+  for (const file of files) {
+    const rel = path.relative(ROOT_DIR, file);
+    const text = readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/https:\/\/app\.ofcoptimizer\.com\/\?[^"'\s<>`)]+/g)) {
+      const u = new URL(m[0].replace(/&amp;/g, '&'));
+      const mode = (u.searchParams.get('mode') || '').toLowerCase();
+      if (mode !== 'flat' && mode !== 'quiz' && mode !== 'spot-quiz') continue;
+      const hasSpot = ['s', 'h', 't', 'm', 'b', 'd'].some((k) => u.searchParams.has(k));
+      if (!hasSpot) continue;
+      const fl = u.searchParams.get('fl');
+      if (!fl || !validFl.has(fl)) missing.push(`${rel}: ${u.href}`);
+    }
+  }
+  assert.deepEqual(missing, []);
 });

@@ -191,10 +191,28 @@ function validateAppDeepLink(rawUrl, sourceFile) {
   if (lang !== null && lang !== 'ja' && lang !== 'en' && lang !== 'ru') {
     addError('deep-link', `${sourceFile}: invalid lang "${lang}" in ${rawUrl}`);
   }
+  const fl = u.searchParams.get('fl');
+  if (fl !== null && fl !== 'ultimate' && fl !== 'progressive' && fl !== 'classic') {
+    addError('deep-link', `${sourceFile}: invalid fl "${fl}" in ${rawUrl}`);
+  }
+  const isSpotMode = mode !== null && (mode.toLowerCase() === 'flat' || mode.toLowerCase() === 'quiz' || mode.toLowerCase() === 'spot-quiz');
+  const hasPrefilledSpot = ['s', 'h', 't', 'm', 'b', 'd'].some((k) => u.searchParams.has(k));
+  if (isSpotMode && hasPrefilledSpot && fl === null) {
+    addError('deep-link', `${sourceFile}: prefilled ${mode} deep link must explicitly specify fl=ultimate|progressive|classic (${rawUrl})`);
+  }
+  const seenParamKeys = new Set();
+  for (const [k] of u.searchParams.entries()) {
+    if (seenParamKeys.has(k)) {
+      addError('deep-link', `${sourceFile}: duplicate query param "${k}" in ${rawUrl}`);
+    }
+    seenParamKeys.add(k);
+  }
   if (sourceFile.startsWith('en/') && lang !== 'en') {
     addError('deep-link', `${sourceFile}: EN page app link must include lang=en (${rawUrl})`);
   } else if (sourceFile.startsWith('ru/') && lang !== 'ru') {
     addError('deep-link', `${sourceFile}: RU page app link must include lang=ru (${rawUrl})`);
+  } else if (sourceFile.endsWith('.html') && !sourceFile.startsWith('en/') && !sourceFile.startsWith('ru/') && lang !== null && lang !== 'ja') {
+    addError('deep-link', `${sourceFile}: JA page app link has non-ja lang="${lang}" (${rawUrl})`);
   }
   const cardParams = ['h', 't', 'm', 'b', 'd', 'x', 'ot', 'om', 'ob', 'ot2', 'om2', 'ob2', 'cards'];
   const seenCards = new Set();
