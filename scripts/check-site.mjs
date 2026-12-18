@@ -855,6 +855,13 @@ if (fileExists('styles.css')) {
 }
 for (const relHtml of htmlFiles) {
   const html = readText(relHtml);
+  if (!PUBLIC_EXCLUDED_HTML.has(relHtml)) {
+    const footerIdx = html.search(/<footer\b/i);
+    const bodyBeforeFooter = footerIdx >= 0 ? html.slice(0, footerIdx) : html;
+    if (!/apps\.apple\.com\/.*id6757732173/i.test(bodyBeforeFooter)) {
+      addError('conversion', `${relHtml}: public page is missing an iOS App Store CTA before <footer> (id6757732173)`);
+    }
+  }
   if (html.includes('id="lightbox"') && !html.includes('class="lightbox-close"')) {
     addError('a11y', `${relHtml}: lightbox is missing a native <button class="lightbox-close">`);
   }

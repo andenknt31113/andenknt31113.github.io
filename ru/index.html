@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>OFC Optimizer — Офлайн ИИ-солвер и тренажёр по Китайскому покеру Ананас (Web и iOS)</title>
+    <title>OFC Optimizer — Офлайн ИИ-солвер Китайского покера Ананас</title>
     <meta
       name="description"
-      content="100% офлайн ИИ-солвер по OFC Pineapple (Китайский покер Ананас): 54 и 52 карты, режимы ФЛ Ultimate / Progressive / Classic, столы HU и 3-Way (3-Max), эффективные стеки 50pt–∞ и произвольные стеки, ИИ-разбор раздачи и бесплатная веб-версия."
+      content="100% офлайн ИИ-солвер OFC Pineapple (Web и iOS): столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:title" content="OFC Optimizer — ИИ-солвер и тренажёр по Китайскому покеру Ананас" />
+    <meta property="og:title" content="OFC Optimizer — Офлайн ИИ-солвер Китайского покера Ананас" />
     <meta
       property="og:description"
-      content="Локальный солвер улиц S0–S4 (улучшенная точность S0), 54 и 52 карты, Ultimate / Progressive / Classic ФЛ, HU и 3-Way (3-Max), стеки 50pt–∞ и бесплатная веб-версия."
+      content="100% офлайн ИИ-солвер OFC Pineapple (Web и iOS): столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261211" />
@@ -36,6 +36,20 @@
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <style>
+      .hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; font-size: 14px; }
+      .hero-links a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+      .hero-links a:first-child { color: var(--gold); }
+      .hero .hero-ctas { margin-bottom: 4px; }
+      @media (max-width: 480px) {
+        .hero { padding: 26px 0 36px; }
+        .hero .hero-ctas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .hero .btn { padding: 12px 6px; font-size: 14px; }
+        .hero-links { justify-content: space-around; font-size: 14px; gap: 8px; }
+        .hero .trust-pills { display: grid; grid-template-columns: 1fr 1fr; }
+        .hero .trust-pill { text-align: center; padding-inline: 4px; }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -169,7 +183,7 @@
               Решайте каждую улицу <span class="gold">Китайского покера Ананас.</span>
             </h1>
             <p class="hero-sub">
-              Полноценный солвер улиц S0–S4 (с адаптивным 3-фазным поиском на S0), ИИ-разбор раздачи, пресеты стеков (50pt–∞ и Вы / Опп), колоды 54 и 52 карты, <strong>Ultimate / Progressive / Classic (14к)</strong> и <strong>HU / 3-Way (3-Max)</strong> в один клик. Запускайте бесплатно в браузере на ПК, Android или iPhone — с единым Pro для Web и iOS.
+              Введите сыгранную раздачу и посмотрите EV каждого варианта раскладки. 1 бесплатный расчёт солвера и 1 ИИ-разбор всей раздачи каждый день — без регистрации, 100% офлайн.
             </p>
             <div class="hero-ctas">
               <a
@@ -177,19 +191,23 @@
                 href="https://app.ofcoptimizer.com/?lang=ru"
                 target="_blank"
                 rel="noopener"
-              >Открыть Web-версию бесплатно</a>
+              >Открыть солвер</a>
               <a
                 class="btn btn-ghost"
-                href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru"
+                href="https://apps.apple.com/app/id6757732173"
                 target="_blank"
                 rel="noopener"
-              >Задача дня (бесплатно)</a>
+              >iPhone (App Store)</a>
+            </div>
+            <div class="hero-links">
+              <a href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня (бесплатно) ↗</a>
+              <a href="#pricing">Сравнить тарифы</a>
             </div>
             <div class="trust-pills">
-              <span class="trust-pill">100% на устройстве · Без очереди</span>
-              <span class="trust-pill">54к / 52к · Ultimate / Progressive / Classic ФЛ</span>
-              <span class="trust-pill">HU и 3-Way (3-Max) · Стеки 50pt–∞</span>
-              <span class="trust-pill">Единый Pro для Web и iPhone</span>
+              <span class="trust-pill">Офлайн на iPhone</span>
+              <span class="trust-pill">54 и 52 карты</span>
+              <span class="trust-pill">2 или 3 игрока</span>
+              <span class="trust-pill">3 режима Фантазии</span>
             </div>
           </div>
           <div class="hero-visual">

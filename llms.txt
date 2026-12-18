@@ -20,7 +20,7 @@
 - [Complete Guides Hub — All 21 Guides (Japanese)](https://ofcoptimizer.com/guides/)
 - [Complete Guides Hub — All 21 Guides (Russian / Русский)](https://ofcoptimizer.com/ru/guides/)
 - [Russian Beginner Guide & 3-Step Practice Plan](https://ofcoptimizer.com/ru/beginner-guide/)
-- [Russian Rules & Royalties Chart](https://ofcoptimizer.com/ru/rules-and-royalties/)
+- [Russian Rules, Royalties Chart & Interactive Royalty/Foul Calculator](https://ofcoptimizer.com/ru/rules-and-royalties/)
 - [Russian Hand Rankings, 3-Card Top & Tiebreakers](https://ofcoptimizer.com/ru/hand-rankings/)
 - [Russian Scoring & Foul Settlement Examples](https://ofcoptimizer.com/ru/scoring-examples/)
 - [Russian Foul Rules, Penalty Math & Prevention Guide](https://ofcoptimizer.com/ru/foul-guide/)

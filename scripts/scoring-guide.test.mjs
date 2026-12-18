@@ -4,7 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 function guide(lang) {
-  const prefix = lang === 'en' ? 'en/' : '';
+  const prefix = lang === 'ja' ? '' : lang + '/';
   return readFileSync(new URL('../' + prefix + 'rules-and-royalties/index.html', import.meta.url), 'utf8');
 }
 
@@ -30,7 +30,7 @@ function calculator(html) {
   return fields;
 }
 
-for (const lang of ['ja', 'en']) {
+for (const lang of ['ja', 'en', 'ru']) {
   test(lang + ' royalty selector covers every paying pair and every trip rank', () => {
     const top = calculator(guide(lang))['rc-top'];
     const ranks = '23456789TJQKA';
@@ -62,7 +62,7 @@ for (const lang of ['ja', 'en']) {
       // Grouped choices cannot detect kickers or rank order within one category.
       const foul = (points >= 10 && i === 0) || i > j + 1;
       assert.equal(total.textContent, foul ? '0 pt' : '+' + (points + m + b) + ' pt');
-      assert.equal(/FOUL|ファウル/.test(fl.textContent), foul);
+      assert.equal(/FOUL|ファウル|ФОЛ/.test(fl.textContent), foul);
       if (!foul && points >= 10) assert.match(fl.textContent, /17/);
     }
   });

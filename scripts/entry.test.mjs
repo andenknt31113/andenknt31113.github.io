@@ -30,6 +30,9 @@ test('only recognized referral buckets are forwarded, never raw query or referre
   assert.equal(render({ href, referrer, search: '?utm_source=unknown-user' }).link.href,
     origin + '/via-en-google-solver?mode=flat&lang=en#solver');
   assert.equal(render({ search: '?utm_source=Reddit', referrer }).link.href, origin + '/via-en-reddit-web');
+  for (const regionalGoogle of ['https://www.google.com.ua/', 'https://www.google.ru/', 'https://www.google.de/', 'https://www.google.dk/', 'https://www.google.cz/']) {
+    assert.equal(render({ lang: 'ru', referrer: regionalGoogle }).link.href, origin + '/via-ru-google-web');
+  }
   assert.equal(render({ referrer: 'https://google.com.invalid/' }).link.href, origin + '/via-en-other-web');
   assert.equal(render({ referrer: 'broken' }).link.href, origin + '/via-en-unknown-web');
 });

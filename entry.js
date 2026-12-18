@@ -7,7 +7,12 @@
   const lang = document.documentElement.lang;
   if (!['ja', 'en', 'ru'].includes(lang)) return;
   const sources = {
-    google: ['google.com', 'google.co.jp', 'google.co.uk', 'google.ca', 'google.com.au'],
+    google: [
+      'google.com', 'google.co.jp', 'google.co.uk', 'google.ca', 'google.com.au',
+      'google.com.ua', 'google.ru', 'google.de', 'google.fr', 'google.dk',
+      'google.cz', 'google.nl', 'google.se', 'google.es', 'google.com.sg',
+      'google.com.hk', 'google.com.tw'
+    ],
     search: ['bing.com', 'duckduckgo.com', 'yahoo.co.jp', 'yahoo.com', 'yandex.ru', 'yandex.com'],
     note: ['note.com'],
     reddit: ['reddit.com'],
