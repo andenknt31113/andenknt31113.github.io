@@ -29,9 +29,9 @@
       pill_stacks: '2人卓・3人卓（3-Way）',
       pill_webapp: 'FL 3 ルール・50pt〜∞',
       quiz_kicker: '厳密 OFC クイズ',
-      quiz_heading: 'あなたの OFC 直感、厳密計算に勝てるか？',
+      quiz_heading: '2枚を置いて1枚を捨てる。あなたならどうする？',
       quiz_desc:
-        '実戦から厳選した 3 問をブラウザ上でそのまま解けます。すべて専用ソルバー＋最新 FL 価値テーブルで検証した期待値（EV）・FL 突入率・ファウル率を即時採点。',
+        '無料の3問で、選んだ手の期待値とファウル率を比べられます。2人卓・54枚（ジョーカー2枚）・スタック無制限。Ultimate FLは継続時も同じ枚数です。',
       feat_kicker: '主要機能',
       feat_heading: '強くなるために必要な道具を、スマホにも PC にも。',
       feat_desc:
@@ -100,9 +100,9 @@
       pill_stacks: '2 or 3 players',
       pill_webapp: '3 Fantasyland rules',
       quiz_kicker: 'Free OFC trainer',
-      quiz_heading: 'Would you give up a guaranteed trip to Fantasyland?',
+      quiz_heading: 'Which two cards would you play?',
       quiz_desc:
-        'Choose where to place two cards and which one to discard. See how each play changes your expected points, foul risk and chance of reaching Fantasyland.',
+        'Try three free hands and compare expected points and foul risk. Heads-up, 54 cards with two jokers, no stack cap. Ultimate Fantasyland keeps the same card count on a repeat.',
       feat_kicker: 'How to practice',
       feat_heading: 'Replay the decision that cost you the most',
       feat_desc:
@@ -622,7 +622,8 @@
   }
 
   let lang = detectInitialLang();
-  let activeQuizIdx = 0;
+  let activeQuizIdx = ofcQuizStart(QUIZZES, window.location.search);
+  window.addEventListener('hashchange', () => ofcQuizLanguageLinks(QUIZZES[activeQuizIdx].id));
   const quizAnswers = {}; // { [quizId]: optionIndex }
 
   /* ---------------- Helpers ---------------- */
@@ -676,7 +677,7 @@
   }
 
   function buildShareUrl(solvedCorrect, total, isRight, q) {
-    const pageUrl = lang === 'en' ? 'https://ofcoptimizer.com/en/#quiz' : 'https://ofcoptimizer.com/#quiz';
+    const pageUrl = ofcQuizPageUrl(q.id, lang);
     const text =
       lang === 'en'
         ? `Scored ${solvedCorrect}/${total} on the OFC Optimizer exact Pineapple OFC quiz (${isRight ? 'nailed' : 'tested'} ${q.tabEn})! Can you beat the solver?`
@@ -756,7 +757,8 @@
 
     const headerBar = el('div', { className: 'quiz-tabs' }, [
       tabList,
-      el('span', { className: 'quiz-score-pill', text: t.quiz_solved_fmt(solvedCorrect, QUIZZES.length) })
+      el('span', { className: 'quiz-score-pill', text: t.quiz_solved_fmt(solvedCorrect, QUIZZES.length) }),
+      ofcQuizCopyControl(q.id, lang)
     ]);
 
     const myCount = q.myBoard.top.length + q.myBoard.mid.length + q.myBoard.bot.length;
@@ -919,6 +921,7 @@
     }
 
     root.replaceChildren(...nodes);
+    ofcQuizLanguageLinks(q.id);
 
     if (focusTarget === 'tab') {
       const activeTab = root.querySelector(`[data-quiz-tab="${q.id}"]`);

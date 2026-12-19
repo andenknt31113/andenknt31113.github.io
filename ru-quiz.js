@@ -201,7 +201,8 @@
     }
   ];
 
-  let activeQuizIdx = 0;
+  let activeQuizIdx = ofcQuizStart(QUIZZES, window.location.search);
+  window.addEventListener('hashchange', () => ofcQuizLanguageLinks(QUIZZES[activeQuizIdx].id));
   const quizAnswers = {};
 
   function el(tag, attrs, children) {
@@ -256,7 +257,7 @@
   }
 
   function buildShareUrl(solvedCorrect, total, q) {
-    const pageUrl = 'https://ofcoptimizer.com/ru/#quiz';
+    const pageUrl = ofcQuizPageUrl(q.id, 'ru');
     const text = `Набрал ${solvedCorrect}/${total} в точном OFC Ананас квизе от OFC Optimizer (${q.tab})! Обыграете солвер?`;
     return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
   }
@@ -329,7 +330,8 @@
 
     const headerBar = el('div', { className: 'quiz-tabs' }, [
       tabList,
-      el('span', { className: 'quiz-score-pill', text: COPY.solved_fmt(solvedCorrect, QUIZZES.length) })
+      el('span', { className: 'quiz-score-pill', text: COPY.solved_fmt(solvedCorrect, QUIZZES.length) }),
+      ofcQuizCopyControl(q.id, 'ru')
     ]);
 
     const myCount = q.myBoard.top.length + q.myBoard.mid.length + q.myBoard.bot.length;
@@ -492,6 +494,7 @@
     }
 
     root.replaceChildren(...nodes);
+    ofcQuizLanguageLinks(q.id);
 
     if (focusTarget === 'tab') {
       const activeTab = root.querySelector(`[data-quiz-tab="${q.id}"]`);
