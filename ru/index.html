@@ -4,10 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
-    <title>OFC Optimizer — Офлайн ИИ-солвер Китайского покера Ананас</title>
+    <title>OFC Optimizer — Солвер для китайского покера Ананас</title>
     <meta
       name="description"
-      content="100% офлайн ИИ-солвер OFC Pineapple (Web и iOS): столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
+      content="Бесплатный солвер OFC Pineapple в браузере и офлайн на iPhone: столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/" />
@@ -18,10 +18,10 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:title" content="OFC Optimizer — Офлайн ИИ-солвер Китайского покера Ананас" />
+    <meta property="og:title" content="OFC Optimizer — Солвер для китайского покера Ананас" />
     <meta
       property="og:description"
-      content="100% офлайн ИИ-солвер OFC Pineapple (Web и iOS): столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
+      content="Бесплатный солвер OFC Pineapple в браузере и офлайн на iPhone: столы HU и 3-Way, 54 и 52 карты, правила ФЛ Ultimate / Progressive / Classic, стеки 50pt–∞ и разбор раздач."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261211" />
@@ -38,7 +38,7 @@
     <link rel="stylesheet" href="../styles.css?v=20261210-1" />
     <style>
       .hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; font-size: 14px; }
-      .hero-links a { padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
+      .hero-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
       .hero-links a:first-child { color: var(--gold); }
       .hero .hero-ctas { margin-bottom: 4px; }
       @media (max-width: 480px) {
@@ -60,7 +60,7 @@
         "inLanguage": ["ja", "en", "ru"],
         "url": "https://ofcoptimizer.com/ru/",
         "downloadUrl": "https://apps.apple.com/app/id6757732173",
-        "description": "100% офлайн ИИ-солвер и тренажёр по Китайскому покеру Ананас (OFC Pineapple): улицы S0–S4, колоды 54 и 52 карты, режимы Фантазии Ultimate / Progressive / Classic, столы HU и 3-Way (3-Max), стеки 50pt–∞ и произвольные стеки, ИИ-разбор раздачи и бесплатное веб-приложение.",
+        "description": "ИИ-солвер и тренажёр по Китайскому покеру Ананас (OFC Pineapple): улицы S0–S4, колоды 54 и 52 карты, режимы Фантазии Ultimate / Progressive / Classic, столы HU и 3-Way (3-Max), стеки 50pt–∞ и произвольные стеки, ИИ-разбор раздачи и бесплатное веб-приложение.",
         "screenshot": "https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261211",
         "featureList": [
           "Солвер раздач по улицам S0–S4 (колоды 54 карты с 2 джокерами и 52 карты без джокеров)",
@@ -69,7 +69,7 @@
           "Режимы Фантазии Ultimate, Progressive и Classic",
           "Таблицы EV Фантазии по эффективным стекам (50pt, 100pt, 200pt, ∞ и произвольный стек)",
           "ИИ-разбор всей раздачи, Задача дня и бесплатный калькулятор очков HU/3-Way",
-          "100% офлайн-движок на устройстве (iOS C++ и Web WASM; только для обучения вне столов, не RTA)"
+          "Расчёты на устройстве для разбора сыгранных раздач. На iPhone можно заниматься офлайн. Веб-версии нужен интернет для проверки доступа."
         ],
         "offers": {
           "@type": "Offer",
@@ -134,7 +134,7 @@
             "name": "Работает ли солвер без интернета?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да. Расчёты выполняются локально прямо на устройстве (WASM в браузере и нативный C++ движок в iOS-приложении), без очередей на сервере и с поддержкой офлайн-запуска PWA и iOS."
+              "text": "В приложении для iPhone можно разбирать раздачи без интернета. В браузере расчёты тоже выполняются на устройстве, но для проверки бесплатного лимита или подписки нужен интернет."
             }
           }
         ]
@@ -183,12 +183,12 @@
               Решайте каждую улицу <span class="gold">Китайского покера Ананас.</span>
             </h1>
             <p class="hero-sub">
-              Введите сыгранную раздачу и посмотрите EV каждого варианта раскладки. 1 бесплатный расчёт солвера и 1 ИИ-разбор всей раздачи каждый день — без регистрации, 100% офлайн.
+              Сравните EV разных раскладок. Каждый день без регистрации доступны один бесплатный расчёт и один ИИ-разбор всей раздачи.
             </p>
             <div class="hero-ctas">
               <a
                 class="btn btn-gold"
-                href="https://app.ofcoptimizer.com/?lang=ru"
+                href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru"
                 target="_blank"
                 rel="noopener"
               >Открыть солвер</a>
@@ -200,7 +200,7 @@
               >iPhone (App Store)</a>
             </div>
             <div class="hero-links">
-              <a href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задача дня (бесплатно) ↗</a>
+              <a href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru&amp;s=0&amp;h=As,Ah,Ad,Ks,Kc&amp;pos=oop&amp;pl=2&amp;j=1&amp;p=50&amp;fl=ultimate" target="_blank" rel="noopener">Пример с AAAKK ↗</a>
               <a href="#pricing">Сравнить тарифы</a>
             </div>
             <div class="trust-pills">
@@ -560,7 +560,7 @@
             </div>
             <div class="faq-item">
               <h3>Работает ли солвер без интернета?</h3>
-              <p>Да. Расчёты выполняются прямо на вашем устройстве без очередей на сервере — iOS-приложение полностью офлайн, а веб-версия кэширует движок и модели через PWA Service Worker.</p>
+              <p>В приложении для iPhone можно разбирать раздачи без интернета. В браузере расчёты тоже выполняются на устройстве, но для проверки бесплатного лимита или подписки нужен интернет.</p>
             </div>
           </div>
         </div>

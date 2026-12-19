@@ -18,7 +18,12 @@ const ROOT = path.resolve(__dirname, '..');
 const DOMAIN = 'ofcoptimizer.com';
 const ORIGIN = `https://${DOMAIN}`;
 const WEB_APP_ORIGIN = 'https://app.ofcoptimizer.com';
-const PUBLIC_EXCLUDED_HTML = new Set(['404.html']);
+// Utility pages are checked for links and syntax but never listed in the sitemap.
+const PUBLIC_EXCLUDED_HTML = new Set([
+  '404.html',
+  'ofc-solver-comparison/index.html',
+  'en/ofc-solver-comparison/index.html'
+]);
 // Separate GitHub Pages project repos mounted under the same custom domain
 const EXTERNAL_SAME_DOMAIN_PREFIXES = ['/ofc-fantasy-optimizer-legal/'];
 const VALID_APP_MODES = new Set([
