@@ -147,7 +147,7 @@
           <div class="flip-card gold">
             <h3>1. Hunt -1.0+ pt ΔEV Blunders, Ignore 0.1 pt Noise</h3>
             <p>
-              Don't waste mental energy memorizing tiny ties. Across 66 real Street 0 spots, #1 beats #2 by an average of <strong>+1.45 pts (up to +5.17 pts)</strong>—fixing structural 1–3 pt mistakes moves your win-rate immediately.
+              Don't waste mental energy memorizing tiny ties. Across 66 real Street 0 spots, #1 beats #2 by an average of <strong>+1.59 pts (up to +6.01 pts)</strong>—fixing structural 1–3 pt mistakes moves your win-rate immediately.
             </p>
           </div>
           <div class="flip-card">
@@ -159,7 +159,7 @@
           <div class="flip-card">
             <h3>3. Match Your Exact Table Rules (FL 3 Modes, HU / 3-Way, Stacks, 54c/52c)</h3>
             <p>
-              <strong>36.4% of opening hands flip #1 across stack depths</strong>, and switching <strong>Ultimate / Progressive (14c repeat) / Classic (flat 14c)</strong>, 54c vs. 52c, or <strong>HU vs. 3-Way (3-Max: two opponent boards &amp; UTG/MP/BTN)</strong> reshapes optimal play. Match every setting in one tap before drawing conclusions. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52c Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">60pt stack ↗</a>
+              <strong>22.7% of opening hands flip #1 across stack depths</strong>, and switching <strong>Ultimate / Progressive (14c repeat) / Classic (flat 14c)</strong>, 54c vs. 52c, or <strong>HU vs. 3-Way (3-Max: two opponent boards &amp; UTG/MP/BTN)</strong> reshapes optimal play. Match every setting in one tap before drawing conclusions. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52c Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate&amp;lang=en" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">60pt stack ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
@@ -171,8 +171,8 @@
         </div>
 
         <div class="methodology-box" style="margin-top:18px;">
-          <strong>Upgraded Normal-Mode S0 Accuracy vs. Deep Exact:</strong><br />
-          With adaptive 3-phase Street 0 search, Normal mode now cuts benchmark mean regret (vs. 192d exact ground truth) by <strong>-51% on 54c (0.076 → 0.037 pt)</strong> and <strong>-57% on 52c (0.130 → 0.056 pt)</strong> with <strong>0/80 >=1.0 pt blunders</strong>—and scores <strong>0.049 pt Web / 0.040 pt iOS</strong> (0/70 >=1.0 pt) across 70 unseen Classic spots. Use fast Normal mode for everyday volume and trigger Deep Exact only on close razor-thin decisions.
+          <strong>The first five cards are solved at full depth from the start:</strong><br />
+          The web version no longer has separate Normal and Deep Exact modes. Every spot is read with the deepest setting. We also changed how opening scores are measured. On 365 opening hands that were not used for tuning, we played the candidates out to the end and compared: the typical (RMS) error in the point gap between two placements fell from <strong>1.11 to 0.68 pt</strong>. When #1 and #2 are close, tap Refine EV to average many runs. In the current iPhone version, tap Deep Solve on close decisions.
         </div>
 
         <h2>2. The 5-Minute Daily Study Routine</h2>
@@ -232,7 +232,7 @@
         <div class="flip-grid">
           <a class="flip-card gold" href="../joker-opening-hands/" style="text-decoration:none;display:block;">
             <h3>Joker Opening Hands: 4 Solver Cases</h3>
-            <p>See how 3 of 4 iconic Joker openings flip #1 between ∞ and 50pt stacks.</p>
+            <p>See how 2 of 4 iconic Joker openings flip #1 between ∞ and 50pt stacks.</p>
           </a>
           <a class="flip-card" href="../mid-game-and-endgame/" style="text-decoration:none;display:block;">
             <h3>Mid-Game &amp; Endgame (Streets 1–4) Playbook</h3>
@@ -244,7 +244,7 @@
           </a>
           <a class="flip-card gold" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
             <h3>OFC Probabilities, Re-FL Rates &amp; Outs Calc</h3>
-            <p>16,000-solve Re-Fantasy tables plus an interactive hypergeometric outs calculator.</p>
+            <p>80,000-solve Re-Fantasy tables plus an interactive hypergeometric outs calculator.</p>
           </a>
         </div>
       </div>

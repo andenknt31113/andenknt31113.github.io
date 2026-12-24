@@ -279,7 +279,7 @@
             <span class="section-kicker" data-i18n="data_kicker">Solver EV Benchmarks</span>
             <h2 class="section-title" data-i18n="data_heading">What is Fantasyland worth in your game?</h2>
             <p class="section-desc" data-i18n="data_desc">
-              In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 80.9 to 33.1 points when we capped the stack at 50 points. Compare the rules you play below.
+              In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 76.4 to 21.5 points when we capped the stack at 50 points. Compare the rules you play below.
             </p>
           </div>
           <div class="charts-grid">
@@ -294,7 +294,7 @@
                 loading="lazy"
               />
               <figcaption class="chart-caption" data-i18n="chart1_cap">
-                54-Card (2 Jokers) 1-on-1 FL EV by effective stack: 17-card Trips drops from 80.9pt (∞) to 33.1pt (50pt, -59%), while 14-card QQ actually rises from 3.3pt to 6.0pt as caps limit opponent counter-FL.
+                54-Card (2 Jokers) 1-on-1 FL EV by effective stack: 17-card Trips drops from 76.4pt (∞) to 21.5pt (50pt, -72%) and 15-card KK from 13.0pt to 10.0pt, while 14-card QQ stays near 3pt.
               </figcaption>
             </figure>
             <figure class="chart-card" style="margin:0;">
@@ -308,16 +308,16 @@
                 loading="lazy"
               />
               <figcaption class="chart-caption" data-i18n="chart2_cap">
-                54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.
+                54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 76.4pt to 45.9pt (-40%)—yet boosts 14-card QQ from 2.6pt to 7.8pt because opponents rarely counter-FL without Jokers.
               </figcaption>
             </figure>
           </div>
           <div class="methodology-box" data-i18n="methodology_note">
-            Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.
+            Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.2 / KK ±0.3 / AA ±0.9 / Trips ±1.7 pt.
           </div>
           <div class="guide-callout">
             <div class="guide-callout-text">
-              <strong>Full Benchmark Tables &amp; 3-Way Breakdown</strong>: Complete 50pt–∞ EV tables across Ultimate / Progressive / Classic, 3-Way (3-Max) FL values &amp; shallow-stack QQ inversion, and a Street-2 case study.
+              <strong>Full Benchmark Tables &amp; 3-Way Breakdown</strong>: Complete 50pt–∞ EV tables across Ultimate / Progressive / Classic, 3-Way (3-Max) FL values, and a Street-2 case study.
             </div>
             <a class="btn btn-ghost btn-sm" href="fantasyland-ev-guide/">Read Fantasyland EV Guide</a>
           </div>
@@ -377,7 +377,7 @@
             </a>
             <a class="flip-card" href="foul-guide/" style="text-decoration:none;display:block;">
               <h3>Foul Rules, Penalty Math &amp; Prevention</h3>
-              <p>Heads-up &amp; 3-handed foul payouts, kicker edge cases, Joker auto-demotion, and 24.7% optimal foul rate.</p>
+              <p>Heads-up &amp; 3-handed foul payouts, kicker edge cases, Joker auto-demotion, and 24.8% optimal foul rate.</p>
             </a>
             <a class="flip-card gold" href="three-player-ofc/" style="text-decoration:none;display:block;">
               <h3>3-Player OFC Rules &amp; Pairwise Scoring</h3>
@@ -389,7 +389,7 @@
             </a>
             <a class="flip-card gold" href="opening-strategy/" style="text-decoration:none;display:block;">
               <h3>Opening 5-Card Strategy &amp; Foul Guide</h3>
-              <p>5 Street 0 rules from 66 spots (36.4% stack flips, 24.7% optimal foul rate) with 1-click solver hands.</p>
+              <p>5 Street 0 rules from 66 spots (22.7% stack flips, 24.8% optimal foul rate) with 1-click solver hands.</p>
             </a>
             <a class="flip-card gold" href="joker-on-top/" style="text-decoration:none;display:block;">
               <h3>A joker and a nine on top. Keep the two or the four?</h3>
@@ -401,11 +401,11 @@
             </a>
             <a class="flip-card gold" href="mid-game-and-endgame/" style="text-decoration:none;display:block;">
               <h3>Mid-Game &amp; Endgame (Streets 1–4) Playbook</h3>
-              <p>S1 bottom-first discipline (+1.02 pt), S2 stack protection, and S3 Top-slot closing (+3.06 pt) with quizzes.</p>
+              <p>S1 bottom-first discipline (+2.29 pt), S2 stack protection, and S3 Top-slot closing (+3.07 pt) with quizzes.</p>
             </a>
             <a class="flip-card" href="stack-size-strategy/" style="text-decoration:none;display:block;">
               <h3>Effective Stack Strategy (50pt–∞)</h3>
-              <p>Why 50pt slashes Trips FL EV by -59% while raising 14-card QQ FL by +83%, with live stack-flip quizzes.</p>
+              <p>Why 50pt slashes Trips FL EV by -72% and KK by -23%, with live stack-flip quizzes.</p>
             </a>
             <a class="flip-card gold" href="position-and-dead-cards/" style="text-decoration:none;display:block;">
               <h3>Position (IP/OOP), Dead Cards &amp; Discards</h3>
@@ -413,7 +413,7 @@
             </a>
             <a class="flip-card" href="probabilities-and-odds/" style="text-decoration:none;display:block;">
               <h3>OFC Probabilities, Re-FL Rates &amp; Outs Calc</h3>
-              <p>Exact Joker odds, Street 1–4 hit chart, 16,000-solve Re-FL table (54c vs 52c), and interactive outs tool.</p>
+              <p>Exact Joker odds, Street 1–4 hit chart, 80,000-solve Re-FL table (54c vs 52c), and interactive outs tool.</p>
             </a>
             <a class="flip-card gold" href="fantasyland-strategy/" style="text-decoration:none;display:block;">
               <h3>Fantasyland 14–17 Card Strategy</h3>
@@ -429,7 +429,7 @@
             </a>
             <a class="flip-card" href="joker-vs-52card/" style="text-decoration:none;display:block;">
               <h3>Joker Rules: 54-Card vs. 52-Card</h3>
-              <p>Wildcard demotion rules, why 52c Trips drops -43% while QQ flips higher, and 4 key no-Joker strategy shifts.</p>
+              <p>Wildcard demotion rules, why 52c Trips drops -40% while QQ flips higher, and 4 key no-Joker strategy shifts.</p>
             </a>
             <a class="flip-card gold" href="bankroll-and-variance/" style="text-decoration:none;display:block;">
               <h3>Bankroll Management &amp; Variance Calculator</h3>

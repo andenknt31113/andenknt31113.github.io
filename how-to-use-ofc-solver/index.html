@@ -147,7 +147,7 @@
           <div class="flip-card gold">
             <h3>① 「#1 と自分の手の ΔEV（損失）」に注目</h3>
             <p>
-              すべての手を丸暗記する必要はありません。<strong>ΔEV が -1.0 pt を超える大きなミス</strong>だけ拾い上げるのが最速です。たとえば初手 66 局面の実測でも #1 と #2 の平均差は <strong>+1.45 pt（最大 +5.17 pt）</strong>あり、ここを直すだけで収支が激変します。
+              すべての手を丸暗記する必要はありません。<strong>ΔEV が -1.0 pt を超える大きなミス</strong>だけ拾い上げるのが最速です。たとえば初手 66 局面の実測でも #1 と #2 の平均差は <strong>+1.59 pt（最大 +6.01 pt）</strong>あり、ここを直すだけで収支が激変します。
             </p>
           </div>
           <div class="flip-card">
@@ -159,7 +159,7 @@
           <div class="flip-card">
             <h3>③ 卓条件（FL 3 ルール・HU/3-Way・任意スタック・54/52 枚）を必ず合わせる</h3>
             <p>
-              同じ手札でも <strong>50pt vs ∞ で 36.4% の局面が逆転</strong>し、54 枚 vs 52 枚・<strong>FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>・<strong>HU（2 人卓）vs 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）</strong>でも最適解が大きく変わります。ルールチップから 1 タップで条件を揃えて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt ↗</a>
+              同じ手札でも <strong>50pt vs ∞ で 22.7% の局面が逆転</strong>し、54 枚 vs 52 枚・<strong>FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>・<strong>HU（2 人卓）vs 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）</strong>でも最適解が大きく変わります。ルールチップから 1 タップで条件を揃えて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
@@ -171,8 +171,8 @@
         </div>
 
         <div class="methodology-box" style="margin-top:18px;">
-          <strong>通常モード（S0 精度強化）と Deep Exact の使い分け：</strong><br />
-          最新の適応型 3 段階探索により、通常モードのままでも 192d 厳密基準に対する初手 S0 平均損失を <strong>54 枚で 0.076 → 0.037 pt（-51%）</strong>・<strong>52 枚で 0.130 → 0.056 pt（-57%）</strong>（1.0pt 以上の大ミス 0/80）、未知の Classic 70 局でも Web <strong>0.049 pt</strong> / iOS <strong>0.040 pt</strong>（1.0pt 以上 0/70）まで圧縮しました。普段の研究は高速な通常モードで回し、僅差の勝負所だけ「精密再計算（Deep Exact）」で深掘りするのが効率的です。
+          <strong>初手（最初の 5 枚）も、最初から精密に計算します：</strong><br />
+          Web 版では「通常モード」と「精密再計算（Deep Exact）」の使い分けをなくし、どの局面もいちばん深い設定で読むようにしました。計算方法も見直し、調整に使っていない初手 365 局面を最後まで打って確かめたところ、候補どうしの点差のズレ（二乗平均）は <strong>1.11 pt から 0.68 pt</strong> に縮まりました。1 位と 2 位が近いときは「とことん計算」で何回分も平均できます。現在の iPhone 版では、僅差の局面で「精密再計算」ボタンを使ってください。
         </div>
 
         <h2>2. 毎日 5 分で強くなる 3 ステップ勉強ルーティン</h2>
@@ -244,7 +244,7 @@
           </a>
           <a class="flip-card gold" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
             <h3>チャイポ確率・オッズ＆アウツ計算ツール</h3>
-            <p>16,000 局実測の FL 継続率表と、厳密超幾何分布アウツ計算ツール。</p>
+            <p>8 万局実測の FL 継続率表と、厳密超幾何分布アウツ計算ツール。</p>
           </a>
         </div>
       </div>

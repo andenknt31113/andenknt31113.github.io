@@ -41,11 +41,11 @@
       data_desc:
         '「スタック無限・54枚」の感覚のまま 50pt 卓や 52 枚（ジョーカーなし）卓を打つと、Trips 特攻で大きく期待値を落とします。アプリ内では 1 タップで卓条件を切替可能。',
       chart1_cap:
-        '54枚（JK2枚）1対1実戦 FL 価値：Trips（17枚）は ∞ 80.9pt → 50pt 33.1pt（-59%）。一方、相手の反撃FLが減るため QQ（14枚）は 3.3pt → 6.0pt へ上昇。',
+        '54枚（JK2枚）1対1実戦 FL 価値：Trips（17枚）は ∞ 76.4pt → 50pt 21.5pt（-72%）。KK（15枚）も 13.0pt → 10.0pt へ下がり、QQ（14枚）は 3pt 前後のまま。',
       chart2_cap:
-        '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 80.9pt → 45.9pt（-43%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（8.2pt）の方が高くなります。',
+        '54枚 vs 52枚（JKなし）：ジョーカーが抜けると Trips は 76.4pt → 45.9pt（-40%）へ急落。一方、相手の反撃FLも減るため QQ は 52枚（7.8pt）の方が高くなります。',
       methodology_note:
-        '計測条件（1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差目安（∞）：54枚 QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt。',
+        '計測条件（1対1実戦モデル）：厳密 FL ソルバー＋1対1対局シミュレーション（同枚数リファンタジー：トップ Trips / ボトム Quads+ のみ継続）。自分の FL 中に相手が通常ハンドから FL に入り返す「反撃 FL」と実効スタック上限まで正確に差し引いた実戦純期待値です。誤差の目安（∞・54枚）：QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7 pt ほど。',
       price_kicker: '料金プラン',
       price_heading: 'まずは無料で体験。本格研究には Pro。',
       price_desc:
@@ -110,13 +110,13 @@
       data_kicker: 'Solver EV Benchmarks',
       data_heading: 'What is Fantasyland worth in your game?',
       data_desc:
-        'In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 80.9 to 33.1 points when we capped the stack at 50 points. Compare the rules you play below.',
+        'In our heads-up simulations with two jokers, the value of a 17-card Fantasyland hand fell from 76.4 to 21.5 points when we capped the stack at 50 points. Compare the rules you play below.',
       chart1_cap:
-        '54-Card (2 Jokers) 1-on-1 FL EV by effective stack: 17-card Trips drops from 80.9pt (∞) to 33.1pt (50pt, -59%), while 14-card QQ actually rises from 3.3pt to 6.0pt as caps limit opponent counter-FL.',
+        '54-Card (2 Jokers) 1-on-1 FL EV by effective stack: 17-card Trips drops from 76.4pt (∞) to 21.5pt (50pt, -72%) and 15-card KK from 13.0pt to 10.0pt, while 14-card QQ stays near 3pt.',
       chart2_cap:
-        '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 80.9pt to 45.9pt (-43%)—yet boosts 14-card QQ from 3.3pt to 8.2pt because opponents rarely counter-FL without Jokers.',
+        '54-Card vs 52-Card (No Jokers): Removing 2 Jokers cuts 17-card Trips from 76.4pt to 45.9pt (-40%)—yet boosts 14-card QQ from 2.6pt to 7.8pt because opponents rarely counter-FL without Jokers.',
       methodology_note:
-        'Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5 pt.',
+        'Methodology (True 1-on-1 Model): Exact FL solver + heads-up equilibrium with same-card Re-Fantasy (Top Trips / Bottom Quads+). Accounts for both stack caps and opponent counter-FL from regular play. Standard error at ∞ (54c): QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7 pt.',
       price_kicker: 'Pricing',
       price_heading: 'What do you want to practice?',
       price_desc:
@@ -189,7 +189,7 @@
           nameEn: 'Lock 100% QQ Fantasyland',
           moveJa: 'Q♦→TOP, 9♠→BOT（捨て J♥）',
           moveEn: 'Q♦→TOP, 9♠→BOT (disc J♥)',
-          ev: 21.85,
+          ev: 21.05,
           fl: 100,
           foul: 0,
           rank: 5,
@@ -202,7 +202,7 @@
           nameEn: 'Discard Q♦ & Complete 9s Full of Jacks!',
           moveJa: '9♠→BOT, J♥→BOT（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→BOT (disc Q♦)',
-          ev: 37.28,
+          ev: 36.61,
           fl: 57.9,
           foul: 0,
           rank: 1,
@@ -215,7 +215,7 @@
           nameEn: 'Keep 9-Trips Bottom, J♥ Middle (disc Q♦)',
           moveJa: '9♠→BOT, J♥→MID（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→MID (disc Q♦)',
-          ev: 30.28,
+          ev: 29.46,
           fl: 57.9,
           foul: 0,
           rank: 3,
@@ -223,8 +223,8 @@
           noteEn: 'AA 44.6%'
         }
       ],
-      flipNoteJa: '50点上限でもBが優位。Aは+24.55点、Bは+32.32点で、差は15.43点から7.77点に縮まる。',
-      flipNoteEn: 'A 50-point cap narrows the gap from 15.43 to 7.77 points. B still leads at +32.32 versus +24.55 for A.',
+      flipNoteJa: '50点上限でもBが優位。Aは+21.75点、Bは+30.18点で、差は15.56点から8.43点に縮まる。',
+      flipNoteEn: 'A 50-point cap narrows the gap from 15.56 to 8.43 points. B still leads at +30.18 versus +21.75 for A.',
       explainJa: 'Q♦を捨てて9♠とJ♥をボトムへ。今すぐフルハウスが完成し、トップの最後の1枠でAAやQQも狙える。Aはファンタジー確定でも、ボトムの得点とAAの可能性を失う。',
       explainEn: 'Discard Q♦ and put 9♠ and J♥ on the bottom. That locks in a full house and leaves a top slot for an ace or queen. A guarantees Fantasyland but gives up the full house and the chance to make aces.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 1対1実戦 FL テーブル',
@@ -265,7 +265,7 @@
           nameEn: 'Put Higher 4♦ on Top + 33 in Middle',
           moveJa: '4♦→TOP, 3♥→MID（捨て 2♠）',
           moveEn: '4♦→TOP, 3♥→MID (disc 2♠)',
-          ev: -18.15,
+          ev: -18.97,
           fl: 0,
           foul: 16.2,
           rank: 2,
@@ -278,7 +278,7 @@
           nameEn: 'Put the Smaller 2♠ on Top + 33 in Middle!',
           moveJa: '2♠→TOP, 3♥→MID（捨て 4♦）',
           moveEn: '2♠→TOP, 3♥→MID (disc 4♦)',
-          ev: -17.44,
+          ev: -18.21,
           fl: 0,
           foul: 16.2,
           rank: 1,
@@ -291,18 +291,18 @@
           nameEn: 'Cut Foul Risk in Half (7.5% Ultra-Safe)',
           moveJa: '2♠→TOP, 4♦→MID（捨て 3♥）',
           moveEn: '2♠→TOP, 4♦→MID (disc 3♥)',
-          ev: -18.8,
+          ev: -19.68,
           fl: 0,
           foul: 7.5,
           rank: 4,
-          noteJa: '−1.36 pt',
-          noteEn: '−1.36 pt'
+          noteJa: '−1.47 pt',
+          noteEn: '−1.47 pt'
         }
       ],
       flipNoteJa: 'ミドルが33で止まったら、トップの22は成立する。44はミドルより強くなるので使えない。',
       flipNoteEn: 'If the middle finishes with threes, a pair of twos fits on top. Fours would outrank the middle.',
-      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.2%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.71点高い。',
-      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.2% of the time. B gains 0.71 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
+      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.2%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.76点高い。',
+      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.2% of the time. B gains 0.76 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット',
       methodEn: 'Exact S3 Solver · 54-Card · Master Spot'
     },
@@ -337,16 +337,16 @@
       options: [
         {
           label: 'A',
-          nameJa: 'Q♣ をトップへ（FL 66.2%）',
-          nameEn: 'Place Q♣ on Top (66.2% FL)',
+          nameJa: 'Q♣ をトップへ（FL 66.4%）',
+          nameEn: 'Place Q♣ on Top (66.4% FL)',
           moveJa: '6♦→MID, Q♣→TOP（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→TOP (disc 2♥)',
-          ev: 16.07,
-          fl: 66.2,
-          foul: 5.6,
+          ev: 13.99,
+          fl: 66.4,
+          foul: 4.6,
           rank: 3,
-          noteJa: '50pt · +14.93',
-          noteEn: '50pt · +14.93'
+          noteJa: '50pt · +12.55',
+          noteEn: '50pt · +12.55'
         },
         {
           label: 'B',
@@ -354,7 +354,7 @@
           nameEn: 'Discard Q♣! Keep 2 Top Slots Open for KK/AA',
           moveJa: '6♦→MID, 2♥→MID（捨て Q♣）',
           moveEn: '6♦→MID, 2♥→MID (disc Q♣)',
-          ev: 18.01,
+          ev: 15.97,
           fl: 57.1,
           foul: 3.9,
           rank: 1,
@@ -367,16 +367,16 @@
           nameEn: 'Place Q♣ in Middle for Safety',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
-          ev: 13.74,
+          ev: 11.8,
           fl: 43.9,
           foul: 8.7,
           rank: 4,
-          noteJa: '−4.27 pt',
-          noteEn: '−4.27 pt'
+          noteJa: '−4.17 pt',
+          noteEn: '−4.17 pt'
         }
       ],
-      flipNoteJa: '50点上限ではBが+15.38点、Aが+14.93点。差は1.94点から0.45点に縮まる。',
-      flipNoteEn: 'With a 50-point cap, B scores +15.38 and A scores +14.93. The gap drops from 1.94 to 0.45 points.',
+      flipNoteJa: '50点上限ではBが+13.14点、Aが+12.55点。差は1.98点から0.59点に縮まる。',
+      flipNoteEn: 'With a 50-point cap, B scores +13.14 and A scores +12.55. The gap drops from 1.98 to 0.59 points.',
       explainJa: '6♦と2♥をミドルに置き、Q♣を捨てる。トップに2枠を残してKKやAAを狙える。Aはファンタジーに入る確率が高く、Bは入ったときの価値も含めた期待値で勝る。',
       explainEn: 'Place 6♦ and 2♥ in the middle and discard Q♣. Two open slots on top keep kings and aces in play. A reaches Fantasyland more often. B has higher expected points because the stronger entries are worth more.',
       methodJa: 'S2–S4 厳密計算 (Exact S2) · スタック無限 vs 実効 50pt',
@@ -401,7 +401,7 @@
       tagEn: 'HAND SOLVER PRO',
       titleJa: '全ストリート通常ハンドソルバー（HU / 3-Way・FL 3 ルール）',
       titleEn: 'Compare placements on any street',
-      descJa: '54枚/52枚・Ultimate / Progressive / Classic・HU / 3-Way（相手 2 人盤面・UTG/MP/BTN）・実効スタック（50pt〜∞＋任意入力）を 1 タップ切替。適応型 3 段階探索で通常モード S0 平均誤差を約半減、Deep Exact にも対応。',
+      descJa: '54枚/52枚・Ultimate / Progressive / Classic・HU / 3-Way（相手 2 人盤面・UTG/MP/BTN）・実効スタック（50pt〜∞＋任意入力）を 1 タップ切替。Web 版は、最初の 5 枚からいつも精密に計算します。',
       descEn: 'Set the deck, stack and Fantasyland rules to match your game. Enter the cards you can see and compare the expected points for each play.'
     },
     {

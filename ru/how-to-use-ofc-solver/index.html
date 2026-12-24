@@ -139,7 +139,7 @@
           <div class="flip-card gold">
             <h3>1. Ищите ошибки от −1.0 pt ΔEV, не зубрите 0.1 pt</h3>
             <p>
-              В выборке 66 стартовых спотов средняя разница между #1 и #2 составляет <strong>+1.45 pt (до +5.17 pt)</strong>. Устранение структурных ошибок на 1–3 очка сразу ощутимо меняет результат сессий.
+              В выборке 66 стартовых спотов средняя разница между #1 и #2 составляет <strong>+1.59 pt (до +6.01 pt)</strong>. Устранение структурных ошибок на 1–3 очка сразу ощутимо меняет результат сессий.
             </p>
           </div>
           <div class="flip-card">
@@ -151,7 +151,7 @@
           <div class="flip-card">
             <h3>3. Выставляйте точные условия стола (режим ФЛ, HU / 3-Way, стеки, 54/52к)</h3>
             <p>
-              <strong>36.4% стартов меняют линию по стеку</strong>, а выбор режима ФЛ (<strong>Ultimate / Progressive сброс 14к / Classic 14к</strong>), колоды 54/52 или стола <strong>HU vs 3-Way (две чужие доски, UTG/MP/BTN)</strong> меняет оптимальную линию. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52к Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Тест 60pt ↗</a>
+              <strong>22.7% стартов меняют линию по стеку</strong>, а выбор режима ФЛ (<strong>Ultimate / Progressive сброс 14к / Classic 14к</strong>), колоды 54/52 или стола <strong>HU vs 3-Way (две чужие доски, UTG/MP/BTN)</strong> меняет оптимальную линию. <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52к Classic ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> · <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate&amp;lang=ru" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Тест 60pt ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
@@ -163,8 +163,8 @@
         </div>
 
         <div class="methodology-box" style="margin-top:18px;">
-          <strong>Точность обычного режима S0 и когда нужен Deep Exact:</strong><br />
-          Адаптивный 3-фазный поиск на улице S0 сократил среднюю ошибку обычного режима (относительно точного 192d эталона) на <strong>−51% в 54к (0.076 → 0.037 pt)</strong> и на <strong>−57% в 52к (0.130 → 0.056 pt)</strong> при <strong>0/80 ошибок >=1.0 pt</strong>, а на 70 неизвестных спотах Classic показал <strong>0.049 pt (Web) / 0.040 pt (iOS)</strong> (0/70 >=1.0 pt). Используйте быстрый обычный режим для повседневного разбора, а Deep Exact включайте для самых близких решений.
+          <strong>Первые пять карт сразу считаются на полной глубине:</strong><br />
+          В веб-версии больше нет отдельных режимов «обычный» и Deep Exact: каждый спот читается с самой глубокой настройкой. Мы также изменили способ расчёта первой улицы. На 365 стартовых раздачах, которые не использовались при настройке, мы доиграли варианты до конца и сравнили: типичная (среднеквадратичная) ошибка в разнице между двумя раскладками снизилась с <strong>1.11 до 0.68 pt</strong>. Если #1 и #2 близки, нажмите «Точнее», чтобы усреднить много расчётов. В текущей версии для iPhone в близких спотах нажимайте «Углубить».
         </div>
 
         <h2>2. Ежедневный цикл тренировки (5 минут)</h2>

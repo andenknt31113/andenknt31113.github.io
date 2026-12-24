@@ -60,7 +60,7 @@
             "name": "How much is Fantasyland truly worth in 1-on-1 54-card OFC Pineapple?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "When accounting for opponent counter-Fantasyland in heads-up play (infinite effective stack, 54-card deck with 2 Jokers, same-card Re-Fantasy), QQ (14 cards) averages 3.3pt, KK (15 cards) 14.0pt, AA (16 cards) 35.2pt, and Trips (17 cards) 80.9pt."
+              "text": "When accounting for opponent counter-Fantasyland in heads-up play (infinite effective stack, 54-card deck with 2 Jokers, same-card Re-Fantasy), QQ (14 cards) averages 2.6pt, KK (15 cards) 13.0pt, AA (16 cards) 33.9pt, and Trips (17 cards) 76.4pt."
             }
           },
           {
@@ -68,7 +68,7 @@
             "name": "How does a 50pt effective stack change OFC Fantasyland EV?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "At a 50pt effective stack cap, 17-card Trips FL drops 59% (from 80.9pt to 33.1pt) and AA drops 34% (35.2pt to 23.2pt), while 14-card QQ actually rises from 3.3pt to 6.0pt (+83%) because the cap limits opponent counter-FL chains."
+              "text": "At a 50pt effective stack cap, 17-card Trips FL drops 72% (from 76.4pt to 21.5pt), AA drops 43% (33.9pt to 19.3pt) and KK drops 23% (13.0pt to 10.0pt). 14-card QQ barely moves (2.6pt to 3.3pt) because the cap trims your chain and the opponent's counter-FL alike."
             }
           },
           {
@@ -76,7 +76,7 @@
             "name": "How does 52-card (No Jokers) Fantasyland EV compare to 54-card?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Under Ultimate rules, removing the 2 Jokers cuts 17-card Trips FL by 43% (80.9pt to 45.9pt) and AA by 28% (35.2pt to 25.2pt) at infinite stack, while boosting 14-card QQ from 3.3pt to 8.2pt because opponents rarely hit counter-FL from regular play without Jokers."
+              "text": "Under Ultimate rules, removing the 2 Jokers cuts 17-card Trips FL by 40% (76.4pt to 45.9pt) and AA by 26% (33.9pt to 25.1pt) at infinite stack, while boosting 14-card QQ from 2.6pt to 7.8pt because opponents rarely hit counter-FL from regular play without Jokers."
             }
           },
           {
@@ -84,7 +84,7 @@
             "name": "How does 3-Way (3-Max) change Fantasyland EV?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "In 3-Way play you settle against two opponents simultaneously, scaling FL values to roughly 1.8–2.0x heads-up (e.g., 54c Ultimate infinite Trips = 161.84pt; 52c Classic infinite = 20.18pt). In 54-card Ultimate 3-Way, shallow stacks trigger a QQ value inversion: while Trips drops -63% (161.84 to 60.56pt), 14-card QQ climbs from 5.74pt (∞) / 5.13pt (200pt) up to 10.08pt at 50pt because stack caps limit two-opponent counter-FL chains."
+              "text": "In 3-Way play you settle against two opponents simultaneously, making FL worth about 2x heads-up at deep stacks and 1.5–2x at a 50pt cap (e.g., 54c Ultimate infinite Trips = 150.99pt; 52c Classic infinite = 19.38pt). In 54-card Ultimate 3-Way, Trips falls to 43.05pt at a 50pt cap, while 14-card QQ stays near 5pt at every stack depth."
             }
           }
         ]
@@ -152,22 +152,22 @@
 
         <div class="kpi-strip">
           <div class="kpi-card">
-            <div class="kpi-val">-59%</div>
-            <div class="kpi-lbl">17-card Trips FL drop at 50pt stack (80.9 → 33.1 pt)</div>
+            <div class="kpi-val">-72%</div>
+            <div class="kpi-lbl">17-card Trips FL drop at 50pt stack (76.4 → 21.5 pt)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-val">-43%</div>
-            <div class="kpi-lbl">17-card Trips FL drop without Jokers (80.9 → 45.9 pt)</div>
+            <div class="kpi-val">-40%</div>
+            <div class="kpi-lbl">17-card Trips FL drop without Jokers (76.4 → 45.9 pt)</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-val">+83%</div>
-            <div class="kpi-lbl">14-card QQ FL lift at 50pt stack (3.3 → 6.0 pt)</div>
+            <div class="kpi-val">+200%</div>
+            <div class="kpi-lbl">14-card QQ FL lift without Jokers (2.6 → 7.8 pt)</div>
           </div>
         </div>
 
         <h2>1. 54-Card Ultimate (Keep Count) True 1-on-1 FL EV by Effective Stack</h2>
         <p>
-          Unlike older one-sided tables that ignore your opponent while you play Fantasyland, OFC Optimizer computes the <strong>true heads-up net value</strong>—accounting for both <strong>opponent counter-Fantasyland</strong> from regular play and <strong>effective stack caps</strong>. That reveals why 14-card QQ is worth only +3.3pt at infinite stacks (rising to +6.0pt at 50pt as the cap shields you from opponent counter-FL chains), while 17-card Trips plunges by -59%.
+          Unlike older one-sided tables that ignore your opponent while you play Fantasyland, OFC Optimizer computes the <strong>true heads-up net value</strong>—accounting for both <strong>opponent counter-Fantasyland</strong> from regular play and <strong>effective stack caps</strong>. That is why 14-card QQ is worth only about 3pt at any depth (the cap trims your chain and the opponent's counter-FL alike), while 17-card Trips falls by -72% at 50pt.
         </p>
 
         <div class="data-table-wrap">
@@ -185,35 +185,35 @@
             <tbody>
               <tr>
                 <td>QQ (14 cards)</td>
+                <td>2.6&nbsp;pt</td>
+                <td>2.7&nbsp;pt</td>
+                <td>3.1&nbsp;pt</td>
                 <td>3.3&nbsp;pt</td>
-                <td>3.6&nbsp;pt</td>
-                <td>4.5&nbsp;pt</td>
-                <td>6.0&nbsp;pt</td>
-                <td class="hi">+83%</td>
+                <td class="hi">+27%</td>
               </tr>
               <tr>
                 <td>KK (15 cards)</td>
-                <td>14.0&nbsp;pt</td>
-                <td>14.1&nbsp;pt</td>
-                <td>14.3&nbsp;pt</td>
-                <td>13.5&nbsp;pt</td>
-                <td>-3%</td>
+                <td>13.0&nbsp;pt</td>
+                <td>12.9&nbsp;pt</td>
+                <td>12.3&nbsp;pt</td>
+                <td>10.0&nbsp;pt</td>
+                <td>-23%</td>
               </tr>
               <tr>
                 <td>AA (16 cards)</td>
-                <td>35.2&nbsp;pt</td>
-                <td>34.5&nbsp;pt</td>
-                <td>30.3&nbsp;pt</td>
-                <td>23.2&nbsp;pt</td>
-                <td class="neg">-34%</td>
+                <td>33.9&nbsp;pt</td>
+                <td>32.9&nbsp;pt</td>
+                <td>28.0&nbsp;pt</td>
+                <td>19.3&nbsp;pt</td>
+                <td class="neg">-43%</td>
               </tr>
               <tr>
                 <td>Trips (17 cards)</td>
-                <td class="hi">80.9&nbsp;pt</td>
-                <td>69.3&nbsp;pt</td>
-                <td>51.1&nbsp;pt</td>
-                <td>33.1&nbsp;pt</td>
-                <td class="neg">-59%</td>
+                <td class="hi">76.4&nbsp;pt</td>
+                <td>65.0&nbsp;pt</td>
+                <td>43.7&nbsp;pt</td>
+                <td>21.5&nbsp;pt</td>
+                <td class="neg">-72%</td>
               </tr>
             </tbody>
           </table>
@@ -228,7 +228,7 @@
             height="720"
           />
           <figcaption class="chart-caption">
-            Click image to zoom. At 50pt effective stack, the gap between AA (23.2pt) and QQ (6.0pt) shrinks from 31.9pt down to 17.2pt.
+            Click image to zoom. At 50pt effective stack, the gap between AA (19.3pt) and QQ (3.3pt) shrinks from 31.3pt down to 16.0pt.
           </figcaption>
         </figure>
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -238,7 +238,7 @@
 
         <h2>2. 54-Card vs 52-Card (No Jokers) Ultimate True 1-on-1 EV</h2>
         <p>
-          In 52-card Pineapple OFC (no Jokers), long Re-Fantasy chains become much rarer—slashing <strong>17-card Trips from 80.9pt to 45.9pt (-43%)</strong> and <strong>16-card AA from 35.2pt to 25.2pt (-28%)</strong>. Yet because your opponent also hits counter-FL far less often without Jokers, <strong>14-card QQ is actually MORE valuable in 52-card OFC (8.2pt) than in 54-card OFC (3.3pt)</strong>.
+          In 52-card Pineapple OFC (no Jokers), long Re-Fantasy chains become much rarer—slashing <strong>17-card Trips from 76.4pt to 45.9pt (-40%)</strong> and <strong>16-card AA from 33.9pt to 25.1pt (-26%)</strong>. Yet because your opponent also hits counter-FL far less often without Jokers, <strong>14-card QQ is actually MORE valuable in 52-card OFC (7.8pt) than in 54-card OFC (2.6pt)</strong>.
         </p>
 
         <div class="data-table-wrap">
@@ -256,35 +256,35 @@
             <tbody>
               <tr>
                 <td>QQ (14 cards)</td>
-                <td>3.3&nbsp;pt</td>
-                <td class="hi">8.2&nbsp;pt</td>
-                <td>8.4&nbsp;pt</td>
-                <td>8.5&nbsp;pt</td>
-                <td class="hi">+153%</td>
+                <td>2.6&nbsp;pt</td>
+                <td class="hi">7.8&nbsp;pt</td>
+                <td>7.8&nbsp;pt</td>
+                <td>7.5&nbsp;pt</td>
+                <td class="hi">+200%</td>
               </tr>
               <tr>
                 <td>KK (15 cards)</td>
-                <td>14.0&nbsp;pt</td>
-                <td>14.6&nbsp;pt</td>
-                <td>14.7&nbsp;pt</td>
+                <td>13.0&nbsp;pt</td>
+                <td>14.4&nbsp;pt</td>
                 <td>14.3&nbsp;pt</td>
-                <td>+5%</td>
+                <td>13.0&nbsp;pt</td>
+                <td>+11%</td>
               </tr>
               <tr>
                 <td>AA (16 cards)</td>
-                <td>35.2&nbsp;pt</td>
-                <td>25.2&nbsp;pt</td>
-                <td>24.8&nbsp;pt</td>
-                <td>21.8&nbsp;pt</td>
-                <td class="neg">-28%</td>
+                <td>33.9&nbsp;pt</td>
+                <td>25.1&nbsp;pt</td>
+                <td>24.3&nbsp;pt</td>
+                <td>19.6&nbsp;pt</td>
+                <td class="neg">-26%</td>
               </tr>
               <tr>
                 <td>Trips (17 cards)</td>
-                <td class="hi">80.9&nbsp;pt</td>
+                <td class="hi">76.4&nbsp;pt</td>
                 <td>45.9&nbsp;pt</td>
-                <td>40.9&nbsp;pt</td>
-                <td>30.6&nbsp;pt</td>
-                <td class="neg">-43%</td>
+                <td>36.7&nbsp;pt</td>
+                <td>19.6&nbsp;pt</td>
+                <td class="neg">-40%</td>
               </tr>
             </tbody>
           </table>
@@ -300,7 +300,7 @@
             loading="lazy"
           />
           <figcaption class="chart-caption">
-            Click image to zoom. Without the two Jokers, 17-card Trips drops from 80.9pt to 45.9pt, while 14-card QQ jumps from 3.3pt to 8.2pt.
+            Click image to zoom. Without the two Jokers, 17-card Trips drops from 76.4pt to 45.9pt, while 14-card QQ jumps from 2.6pt to 7.8pt.
           </figcaption>
         </figure>
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -310,7 +310,7 @@
 
         <h2>3. Progressive &amp; Classic True 1-on-1 FL EV Tables (54c &amp; 52c × 50pt–∞)</h2>
         <p>
-          Under Oleg / PokerBROS rules, resetting Re-Fantasy to flat 14 cards (<strong>Progressive</strong>) or dealing flat 14 cards on every entry and repeat (<strong>Classic</strong>) flattens the entire Top-row curve. In 54-card Progressive (∞), Trips drops from <strong>80.9 to 27.39 pt (-66%)</strong> while 14-card QQ rises from <strong>3.3 to 8.24 pt (+153%)</strong>:
+          Under Oleg / PokerBROS rules, resetting Re-Fantasy to flat 14 cards (<strong>Progressive</strong>) or dealing flat 14 cards on every entry and repeat (<strong>Classic</strong>) flattens the entire Top-row curve. In 54-card Progressive (∞), Trips drops from <strong>76.4 to 26.35 pt (-66%) while 14-card QQ rises from 2.6 to 7.47 pt:
         </p>
 
         <h3>3A. Progressive (14–17c Entry · 14c Repeat Reset) — 1-on-1 EV</h3>
@@ -328,59 +328,59 @@
             <tbody>
               <tr>
                 <td class="hi" style="white-space:nowrap;">54c · ∞</td>
-                <td class="hi">8.24</td>
-                <td>14.45</td>
-                <td>21.14</td>
-                <td class="hi">27.39</td>
+                <td class="hi">7.47</td>
+                <td>13.65</td>
+                <td>20.34</td>
+                <td class="hi">26.35</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 200pt</td>
-                <td>8.24</td>
-                <td>14.45</td>
-                <td>21.13</td>
-                <td>27.39</td>
+                <td>7.47</td>
+                <td>13.65</td>
+                <td>20.33</td>
+                <td>26.34</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 100pt</td>
-                <td>8.18</td>
-                <td>14.31</td>
-                <td>20.83</td>
-                <td>26.94</td>
+                <td>7.31</td>
+                <td>13.36</td>
+                <td>19.88</td>
+                <td>25.14</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 50pt</td>
-                <td>7.91</td>
-                <td>13.23</td>
-                <td>18.67</td>
-                <td>23.71</td>
+                <td>6.07</td>
+                <td>11.17</td>
+                <td>16.48</td>
+                <td>16.69</td>
               </tr>
               <tr>
                 <td class="hi" style="white-space:nowrap;">52c · ∞</td>
-                <td class="hi">8.88</td>
-                <td>13.93</td>
-                <td>19.94</td>
-                <td class="hi">25.94</td>
+                <td class="hi">8.42</td>
+                <td>13.80</td>
+                <td>19.80</td>
+                <td class="hi">25.78</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 200pt</td>
-                <td>8.88</td>
-                <td>13.93</td>
-                <td>19.94</td>
-                <td>25.94</td>
+                <td>8.42</td>
+                <td>13.80</td>
+                <td>19.80</td>
+                <td>25.78</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 100pt</td>
-                <td>8.88</td>
-                <td>13.93</td>
-                <td>19.93</td>
-                <td>25.92</td>
+                <td>8.42</td>
+                <td>13.79</td>
+                <td>19.77</td>
+                <td>25.58</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 50pt</td>
-                <td>8.85</td>
-                <td>13.74</td>
-                <td>19.29</td>
-                <td>24.66</td>
+                <td>8.05</td>
+                <td>12.96</td>
+                <td>18.02</td>
+                <td>18.03</td>
               </tr>
             </tbody>
           </table>
@@ -401,17 +401,17 @@
             <tbody>
               <tr>
                 <td class="hi">54c Classic</td>
-                <td class="hi">11.27</td>
-                <td>11.27</td>
-                <td>11.17</td>
-                <td>10.27</td>
+                <td class="hi">10.57</td>
+                <td>10.57</td>
+                <td>10.36</td>
+                <td>8.64</td>
               </tr>
               <tr>
                 <td class="hi">52c Classic</td>
-                <td class="hi">10.09</td>
-                <td>10.09</td>
-                <td>10.06</td>
-                <td>9.94</td>
+                <td class="hi">9.69</td>
+                <td>9.69</td>
+                <td>9.69</td>
+                <td>9.37</td>
               </tr>
             </tbody>
           </table>
@@ -423,12 +423,12 @@
 
         <h2>4. 3-Way (3-Max) Fantasyland EV Tables (54c &amp; 52c × 3 Rules × 50pt–∞)</h2>
         <p>
-          In 3-Way (3-Max) tables, settling against two opponents simultaneously scales total FL values to roughly <strong>1.8–2.0× heads-up</strong> (even three 17-card FL hands use 51 ≤ 52 cards, fitting both decks without overlap). Every table below is verified to zero-sum balance across 150,000 finite-stack trajectories per tier.
+          In 3-Way (3-Max) tables, settling against two opponents simultaneously makes Fantasyland worth <strong>about 2× heads-up at deep stacks</strong> and 1.5–2× at a 50pt cap</strong> (even three 17-card FL hands use 51 ≤ 52 cards, fitting both decks without overlap). The tables below combine heads-up hand results into 3-player settlements (1 million runs per setting); they are not direct 3-player playouts.
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:20px;">
-          <strong>Key Finding — Shallow-Stack QQ Value Inversion in 3-Way 54-Card Ultimate:</strong><br />
-          As stacks shorten in 3-Way 54c Ultimate, 17-card Trips plunges <strong>-63% (161.84 → 60.56 pt)</strong>—yet <strong>14-card QQ rises from 5.74 pt (∞) / 5.13 pt (200pt) → 7.55 pt (100pt) → 10.08 pt (50pt)</strong> (+76% vs. ∞, nearly 2× vs. 200pt). Why? At deep stacks, the odds that at least one of two regular opponents counter-FLs jump to ~60%, exposing QQ to massive opponent chains; at 50pt, stack caps stop counter-FL spirals while still letting you collect nearly full immediate settlement from both seats.
+          <strong>What to notice — a short stack hurts the top tiers in 3-Way 54-Card Ultimate:</strong><br />
+          As stacks shorten from ∞ to 50pt, <strong>17-card Trips falls -71% (150.99 → 43.05 pt)</strong> and 16-card AA falls -53% (68.04 → 32.30 pt). <strong>14-card QQ hardly changes: 5.29 pt (∞), 4.71 pt (200pt), 5.13 pt (100pt), 4.80 pt (50pt)</strong>. At a shallow 3-player table, the premium tiers no longer pay enough to justify forcing them.
         </div>
 
         <h3>4A. 3-Way Ultimate (Keep Count) FL EV</h3>
@@ -446,59 +446,59 @@
             <tbody>
               <tr>
                 <td class="hi" style="white-space:nowrap;">54c · ∞</td>
-                <td>5.74</td>
-                <td>28.07</td>
-                <td>69.27</td>
-                <td class="hi">161.84</td>
+                <td>5.29</td>
+                <td>25.94</td>
+                <td>68.04</td>
+                <td class="hi">150.99</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 200pt</td>
-                <td>5.13</td>
-                <td>26.47</td>
-                <td>62.51</td>
-                <td>121.03</td>
+                <td>4.71</td>
+                <td>23.59</td>
+                <td>60.57</td>
+                <td>118.90</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 100pt</td>
-                <td>7.55</td>
-                <td>26.64</td>
-                <td>54.39</td>
-                <td>91.36</td>
+                <td>5.13</td>
+                <td>20.96</td>
+                <td>48.93</td>
+                <td>81.89</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 50pt</td>
-                <td class="hi">10.08</td>
-                <td>24.59</td>
-                <td>41.99</td>
-                <td class="neg">60.56</td>
+                <td class="hi">4.80</td>
+                <td>15.83</td>
+                <td>32.30</td>
+                <td class="neg">43.05</td>
               </tr>
               <tr>
                 <td class="hi" style="white-space:nowrap;">52c · ∞</td>
-                <td>15.34</td>
-                <td>29.16</td>
-                <td>50.76</td>
-                <td class="hi">92.23</td>
+                <td>15.48</td>
+                <td>28.89</td>
+                <td>50.42</td>
+                <td class="hi">91.56</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 200pt</td>
-                <td>15.62</td>
-                <td>29.30</td>
-                <td>50.48</td>
-                <td>89.58</td>
+                <td>15.42</td>
+                <td>28.75</td>
+                <td>49.98</td>
+                <td>87.52</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 100pt</td>
-                <td>15.47</td>
-                <td>28.66</td>
-                <td>47.99</td>
-                <td>77.77</td>
+                <td>14.93</td>
+                <td>27.41</td>
+                <td>45.96</td>
+                <td>68.14</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 50pt</td>
-                <td>15.33</td>
-                <td>26.73</td>
-                <td>40.88</td>
-                <td>57.82</td>
+                <td>12.90</td>
+                <td>22.36</td>
+                <td>34.20</td>
+                <td>34.21</td>
               </tr>
             </tbody>
           </table>
@@ -519,59 +519,59 @@
             <tbody>
               <tr>
                 <td class="hi" style="white-space:nowrap;">54c · ∞</td>
-                <td class="hi">15.37</td>
-                <td>28.99</td>
-                <td>41.73</td>
-                <td class="hi">54.13</td>
+                <td class="hi">14.85</td>
+                <td>27.24</td>
+                <td>40.64</td>
+                <td class="hi">52.63</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 200pt</td>
-                <td>13.61</td>
-                <td>27.23</td>
-                <td>39.11</td>
-                <td>51.31</td>
+                <td>14.69</td>
+                <td>26.70</td>
+                <td>39.76</td>
+                <td>51.30</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 100pt</td>
-                <td>13.35</td>
-                <td>26.03</td>
-                <td>37.99</td>
-                <td>49.75</td>
+                <td>12.98</td>
+                <td>24.09</td>
+                <td>36.27</td>
+                <td>46.60</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">54c · 50pt</td>
-                <td>12.86</td>
-                <td>24.32</td>
-                <td>34.95</td>
-                <td>45.11</td>
+                <td>9.72</td>
+                <td>18.59</td>
+                <td>27.72</td>
+                <td>28.58</td>
               </tr>
               <tr>
                 <td class="hi" style="white-space:nowrap;">52c · ∞</td>
-                <td class="hi">16.92</td>
-                <td>27.79</td>
-                <td>39.84</td>
-                <td class="hi">51.64</td>
+                <td class="hi">16.84</td>
+                <td>27.49</td>
+                <td>39.56</td>
+                <td class="hi">51.61</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 200pt</td>
-                <td>16.71</td>
-                <td>27.62</td>
-                <td>39.51</td>
-                <td>51.38</td>
+                <td>16.83</td>
+                <td>27.46</td>
+                <td>39.52</td>
+                <td>51.54</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 100pt</td>
-                <td>16.48</td>
-                <td>27.07</td>
-                <td>39.18</td>
-                <td>50.64</td>
+                <td>16.29</td>
+                <td>26.84</td>
+                <td>38.39</td>
+                <td>48.54</td>
               </tr>
               <tr>
                 <td style="white-space:nowrap;">52c · 50pt</td>
-                <td>15.70</td>
-                <td>25.75</td>
-                <td>36.45</td>
-                <td>46.58</td>
+                <td>14.12</td>
+                <td>22.58</td>
+                <td>31.29</td>
+                <td>31.30</td>
               </tr>
             </tbody>
           </table>
@@ -592,17 +592,17 @@
             <tbody>
               <tr>
                 <td class="hi">54c Classic 3-Way</td>
-                <td class="hi">21.35</td>
-                <td>20.88</td>
-                <td>20.05</td>
-                <td>17.95</td>
+                <td class="hi">20.44</td>
+                <td>20.29</td>
+                <td>18.54</td>
+                <td>14.10</td>
               </tr>
               <tr>
                 <td class="hi">52c Classic 3-Way</td>
-                <td class="hi">20.18</td>
-                <td>20.11</td>
-                <td>20.00</td>
-                <td>19.16</td>
+                <td class="hi">19.38</td>
+                <td>19.37</td>
+                <td>19.17</td>
+                <td>16.93</td>
               </tr>
             </tbody>
           </table>
@@ -614,7 +614,7 @@
 
         <h2>5. Real Street-2 Spot: How a 50pt Cap Compresses EV Gaps</h2>
         <p>
-          Here is a real solver-mined Street-2 spot (54-card deck) showing how changing the effective stack cap dramatically narrows the gap between locking QQ and chasing AA/KK:
+          Here is a Street-2 spot (54-card deck, your own discard Q♥) where a shorter stack closes most of the gap between placing Q♣ on Top and chasing AA/KK:
         </p>
 
         <div class="panel" style="margin-bottom:20px;">
@@ -672,15 +672,15 @@
           </div>
           <div class="flip-grid">
             <div class="flip-card">
-              <h3>∞ Stack Winner: Discard Q♣ (+16.08 pt)</h3>
+              <h3>∞ Stack Winner: Discard Q♣ (+15.97 pt)</h3>
               <p>
-                Placing <strong>6♦ + 2♥ in Middle</strong> and discarding Q♣ beats locking Q♣→Top (+14.18pt, #3) by <strong>+1.90pt</strong>. Keeping two open Top slots next to the Joker hits AA 30.5% and KK 20.6%—where AA (35.2pt) towers over QQ (3.3pt).
+                Placing <strong>6♦ + 2♥ in Middle</strong> and discarding Q♣ beats Q♣→Top (+13.99pt, #3) by 1.98pt. Keeping two open Top slots next to the Joker hits AA 31.9% and KK 21.0%, and AA (33.9pt) is worth far more than QQ (2.6pt).
               </p>
             </div>
             <div class="flip-card gold">
-              <h3>50pt Stack: Q♣ → Top Jumps to #2 (+13.91 pt)</h3>
+              <h3>50pt Stack: Q♣ → Top Moves Up to #2 (+12.55 pt)</h3>
               <p>
-                On a 50pt cap table, AA FL shrinks from 35.2 to 23.2pt while QQ climbs from 3.3 to 6.0pt. Locking <strong>6♦→MID, Q♣→TOP</strong> (64.6% FL) surges to #2 and cuts discarding Q♣ (+14.53pt) down to just a <strong>+0.62pt</strong> margin.
+                On a 50pt cap table, AA FL shrinks from 33.9 to 19.3pt while QQ stays near 3pt. That favors reaching Fantasyland more often: 6♦→MID, Q♣→TOP (66.5% FL) moves up to #2, only 0.59pt behind discarding Q♣ (+13.14pt).
               </p>
             </div>
           </div>
@@ -692,7 +692,7 @@
 
         <h2>6. Methodology (Why Are True Values Lower Than Older Guides?)</h2>
         <div class="methodology-box" style="margin-top:0;">
-          Older OFC guides quoting “QQ = 23pt / Trips = 126pt+” count only your own Fantasyland chain and ignore the fact that opponents can hit counter-Fantasyland from regular play while you are in FL. OFC Optimizer solves full zero-sum equilibrium using an exact Fantasyland solver (Re-Fantasy: Top Trips / Bottom Quads+ only) across Ultimate, Progressive (14c reset), and Classic (flat 14c), both 54-card and 52-card decks, exact stack caps, and 3-Way pairwise settlement (150,000 finite-stack trajectories per tier). Standard errors at ∞ stack (HU Ultimate): 54-card QQ ±0.4 / KK ±0.6 / AA ±0.8 / Trips ±2.5pt; 52-card QQ ±0.2 / KK ±0.3 / AA ±0.4 / Trips ±1.0pt.
+          Older OFC guides quoting “QQ = 23pt / Trips = 126pt+” count only your own Fantasyland chain and ignore the fact that opponents can hit counter-Fantasyland from regular play while you are in FL. OFC Optimizer solves full zero-sum equilibrium using an exact Fantasyland solver (Re-Fantasy: Top Trips / Bottom Quads+ only) across Ultimate, Progressive (14c reset), and Classic (flat 14c), both 54-card and 52-card decks, exact stack caps, and 3-Way pairwise settlement. It also subtracts the points an opponent has already lost in the hand where you enter (re-measured December 23, 2026). Standard errors at ∞ stack (HU Ultimate): 54-card QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7pt; 52-card QQ 0.1 / KK 0.3 / AA 0.2 / Trips 0.5pt. At 50pt in 52-card play, Trips are so rare that their estimate is noisy, so we set them level with AA.
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">
@@ -715,7 +715,7 @@
           </a>
           <a class="flip-card" href="../stack-size-strategy/" style="text-decoration:none;display:block;">
             <h3>Effective Stack Strategy (50pt–∞)</h3>
-            <p>How -59% Trips drop and +83% QQ rise reshape Street 0–4 play at shallow caps.</p>
+            <p>How a -72% Trips drop and a -23% KK drop reshape Street 0–4 play at shallow caps.</p>
           </a>
           <a class="flip-card" href="../probabilities-and-odds/" style="text-decoration:none;display:block;">
             <h3>OFC Probabilities, Re-FL Rates & Outs Calc</h3>

@@ -7,7 +7,7 @@
     <title>Стратегия эффективного стека в OFC (50pt–∞) | OFC Optimizer</title>
     <meta
       name="description"
-      content="Эффективный стек меняет лучший ход в 36.4% стартовых рук OFC Pineapple. Почему стек 50pt режет Сет ФЛ на −59% и повышает QQ на +83% — разбор и квиз."
+      content="Эффективный стек меняет лучший ход в 22.7% стартовых рук OFC Pineapple. Почему стек 50pt режет Сет ФЛ на −72%, а KK на −23% — разбор и квиз."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/stack-size-strategy/" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="Стратегия эффективного стека в OFC (50pt–∞) | OFC Optimizer" />
     <meta
       property="og:description"
-      content="Эффективный стек меняет лучший ход в 36.4% стартовых рук OFC Pineapple. Почему стек 50pt режет Сет ФЛ на −59% и повышает QQ на +83% — разбор и квиз."
+      content="Эффективный стек меняет лучший ход в 22.7% стартовых рук OFC Pineapple. Почему стек 50pt режет Сет ФЛ на −72%, а KK на −23% — разбор и квиз."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/stack-size-strategy/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261211" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="Эффективный стек в OFC Ананас: 50pt vs ∞" />
     <meta
       name="twitter:description"
-      content="При 50pt Фантазия Сет падает на −59%, а QQ (14 карт) растёт на +83%. Подстраивайте стратегию под точный стек стола."
+      content="При 50pt Фантазия Сет падает на −72%, а KK — на −23%. Подстраивайте стратегию под точный стек стола."
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261211" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
@@ -61,15 +61,15 @@
             "name": "Меняет ли глубина эффективного стека оптимальную линию в OFC Ананас?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да, радикально. В выборке из 66 стартовых рук S0 лучшая линия (#1) меняется в 36.4% случаев между бесконечным стеком и стеком 50pt. Короткий стек обрезает потенциал длинных цепочек Фантазии, оставляя риск фола прежним."
+              "text": "Да, радикально. В выборке из 66 стартовых рук S0 лучшая линия (#1) меняется в 22.7% случаев между бесконечным стеком и стеком 50pt. Короткий стек обрезает потенциал длинных цепочек Фантазии, оставляя риск фола прежним."
             }
           },
           {
             "@type": "Question",
-            "name": "Почему в стеке 50pt ценность Фантазии QQ (14 карт) выше, чем в глубоком стеке?",
+            "name": "Почему в стеке 50pt ценность Фантазии QQ (14 карт) почти не меняется?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "В 54-карточной игре с глубоким стеком слабая 14-карточная Фантазия часто сталкивается с ответной Фантазией оппонента (AA или Сет). Кэп 50pt ограничивает максимальный проигрыш от камбэка соперника, поднимая чистое EV QQ с 3.3pt до 6.0pt (+83%)."
+              "text": "В 54-карточной игре с глубоким стеком слабая 14-карточная Фантазия часто сталкивается с ответной Фантазией оппонента (AA или Сет). Кэп 50pt ограничивает и проигрыш от ответной Фантазии, и вашу собственную цепочку, поэтому чистое EV QQ почти не меняется (2.6pt → 3.3pt)."
             }
           }
         ]
@@ -126,7 +126,7 @@
           Как <span class="gold">эффективный стек</span> меняет стратегию в OFC Ананас
         </h1>
         <p class="lead">
-          Большинство игроков учат Китайский покер Ананас по привычкам глубокого стека — хотя в реальных клубах (PPPoker, PokerBros, живые матчи) эффективный стек часто составляет 50–100 очков. Разбираем, почему <strong>36.4% стартовых рук меняют лучшую линию</strong> при смене стека.
+          Большинство игроков учат Китайский покер Ананас по привычкам глубокого стека — хотя в реальных клубах (PPPoker, PokerBros, живые матчи) эффективный стек часто составляет 50–100 очков. Разбираем, почему <strong>22.7% стартовых рук меняют лучшую линию</strong> при смене стека.
         </p>
 
         <figure class="chart-card" style="margin:24px 0;">
@@ -139,7 +139,7 @@
             loading="lazy"
           />
           <figcaption class="chart-caption">
-            54 карты (2 джокера), истинное EV Фантазии 1-на-1: при 50pt Сет (17к) падает с 80.9pt до 33.1pt (−59%), а QQ (14к) растёт с 3.3pt до 6.0pt (+83%).
+            54 карты (2 джокера), истинное EV Фантазии 1-на-1: при 50pt Сет (17к) падает с 76.4pt до 21.5pt (−72%), KK (15к) — с 13.0pt до 10.0pt (−23%), а QQ (14к) почти не меняется (2.6pt → 3.3pt).
           </figcaption>
         </figure>
 
@@ -156,10 +156,10 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>∞ Стек</strong></td><td style="padding:8px 4px;white-space:nowrap;">+3.3</td><td style="padding:8px 4px;white-space:nowrap;">+14.0</td><td style="padding:8px 4px;white-space:nowrap;">+35.2</td><td class="hi" style="padding:8px 4px;white-space:nowrap;">+80.9</td></tr>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>200&nbsp;pt</strong></td><td style="padding:8px 4px;white-space:nowrap;">+3.6</td><td style="padding:8px 4px;white-space:nowrap;">+14.1</td><td style="padding:8px 4px;white-space:nowrap;">+34.5</td><td style="padding:8px 4px;white-space:nowrap;">+69.3</td></tr>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>100&nbsp;pt</strong></td><td style="padding:8px 4px;white-space:nowrap;">+4.5</td><td style="padding:8px 4px;white-space:nowrap;">+14.3</td><td style="padding:8px 4px;white-space:nowrap;">+30.3</td><td style="padding:8px 4px;white-space:nowrap;">+51.1</td></tr>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>50&nbsp;pt</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;">+6.0</td><td style="padding:8px 4px;white-space:nowrap;">+13.5</td><td style="padding:8px 4px;white-space:nowrap;">+23.2</td><td style="padding:8px 4px;white-space:nowrap;">+33.1</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>∞ Стек</strong></td><td style="padding:8px 4px;white-space:nowrap;">+2.6</td><td style="padding:8px 4px;white-space:nowrap;">+13.0</td><td style="padding:8px 4px;white-space:nowrap;">+33.9</td><td class="hi" style="padding:8px 4px;white-space:nowrap;">+76.4</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>200&nbsp;pt</strong></td><td style="padding:8px 4px;white-space:nowrap;">+2.7</td><td style="padding:8px 4px;white-space:nowrap;">+12.9</td><td style="padding:8px 4px;white-space:nowrap;">+32.9</td><td style="padding:8px 4px;white-space:nowrap;">+65.0</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>100&nbsp;pt</strong></td><td style="padding:8px 4px;white-space:nowrap;">+3.1</td><td style="padding:8px 4px;white-space:nowrap;">+12.3</td><td style="padding:8px 4px;white-space:nowrap;">+28.0</td><td style="padding:8px 4px;white-space:nowrap;">+43.7</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>50&nbsp;pt</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;">+3.3</td><td style="padding:8px 4px;white-space:nowrap;">+10.0</td><td style="padding:8px 4px;white-space:nowrap;">+19.3</td><td style="padding:8px 4px;white-space:nowrap;">+21.5</td></tr>
             </tbody>
           </table>
         </div>

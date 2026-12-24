@@ -7,7 +7,7 @@
     <title>チャイポ（OFC）実効スタック別戦略｜50pt・100pt・200pt・無限の打ち分け — OFC Optimizer</title>
     <meta
       name="description"
-      content="チャイポ（OFC パイナップル）では実効スタック（50pt / 100pt / 200pt / 無限）で最善手が 36.4% も入れ替わります。50pt で Trips FL が -59% 低下し QQ が +83% 逆転上昇する理由と、浅い卓・深い卓の実戦打ち分け基準を解説。"
+      content="チャイポ（OFC パイナップル）では実効スタック（50pt / 100pt / 200pt / 無限）で最善手が 22.7% も入れ替わります。50pt で Trips FL が -72%、KK も -23% 下がる理由と、浅い卓・深い卓の実戦打ち分け基準を解説。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/stack-size-strategy/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/stack-size-strategy/" />
@@ -21,7 +21,7 @@
     <meta property="og:title" content="チャイポ（OFC）実効スタック別戦略｜50pt〜無限の打ち分け" />
     <meta
       property="og:description"
-      content="浅い 50pt 卓と深い 200pt・無限卓で、なぜ最善手が 36.4% も逆転するのか？実測 FL 期待値表と即体験クイズで完全解説。"
+      content="浅い 50pt 卓と深い 200pt・無限卓で、なぜ最善手が約 4 回に 1 回も入れ替わるのか？実測 FL 期待値表と即体験クイズで完全解説。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/stack-size-strategy/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261211" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="チャイポ実効スタック別戦略（50pt / 100pt / 200pt / ∞）" />
     <meta
       name="twitter:description"
-      content="50pt では Trips FL が -59% 低下、QQ FL は逆に +83% 上昇。スタックに応じた実戦戦略の切り替え方。"
+      content="50pt では Trips FL が -72%、KK も -23% 低下。スタックに応じた実戦戦略の切り替え方。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261211" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
@@ -61,15 +61,15 @@
             "name": "チャイポでチップ（実効スタック）が少ないと打ち方を変えるべきですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい、大きく変える必要があります。OFC Optimizer の厳選初手 66 局面解析では、無限スタックと 50pt スタックの間で 36.4%（24/66 局面）もの最善手 #1 が入れ替わります。浅いスタックほど大勝ちの上限が切られるため、無理なトップ Trips 狙いよりファウル回避と堅実な点取りが有利になります。"
+              "text": "はい、大きく変える必要があります。OFC Optimizer の厳選初手 66 局面解析では、無限スタックと 50pt スタックの間で 22.7%（15/66 局面）もの最善手 #1 が入れ替わります。浅いスタックほど大勝ちの上限が切られるため、無理なトップ Trips 狙いよりファウル回避と堅実な点取りが有利になります。"
             }
           },
           {
             "@type": "Question",
-            "name": "50pt スタックで QQ ファンタジー（14枚）の価値が上がるのはなぜですか？",
+            "name": "50pt スタックで QQ ファンタジー（14枚）の価値がほとんど変わらないのはなぜですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "54 枚ルールの深いスタックでは、自分が 14 枚 QQ で突入しても相手が通常手から AA や Trips の反撃 FL を返してくる大事故リスクが重くのしかかります。50pt 上限があると相手の大反撃による損失がキャップされるため、QQ FL の 1 対 1 純期待値は 3.3pt から 6.0pt（+83%）へ逆に上昇します。"
+              "text": "54 枚ルールの深いスタックでは、自分が 14 枚 QQ で突入しても相手が通常手から AA や Trips の反撃 FL を返してくる大事故リスクが重くのしかかります。50pt 上限があると、自分の伸びも相手の大反撃も同じところで止まります。そのため QQ FL の 1 対 1 純期待値は 2.6pt から 3.3pt で、ほとんど変わりません。"
             }
           }
         ]
@@ -126,13 +126,13 @@
           チャイポ（OFC）<br /><span class="gold">実効スタック別（50pt〜∞）の立ち回り戦略</span>
         </h1>
         <p class="lead">
-          「同じ手札ならいつでも同じ置き方が正解」は OFC パイナップルにおける最大の誤解です。自分と相手の少ないほうの持ち点（<strong>実効スタック</strong>）が変わると、厳選初手 66 局面のうち <strong>36.4%</strong> で最善手 #1 そのものが入れ替わります。
+          「同じ手札ならいつでも同じ置き方が正解」は OFC パイナップルにおける最大の誤解です。自分と相手の少ないほうの持ち点（<strong>実効スタック</strong>）が変わると、厳選初手 66 局面のうち <strong>22.7%</strong> で最善手 #1 そのものが入れ替わります。
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>結論（実効スタックの黄金律）：</strong><br />
-          ・<strong>深いスタック（200pt〜∞）：</strong>Trips FL（80.9pt）や AA FL（35.2pt）の爆発力がそのまま入るため、ファウルリスクを取ってでも上位 FL を追う。<br />
-          ・<strong>浅いスタック（50pt〜100pt）：</strong>大勝ちが上限で切り捨てられ Trips FL が <strong>-59%</strong> 縮小する一方、ファウルの -6pt〜-20pt は満額食らうため、<strong>ファウル回避と堅実な点取り・QQ 突入</strong>へギアを切り替える。
+          ・<strong>深いスタック（200pt〜∞）：</strong>Trips FL（76.4pt）や AA FL（33.9pt）の爆発力がそのまま入るため、ファウルリスクを取ってでも上位 FL を追う。<br />
+          ・<strong>浅いスタック（50pt〜100pt）：</strong>大勝ちが上限で切り捨てられ Trips FL が <strong>-72%</strong> 縮小する一方、ファウルの -6pt〜-20pt は満額食らうため、<strong>ファウル回避と堅実な点取り</strong>へギアを切り替える。
         </div>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -156,35 +156,35 @@
             <tbody>
               <tr>
                 <td><strong>QQ（14 枚）</strong></td>
-                <td>3.3&nbsp;pt</td>
-                <td>3.6&nbsp;pt</td>
-                <td>4.5&nbsp;pt</td>
-                <td class="hi">6.0&nbsp;pt</td>
-                <td class="hi"><strong>+83% 上昇</strong></td>
+                <td>2.6&nbsp;pt</td>
+                <td>2.7&nbsp;pt</td>
+                <td>3.1&nbsp;pt</td>
+                <td class="hi">3.3&nbsp;pt</td>
+                <td class="hi"><strong>+27% 上昇</strong></td>
               </tr>
               <tr>
                 <td><strong>KK（15 枚）</strong></td>
-                <td>14.0&nbsp;pt</td>
-                <td>14.1&nbsp;pt</td>
-                <td>14.3&nbsp;pt</td>
-                <td>13.5&nbsp;pt</td>
-                <td>-3%（ほぼ一定）</td>
+                <td>13.0&nbsp;pt</td>
+                <td>12.9&nbsp;pt</td>
+                <td>12.3&nbsp;pt</td>
+                <td>10.0&nbsp;pt</td>
+                <td>-23% やや低下</td>
               </tr>
               <tr>
                 <td><strong>AA（16 枚）</strong></td>
-                <td>35.2&nbsp;pt</td>
-                <td>34.5&nbsp;pt</td>
-                <td>30.3&nbsp;pt</td>
-                <td>23.2&nbsp;pt</td>
-                <td style="color:#fda4af;font-weight:700;">-34% 低下</td>
+                <td>33.9&nbsp;pt</td>
+                <td>32.9&nbsp;pt</td>
+                <td>28.0&nbsp;pt</td>
+                <td>19.3&nbsp;pt</td>
+                <td style="color:#fda4af;font-weight:700;">-43% 低下</td>
               </tr>
               <tr>
                 <td><strong>Trips（17 枚）</strong></td>
-                <td class="hi">80.9&nbsp;pt</td>
-                <td>69.3&nbsp;pt</td>
-                <td>51.1&nbsp;pt</td>
-                <td>33.1&nbsp;pt</td>
-                <td style="color:#fda4af;font-weight:700;"><strong>-59% 低下</strong></td>
+                <td class="hi">76.4&nbsp;pt</td>
+                <td>65.0&nbsp;pt</td>
+                <td>43.7&nbsp;pt</td>
+                <td>21.5&nbsp;pt</td>
+                <td style="color:#fda4af;font-weight:700;"><strong>-72% 低下</strong></td>
               </tr>
             </tbody>
           </table>
@@ -193,18 +193,18 @@
           ※ 相手の通常手からの反撃 FL・同枚数継続ルール・実効スタック上限をすべて織り込んだ 1 対 1 実戦純期待値。52 枚卓との比較は <a href="../fantasyland-ev-guide/" style="color:var(--gold);">FL 期待値表ガイド</a> をご覧ください。
         </p>
 
-        <h2>2. なぜ 50pt で「Trips は激減・QQ は逆に上昇」するのか？</h2>
+        <h2>2. なぜ 50pt で「Trips は激減・QQ はほぼそのまま」なのか？</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>Trips（17 枚）が -59% 落ちる理由</h3>
+            <h3>Trips（17 枚）が -72% 落ちる理由</h3>
             <p>
               17 枚 FL は連続リファンタジーで +100〜+200 pt 以上の大連勝を生むのが本質です。しかし実効スタック 50pt では 1 回の連勝が途中で打ち切られるため、上振れの旨味が丸ごとカットされます。
             </p>
           </div>
           <div class="flip-card">
-            <h3>QQ（14 枚）が +83% 上がる理由</h3>
+            <h3>QQ（14 枚）がほとんど変わらない理由</h3>
             <p>
-              深いスタックの 54 枚卓では、自分が 14 枚で突入しても相手が通常手から AA・Trips の反撃 FL を返してくる大損リスクが重荷になります。50pt キャップがあると相手の大連勝も止まるため、QQ の純価値が <strong>3.3pt → 6.0pt</strong> へ逆に跳ね上がります。
+              深いスタックの 54 枚卓では、自分が 14 枚で突入しても相手が通常手から AA・Trips の反撃 FL を返してくる大損リスクが重荷になります。50pt キャップがあると相手の大連勝も止まりますが、自分の伸びも同じところで止まります。差し引きすると 2.6pt → 3.3pt で、ほとんど変わりません。
             </p>
           </div>
         </div>
@@ -223,22 +223,22 @@
               <tr>
                 <td><strong>50 pt（浅い卓）</strong></td>
                 <td>ファウル回避・堅実点取り</td>
-                <td>初手フルハウスやペア割れで無理にトップ Trips を狙わずボトムを固める。QQ 突入の価値が相対的に高い。</td>
+                <td>初手フルハウスやペア割れで無理にトップ Trips を狙わずボトムを固める。どの役の FL も価値が 3〜22pt に縮むので、ファウルしてまで追わない。</td>
               </tr>
               <tr>
                 <td><strong>100 pt（標準卓）</strong></td>
                 <td>バランス型（KK/AA 重視）</td>
-                <td>KK（14.3pt）と AA（30.3pt）はまだ十分高い。ファウル率 35% 超の超ハイリスクだけ避ける。</td>
+                <td>KK（12.3pt）と AA（28.0pt）はまだ十分高い。ファウル率 35% 超の超ハイリスクだけ避ける。</td>
               </tr>
               <tr>
                 <td><strong>200 pt（深い卓）</strong></td>
                 <td>上位 FL 優先</td>
-                <td>AA（34.5pt）・Trips（69.3pt）の破壊力が大きく、多少ファウル率が増えてもトップを攻める。</td>
+                <td>AA（32.9pt）・Trips（65.0pt）の破壊力が大きく、多少ファウル率が増えてもトップを攻める。</td>
               </tr>
               <tr>
                 <td><strong>無限（キャッシュ）</strong></td>
                 <td>Trips / AA 全力追い</td>
-                <td>54 枚 Trips 80.9pt が支配的。トップ 33 置き・トップ JK 置きなど高分散の上位 FL ラインが最善になりやすい。</td>
+                <td>54 枚 Trips 76.4pt が支配的。トップ 33 置き・トップ JK 置きなど高分散の上位 FL ラインが最善になりやすい。</td>
               </tr>
             </tbody>
           </table>
@@ -246,7 +246,7 @@
 
         <h2>4. 実戦で体験するスタック逆転スポット</h2>
         <p>
-          初手 5 枚がフルハウス <strong>A♠ A♥ A♦ K♠ K♣</strong> の局面を比べてみてください。無限スタックでは AAA を割ってトップ AA・ミドル A・ボトム KK で 16 枚 AA FL（+35.2pt）を狙うラインが最善（+3.29 pt リード）になりますが、<strong>50pt スタックではトップ KK・ボトム AAA へ大きく逆転（+2.28 pt 差・ファウル率 39.2%→27.3%）</strong>します。
+          初手 5 枚がフルハウス <strong>A♠ A♥ A♦ K♠ K♣</strong> の局面を比べてみてください。無限スタックでは AAA を割ってトップ AA・ミドル A・ボトム KK で 16 枚 AA FL（+33.9pt）を狙うラインが最善（+1.90 pt リード）になりますが、<strong>50pt スタックではトップ KK・ボトム AAA へ逆転（+1.90 pt 差・ファウル率 39.5%→26.3%）</strong>します。
         </p>
         <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=As,Ah,Ad,Ks,Kc&amp;j=1&amp;p=50&amp;fl=ultimate" target="_blank" rel="noopener">50pt クイズに挑戦（答え隠し）→</a>
