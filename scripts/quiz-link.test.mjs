@@ -35,11 +35,11 @@ for (const lang of ['ja','en','ru']) {
   });
 }
 
-test('LP answers match the displayed plays from the 54-card Ultimate solver (2026-12-23)', () => {
+test('LP answers match the displayed plays from the 54-card Ultimate solver (2026-12-25)', () => {
   const expected = [
     [[21.05,100,0,5], [36.61,57.9,0,1], [29.46,57.9,0,3]],
-    [[-18.97,0,16.2,2], [-18.21,0,16.2,1], [-19.68,0,7.5,4]],
-    [[13.99,66.4,4.6,3], [15.97,57.1,3.9,1], [11.80,43.9,8.7,4]]
+    [[-18.22,0,16.2,2], [-17.46,0,16.2,1], [-18.93,0,7.5,4]],
+    [[14.01,66.4,4.6,3], [15.98,57.1,3.9,1], [11.82,43.9,8.7,4]]
   ];
   for (const file of ['app.js','ru-quiz.js']) {
     const quizzes = vm.runInNewContext(read(file).match(/const QUIZZES = (\[[\s\S]*?\n  \]);/)[1]);

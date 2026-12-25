@@ -64,6 +64,7 @@ const FORBIDDEN_PATTERNS = [
   // Fantasyland values were re-measured on 2026-12-23. These belong to the previous table.
   { label: 'stale Fantasyland value (before 2026-12-23)', re: /(?<![\d.])(?:80\.9|69\.3|51\.1|33\.1|35\.2|34\.5|30\.3|23\.2|161\.84|60\.56)(?:&nbsp;|\s)*(?:pts?\b|点)/gi },
   { label: 'stale opening statistic (before 2026-12-23)', re: /(?<![\d.])36\.4\s?%(?!(?:<[^>]*>|\s)*(?:[（(]AA|→|до|to\b|FL\srate|у\sJK|へ))|(?<![\d.])24\.7\s?%|24\s?(?:\/|of|из)\s?66/gi } /* 36.4% is also the FL rate of K♥3♥Q♠4♦JK with the Joker on top */,
+  { label: 'stale opening statistic (before 2026-12-25)', re: /(?<![\d.])6\.01(?:&nbsp;|\s)*pts?\b|(?<![\d.])24\.8\s?%/gi },
   { label: 'stale claim that a 50pt cap lifts QQ Fantasyland', re: /[+＋]83\s?%/g },
   { label: 'stale pre-v3.0 percentage (-67% / -54%)', re: /-(?:67|54)%/g },
   { label: 'stale v2.x 100k chain sim claim', re: /(?:10\s*万|\b100k\b|100,000)/gi },

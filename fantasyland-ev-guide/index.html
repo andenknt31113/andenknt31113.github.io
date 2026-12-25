@@ -310,7 +310,7 @@
 
         <h2>3. Progressive / Classic 1対1実戦 FL 期待値表（54枚・52枚 × 50pt〜∞）</h2>
         <p>
-          Oleg / PokerBROS 基準で継続（Re-FL）時に一律 14 枚へ戻る <strong>Progressive</strong> と、初回・継続とも一律 14 枚の <strong>Classic</strong> では、54 枚・52 枚ともに上位ティアの勾配が大きく平坦化します。特に 54 枚 Progressive（∞）では Trips が <strong>76.4 → 26.35 pt（-66%）へ急落する一方、QQ は 2.6 → 7.47 pt へ上がります。
+          Oleg / PokerBROS 基準で継続（Re-FL）時に一律 14 枚へ戻る <strong>Progressive</strong> と、初回・継続とも一律 14 枚の <strong>Classic</strong> では、54 枚・52 枚ともに上位ティアの勾配が大きく平坦化します。特に 54 枚 Progressive（∞）では Trips が <strong>76.4 → 26.35 pt（-66%）</strong>へ急落する一方、QQ は 2.6 → 7.47 pt へ上がります。
         </p>
         <h3>3A. Progressive（初回 14–17 枚・継続 14 枚リセット）1対1期待値</h3>
         <div class="data-table-wrap">
@@ -671,9 +671,9 @@
           </div>
           <div class="flip-grid">
             <div class="flip-card">
-              <h3>スタック無限の #1：あえて Q♣ を捨てる（+15.97 pt）</h3>
+              <h3>スタック無限の #1：あえて Q♣ を捨てる（+15.98 pt）</h3>
               <p>
-                <strong>6♦＋2♥ をミドル</strong>へ置いてトップ 2 枠を空けたままにすると、AA 31.9%・KK 21.0% を引けるため、Q♣→トップ（+13.99pt・3位）を 1.98pt 上回ります。
+                <strong>6♦＋2♥ をミドル</strong>へ置いてトップ 2 枠を空けたままにすると、AA 31.9%・KK 21.0% を引けるため、Q♣→トップ（+14.01pt・3位）を 1.97pt 上回ります。
               </p>
             </div>
             <div class="flip-card gold">
@@ -691,7 +691,7 @@
 
         <h2>6. 計測条件（なぜ他サイトより値が低いのか？）</h2>
         <div class="methodology-box" style="margin-top:0;">
-          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer は厳密 FL ソルバーとゼロサム均衡シミュレーション（リファンタジー条件：トップ Trips / ボトム Quads+ のみ継続）により、Ultimate / Progressive / Classic の 3 ルール、54 枚 / 52 枚、実効スタック上限、さらに 3-Way（相手 2 人分の総当たり清算）まで織り込んだ実戦純期待値を算出しています。FL に入った局で相手の残り点が減るぶんも差し引いています（2026年12月23日に測り直し）。誤差の目安（1対1・Ultimate ∞）：54枚は QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7 pt、52枚は QQ 0.1 / KK 0.3 / AA 0.2 / Trips 0.5 pt ほど。52 枚・50pt の Trips はめったに出ず誤差が大きいので、AA とほぼ同じ値にしています。
+          他記事で見かける「QQ 23pt / Trips 126pt 以上」は、<strong>自分が FL に入っている間に相手が通常ハンドから FL に入り返す分を無視した片側計算</strong>です。OFC Optimizer はファンタジー専用の厳密ソルバーと 1 対 1 の対局シミュレーション（リファンタジー条件：トップ Trips / ボトム Quads+ のみ継続）により、Ultimate / Progressive / Classic の 3 ルール、54 枚 / 52 枚、実効スタック上限、さらに 3-Way（相手 2 人分の総当たり清算）まで織り込んだ実戦純期待値を算出しています。FL に入った局で相手の残り点が減るぶんも差し引いています（2026年12月23日に測り直し）。誤差の目安（1対1・Ultimate ∞）：54枚は QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7 pt、52枚は QQ 0.1 / KK 0.3 / AA 0.2 / Trips 0.5 pt ほど。52 枚・50pt の Trips はめったに出ず誤差が大きいので、AA とほぼ同じ値にしています。
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">

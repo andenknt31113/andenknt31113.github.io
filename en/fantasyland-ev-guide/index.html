@@ -310,7 +310,7 @@
 
         <h2>3. Progressive &amp; Classic True 1-on-1 FL EV Tables (54c &amp; 52c × 50pt–∞)</h2>
         <p>
-          Under Oleg / PokerBROS rules, resetting Re-Fantasy to flat 14 cards (<strong>Progressive</strong>) or dealing flat 14 cards on every entry and repeat (<strong>Classic</strong>) flattens the entire Top-row curve. In 54-card Progressive (∞), Trips drops from <strong>76.4 to 26.35 pt (-66%) while 14-card QQ rises from 2.6 to 7.47 pt:
+          Under Oleg / PokerBROS rules, resetting Re-Fantasy to flat 14 cards (<strong>Progressive</strong>) or dealing flat 14 cards on every entry and repeat (<strong>Classic</strong>) flattens the entire Top-row curve. In 54-card Progressive (∞), Trips drops from <strong>76.4 to 26.35 pt (-66%)</strong> while 14-card QQ rises from 2.6 to 7.47 pt:
         </p>
 
         <h3>3A. Progressive (14–17c Entry · 14c Repeat Reset) — 1-on-1 EV</h3>
@@ -423,7 +423,7 @@
 
         <h2>4. 3-Way (3-Max) Fantasyland EV Tables (54c &amp; 52c × 3 Rules × 50pt–∞)</h2>
         <p>
-          In 3-Way (3-Max) tables, settling against two opponents simultaneously makes Fantasyland worth <strong>about 2× heads-up at deep stacks</strong> and 1.5–2× at a 50pt cap</strong> (even three 17-card FL hands use 51 ≤ 52 cards, fitting both decks without overlap). The tables below combine heads-up hand results into 3-player settlements (1 million runs per setting); they are not direct 3-player playouts.
+          In 3-Way (3-Max) tables, settling against two opponents simultaneously makes Fantasyland worth <strong>about 2× heads-up at deep stacks and 1.5–2× at a 50pt cap</strong> (even three 17-card FL hands use 51 ≤ 52 cards, fitting both decks without overlap). The tables below combine heads-up hand results into 3-player settlements (1 million runs per setting); they are not direct 3-player playouts.
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:20px;">
@@ -672,9 +672,9 @@
           </div>
           <div class="flip-grid">
             <div class="flip-card">
-              <h3>∞ Stack Winner: Discard Q♣ (+15.97 pt)</h3>
+              <h3>∞ Stack Winner: Discard Q♣ (+15.98 pt)</h3>
               <p>
-                Placing <strong>6♦ + 2♥ in Middle</strong> and discarding Q♣ beats Q♣→Top (+13.99pt, #3) by 1.98pt. Keeping two open Top slots next to the Joker hits AA 31.9% and KK 21.0%, and AA (33.9pt) is worth far more than QQ (2.6pt).
+                Placing <strong>6♦ + 2♥ in Middle</strong> and discarding Q♣ beats Q♣→Top (+14.01pt, #3) by 1.97pt. Keeping two open Top slots next to the Joker hits AA 31.9% and KK 21.0%, and AA (33.9pt) is worth far more than QQ (2.6pt).
               </p>
             </div>
             <div class="flip-card gold">
@@ -692,7 +692,7 @@
 
         <h2>6. Methodology (Why Are True Values Lower Than Older Guides?)</h2>
         <div class="methodology-box" style="margin-top:0;">
-          Older OFC guides quoting “QQ = 23pt / Trips = 126pt+” count only your own Fantasyland chain and ignore the fact that opponents can hit counter-Fantasyland from regular play while you are in FL. OFC Optimizer solves full zero-sum equilibrium using an exact Fantasyland solver (Re-Fantasy: Top Trips / Bottom Quads+ only) across Ultimate, Progressive (14c reset), and Classic (flat 14c), both 54-card and 52-card decks, exact stack caps, and 3-Way pairwise settlement. It also subtracts the points an opponent has already lost in the hand where you enter (re-measured December 23, 2026). Standard errors at ∞ stack (HU Ultimate): 54-card QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7pt; 52-card QQ 0.1 / KK 0.3 / AA 0.2 / Trips 0.5pt. At 50pt in 52-card play, Trips are so rare that their estimate is noisy, so we set them level with AA.
+          Older OFC guides quoting “QQ = 23pt / Trips = 126pt+” count only your own Fantasyland chain and ignore the fact that opponents can hit counter-Fantasyland from regular play while you are in FL. OFC Optimizer combines an exact Fantasyland solver with a heads-up match model in which both players keep the same strategy (Re-Fantasy: Top Trips / Bottom Quads+ only) across Ultimate, Progressive (14c reset), and Classic (flat 14c), both 54-card and 52-card decks, exact stack caps, and 3-Way pairwise settlement. It also subtracts the points an opponent has already lost in the hand where you enter (re-measured December 23, 2026). Standard errors at ∞ stack (HU Ultimate): 54-card QQ 0.2 / KK 0.3 / AA 0.9 / Trips 1.7pt; 52-card QQ 0.1 / KK 0.3 / AA 0.2 / Trips 0.5pt. At 50pt in 52-card play, Trips are so rare that their estimate is noisy, so we set them level with AA.
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">
