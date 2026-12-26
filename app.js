@@ -189,7 +189,7 @@
           nameEn: 'Lock 100% QQ Fantasyland',
           moveJa: 'Q♦→TOP, 9♠→BOT（捨て J♥）',
           moveEn: 'Q♦→TOP, 9♠→BOT (disc J♥)',
-          ev: 21.05,
+          ev: 21.44,
           fl: 100,
           foul: 0,
           rank: 5,
@@ -202,12 +202,12 @@
           nameEn: 'Discard Q♦ & Complete 9s Full of Jacks!',
           moveJa: '9♠→BOT, J♥→BOT（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→BOT (disc Q♦)',
-          ev: 36.61,
-          fl: 57.9,
+          ev: 37.59,
+          fl: 60.6,
           foul: 0,
           rank: 1,
-          noteJa: 'AA 44.6% · FH +6',
-          noteEn: 'AA 44.6% · FH +6'
+          noteJa: 'AA 47.0% · FH +6',
+          noteEn: 'AA 47.0% · FH +6'
         },
         {
           label: 'C',
@@ -215,16 +215,16 @@
           nameEn: 'Keep 9-Trips Bottom, J♥ Middle (disc Q♦)',
           moveJa: '9♠→BOT, J♥→MID（捨て Q♦）',
           moveEn: '9♠→BOT, J♥→MID (disc Q♦)',
-          ev: 29.46,
-          fl: 57.9,
+          ev: 30.73,
+          fl: 60.6,
           foul: 0,
           rank: 3,
-          noteJa: 'AA 44.6%',
-          noteEn: 'AA 44.6%'
+          noteJa: 'AA 47.0%',
+          noteEn: 'AA 47.0%'
         }
       ],
-      flipNoteJa: '50点上限でもBが優位。Aは+21.75点、Bは+30.18点で、差は15.56点から8.43点に縮まる。',
-      flipNoteEn: 'A 50-point cap narrows the gap from 15.56 to 8.43 points. B still leads at +30.18 versus +21.75 for A.',
+      flipNoteJa: '50点上限でもBが優位。Aは+22.14点、Bは+30.82点で、差は16.15点から8.68点に縮まる。',
+      flipNoteEn: 'A 50-point cap narrows the gap from 16.15 to 8.68 points. B still leads at +30.82 versus +22.14 for A.',
       explainJa: 'Q♦を捨てて9♠とJ♥をボトムへ。今すぐフルハウスが完成し、トップの最後の1枠でAAやQQも狙える。Aはファンタジー確定でも、ボトムの得点とAAの可能性を失う。',
       explainEn: 'Discard Q♦ and put 9♠ and J♥ on the bottom. That locks in a full house and leaves a top slot for an ace or queen. A guarantees Fantasyland but gives up the full house and the chance to make aces.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 1対1実戦 FL テーブル',
@@ -265,9 +265,9 @@
           nameEn: 'Put Higher 4♦ on Top + 33 in Middle',
           moveJa: '4♦→TOP, 3♥→MID（捨て 2♠）',
           moveEn: '4♦→TOP, 3♥→MID (disc 2♠)',
-          ev: -18.22,
+          ev: -19.14,
           fl: 0,
-          foul: 16.2,
+          foul: 16.3,
           rank: 2,
           noteJa: '4♦ · 3♥',
           noteEn: '4♦ · 3♥'
@@ -278,31 +278,31 @@
           nameEn: 'Put the Smaller 2♠ on Top + 33 in Middle!',
           moveJa: '2♠→TOP, 3♥→MID（捨て 4♦）',
           moveEn: '2♠→TOP, 3♥→MID (disc 4♦)',
-          ev: -17.46,
+          ev: -18.48,
           fl: 0,
-          foul: 16.2,
+          foul: 16.3,
           rank: 1,
           noteJa: '22 < 33',
           noteEn: '22 < 33'
         },
         {
           label: 'C',
-          nameJa: 'ファウル半減（7.5%）の超安全ライン',
-          nameEn: 'Cut Foul Risk in Half (7.5% Ultra-Safe)',
+          nameJa: 'ファウル半減（7.2%）の超安全ライン',
+          nameEn: 'Cut Foul Risk in Half (7.2% Ultra-Safe)',
           moveJa: '2♠→TOP, 4♦→MID（捨て 3♥）',
           moveEn: '2♠→TOP, 4♦→MID (disc 3♥)',
-          ev: -18.93,
+          ev: -19.83,
           fl: 0,
-          foul: 7.5,
+          foul: 7.2,
           rank: 4,
-          noteJa: '−1.47 pt',
-          noteEn: '−1.47 pt'
+          noteJa: '−1.35 pt',
+          noteEn: '−1.35 pt'
         }
       ],
       flipNoteJa: 'ミドルが33で止まったら、トップの22は成立する。44はミドルより強くなるので使えない。',
       flipNoteEn: 'If the middle finishes with threes, a pair of twos fits on top. Fours would outrank the middle.',
-      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.2%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.76点高い。',
-      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.2% of the time. B gains 0.76 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
+      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.3%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.66点高い。',
+      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.3% of the time. B gains 0.66 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット',
       methodEn: 'Exact S3 Solver · 54-Card · Master Spot'
     },
@@ -337,16 +337,16 @@
       options: [
         {
           label: 'A',
-          nameJa: 'Q♣ をトップへ（FL 66.4%）',
-          nameEn: 'Place Q♣ on Top (66.4% FL)',
+          nameJa: 'Q♣ をトップへ（FL 66.7%）',
+          nameEn: 'Place Q♣ on Top (66.7% FL)',
           moveJa: '6♦→MID, Q♣→TOP（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→TOP (disc 2♥)',
-          ev: 14.01,
-          fl: 66.4,
-          foul: 4.6,
+          ev: 13.29,
+          fl: 66.7,
+          foul: 4.5,
           rank: 3,
-          noteJa: '50pt · +12.55',
-          noteEn: '50pt · +12.55'
+          noteJa: '50pt · +11.90',
+          noteEn: '50pt · +11.90'
         },
         {
           label: 'B',
@@ -354,12 +354,12 @@
           nameEn: 'Discard Q♣! Keep 2 Top Slots Open for KK/AA',
           moveJa: '6♦→MID, 2♥→MID（捨て Q♣）',
           moveEn: '6♦→MID, 2♥→MID (disc Q♣)',
-          ev: 15.98,
-          fl: 57.1,
-          foul: 3.9,
+          ev: 15.49,
+          fl: 58.8,
+          foul: 3.7,
           rank: 1,
-          noteJa: 'AA 31.9% · KK 21.0%',
-          noteEn: 'AA 31.9% · KK 21.0%'
+          noteJa: 'AA 34.2% · KK 20.5%',
+          noteEn: 'AA 34.2% · KK 20.5%'
         },
         {
           label: 'C',
@@ -367,16 +367,16 @@
           nameEn: 'Place Q♣ in Middle for Safety',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
-          ev: 11.82,
-          fl: 43.9,
-          foul: 8.7,
+          ev: 11.07,
+          fl: 45.9,
+          foul: 8.6,
           rank: 4,
-          noteJa: '−4.16 pt',
-          noteEn: '−4.16 pt'
+          noteJa: '−4.42 pt',
+          noteEn: '−4.42 pt'
         }
       ],
-      flipNoteJa: '50点上限ではBが+13.14点、Aが+12.55点。差は1.97点から0.59点に縮まる。',
-      flipNoteEn: 'With a 50-point cap, B scores +13.14 and A scores +12.55. The gap drops from 1.97 to 0.59 points.',
+      flipNoteJa: '50点上限ではBが+12.72点、Aが+11.90点。差は2.20点から0.82点に縮まる。',
+      flipNoteEn: 'With a 50-point cap, B scores +12.72 and A scores +11.90. The gap drops from 2.20 to 0.82 points.',
       explainJa: '6♦と2♥をミドルに置き、Q♣を捨てる。トップに2枠を残してKKやAAを狙える。Aはファンタジーに入る確率が高く、Bは入ったときの価値も含めた期待値で勝る。',
       explainEn: 'Place 6♦ and 2♥ in the middle and discard Q♣. Two open slots on top keep kings and aces in play. A reaches Fantasyland more often. B has higher expected points because the stronger entries are worth more.',
       methodJa: 'S2–S4 厳密計算 (Exact S2) · スタック無限 vs 実効 50pt',
@@ -946,7 +946,7 @@
           el('div', { className: 'feature-img-wrap' }, [
             el('img', {
               className: 'feature-img',
-              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp?v=20261211`,
+              src: `${ASSET_BASE}assets/${f.shot}-${lang}.webp?v=20261226`,
               alt: isJa ? f.titleJa : f.titleEn,
               width: 660,
               height: 1434,
@@ -1133,7 +1133,7 @@
 
     document.querySelectorAll('[data-shot]').forEach((img) => {
       const name = img.getAttribute('data-shot');
-      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261211`;
+      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261226`;
     });
     document.querySelectorAll('[data-chart]').forEach((img) => {
       const name = img.getAttribute('data-chart');
