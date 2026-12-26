@@ -265,7 +265,7 @@
           nameEn: 'Put Higher 4♦ on Top + 33 in Middle',
           moveJa: '4♦→TOP, 3♥→MID（捨て 2♠）',
           moveEn: '4♦→TOP, 3♥→MID (disc 2♠)',
-          ev: -19.14,
+          ev: -19.52,
           fl: 0,
           foul: 16.3,
           rank: 2,
@@ -278,7 +278,7 @@
           nameEn: 'Put the Smaller 2♠ on Top + 33 in Middle!',
           moveJa: '2♠→TOP, 3♥→MID（捨て 4♦）',
           moveEn: '2♠→TOP, 3♥→MID (disc 4♦)',
-          ev: -18.48,
+          ev: -18.90,
           fl: 0,
           foul: 16.3,
           rank: 1,
@@ -291,18 +291,18 @@
           nameEn: 'Cut Foul Risk in Half (7.2% Ultra-Safe)',
           moveJa: '2♠→TOP, 4♦→MID（捨て 3♥）',
           moveEn: '2♠→TOP, 4♦→MID (disc 3♥)',
-          ev: -19.83,
+          ev: -20.21,
           fl: 0,
           foul: 7.2,
           rank: 4,
-          noteJa: '−1.35 pt',
-          noteEn: '−1.35 pt'
+          noteJa: '−1.31 pt',
+          noteEn: '−1.31 pt'
         }
       ],
       flipNoteJa: 'ミドルが33で止まったら、トップの22は成立する。44はミドルより強くなるので使えない。',
       flipNoteEn: 'If the middle finishes with threes, a pair of twos fits on top. Fours would outrank the middle.',
-      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.3%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.66点高い。',
-      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.3% of the time. B gains 0.66 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
+      explainJa: 'Bは3♥をミドル、2♠をトップに置く。Aとファウル率は同じ16.3%でも、Bならジョーカーで22を作って相手のAハイに勝てる場面があり、期待値が0.61点高い。',
+      explainEn: 'Place 3♥ in the middle and 2♠ on top. Both A and B foul 16.3% of the time. B gains 0.61 points because the joker can pair the two and beat an ace-high top when the middle stays at threes.',
       methodJa: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット',
       methodEn: 'Exact S3 Solver · 54-Card · Master Spot'
     },
@@ -341,12 +341,12 @@
           nameEn: 'Place Q♣ on Top (66.7% FL)',
           moveJa: '6♦→MID, Q♣→TOP（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→TOP (disc 2♥)',
-          ev: 13.29,
+          ev: 13.05,
           fl: 66.7,
           foul: 4.5,
           rank: 3,
-          noteJa: '50pt · +11.90',
-          noteEn: '50pt · +11.90'
+          noteJa: '50pt · +11.73',
+          noteEn: '50pt · +11.73'
         },
         {
           label: 'B',
@@ -354,12 +354,12 @@
           nameEn: 'Discard Q♣! Keep 2 Top Slots Open for KK/AA',
           moveJa: '6♦→MID, 2♥→MID（捨て Q♣）',
           moveEn: '6♦→MID, 2♥→MID (disc Q♣)',
-          ev: 15.49,
-          fl: 58.8,
-          foul: 3.7,
+          ev: 15.25,
+          fl: 58.7,
+          foul: 2.8,
           rank: 1,
-          noteJa: 'AA 34.2% · KK 20.5%',
-          noteEn: 'AA 34.2% · KK 20.5%'
+          noteJa: 'AA 33.9% · KK 20.6%',
+          noteEn: 'AA 33.9% · KK 20.6%'
         },
         {
           label: 'C',
@@ -367,16 +367,16 @@
           nameEn: 'Place Q♣ in Middle for Safety',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
-          ev: 11.07,
-          fl: 45.9,
+          ev: 10.84,
+          fl: 45.3,
           foul: 8.6,
           rank: 4,
-          noteJa: '−4.42 pt',
-          noteEn: '−4.42 pt'
+          noteJa: '−4.40 pt',
+          noteEn: '−4.40 pt'
         }
       ],
-      flipNoteJa: '50点上限ではBが+12.72点、Aが+11.90点。差は2.20点から0.82点に縮まる。',
-      flipNoteEn: 'With a 50-point cap, B scores +12.72 and A scores +11.90. The gap drops from 2.20 to 0.82 points.',
+      flipNoteJa: '50点上限ではBが+12.53点、Aが+11.73点。差は2.19点から0.80点に縮まる。',
+      flipNoteEn: 'With a 50-point cap, B scores +12.53 and A scores +11.73. The gap drops from 2.19 to 0.80 points.',
       explainJa: '6♦と2♥をミドルに置き、Q♣を捨てる。トップに2枠を残してKKやAAを狙える。Aはファンタジーに入る確率が高く、Bは入ったときの価値も含めた期待値で勝る。',
       explainEn: 'Place 6♦ and 2♥ in the middle and discard Q♣. Two open slots on top keep kings and aces in play. A reaches Fantasyland more often. B has higher expected points because the stronger entries are worth more.',
       methodJa: 'S2–S4 厳密計算 (Exact S2) · スタック無限 vs 実効 50pt',
@@ -528,7 +528,7 @@
         badge: 'iOS APP ONLY',
         price: '$6.99',
         unit: '/ mo',
-        sub: 'Weekly $2.99 · Lifetime $99.99 (approx.)',
+        sub: 'Weekly $2.98 · Lifetime $99.99 (approx.)',
         featured: false,
         skus: null,
         items: [

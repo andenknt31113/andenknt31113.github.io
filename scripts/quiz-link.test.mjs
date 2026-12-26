@@ -38,8 +38,8 @@ for (const lang of ['ja','en','ru']) {
 test('LP answers match the displayed plays from the 54-card Ultimate solver (2026-12-25)', () => {
   const expected = [
     [[21.44,100,0,5], [37.59,60.6,0,1], [30.73,60.6,0,3]],
-    [[-19.14,0,16.3,2], [-18.48,0,16.3,1], [-19.83,0,7.2,4]],
-    [[13.29,66.7,4.5,3], [15.49,58.8,3.7,1], [11.07,45.9,8.6,4]]
+    [[-19.52,0,16.3,2], [-18.90,0,16.3,1], [-20.21,0,7.2,4]],
+    [[13.05,66.7,4.5,3], [15.25,58.7,2.8,1], [10.84,45.3,8.6,4]]
   ];
   for (const file of ['app.js','ru-quiz.js']) {
     const quizzes = vm.runInNewContext(read(file).match(/const QUIZZES = (\[[\s\S]*?\n  \]);/)[1]);
