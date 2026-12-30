@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
     <meta name="apple-itunes-app" content="app-id=6757732173" />
-    <title>Тест уровня OFC Ананас из 5 задач (Ранг S–D + PNG карточка) | OFC Optimizer</title>
+    <title>Интерактивный тест уровня OFC Ананас (5 спотов · Итоговый EV и Ранг S–D) | OFC Optimizer</title>
     <meta
       name="description"
-      content="Проверьте свой уровень в Китайском покере Ананас (OFC Pineapple) на 5 спотах солвера: старт, джокер, кикер, 52 карты Classic и финал на троих. Получите ранг S–D, потерю EV, главный лик и PNG-карточку."
+      content="Раскладывайте реальные карты в верх, середину и низ как в приложении на 5 улицах OFC Pineapple (S1–S4). Все 99 легальных ходов оценены WASM-солвером: итоговый EV, ранг S–D и PNG-карточка бесплатно."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/ofc-skill-test/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/ofc-skill-test/" />
@@ -19,31 +19,31 @@
     <meta property="og:locale" content="ru_RU" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ja_JP" />
-    <meta property="og:title" content="Тест уровня OFC Ананас из 5 задач — Ранг S–D и карточка PNG" />
+    <meta property="og:title" content="Интерактивный тест уровня OFC Ананас — Итоговый EV, Ранг S–D и PNG" />
     <meta
       property="og:description"
-      content="5 проверенных спотов солвера: стартовая раскладка, слоты под джокера, точность кикера, правила Classic 52 карты и эндшпиль 3-Way. Бесплатно и без регистрации."
+      content="Раскладывайте карты вручную на 5 улицах OFC Ананас. Оценка по всем 99 легальным ходам WASM-солвера, итоговый ΔEV, ранг S–D и PNG-карточка без регистрации."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/ofc-skill-test/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ofcoptimizer" />
-    <meta name="twitter:title" content="Тест уровня OFC Ананас (5 задач · Ранг S–D + PNG)" />
+    <meta name="twitter:title" content="Интерактивный тест OFC Ананас (5 спотов · Итоговый EV S–D)" />
     <meta
       name="twitter:description"
-      content="Узнайте точную потерю EV на 5 спотах солвера OFC Pineapple, найдите главный лик и скачайте карточку результата PNG."
+      content="Раскладывайте карты на доске как в приложении, проверьте итоговый ΔEV по всем 99 ходам солвера и скачайте PNG-карточку."
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
-    <link rel="stylesheet" href="../../skill-test.css?v=1" />
+    <link rel="stylesheet" href="../../skill-test.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
-        "name": "Тест уровня OFC Ананас из 5 задач",
-        "description": "Бесплатный тест на 5 проверенных спотах солвера Китайского покера Ананас: расчёт ранга S–D, суммарной потери EV, главного лика и генерация PNG-карточки 1200x630.",
+        "name": "Интерактивный тест уровня OFC Ананас (5 спотов)",
+        "description": "Бесплатный интерактивный тест по Китайскому покеру Ананас (улицы S1–S4): ручная раскладка карт в верх, середину и низ, оценка всех 99 легальных ходов WASM-солвером, итоговый EV, ранг S–D и генерация PNG-карточки 1200x630.",
         "url": "https://ofcoptimizer.com/ru/ofc-skill-test/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
@@ -68,7 +68,7 @@
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "OFC Optimizer (RU)", "item": "https://ofcoptimizer.com/ru/" },
           { "@type": "ListItem", "position": 2, "name": "Гайды по OFC Ананас", "item": "https://ofcoptimizer.com/ru/guides/" },
-          { "@type": "ListItem", "position": 3, "name": "Тест уровня OFC из 5 задач", "item": "https://ofcoptimizer.com/ru/ofc-skill-test/" }
+          { "@type": "ListItem", "position": 3, "name": "Тест уровня OFC из 5 спотов", "item": "https://ofcoptimizer.com/ru/ofc-skill-test/" }
         ]
       }
     </script>
@@ -79,10 +79,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Как рассчитывается ранг (S–D) в тесте уровня OFC?",
+            "name": "Как рассчитывается ранг (S–D) в интерактивном тесте OFC?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Каждый вариант сравнивается с EV солвера по пяти направлениям: стартовая раскладка, джокер наверху, кикер и фол, правила Classic на 52 картах и финал 3-Way. Итоговый ранг учитывает число точных решений и отсутствие избегаемых фолов."
+              "text": "Все 99 легальных раскладок на 5 улицах предварительно просчитаны нашим веб-солвером WASM. Итоговый ранг S–D определяется напрямую по суммарной потере ΔEV за 5 спотов (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt)."
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "Можно ли скачать PNG-карточку для Telegram, Discord или GipsyTeam?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да. После 5-го спота браузер локально рисует PNG-карточку 1200x630 с вашим рангом, счётом, потерей EV, профилем по 5 навыкам и главным ликом. Регистрация не нужна."
+              "text": "Да. После 5-й раскладки браузер локально создаёт PNG-карточку 1200x630 с рангом, итоговым EV, общим ΔEV, местами по каждому споту и главным ликом. Регистрация не требуется."
             }
           }
         ]
@@ -129,42 +129,42 @@
           <span>/</span>
           <a href="../guides/">Гайды по OFC Ананас</a>
           <span>/</span>
-          <span>Тест уровня OFC из 5 задач</span>
+          <span>Тест уровня OFC из 5 спотов</span>
         </nav>
 
-        <div class="eyebrow">БЕСПЛАТНАЯ ДИАГНОСТИКА · 5 СПОТОВ СОЛВЕРА</div>
+        <div class="eyebrow">ИНТЕРАКТИВНЫЙ ТЕСТ · ВСЕ 99 ЛЕГАЛЬНЫХ ХОДОВ СОЛВЕРА</div>
         <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.5rem);margin-bottom:12px;">
-          Тест уровня <span class="gold">OFC Ананас (5 задач)</span>
+          Интерактивный тест <span class="gold">OFC Ананас (5 спотов)</span>
         </h1>
-        <p class="lead" style="margin-bottom:22px;">
-          Решите 5 контрольных спотов солвера — от стартовой руки до финала на троих — и получите <strong>ранг S–D, суммарную потерю EV, главный лик</strong> и готовую <strong>PNG-карточку 1200×630</strong>. Бесплатно и без регистрации.
+        <p class="lead" style="margin-bottom:20px;">
+          <strong>Раскладывайте карты вручную в верх, середину и низ</strong> как в приложении на улицах S1–S4. Каждый из 99 легальных ходов оценивается WASM-солвером: получите <strong>итоговый EV, общий ΔEV, ранг S–D</strong> и готовую <strong>PNG-карточку 1200×630</strong>.
         </p>
 
-        <section id="quiz" aria-label="Тест уровня OFC Ананас из 5 задач">
+        <section id="quiz" aria-label="Интерактивный тест OFC Ананас из 5 спотов">
           <div id="quiz-root" data-skill-test="1" data-lang="ru">
             <div class="st-card">
-              <p>Загружаем тест уровня OFC. Если JavaScript отключён, вы можете разобрать все 5 тем в наших гайдах:</p>
+              <p>Загружаем интерактивную доску OFC. Если JavaScript отключён, вы можете изучить все 5 улиц в наших гайдах:</p>
               <ul>
-                <li><a class="gold" href="../opening-strategy/">Стартовая раскладка (54 карты Ultimate · AAAKK)</a></li>
-                <li><a class="gold" href="../joker-on-top/">Джокер наверху и точность кикера (улицы 2 и 3)</a></li>
-                <li><a class="gold" href="../fantasyland-strategy/">52 карты и правила Classic FL (QQ против фулл-хауса)</a></li>
-                <li><a class="gold" href="../three-player-ofc/">Эндшпиль 3-Way и защита от двойного фола (улица 4)</a></li>
+                <li><a class="gold" href="../mid-game-and-endgame/">S1 База (ловушка ранней пары KK наверху)</a></li>
+                <li><a class="gold" href="../joker-on-top/">S2 Джокер наверху и S3 точность кикера</a></li>
+                <li><a class="gold" href="../fantasyland-strategy/">S3 52 карты Classic FL (QQ против фулл-хауса)</a></li>
+                <li><a class="gold" href="../three-player-ofc/">S4 Финал 3-Way и защита от двойного фола</a></li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="article-body" style="margin-top:36px;">
-          <h2>Какие 5 навыков проверяет тест</h2>
+          <h2>5 реальных улиц и оценка любого легального хода</h2>
           <p>
-            Сильная игра в Китайский покер Ананас строится на пяти опорах: <strong>баланс стартовых 5 карт, дисциплина слотов под джокера, точность кикера под средней парой, адаптация к правилам Фантазии и математика фола в 3-Way</strong>.
+            Вместо угадывания из 3 вариантов вы сами выбираете, <strong>какие 2 карты поставить в верх, середину или низ и какую сбросить</strong>. Все 99 легальных ходов предварительно просчитаны WASM-солвером, поэтому мелкая неточность (−0.62 pt) и грубый фол (−77.38 pt) точно отражаются в итоговом EV.
           </p>
           <ul>
-            <li><strong>Q1 Стартовая раскладка (54к Ultimate)</strong>: баланс AA наверху и сильного низа с рукой AAAKK.</li>
-            <li><strong>Q2 Джокер и верхний бокс (улица 2)</strong>: положить Q♣ к джокеру ради частоты ФЛ или сбросить и оставить 2 слота под KK/AA.</li>
-            <li><strong>Q3 Кикер и расчёт фола (улица 3)</strong>: почему 2♠ рядом с JK 9♦ выгоднее 4♦, если в середине остаётся пара 33.</li>
-            <li><strong>Q4 52 карты и правила Classic FL</strong>: как меняется выбор, когда за любой вход в Фантазию дают 14 карт.</li>
-            <li><strong>Q5 Эндшпиль на троих (улица 4)</strong>: как избежать двойного штрафа за фол (−77.38 pt EV) против двух закрытых досок.</li>
+            <li><strong>Q1 Улица 1 (54 карты Ultimate)</strong>: не попасть в ловушку ранних KK наверху без опоры внизу (27 ходов).</li>
+            <li><strong>Q2 Улица 2 (54 карты Ultimate)</strong>: поставить Q♣ к джокеру или сбросить ради двух слотов под KK/AA (24 хода).</li>
+            <li><strong>Q3 Улица 3 (54 карты Ultimate)</strong>: почему 2♠ рядом с JK 9♦ выгоднее 4♦ при паре троек в середине (21 ход).</li>
+            <li><strong>Q4 Улица 3 (52 карты Classic)</strong>: адаптация к правилам Classic, где любая Фантазия даёт 14 карт (21 ход).</li>
+            <li><strong>Q5 Улица 4 (52 карты 3-Way)</strong>: закрыть доску без двойного фола на −77.38 pt против двух соперников (6 ходов).</li>
           </ul>
           <p>
             Хотите продолжить тренировку? Откройте <a class="gold" href="../guides/">все гайды по OFC Ананас</a> или решите <a class="gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Задачу дня (бесплатно) ↗</a>.
@@ -183,7 +183,7 @@
         <div class="footer-links">
           <a href="../">Главная (RU)</a>
           <a href="../guides/">Все гайды</a>
-          <a href="../opening-strategy/">Стартовая стратегия</a>
+          <a href="../mid-game-and-endgame/">Улицы S1–S4</a>
           <a href="../joker-on-top/">Джокер наверху</a>
           <a href="../three-player-ofc/">Игра на троих</a>
           <a href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Веб-версия ↗</a>
@@ -193,9 +193,8 @@
     </footer>
 
     <script src="../../quiz-link.js?v=1" defer></script>
-    <script src="../../quiz-expansion-data.js?v=1" defer></script>
-    <script src="../../quiz-expansion.js?v=1" defer></script>
-    <script src="../../skill-test.js?v=1" defer></script>
+    <script src="../../skill-test-data.js?v=1" defer></script>
+    <script src="../../skill-test.js?v=2" defer></script>
     <script src="../../entry.js?v=20261224-1" defer></script>
   </body>
 </html>

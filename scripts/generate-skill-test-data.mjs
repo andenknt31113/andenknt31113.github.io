@@ -1,0 +1,226 @@
+// Execute locally with Node 22.15+ and the unchanged calculator-app-react checkout:
+// nice -n 18 node scripts/generate-skill-test-data.mjs ../calculator-app-react > skill-test-data.js
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+if (!process.argv[2]) throw new Error('Pass the calculator-app-react checkout path');
+const checkout = resolve(process.argv[2]);
+const reactSrc = pathToFileURL(checkout + '/src/').href;
+
+registerHooks({
+  load(url, context, next) {
+    if (/\.(ts|js)$/.test(url) && url.startsWith(reactSrc)) {
+      const source = readFileSync(new URL(url), 'utf8');
+      if (source.includes('import.meta.env')) {
+        return {
+          format: url.endsWith('.ts') ? 'module-typescript' : 'module',
+          source: 'import.meta.env={DEV:false,PROD:true};\n' + source,
+          shortCircuit: true
+        };
+      }
+    }
+    if (url.endsWith('.json') && !context.importAttributes?.type) {
+      return next(url, { ...context, importAttributes: { type: 'json' } });
+    }
+    return next(url, context);
+  },
+  resolve(specifier, context, next) {
+    if (specifier.endsWith('?url') && context.parentURL?.startsWith(reactSrc)) {
+      return { url: 'data:text/javascript,export default null', shortCircuit: true };
+    }
+    try {
+      return next(specifier, context);
+    } catch (error) {
+      if (!specifier.startsWith('.')) throw error;
+      if (error.code === 'ERR_UNSUPPORTED_DIR_IMPORT') return next(specifier + '/index.ts', context);
+      if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
+      try {
+        return next(specifier + '.ts', context);
+      } catch {
+        return next(specifier + '.js', context);
+      }
+    }
+  }
+});
+
+const from = (file) => import(pathToFileURL(resolve(checkout, file)).href);
+const { Solver3WasmEngine } = await from('src/app/worker/solver3Wasm.ts');
+const { buildSolver3RequestFromFlatInput, resolveFlPresetValues } = await from('src/app/battle/gameReview.ts');
+const { parseAppDeepLink } = await from('src/app/deepLink.ts');
+const { cardToString } = await from('src/engine/core/bitmask.ts');
+
+const wasmName = 'src/app/worker/wasm/solver3_wasm.wasm';
+const files = {
+  model5: 'mobile_s0_v2.ofcq',
+  model7: 'mobile_s1_v2.ofcq',
+  model9: 'mobile_s2_v6.ofcq',
+  model5_52: 'mobile_s0_52_v2.ofcq',
+  model7_52: 'mobile_s1_52_v3.ofcq',
+  model9_52: 'mobile_s2_52_v3.ofcq',
+  neutralPool54: 'opp_pool_54.ofcp',
+  neutralPool52: 'opp_pool_52.ofcp'
+};
+const read = (file) => readFileSync(resolve(checkout, file));
+const buffers = Object.fromEntries(
+  Object.entries(files).map(([key, file]) => [key, read('src/engine/solver3/mobileModels/' + file)])
+);
+const engine = await Solver3WasmEngine.fromBuffers(buffers);
+
+const SPOTS = [
+  [
+    's1-kk-trap',
+    'mid-game-and-endgame',
+    's1-foundation',
+    '?mode=flat&s=1&pos=oop&j=1&pl=2&p=inf&fl=ultimate&t=Ks&m=8d,7c&b=As,9s&ot=Qs&om=Jh,Td&ob=Ac,Ad&d=Kh,6s,3s'
+  ],
+  [
+    'pro-d3-s2-11',
+    'joker-on-top',
+    'joker-slots',
+    '?mode=flat&s=2&pos=ip&j=1&pl=2&p=inf&fl=ultimate&t=JK2&m=6c,3s&b=9d,9s,7c,7s&ot=Ah,Qd&om=4c,4s,3h,2s&ob=Td,Tc,8d&d=Qc,6d,2h&x=Qh'
+  ],
+  [
+    'pro-d3-s3-02',
+    'joker-on-top',
+    'foul-kicker',
+    '?mode=flat&s=3&pos=oop&j=1&pl=2&p=inf&fl=ultimate&t=JK2,9d&m=Qd,3s,Jd&b=6c,2c,5c,9c&ot=Ah,Ks&om=6d,6s,2d&ob=Th,8h,8d,8c&d=4d,3h,2s&x=5h,4s'
+  ],
+  [
+    'classic-queens',
+    'fantasyland-strategy',
+    'classic-fl',
+    '?mode=flat&s=3&pos=ip&j=0&pl=2&p=inf&fl=classic&t=Ac,Qh&m=8s,8d,8c,4d&b=9h,9c,Jd&ot=Ks,6h,2d&om=7d,7c,5s,5c,2h&ob=Js,Th,8h&d=9s,Qd,Jh&x=6d,4h'
+  ],
+  [
+    'three-way-final',
+    'three-player-ofc',
+    'three-way',
+    '?mode=flat&s=4&pos=btn&j=0&pl=3&p=inf&fl=classic&t=Ah,Ad&m=Qh,Qc,Qs,8d,2h&b=9h,9c,9s,4d&ot=5h,5c,2c&om=Jh,Jc,7d,7h,3c&ob=Ts,8s,6s,3s,2s&ot2=3d,5d,6d&om2=7c,7s,Td,Th,Kd&ob2=Ac,As,8c,8h,Jd&d=Kc,4h,Tc&x=Kh,3h,4c'
+  ]
+];
+
+const ROW_CAPS = { top: 3, middle: 5, bottom: 5 };
+const normCard = (c) => (c === 'JK1' || c === 'JK2' ? 'JK' : c);
+const asBoard = (board) =>
+  Object.fromEntries(Object.entries(board).map(([row, cards]) => [row, cards.map((c) => normCard(cardToString(c)))]));
+const round = (x, digits) => Number(x.toFixed(digits));
+
+function canonicalMoveKey(placements, discard) {
+  const rows = { top: [], middle: [], bottom: [] };
+  for (const p of placements) rows[p.row].push(p.card);
+  for (const r of ['top', 'middle', 'bottom']) rows[r].sort();
+  return `t:${rows.top.join(',')}|m:${rows.middle.join(',')}|b:${rows.bottom.join(',')}|d:${discard}`;
+}
+
+function enumerateLegalKeys(board, draw) {
+  const keys = new Set();
+  for (let dIdx = 0; dIdx < draw.length; dIdx++) {
+    const discard = draw[dIdx];
+    const [c1, c2] = draw.filter((_, i) => i !== dIdx);
+    for (const r1 of ['top', 'middle', 'bottom']) {
+      for (const r2 of ['top', 'middle', 'bottom']) {
+        const counts = {
+          top: board.top.length + (r1 === 'top' ? 1 : 0) + (r2 === 'top' ? 1 : 0),
+          middle: board.middle.length + (r1 === 'middle' ? 1 : 0) + (r2 === 'middle' ? 1 : 0),
+          bottom: board.bottom.length + (r1 === 'bottom' ? 1 : 0) + (r2 === 'bottom' ? 1 : 0)
+        };
+        if (counts.top <= ROW_CAPS.top && counts.middle <= ROW_CAPS.middle && counts.bottom <= ROW_CAPS.bottom) {
+          keys.add(canonicalMoveKey([{ card: c1, row: r1 }, { card: c2, row: r2 }], discard));
+        }
+      }
+    }
+  }
+  return keys;
+}
+
+const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
+  const seed = parseAppDeepLink(query).flatSeed;
+  if (!seed) throw new Error('Invalid app seed: ' + id);
+  const players = seed.players ?? 2;
+  const request = buildSolver3RequestFromFlatInput({
+    ...seed,
+    opponentBoard: seed.opponent ?? null,
+    opponentBoard2: seed.opponent2 ?? null,
+    useJokers: seed.useJokers
+  });
+  const fantasyValues = resolveFlPresetValues('rulesS6', seed.useJokers, seed.flRuleMode, players);
+  const run = engine.solveRequest(request, {
+    fantasyValues,
+    flRuleMode: seed.flRuleMode,
+    detailed: true,
+    deep: true,
+    topK: 64
+  });
+
+  const board = asBoard(seed.board);
+  const draw = seed.draw.map((c) => normCard(cardToString(c)));
+  const expectedKeys = enumerateLegalKeys(board, draw);
+
+  const movesByKey = {};
+  const sorted = [...run.candidates].sort((a, b) => b.value - a.value);
+  const bestEv = round(sorted[0].value, 2);
+
+  for (const cand of sorted) {
+    const placements = cand.move.placements.map((p) => ({
+      card: normCard(cardToString(p.card)),
+      row: p.row
+    }));
+    const discard = normCard(cardToString(cand.move.discard));
+    const key = canonicalMoveKey(placements, discard);
+    const ev = round(cand.value, 2);
+    const foul = round(100 * cand.foulRate, 1);
+    const fl = round(100 * (cand.qqRate + cand.kkRate + cand.aaRate + cand.tripsRate), 1);
+    if (!movesByKey[key] || ev > movesByKey[key].ev) {
+      movesByKey[key] = { key, placements, discard, ev, foul, fl };
+    }
+  }
+
+  const missing = [...expectedKeys].filter((k) => !movesByKey[k]);
+  if (missing.length > 0) {
+    throw new Error(`${id}: missing ${missing.length}/${expectedKeys.size} legal moves (got ${Object.keys(movesByKey).length}): ${missing.slice(0, 3).join(' ; ')}`);
+  }
+
+  const moves = Object.values(movesByKey).sort((a, b) => b.ev - a.ev);
+  // Assign competition ranks (ties share the same rank, e.g. both 61.38 in 3-way are #1)
+  moves.forEach((m) => {
+    m.rank = 1 + moves.filter((other) => other.ev > m.ev).length;
+    m.delta = round(m.ev - bestEv, 2);
+  });
+
+  process.stderr.write(
+    `[OK] ${id}: ${moves.length}/${expectedKeys.size} legal moves solved | best=${bestEv} | worst=${moves[moves.length - 1].ev}\n`
+  );
+
+  return {
+    id,
+    article,
+    pillarKey,
+    street: seed.street,
+    position: seed.heroPosition,
+    rule: seed.flRuleMode,
+    useJokers: seed.useJokers,
+    players,
+    board,
+    opp: asBoard(seed.opponent),
+    ...(seed.opponent2 ? { opp2: asBoard(seed.opponent2) } : {}),
+    draw,
+    discards: seed.discards.map((c) => normCard(cardToString(c))),
+    bestEv,
+    totalLegal: moves.length,
+    moves
+  };
+});
+
+const sha = (data) => createHash('sha256').update(data).digest('hex');
+const provenance = {
+  engine: engine.version,
+  wasmSha256: sha(read(wasmName)),
+  modelSha256: Object.fromEntries(Object.entries(buffers).map(([key, data]) => [files[key], sha(data)]))
+};
+
+console.log('// Generated by scripts/generate-skill-test-data.mjs from the real Web WASM solver (100% legal moves per spot).');
+console.log('const OFC_SKILL_PROVENANCE = ' + JSON.stringify(provenance) + ';');
+console.log('const OFC_SKILL_SPOTS_DATA = [\n  ' + spotsOut.map((x) => JSON.stringify(x)).join(',\n  ') + '\n];');

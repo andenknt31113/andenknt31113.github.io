@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
     <meta name="apple-itunes-app" content="app-id=6757732173" />
-    <title>5問でわかる OFC 実力診断（S〜D ランク＋スコア画像生成）| OFC Optimizer</title>
+    <title>5問でわかる OFC 実力診断（実戦カード配置・トータル EV S〜D 判定）| OFC Optimizer</title>
     <meta
       name="description"
-      content="チャイポ（OFC パイナップル）の初手・ジョーカー・キッカー・52枚 Classic・3人卓の厳選 5 問で実力を S〜D ランク診断。合計 EV ロス・最大のリーク・共有用スコアカード PNG を登録不要・無料で自動生成。"
+      content="アプリ同様にカードをトップ・ミドル・ボトムへ実際に配置して挑むチャイポ（OFC パイナップル）5 問実力診断。全 99 通りの合法手を WASM ソルバーで採点し、5 問トータル EV（ΔEV ロス）から S〜D ランク判定＆PNG スコアカードを無料生成。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ofc-skill-test/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/ofc-skill-test/" />
@@ -19,31 +19,31 @@
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="5問でわかる OFC 実力診断（S〜D ランク＋スコア画像）" />
+    <meta property="og:title" content="5問でわかる OFC 実力診断（実戦カード配置・トータル EV S〜D 判定）" />
     <meta
       property="og:description"
-      content="初手・ジョーカー・ファウル精度・52枚ルール・3人卓の 5 問を解いて、合計 EV ロスと最大のリークを可視化。共有用 PNG スコアカード付き（無料・登録不要）。"
+      content="実際にカードを置いてストリート 1〜4 の 5 問に挑戦。全合法手のソルバー EV で採点し、合計 EV ロスから S〜D ランクと共有用 PNG カードを自動生成（無料・登録不要）。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ofc-skill-test/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ofcoptimizer" />
-    <meta name="twitter:title" content="5問でわかる OFC 実力診断（S〜D ランク＋スコアカード PNG）" />
+    <meta name="twitter:title" content="5問でわかる OFC 実力診断（カード配置＆トータル EV 判定）" />
     <meta
       name="twitter:description"
-      content="OFC パイナップルの厳選 5 問で S〜D ランク判定。最大のリークと共有用スコア画像を自動生成。"
+      content="アプリ同様にカードを配置して 5 問に挑戦。トータル EV ロスで S〜D ランク判定＋PNG スコアカード生成。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261220-2" />
-    <link rel="stylesheet" href="../skill-test.css?v=1" />
+    <link rel="stylesheet" href="../skill-test.css?v=2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "5問でわかる OFC 実力診断",
-        "description": "オープンフェイスチャイニーズポーカー（OFC パイナップル）のソルバー検証済み 5 局面から S〜D ランク、合計 EV ロス、最大のリークを診断し、共有用 PNG スコアカードを生成する無料ツール。",
+        "description": "オープンフェイスチャイニーズポーカー（OFC パイナップル）のストリート 1〜4 の 5 局面で実際にカードを盤面配置し、WASM ソルバーの全合法手 EV からトータル EV・S〜D ランク・最大のリーク・共有用 PNG スコアカードを生成する無料ツール。",
         "url": "https://ofcoptimizer.com/ofc-skill-test/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
@@ -82,7 +82,7 @@
             "name": "この OFC 実力診断のランク（S〜D）はどう決まりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "初手構成・ジョーカー上段枠・キッカーとファウル精度・52枚 Classic ルール適応・3人卓終盤清算の 5 局面すべてでソルバー検証済み EV を比較し、正解数とファウル有無から S〜D の 5 段階で判定します。"
+              "text": "ストリート 1〜4 の 5 局面で実際に配置した手の EV を、Web 版と同一の WASM ソルバーが算出した全合法手（計 99 通り）と比較し、5 問の合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）で S〜D ランクを判定します。"
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "生成されるスコアカード画像は X や Discord で共有できますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。診断完了後にブラウザ内で 1200×630 の PNG スコアカードを自動生成するため、そのまま保存して X・Discord・LINE に添付できます。登録やログインは不要です。"
+              "text": "はい。5 問終了後にブラウザ内で 1200×630 の PNG スコアカードを自動生成するため、そのまま保存して X・Discord・LINE に添付できます。登録やログインは不要です。"
             }
           }
         ]
@@ -132,39 +132,39 @@
           <span>5問でわかる OFC 実力診断</span>
         </nav>
 
-        <div class="eyebrow">FREE 5-SPOT DIAGNOSTIC · SOLVER-VERIFIED EV</div>
-        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.55rem);margin-bottom:12px;">
+        <div class="eyebrow">PLAYABLE 5-SPOT DIAGNOSTIC · ALL 99 LEGAL MOVES SOLVED</div>
+        <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.5rem);margin-bottom:12px;">
           5 問でわかる <span class="gold">OFC 実力診断</span>
         </h1>
-        <p class="lead" style="margin-bottom:22px;">
-          初手・ジョーカー・キッカー精度・52枚 Classic・3人卓の 5 局面を解くだけで、<strong>S〜D ランク・合計 EV ロス・最大のリーク</strong>を診断。結果はその場で <strong>1200×630 の PNG スコアカード</strong> として保存・共有できます（無料・登録不要）。
+        <p class="lead" style="margin-bottom:20px;">
+          アプリ同様に<strong>実際にカードをトップ・ミドル・ボトムへ配置</strong>してストリート 1〜4 の 5 問に挑戦。全合法手のソルバー EV で即時採点し、<strong>5 問トータル EV（ΔEV ロス）から S〜D ランク判定＆1200×630 PNG スコアカード</strong>を無料生成します。
         </p>
 
         <section id="quiz" aria-label="5問でわかる OFC 実力診断">
           <div id="quiz-root" data-skill-test="1" data-lang="ja">
             <div class="st-card">
-              <p>診断ツールを読み込んでいます。JavaScript が無効な場合は、各テーマの攻略ガイドから 5 分野の検証済み局面を確認できます。</p>
+              <p>実戦カード配置ボードを読み込んでいます。JavaScript が無効な場合は、各テーマの攻略ガイドから 5 局面の解説を確認できます。</p>
               <ul>
-                <li><a class="gold" href="../opening-strategy/">初手構成（54枚 Ultimate・AAAKK）</a></li>
-                <li><a class="gold" href="../joker-on-top/">ジョーカー上段枠・キッカー精度（ストリート 2・3）</a></li>
-                <li><a class="gold" href="../fantasyland-strategy/">52枚 Classic の FL 判断（QQ vs フルハウス）</a></li>
-                <li><a class="gold" href="../three-player-ofc/">3人卓の終盤清算とファウル回避（ストリート 4）</a></li>
+                <li><a class="gold" href="../mid-game-and-endgame/">S1 土台構築（トップ KK 早置き罠）</a></li>
+                <li><a class="gold" href="../joker-on-top/">S2 ジョーカー上段枠・S3 キッカー精度</a></li>
+                <li><a class="gold" href="../fantasyland-strategy/">S3 52枚 Classic の FL 判断（QQ vs フルハウス）</a></li>
+                <li><a class="gold" href="../three-player-ofc/">S4 3人卓の終盤清算とファウル回避</a></li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="article-body" style="margin-top:36px;">
-          <h2>この診断で測る 5 つの力</h2>
+          <h2>この診断で測る 5 つのストリート判断</h2>
           <p>
-            OFC パイナップルでは「1 つの正解」を覚えるよりも、<strong>初手のバランス・ジョーカーの枠管理・ミドルの強さに応じたキッカー調整・FL ルール差・3 人卓のファウル損失</strong>という 5 つの判断軸を揃えることが期待値に直結します。
+            3 択クイズではなく、<strong>どの 2 枚をどの段へ置き、どの 1 枚を捨てるか</strong>を自分の手で選べる全合法手採点（計 99 通り）です。ちょっとした次善手（−0.62 pt）と大事故（−77.38 pt）の重みまで、そのままトータル EV に反映されます。
           </p>
           <ul>
-            <li><strong>Q1 初手構成（54 枚 Ultimate）</strong>：AAAKK で上段 AA と下段土台をどう天秤にかけるか。</li>
-            <li><strong>Q2 ジョーカー・上段枠（ストリート 2）</strong>：トップ JK の隣に Q♣ を置いて FL 率を取るか、捨てて KK/AA の 2 枠を残すか。</li>
-            <li><strong>Q3 キッカー・ファウル精度（ストリート 3）</strong>：ミドル 33 の下で、トップ「JK・9♦」に大きい 4♦ より小さい 2♠ が勝る理由。</li>
-            <li><strong>Q4 52 枚・FL ルール適応（Classic）</strong>：QQ 以上が一律 14 枚になる Classic ルールでの FL 確定判断。</li>
-            <li><strong>Q5 3 人卓・終盤清算（ストリート 4）</strong>：相手 2 人への二重ファウル支払い（−77.38 pt EV 差）を避ける最終配置。</li>
+            <li><strong>Q1 ストリート 1（54 枚 Ultimate）</strong>：ボトム未完成でトップ KK を早置きする罠を避けられるか（全 27 合法手）。</li>
+            <li><strong>Q2 ストリート 2（54 枚 Ultimate）</strong>：トップ JK の隣に Q♣ を置くか、捨てて KK/AA の 2 枠を残すか（全 24 合法手）。</li>
+            <li><strong>Q3 ストリート 3（54 枚 Ultimate）</strong>：ミドル 33 の下でトップ「JK・9♦」に 4♦ より 2♠ が勝る理由（全 21 合法手）。</li>
+            <li><strong>Q4 ストリート 3（52 枚 Classic）</strong>：一律 14 枚の Classic ルールで QQ FL を確定するか（全 21 合法手）。</li>
+            <li><strong>Q5 ストリート 4（52 枚 3 人卓）</strong>：相手 2 人への二重ファウル支払い（−77.38 pt 差）を避ける最終配置（全 6 合法手）。</li>
           </ul>
           <p>
             さらに深く学びたい方は <a class="gold" href="../guides/">全 21 本の無料攻略ガイド一覧</a>、または登録不要の <a class="gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ja" target="_blank" rel="noopener">今日の 1 問（毎日無料）↗</a> をお試しください。
@@ -183,7 +183,7 @@
         <div class="footer-links">
           <a href="../">トップページ</a>
           <a href="../guides/">ガイド一覧</a>
-          <a href="../opening-strategy/">初手5枚戦略</a>
+          <a href="../mid-game-and-endgame/">中終盤 S1〜S4</a>
           <a href="../joker-on-top/">トップのジョーカー</a>
           <a href="../three-player-ofc/">3人卓ガイド</a>
           <a href="https://app.ofcoptimizer.com/?lang=ja" target="_blank" rel="noopener">Web版アプリ ↗</a>
@@ -194,9 +194,8 @@
     </footer>
 
     <script src="../quiz-link.js?v=1" defer></script>
-    <script src="../quiz-expansion-data.js?v=1" defer></script>
-    <script src="../quiz-expansion.js?v=1" defer></script>
-    <script src="../skill-test.js?v=1" defer></script>
+    <script src="../skill-test-data.js?v=1" defer></script>
+    <script src="../skill-test.js?v=2" defer></script>
     <script src="../entry.js?v=20261224-1" defer></script>
   </body>
 </html>

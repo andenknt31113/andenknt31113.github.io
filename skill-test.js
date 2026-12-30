@@ -1,6 +1,5 @@
-// 5-Spot OFC Skill Test — Pure Scoring, Grade Calculation, Canvas Score Card & Interactive UI.
-// Reuses verified WASM solver outputs from quiz-expansion-data.js / quiz-expansion.js
-// plus exact S2/S3 solver spots published on OFC Optimizer.
+// 5-Spot Interactive OFC Skill Test — App-Like Card Placement, Exact WASM Legal-Move Lookup,
+// Total EV / Total ΔEV S–D Ranking & 1200x630 PNG Score Card Generator.
 
 const OFC_SKILL_TEST_URLS = {
   ja: 'https://ofcoptimizer.com/ofc-skill-test/',
@@ -8,287 +7,285 @@ const OFC_SKILL_TEST_URLS = {
   ru: 'https://ofcoptimizer.com/ru/ofc-skill-test/'
 };
 
-const OFC_SKILL_EXTRA_SPOTS = {
+const OFC_SKILL_ROW_CAPS = { top: 3, middle: 5, bottom: 5 };
+const OFC_SKILL_ROWS = ['top', 'middle', 'bottom'];
+
+// Total ΔEV Loss cutoffs (across all 5 spots) for Rank S / A / B / C / D.
+const OFC_SKILL_GRADE_THRESHOLDS = {
+  S: 1.0,
+  A: 3.5,
+  B: 8.0,
+  C: 18.0
+};
+
+const OFC_SKILL_SPOT_COPY = {
+  's1-kk-trap': {
+    ja: {
+      title: 'S1：トップに K♠、引き札に K♥・6♠・3♠。どこに置く？',
+      sub: '2人卓・54枚 Ultimate・先手（OOP）・スタック無制限。3 枚から 2 枚を盤面へ置き、残り 1 枚を捨てよう。',
+      explain: '最善は 3♠・6♠ をボトムへ置いて K♥ を捨てる手（EV +3.38、ファウル率 19.7%）。ミドル・ボトムの土台がないまま K♥→トップで KK を早置きするとファウル率が 58.4% へ跳ね上がり −1.26 pt の損になります。',
+      method: 'WASM ソルバー全 27 合法手（deep）・54枚 Ultimate・1対1実戦 FL テーブル'
+    },
+    en: {
+      title: 'S1: K♠ on Top, dealt K♥ 6♠ 3♠ — how do you place them?',
+      sub: 'Heads-Up · 54-Card Ultimate · OOP · No stack cap. Place 2 of the 3 cards on your board and discard 1.',
+      explain: 'Best move is 3♠ & 6♠ to Bottom, discarding K♥ (EV +3.38, 19.7% foul). Making KK early on Top without Middle/Bottom foundation spikes foul risk to 58.4% and costs −1.26 pt EV.',
+      method: 'Web WASM Solver (all 27 legal moves, deep) · 54-Card Ultimate · True 1-on-1 FL Table'
+    },
+    ru: {
+      title: 'S1: K♠ наверху, пришли K♥ 6♠ 3♠ — куда положить карты?',
+      sub: '1-на-1 · 54 карты Ultimate · OOP · без лимита стека. Положите 2 карты на доску и сбросьте 1.',
+      explain: 'Лучший ход — 3♠ и 6♠ вниз со сбросом K♥ (EV +3.38, фол 19.7%). Ранняя пара KK наверху без опоры в середине и низу поднимает риск фола до 58.4% и теряет −1.26 pt EV.',
+      method: 'Веб-солвер WASM (все 27 легальных ходов, deep) · 54 карты Ultimate'
+    }
+  },
   'pro-d3-s2-11': {
-    id: 'pro-d3-s2-11',
-    pillarKey: 'joker-slots',
-    article: 'joker-on-top',
-    streetNumber: 2,
-    position: 'ip',
-    flRule: 'ultimate',
-    players: 2,
-    useJokers: true,
-    discards: ['Qh'],
-    draw: ['Qc', '6d', '2h'],
-    myBoard: { top: ['JK'], mid: ['6c', '3s'], bot: ['9d', '9s', '7c', '7s'] },
-    oppBoard: { top: ['Ah', 'Qd'], mid: ['4c', '4s', '3h', '2s'], bot: ['Td', 'Tc', '8d'] },
-    oppBoard2: null,
-    bestIdx: 1,
-    options: [
-      { label: 'A', ev: 13.05, fl: 66.7, foul: 4.5 },
-      { label: 'B', ev: 15.25, fl: 58.7, foul: 2.8 },
-      { label: 'C', ev: 10.84, fl: 45.3, foul: 8.6 }
-    ],
-    copy: {
-      ja: {
-        deck: '54枚・ジョーカー2枚',
-        stack: 'スタック無制限',
-        street: 'ストリート2 · HU · IP · Ultimate',
-        title: 'トップにジョーカー、引き札に Q♣。トップに置く？ 捨てる？',
-        sub: 'ボトムは 9 と 7 のツーペア。ジョーカーの横に Q♣ を置いて FL 率を上げるか、Q♣ を捨ててトップの 2 枠を残すか？',
-        names: [
-          'Q♣ をトップへ置く（FL 66.7%）',
-          'あえて Q♣ を捨てる（トップ 2 枠空き維持）',
-          'Q♣ をミドルへ置く'
-        ],
-        moves: [
-          '6♦ → ミドル · Q♣ → トップ · 捨て札 2♥',
-          '6♦ → ミドル · 2♥ → ミドル · 捨て札 Q♣',
-          '6♦ → ミドル · Q♣ → ミドル · 捨て札 2♥'
-        ],
-        explain: '6♦ と 2♥ をミドルに置き、Q♣ を捨てるのが最善（EV +15.25、次点 +13.05 と 2.20 pt 差）。トップに 2 枠を残すことで KK・AA の上位ファンタジーを狙え、ファウル率も 2.8% に下がります。',
-        method: '終盤厳密計算 (Exact S2) · 54枚 · 1対1実戦 FL テーブル'
-      },
-      en: {
-        deck: '54 cards · two jokers',
-        stack: 'No stack cap',
-        street: 'Street 2 · HU · IP · Ultimate',
-        title: 'A Joker on Top and Q♣ in your draw: place Q♣ or discard it?',
-        sub: 'Bottom already holds two pair (9s and 7s). Do you put Q♣ next to the Joker for higher FL frequency, or discard it to keep two open Top slots?',
-        names: [
-          'Place Q♣ on Top (66.7% FL)',
-          'Discard Q♣ and keep two Top slots open',
-          'Place Q♣ in the Middle'
-        ],
-        moves: [
-          '6♦ → Middle · Q♣ → Top · Discard 2♥',
-          '6♦ → Middle · 2♥ → Middle · Discard Q♣',
-          '6♦ → Middle · Q♣ → Middle · Discard 2♥'
-        ],
-        explain: 'Placing 6♦ and 2♥ in the Middle while discarding Q♣ leads at +15.25 EV (+2.20 pts over placing Q♣ on Top). Leaving two Top slots open preserves KK and AA Fantasyland equity and lowers foul risk to 2.8%.',
-        method: 'Exact S2 Solver · 54-Card · True 1-on-1 FL Table'
-      },
-      ru: {
-        deck: '54 карты · два джокера',
-        stack: 'Стек без ограничения',
-        street: 'Улица 2 · HU · IP · Ultimate',
-        title: 'Наверху джокер, пришла Q♣: положить её наверх или сбросить?',
-        sub: 'Внизу уже две пары (девятки и семёрки). Поставить Q♣ рядом с джокером ради частоты Фантазии или сбросить даму и оставить два свободных места наверху?',
-        names: [
-          'Положить Q♣ наверх (66.7% ФЛ)',
-          'Сбросить Q♣ и оставить 2 слота наверху',
-          'Положить Q♣ в середину'
-        ],
-        moves: [
-          '6♦ → Середина · Q♣ → Верх · Сброс 2♥',
-          '6♦ → Середина · 2♥ → Середина · Сброс Q♣',
-          '6♦ → Середина · Q♣ → Середина · Сброс 2♥'
-        ],
-        explain: 'Лучшая линия — 6♦ и 2♥ в середину, а Q♣ в сброс (EV +15.25, на 2.20 pt выше Q♣ наверху). Два пустых слота наверху сохраняют шанс на Фантазию с KK/AA и снижают риск фола до 2.8%.',
-        method: 'Точный расчёт S2 · 54 карты · Честная 1-на-1 таблица ФЛ'
-      }
+    ja: {
+      title: 'S2：トップに JK、引き札に Q♣・6♦・2♥。Q♣ は置く？ 捨てる？',
+      sub: '2人卓・54枚 Ultimate・後手（IP）・スタック無制限。ボトムは 9・7 のツーペア。2 枚を盤面へ配置しよう。',
+      explain: '最善は 6♦ と 2♥ をミドルへ置き、Q♣ を捨てる手（EV +15.25、ファウル率 2.8%）。トップの 2 枠を空けておくことで KK・AA の上位ファンタジーを残せます（Q♣→トップは +13.05 で −2.20 pt 差）。',
+      method: '終盤厳密計算（全 24 合法手）・54枚 Ultimate・1対1実戦 FL テーブル'
+    },
+    en: {
+      title: 'S2: Joker on Top, dealt Q♣ 6♦ 2♥ — place Q♣ or discard it?',
+      sub: 'Heads-Up · 54-Card Ultimate · IP · No stack cap. Bottom holds 9s & 7s two pair. Place 2 cards on your board.',
+      explain: 'Best move puts 6♦ and 2♥ in the Middle and discards Q♣ (EV +15.25, 2.8% foul). Leaving two open Top slots preserves KK/AA Fantasyland equity (+2.20 pt over placing Q♣ on Top).',
+      method: 'Exact S2 Solver (all 24 legal moves) · 54-Card Ultimate · True 1-on-1 FL Table'
+    },
+    ru: {
+      title: 'S2: Джокер наверху, пришли Q♣ 6♦ 2♥ — ставить Q♣ или сбросить?',
+      sub: '1-на-1 · 54 карты Ultimate · IP · без лимита стека. Внизу две пары 9 и 7. Разложите 2 карты на доску.',
+      explain: 'Лучший ход — 6♦ и 2♥ в середину, а Q♣ в сброс (EV +15.25, фол 2.8%). Два пустых слота наверху сохраняют шансы на KK/AA Фантазию (+2.20 pt к постановке Q♣ наверх).',
+      method: 'Точный расчёт S2 (все 24 легальных хода) · 54 карты Ultimate'
     }
   },
   'pro-d3-s3-02': {
-    id: 'pro-d3-s3-02',
-    pillarKey: 'foul-kicker',
-    article: 'joker-on-top',
-    streetNumber: 3,
-    position: 'oop',
-    flRule: 'ultimate',
-    players: 2,
-    useJokers: true,
-    discards: ['5h', '4s'],
-    draw: ['4d', '3h', '2s'],
-    myBoard: { top: ['JK', '9d'], mid: ['Qd', '3s', 'Jd'], bot: ['6c', '2c', '5c', '9c'] },
-    oppBoard: { top: ['Ah', 'Ks'], mid: ['6d', '6s', '2d'], bot: ['Th', '8h', '8d', '8c'] },
-    oppBoard2: null,
-    bestIdx: 1,
-    options: [
-      { label: 'A', ev: -19.52, fl: 0, foul: 16.3 },
-      { label: 'B', ev: -18.90, fl: 0, foul: 16.3 },
-      { label: 'C', ev: -20.21, fl: 0, foul: 7.2 }
-    ],
-    copy: {
-      ja: {
-        deck: '54枚・ジョーカー2枚',
-        stack: 'スタック無制限',
-        street: 'ストリート3 · HU · OOP · Ultimate',
-        title: 'トップ「JK・9♦」の残り 1 枠。大きい 4♦ と小さい 2♠、どちらを置く？',
-        sub: 'ボトムはクラブ 4 枚のフラッシュ待ち。3♥ でミドルに 33 を作るなら、トップに残すべきは 4♦ と 2♠ のどちら？',
-        names: [
-          '大きい 4♦ をトップへ（33 ミドル）',
-          'あえて小さい 2♠ をトップへ（33 ミドル）',
-          'ファウル半減（7.2%）の安全ライン（4♦ ミドル）'
-        ],
-        moves: [
-          '4♦ → トップ · 3♥ → ミドル · 捨て札 2♠',
-          '2♠ → トップ · 3♥ → ミドル · 捨て札 4♦',
-          '2♠ → トップ · 4♦ → ミドル · 捨て札 3♥'
-        ],
-        explain: '2♠ をトップ、3♥ をミドルに置くのが最善（EV −18.90、4♦ の −19.52 より 0.62 pt 有利）。ファウル率はどちらも 16.3% ですが、ミドルが 33 で止まったときに 2♠ ならジョーカーで 22 を作って相手の A ハイに勝てます（44 は 33 を超えて使えません）。',
-        method: '終盤厳密計算 (Exact S3) · 54枚 · 上級実戦スポット'
-      },
-      en: {
-        deck: '54 cards · two jokers',
-        stack: 'No stack cap',
-        street: 'Street 3 · HU · OOP · Ultimate',
-        title: 'Top holds JK + 9♦: place the higher 4♦ or the smaller 2♠?',
-        sub: 'Bottom has a 4-card club flush draw. If you place 3♥ in the Middle to pair your 3s, should 4♦ or 2♠ take the last Top slot?',
-        names: [
-          'Place higher 4♦ on Top (33 Middle)',
-          'Place smaller 2♠ on Top (33 Middle)',
-          'Ultra-safe 7.2% foul line (4♦ Middle)'
-        ],
-        moves: [
-          '4♦ → Top · 3♥ → Middle · Discard 2♠',
-          '2♠ → Top · 3♥ → Middle · Discard 4♦',
-          '2♠ → Top · 4♦ → Middle · Discard 3♥'
-        ],
-        explain: 'Putting 2♠ on Top and 3♥ in the Middle leads at −18.90 EV (+0.62 pts over 4♦). Both foul 16.3% of the time, but when Middle stays at 33, 2♠ lets the Joker become a pair of 2s to beat an Ace-high Top—whereas 44 would outrank 33.',
-        method: 'Exact S3 Solver · 54-Card · Master Spot'
-      },
-      ru: {
-        deck: '54 карты · два джокера',
-        stack: 'Стек без ограничения',
-        street: 'Улица 3 · HU · OOP · Ultimate',
-        title: 'Наверху JK + 9♦: положить старшую 4♦ или младшую 2♠?',
-        sub: 'Внизу 4 трефы (флеш-дро). Если положить 3♥ в середину ради пары троек, какую карту поставить в последний слот верха — 4♦ или 2♠?',
-        names: [
-          'Положить старшую 4♦ наверх (33 в середине)',
-          'Положить младшую 2♠ наверх (33 в середине)',
-          'Осторожная линия с 7.2% фола (4♦ в середину)'
-        ],
-        moves: [
-          '4♦ → Верх · 3♥ → Середина · Сброс 2♠',
-          '2♠ → Верх · 3♥ → Середина · Сброс 4♦',
-          '2♠ → Верх · 4♦ → Середина · Сброс 3♥'
-        ],
-        explain: 'Лучшее решение — 2♠ наверх и 3♥ в середину (EV −18.90, на 0.62 pt выгоднее 4♦). Риск фола одинаковый (16.3%), но если середина останется парой 33, двойка позволяет джокеру собрать 22 и побить туз-хай соперника (44 старше 33 и нелегальны).',
-        method: 'Точный расчёт S3 · 54 карты · Продвинутый спот'
-      }
+    ja: {
+      title: 'S3：トップ「JK・9♦」の残り 1 枠。4♦・3♥・2♠ をどう配置する？',
+      sub: '2人卓・54枚 Ultimate・先手（OOP）・残り 1 ストリート。ボトムはクラブ 4 枚のフラッシュ待ち。',
+      explain: '最善は 2♠→トップ、3♥→ミドル（捨て 4♦、EV −18.90）。ミドルが 33 で止まったときに 2♠ ならジョーカーで 22 を作って相手の A ハイに勝てます（4♦→トップは 44 が 33 を超えるため −0.62 pt 損）。',
+      method: '終盤厳密計算（全 21 合法手）・54枚 Ultimate・上級実戦スポット'
+    },
+    en: {
+      title: 'S3: Top holds JK 9♦, dealt 4♦ 3♥ 2♠ — set your Street 3 cards',
+      sub: 'Heads-Up · 54-Card Ultimate · OOP · 1 street left. Bottom has a 4-card club flush draw.',
+      explain: 'Best move puts 2♠ on Top and 3♥ in the Middle, discarding 4♦ (EV −18.90). When Middle finishes on 33, the smaller 2♠ lets the Joker make 22 to beat Ace-high (+0.62 pt over 4♦ on Top, where 44 would foul).',
+      method: 'Exact S3 Solver (all 21 legal moves) · 54-Card Ultimate · Master Spot'
+    },
+    ru: {
+      title: 'S3: Наверху JK 9♦, пришли 4♦ 3♥ 2♠ — разложите 3-ю улицу',
+      sub: '1-на-1 · 54 карты Ultimate · OOP · осталась 1 улица. Внизу 4 трефы на флеш.',
+      explain: 'Лучший ход — 2♠ наверх и 3♥ в середину, сброс 4♦ (EV −18.90). Если середина останется парой 33, двойка позволяет джокеру собрать 22 и побить туз-хай соперника (+0.62 pt к 4♦ наверху).',
+      method: 'Точный расчёт S3 (все 21 легальный ход) · 54 карты Ultimate'
+    }
+  },
+  'classic-queens': {
+    ja: {
+      title: 'S3（52枚 Classic）：9♠・Q♦・J♥ で QQ 確定か、下段フルハウスか？',
+      sub: '2人卓・52枚ジョーカーなし・Classic（QQ 以上はすべて 14 枚）・後手（IP）。2 枚を盤面へ置こう。',
+      explain: 'Classic ではどの FL 役も一律 14 枚。そのため Q♦→トップ、9♠→ボトム（捨て J♥）で 100% FL を確定する手が最善（EV +26.48、下段フルハウス +24.78 より +1.70 pt 有利）。',
+      method: '終盤厳密計算（全 21 合法手）・52枚 Classic・1対1実戦 FL テーブル'
+    },
+    en: {
+      title: 'S3 (52-Card Classic): Dealt 9♠ Q♦ J♥ — lock QQ or make a full house?',
+      sub: 'Heads-Up · 52-Card No Jokers · Classic FL (flat 14 cards) · IP. Place 2 cards on your board.',
+      explain: 'Under Classic rules, every Fantasyland tier deals 14 cards. Locking 100% FL with Q♦ on Top and 9♠ on Bottom (discarding J♥) leads at +26.48 EV (+1.70 pt over the bottom full house).',
+      method: 'Exact S3 Solver (all 21 legal moves) · 52-Card Classic · True 1-on-1 FL Table'
+    },
+    ru: {
+      title: 'S3 (52 карты Classic): Пришли 9♠ Q♦ J♥ — пара дам или фулл-хаус?',
+      sub: '1-на-1 · 52 карты без джокеров · Classic FL (всегда 14 карт) · IP. Положите 2 карты на доску.',
+      explain: 'В Classic любая Фантазия даёт 14 карт. Гарантированный вход парой дам (Q♦ наверх, 9♠ вниз, сброс J♥) лидирует с EV +26.48 (+1.70 pt к фулл-хаусу внизу).',
+      method: 'Точный расчёт S3 (все 21 легальный ход) · 52 карты Classic'
+    }
+  },
+  'three-way-final': {
+    ja: {
+      title: 'S4（3人卓・最終手）：K♣・4♥・T♣ でファウルを防いで完成させよう',
+      sub: '3人卓（3-Way）・52枚 Classic・BTN・最終ストリート。相手 2 人は配置完了済み。残る上段 1 枠・下段 1 枠を埋めよう。',
+      explain: '4♥ をボトムへ置けばフルハウスが完成し、中段 QQQ を上回って大勝（EV +61.38、清算 +42 pt）。上段は K♣ でも T♣ でも同点最善。ファウルすると相手 2 人に支払うため −16.00（−77.38 pt 差）へ転落します。',
+      method: '最終ストリート全 6 合法手厳密評価・52枚 Classic・3人卓（3-Way）'
+    },
+    en: {
+      title: 'S4 (3-Way Final Draw): Place K♣ 4♥ T♣ to finish without fouling',
+      sub: '3-Way · 52-Card Classic · BTN · Final street. Both opponents are done. Fill your last Top and Bottom slots.',
+      explain: 'Placing 4♥ on Bottom completes a 9s full house to beat Middle trips (EV +61.38, +42 settlement). K♣ and T♣ tie on Top as #1. Fouling pays both opponents and drops to −16.00 (−77.38 pt swing).',
+      method: 'Exact Final-Street Evaluation (all 6 legal moves) · 52-Card Classic · 3-Way'
+    },
+    ru: {
+      title: 'S4 (финал 3-Way): Разложите K♣ 4♥ T♣ без фола',
+      sub: '3-Way · 52 карты Classic · BTN · последняя улица. Оба соперника закрыли доски. Заполните верх и низ.',
+      explain: '4♥ внизу собирает фулл-хаус старше сета дам в середине (EV +61.38, расчёт +42). K♣ и T♣ наверху делят #1 место. Фол стоит оплаты обоим соперникам и обваливает EV до −16.00 (−77.38 pt).',
+      method: 'Точный перебор всех 6 легальных ходов · 52 карты Classic · 3-Way'
     }
   }
 };
 
-const OFC_SKILL_COPY = {
+const OFC_SKILL_UI = {
   ja: {
     pillars: {
-      opening: '初手構成（54枚）',
-      'joker-slots': 'ジョーカー・上段枠',
-      'foul-kicker': 'キッカー・ファウル精度',
-      'classic-fl': '52枚・FLルール適応',
-      'three-way': '3人卓・終盤清算'
+      's1-foundation': 'S1 土台構築（54枚）',
+      'joker-slots': 'S2 JK・上段枠管理',
+      'foul-kicker': 'S3 キッカー・ファウル精度',
+      'classic-fl': 'S3 52枚 Classic ルール',
+      'three-way': 'S4 3人卓・終盤清算'
     },
     pillarShort: {
-      opening: '初手',
-      'joker-slots': 'JK枠',
-      'foul-kicker': 'キッカー',
-      'classic-fl': '52枚FL',
-      'three-way': '3人卓'
+      's1-foundation': 'S1土台',
+      'joker-slots': 'S2 JK',
+      'foul-kicker': 'S3精度',
+      'classic-fl': 'S3 52c',
+      'three-way': 'S4 3人'
     },
     grades: {
-      S: { title: 'ソルバー級（S ランク）', summary: '全 5 問でソルバー最善手と完全一致。初手・ジョーカー・ルール切替・3人卓すべてで期待値ロス 0.00 pt です。' },
-      A: { title: '上級レギュラー（A ランク）', summary: '実戦の重要判断を高い精度で捉えています。残る 1 問のリークを潰せばソルバー級に届きます。' },
-      B: { title: '実戦中級（B ランク）', summary: '基礎は安定していますが、ジョーカーやルール差・終盤の細部で数点単位の期待値を取りこぼしています。' },
-      C: { title: '改善余地あり（C ランク）', summary: 'よく起きる実戦パターンに明確な伸びしろがあります。最大のリークから 1 つずつ見直すとすぐ点数に跳ね返ります。' },
-      D: { title: '基礎固めフェーズ（D ランク）', summary: '上段枠・ファウル回避・FL ルール差を整理するだけで一気に成績が伸びる段階です。まずは最大の失点局面から確認しましょう。' }
+      S: { title: 'ソルバー級（ランク S）', summary: '全 5 問のトータル ΔEV ロスが 1.00 pt 以内。初手後の中盤から 3 人卓終盤まで実戦最強レベルの判断力です。' },
+      A: { title: '上級レギュラー（ランク A）', summary: 'トータル EV の取りこぼしが非常に少なく、高い精度で最適手に迫っています。最大のリークを 1 つ潰せば S ランクです。' },
+      B: { title: '実戦中級（ランク B）', summary: '大きなファウル事故は避けられていますが、ジョーカー枠やルール差で合計数点分の期待値を取りこぼしています。' },
+      C: { title: '改善余地あり（ランク C）', summary: '中終盤の数スポットで大きめの期待値ロスが発生しています。下の弱点スポットをソルバーで復習すると一気に伸びます。' },
+      D: { title: '基礎固めフェーズ（ランク D）', summary: 'ファウル回避や土台作りの見直しで大幅に EV が改善する段階です。まずは最大の失点局面から確認しましょう。' }
     },
+    deck52: '52枚・ジョーカーなし',
+    deck54: '54枚・ジョーカー2枚',
+    stackInf: 'スタック無制限',
+    streetTag: (s) => `ストリート${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `問題 ${i} / ${n}`,
-    myBoard: '自分の盤面',
+    runningEv: (loss) => `累計 ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: '相手の公開盤面',
-    oppBoard1: '相手 1 の公開盤面',
-    oppBoard2: '相手 2 の公開盤面',
+    oppBoard1: '相手 1 の盤面',
+    oppBoard2: '相手 2 の盤面',
+    yourBoard: 'あなたの盤面（タップまたはドラッグで配置）',
+    boardLocked: '確定済みの盤面',
+    hintSelect: (card) => `${card} を選択中 → 置きたい段をタップ`,
+    hintReady: '2 枚配置完了！ 確定してソルバー採点しよう',
+    hintPickCard: '下の引き札を選んで配置しよう',
     rowTop: 'トップ',
     rowMid: 'ミドル',
     rowBot: 'ボトム',
-    draw3: '今回の引き札（2 枚配置 · 1 枚捨て）',
-    draw5: '初手 5 枚（すべて配置）',
-    discardsLabel: '既知の捨て札',
-    bestTag: '#1 最善手',
-    verdictOk: '✓ 正解！ ソルバー #1 最善手と一致',
-    verdictMiss: (loss) => `惜しい！ 最善手との差 −${loss.toFixed(2)} pt EV`,
+    drawLabel: (left) => (left > 0 ? `今回の引き札（残り ${left} 枚配置）` : '今回の引き札（配置済み）'),
+    drawDone: '2 枚配置完了（置いたカードをタップで戻せます）',
+    discardTitle: '捨て札',
+    discardEmpty: '自動 / タップ',
+    knownDiscards: '既知の捨て札',
+    confirmBtn: 'この配置で確定する',
+    resetBtn: '配置をリセット',
+    viewUser: 'あなたの配置',
+    viewBest: '#1 AI 最善手',
+    verdictBest: (rank, total) => `✓ ソルバー #${rank} 最善手！（全 ${total} 合法手 · ΔEV 0.00 pt）`,
+    verdictClose: (rank, total, loss) => `惜しい！ #${rank} / ${total} 合法手（ΔEV −${loss.toFixed(2)} pt）`,
+    verdictMiss: (rank, total, loss) => `改善ポイント：#${rank} / ${total} 合法手（ΔEV −${loss.toFixed(2)} pt）`,
+    yourEvChip: (v) => `あなたの EV ${v}`,
+    bestEvChip: (v) => `最善 EV ${v}`,
+    topMovesHeading: 'ソルバー上位手との比較',
+    yoursTag: 'あなた',
+    bestTag: '#1 最善',
     nextBtn: '次の問題へ →',
-    finishBtn: '診断結果＆スコアカードを見る →',
-    resultKicker: '5 問 OFC 実力診断 · 結果レポート',
-    scorePill: (ok, n) => `正解数 ${ok} / ${n}`,
-    lossPill: (loss) => `合計 EV ロス ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: '5 分野スキル内訳',
-    leakHeading: (pillar, loss) => `最大のリーク：${pillar}（−${loss.toFixed(2)} pt）`,
-    cleanHeading: 'リークなし：全 5 分野で最善手を達成',
-    cleanBody: 'ベンチマーク 5 問すべてでソルバー最善手を選択しました。次は日替わりの「今日の 1 問」や、自分の実戦ハンド解析でさらに実力を磨けます。',
+    finishBtn: 'トータル EV 結果＆スコアカードを見る →',
+    resultKicker: '5 問 OFC 実力診断 · トータル EV レポート',
+    totalEvPill: (u, opt) => `合計 EV ${u} / 最適 ${opt}`,
+    totalLossPill: (loss) => `トータル ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
+    optimalCountPill: (ok, n) => `#1 一致 ${ok} / ${n}`,
+    rubricLabels: ['S ≤1.0pt', 'A ≤3.5pt', 'B ≤8.0pt', 'C ≤18pt', 'D >18pt'],
+    axesHeading: '5 問トータル EV 内訳',
+    leakHeading: (pillar, loss) => `最大のリーク：${pillar}（ΔEV −${loss.toFixed(2)} pt）`,
+    cleanHeading: 'リークなし：全 5 問でソルバー #1 最善手',
+    cleanBody: '全 5 問のトータル ΔEV ロス 0.00 pt！ 次は毎日更新の「今日の 1 問」や、自分の実戦ハンド解析に挑戦してみよう。',
     fixSolverBtn: 'この弱点スポットをソルバーで開く ↗',
     dailySolverBtn: '今日の 1 問（毎日無料）に挑戦 ↗',
     guideBtn: '対応する攻略ガイドを読む →',
     cardHeading: '共有用スコアカード（PNG 1200×630）',
-    cardHint: '画像を保存して X・Discord・LINE などにそのまま添付できます。',
+    cardHint: '画像を保存して X・Discord・LINE にそのまま添付できます。',
     downloadPng: 'スコアカードを PNG 保存',
     shareX: 'X で結果をシェア',
     copyResult: '結果テキストをコピー',
     copied: '結果テキストをコピーしました',
     copyManual: '下のテキストを手動でコピーしてください',
     retryBtn: '最初からやり直す',
-    reviewHeading: '全 5 問の振り返り',
+    reviewHeading: '全 5 問の配置振り返り',
     openInSolver: 'ソルバーで開く ↗',
-    pickPrefix: 'あなたの選択：',
+    pickPrefix: 'あなたの配置：',
     bestPrefix: '最善手：',
-    disclaimer: '※ ランク（S〜D）と EV ロスは、この診断に収録された 5 つのソルバー検証済みベンチマーク局面における期待値差に基づく目安であり、実戦での長期勝率や収支を保証するものではありません。初手局面は Web ソルバー「とことん計算」の探索推定値、S2〜S4 は終盤厳密・全合法手評価です。',
-    appBoxTitle: '自分の実戦ハンドも毎日無料でチェック',
+    discShort: '捨',
+    disclaimer: '※ ランク（S〜D）は、この診断に収録された 5 つのソルバー検証済み局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 99 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
+    appBoxTitle: '自分の実戦ハンドも同じ操作感で毎日無料解析',
     appBoxDesc: '登録不要の Web 版・オフライン動作の iPhone アプリで、通常ハンド解析（1 日 1 回無料）・AI 1 局レビュー（1 日 1 局無料）・今日の 1 問が使えます。',
     appWebBtn: 'Web ソルバーを開く ↗',
     appIosBtn: 'iPhone アプリ（App Store）↗',
     canvasHeader: '5-SPOT OFC SKILL TEST',
     canvasRankLabel: 'RANK',
+    canvasTotalEv: (u, opt) => `Total EV ${u} / ${opt}`,
+    canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: '最大のリーク',
-    canvasCleanLabel: '全問最善手 · ZERO LEAKS',
-    canvasFootNote: '5 局面のソルバー検証済みベンチマーク結果',
+    canvasCleanLabel: '全問 #1 最善手 · 0.00 PT LOSS',
+    canvasFootNote: '5 局面の全合法手 WASM ソルバー採点（トータル ΔEV 判定）',
     canvasShortUrl: 'ofcoptimizer.com/ofc-skill-test/'
   },
   en: {
     pillars: {
-      opening: 'Opening Balance (54c)',
-      'joker-slots': 'Joker & Top Slots',
-      'foul-kicker': 'Kicker & Foul Math',
-      'classic-fl': '52-Card Classic FL',
-      'three-way': '3-Way Endgame'
+      's1-foundation': 'S1 Foundation (54c)',
+      'joker-slots': 'S2 Joker & Top Slots',
+      'foul-kicker': 'S3 Kicker & Foul Math',
+      'classic-fl': 'S3 52-Card Classic FL',
+      'three-way': 'S4 3-Way Endgame'
     },
     pillarShort: {
-      opening: 'Opening',
-      'joker-slots': 'Joker',
-      'foul-kicker': 'Kicker',
-      'classic-fl': '52c FL',
-      'three-way': '3-Way'
+      's1-foundation': 'S1 Base',
+      'joker-slots': 'S2 JK',
+      'foul-kicker': 'S3 Math',
+      'classic-fl': 'S3 52c',
+      'three-way': 'S4 3W'
     },
     grades: {
-      S: { title: 'Solver-Level (Rank S)', summary: '5 for 5 with 0.00 pt EV loss. Clean reads across opening structure, Joker slots, rule shifts, and 3-way endgame math.' },
-      A: { title: 'Sharp Regular (Rank A)', summary: 'Strong instincts across almost every pillar. Patching your single remaining leak puts you right at solver precision.' },
-      B: { title: 'Solid Grinder (Rank B)', summary: 'Sound fundamentals, with a few points of EV left on the table in Joker slot discipline, rule shifts, or endgame spots.' },
-      C: { title: 'Developing Player (Rank C)', summary: 'Clear, fixable leaks surfaced in high-leverage spots. Fixing your biggest leak first pays back the fastest.' },
-      D: { title: 'Foundation Stage (Rank D)', summary: 'Big upside ahead—tightening Top-slot discipline, foul prevention, and FL rule adjustments will lift your results quickly.' }
+      S: { title: 'Solver-Level (Rank S)', summary: 'Under 1.00 pt total EV loss across all five streets. Sharp, disciplined placement from Street 1 through 3-way endgames.' },
+      A: { title: 'Sharp Regular (Rank A)', summary: 'Very low total EV loss across the 5 spots. Plugging your single biggest leak brings you right to Rank S.' },
+      B: { title: 'Solid Grinder (Rank B)', summary: 'Clean foul discipline overall, with a few points of EV left on the table in Joker slots, rule shifts, or early structure.' },
+      C: { title: 'Developing Player (Rank C)', summary: 'Noticeable EV leaks surfaced across key mid/late streets. Review your biggest leak in the solver below for the fastest gain.' },
+      D: { title: 'Foundation Stage (Rank D)', summary: 'Huge upside ahead—tightening foul prevention and row structure will lift your total EV right away.' }
     },
+    deck52: '52 cards · no jokers',
+    deck54: '54 cards · two jokers',
+    stackInf: 'No stack cap',
+    streetTag: (s) => `Street ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Spot ${i} / ${n}`,
-    myBoard: 'Your Board',
-    oppBoard: 'Opponent Exposed Board',
-    oppBoard1: 'Opponent 1 Exposed Board',
-    oppBoard2: 'Opponent 2 Exposed Board',
+    runningEv: (loss) => `Running ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
+    oppBoard: 'Opponent Board',
+    oppBoard1: 'Opponent 1 Board',
+    oppBoard2: 'Opponent 2 Board',
+    yourBoard: 'Your Board (tap or drag cards to place)',
+    boardLocked: 'Locked Board',
+    hintSelect: (card) => `${card} selected → tap a row to place`,
+    hintReady: '2 cards placed! Confirm to grade with the solver',
+    hintPickCard: 'Select a dealt card below to place',
     rowTop: 'Top',
     rowMid: 'Mid',
     rowBot: 'Bot',
-    draw3: 'Dealt 3 Cards (Place 2 · Discard 1)',
-    draw5: 'Opening 5 Cards (Place All 5)',
-    discardsLabel: 'Known Discards',
+    drawLabel: (left) => (left > 0 ? `Dealt Cards (place ${left} more)` : 'Dealt Cards (all placed)'),
+    drawDone: '2 placed (tap any gold-bordered card to pull back)',
+    discardTitle: 'Discard',
+    discardEmpty: 'Auto / Tap',
+    knownDiscards: 'Known Discards',
+    confirmBtn: 'Confirm Placement',
+    resetBtn: 'Reset Cards',
+    viewUser: 'Your Play',
+    viewBest: '#1 Solver Best',
+    verdictBest: (rank, total) => `✓ #${rank} Solver Optimal! (of ${total} legal moves · ΔEV 0.00 pt)`,
+    verdictClose: (rank, total, loss) => `Close! #${rank} / ${total} legal moves (ΔEV −${loss.toFixed(2)} pt)`,
+    verdictMiss: (rank, total, loss) => `Leak spotted: #${rank} / ${total} legal moves (ΔEV −${loss.toFixed(2)} pt)`,
+    yourEvChip: (v) => `Your EV ${v}`,
+    bestEvChip: (v) => `Best EV ${v}`,
+    topMovesHeading: 'Solver Top Moves Comparison',
+    yoursTag: 'YOU',
     bestTag: '#1 BEST',
-    verdictOk: '✓ Spot on! Matches the #1 solver play',
-    verdictMiss: (loss) => `Not quite — −${loss.toFixed(2)} pt EV vs #1`,
     nextBtn: 'Next Spot →',
-    finishBtn: 'See My Rank & Score Card →',
-    resultKicker: '5-Spot OFC Skill Test · Diagnostic Report',
-    scorePill: (ok, n) => `Score ${ok} / ${n}`,
-    lossPill: (loss) => `Total EV Loss ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: '5-Pillar Skill Breakdown',
-    leakHeading: (pillar, loss) => `Biggest Leak: ${pillar} (−${loss.toFixed(2)} pt)`,
-    cleanHeading: 'Zero Leaks: #1 Play on All 5 Pillars',
-    cleanBody: 'You matched the solver’s #1 move across all five benchmark spots. Test your streak on today’s Daily Spot or run your own hands in the solver.',
+    finishBtn: 'See Total EV Rank & Score Card →',
+    resultKicker: '5-Spot OFC Skill Test · Total EV Report',
+    totalEvPill: (u, opt) => `Total EV ${u} / Opt ${opt}`,
+    totalLossPill: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
+    optimalCountPill: (ok, n) => `#1 Optimal ${ok} / ${n}`,
+    rubricLabels: ['S ≤1.0pt', 'A ≤3.5pt', 'B ≤8.0pt', 'C ≤18pt', 'D >18pt'],
+    axesHeading: '5-Spot Total EV Breakdown',
+    leakHeading: (pillar, loss) => `Biggest Leak: ${pillar} (ΔEV −${loss.toFixed(2)} pt)`,
+    cleanHeading: 'Zero Leaks: #1 Solver Move on All 5 Spots',
+    cleanBody: '0.00 pt total EV loss across all five streets. Keep your streak going on Today’s Daily Spot or test your own hands in the solver.',
     fixSolverBtn: 'Open Weakest Spot in Solver ↗',
     dailySolverBtn: 'Play Today’s Daily Spot (Free) ↗',
     guideBtn: 'Read Matching Strategy Guide →',
@@ -300,181 +297,279 @@ const OFC_SKILL_COPY = {
     copied: 'Result text copied',
     copyManual: 'Copy the text below manually',
     retryBtn: 'Retake Test',
-    reviewHeading: 'All 5 Spots Reviewed',
+    reviewHeading: 'All 5 Placements Reviewed',
     openInSolver: 'Open in Solver ↗',
-    pickPrefix: 'Your pick: ',
+    pickPrefix: 'Your play: ',
     bestPrefix: 'Best: ',
-    disclaimer: 'Note: Rank (S–D) and EV loss reflect solver-verified EV differences on these five benchmark spots only, not measured live winrate. Opening-hand EV is a Refine EV search estimate; Streets 2–4 use exact solver / full legal-move evaluation.',
-    appBoxTitle: 'Check your own hands free every day',
-    appBoxDesc: 'No signup needed on Web, or solve offline on iPhone: 1 free hand solve, 1 full-hand AI review, and a new Daily Spot every day.',
+    discShort: 'disc',
+    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 solver-verified spots (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt), not measured live winrate. Every legal placement (99 moves total) is precomputed by the same Web WASM solver.',
+    appBoxTitle: 'Analyze your own hands free every day',
+    appBoxDesc: 'Same board workflow on Web (no signup) and offline iPhone app: 1 free hand solve, 1 AI full-hand review, and a new Daily Spot daily.',
     appWebBtn: 'Open Web Solver ↗',
     appIosBtn: 'iPhone App (App Store) ↗',
     canvasHeader: '5-SPOT OFC SKILL TEST',
     canvasRankLabel: 'RANK',
+    canvasTotalEv: (u, opt) => `Total EV ${u} / ${opt}`,
+    canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'BIGGEST LEAK',
-    canvasCleanLabel: 'ALL 5 OPTIMAL · ZERO LEAKS',
-    canvasFootNote: 'Measured across 5 solver-verified benchmark spots',
+    canvasCleanLabel: 'ALL 5 OPTIMAL · 0.00 PT LOSS',
+    canvasFootNote: 'Graded across all 99 legal placements via Web WASM solver',
     canvasShortUrl: 'ofcoptimizer.com/en/ofc-skill-test/'
   },
   ru: {
     pillars: {
-      opening: 'Стартовая раскладка (54к)',
-      'joker-slots': 'Джокер и верхний бокс',
-      'foul-kicker': 'Кикер и расчёт фола',
-      'classic-fl': '52 карты и правила FL',
-      'three-way': 'Эндшпиль на троих'
+      's1-foundation': 'S1 База (54 карты)',
+      'joker-slots': 'S2 Джокер и верх',
+      'foul-kicker': 'S3 Кикер и фол',
+      'classic-fl': 'S3 52 карты Classic',
+      'three-way': 'S4 Финал 3-Way'
     },
     pillarShort: {
-      opening: 'Старт',
-      'joker-slots': 'Джокер',
-      'foul-kicker': 'Кикер',
-      'classic-fl': '52к FL',
-      'three-way': '3-Way'
+      's1-foundation': 'S1 База',
+      'joker-slots': 'S2 JK',
+      'foul-kicker': 'S3 Фол',
+      'classic-fl': 'S3 52к',
+      'three-way': 'S4 3W'
     },
     grades: {
-      S: { title: 'Уровень солвера (Ранг S)', summary: '5 из 5 и потеря 0.00 pt EV. Точные решения на старте, с джокером, в правилах Classic и в финале на троих.' },
-      A: { title: 'Сильный регуляр (Ранг A)', summary: 'Высокая точность почти по всем направлениям. Устраните один оставшийся лик — и вы на уровне солвера.' },
-      B: { title: 'Уверенный игрок (Ранг B)', summary: 'Крепкая база, но в слотах под джокера, смене правил или эндшпиле уходит несколько очков EV.' },
-      C: { title: 'Есть над чем работать (Ранг C)', summary: 'В частых игровых спотах видны конкретные лики. Начните с разбора самой дорогой ошибки ниже.' },
-      D: { title: 'Базовый уровень (Ранг D)', summary: 'Большой запас роста: дисциплина верхнего бокса, защита от фола и учёт правил Фантазии быстро поднимут EV.' }
+      S: { title: 'Уровень солвера (Ранг S)', summary: 'Суммарная потеря EV не выше 1.00 pt за все 5 спотов. Точная игра от улицы 1 до финала на троих.' },
+      A: { title: 'Сильный регуляр (Ранг A)', summary: 'Минимальная потеря EV на дистанции 5 задач. Устраните главный лик — и вы в ранге S.' },
+      B: { title: 'Уверенный игрок (Ранг B)', summary: 'Хороший контроль фолов, но в слотах под джокера или смене правил уходит несколько очков EV.' },
+      C: { title: 'Есть над чем работать (Ранг C)', summary: 'На средних и поздних улицах заметны потери EV. Разберите самый дорогой спот в солвере ниже.' },
+      D: { title: 'Базовый уровень (Ранг D)', summary: 'Большой запас роста: защита от фола и порядок сборки линий быстро поднимут итоговый EV.' }
     },
+    deck52: '52 карты · без джокеров',
+    deck54: '54 карты · два джокера',
+    stackInf: 'Стек без ограничения',
+    streetTag: (s) => `Улица ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Спот ${i} / ${n}`,
-    myBoard: 'Ваша доска',
-    oppBoard: 'Открытая доска соперника',
+    runningEv: (loss) => `Итого ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
+    oppBoard: 'Доска соперника',
     oppBoard1: 'Доска соперника 1',
     oppBoard2: 'Доска соперника 2',
+    yourBoard: 'Ваша доска (нажмите на ряд или перетащите карту)',
+    boardLocked: 'Доска зафиксирована',
+    hintSelect: (card) => `Выбрана ${card} → нажмите на бокс`,
+    hintReady: '2 карты на доске! Подтвердите ход для оценки солвера',
+    hintPickCard: 'Выберите карту из раздачи ниже',
     rowTop: 'Верх',
     rowMid: 'Мид',
     rowBot: 'Низ',
-    draw3: 'Пришли 3 карты (положите 2 · сбросьте 1)',
-    draw5: 'Стартовые 5 карт (разложите все 5)',
-    discardsLabel: 'Известные сбросы',
-    bestTag: '#1 ЛУЧШАЯ',
-    verdictOk: '✓ Точно! Совпадает с #1 линией солвера',
-    verdictMiss: (loss) => `Неточность: −${loss.toFixed(2)} pt EV к лучшей линии`,
+    drawLabel: (left) => (left > 0 ? `Пришли карты (положите ещё ${left})` : 'Пришли карты (разложены)'),
+    drawDone: '2 карты на доске (нажмите на золотую карту, чтобы вернуть)',
+    discardTitle: 'Сброс',
+    discardEmpty: 'Авто / тап',
+    knownDiscards: 'Известные сбросы',
+    confirmBtn: 'Подтвердить раскладку',
+    resetBtn: 'Сбросить карты',
+    viewUser: 'Ваш ход',
+    viewBest: '#1 Солвер',
+    verdictBest: (rank, total) => `✓ Лучший ход #${rank} солвера! (из ${total} легальных · ΔEV 0.00 pt)`,
+    verdictClose: (rank, total, loss) => `Близко! #${rank} / ${total} легальных (ΔEV −${loss.toFixed(2)} pt)`,
+    verdictMiss: (rank, total, loss) => `Потеря EV: #${rank} / ${total} легальных (ΔEV −${loss.toFixed(2)} pt)`,
+    yourEvChip: (v) => `Ваш EV ${v}`,
+    bestEvChip: (v) => `Лучший EV ${v}`,
+    topMovesHeading: 'Сравнение с лучшими ходами солвера',
+    yoursTag: 'ВЫ',
+    bestTag: '#1 ЛУЧШИЙ',
     nextBtn: 'Следующий спот →',
-    finishBtn: 'Показать ранг и карточку →',
-    resultKicker: 'Тест уровня OFC из 5 задач · Отчёт',
-    scorePill: (ok, n) => `Верно ${ok} / ${n}`,
-    lossPill: (loss) => `Потеря EV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: 'Профиль по 5 навыкам',
-    leakHeading: (pillar, loss) => `Главный лик: ${pillar} (−${loss.toFixed(2)} pt)`,
-    cleanHeading: 'Без ликов: #1 линия во всех 5 спотах',
-    cleanBody: 'Во всех пяти контрольных спотах выбран лучший ход солвера. Проверьте серию в ежедневной «Задаче дня» или разберите свою раздачу.',
+    finishBtn: 'Итоговый EV, ранг и карточка →',
+    resultKicker: 'Тест уровня OFC из 5 задач · Итоговый EV',
+    totalEvPill: (u, opt) => `Итого EV ${u} / Опт ${opt}`,
+    totalLossPill: (loss) => `Общий ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
+    optimalCountPill: (ok, n) => `#1 ходов ${ok} / ${n}`,
+    rubricLabels: ['S ≤1.0pt', 'A ≤3.5pt', 'B ≤8.0pt', 'C ≤18pt', 'D >18pt'],
+    axesHeading: 'Профиль EV по 5 спотам',
+    leakHeading: (pillar, loss) => `Главный лик: ${pillar} (ΔEV −${loss.toFixed(2)} pt)`,
+    cleanHeading: 'Без ликов: #1 ход солвера во всех 5 спотах',
+    cleanBody: 'Суммарная потеря EV равна 0.00 pt! Продолжайте в ежедневной «Задаче дня» или разберите свою раздачу.',
     fixSolverBtn: 'Открыть слабый спот в солвере ↗',
     dailySolverBtn: 'Решить Задачу дня (бесплатно) ↗',
     guideBtn: 'Открыть гайд по этой теме →',
     cardHeading: 'Карточка результата (PNG 1200×630)',
-    cardHint: 'Сохраните PNG и прикрепите в Telegram, Discord, X или на GipsyTeam.',
+    cardHint: 'Сохраните PNG и отправьте в Telegram, Discord, X или на GipsyTeam.',
     downloadPng: 'Скачать карточку PNG',
     shareX: 'Поделиться в X',
     copyResult: 'Скопировать результат',
     copied: 'Текст результата скопирован',
     copyManual: 'Скопируйте текст ниже вручную',
     retryBtn: 'Пройти заново',
-    reviewHeading: 'Разбор всех 5 спотов',
+    reviewHeading: 'Разбор всех 5 раскладок',
     openInSolver: 'Открыть в солвере ↗',
-    pickPrefix: 'Ваш выбор: ',
-    bestPrefix: 'Лучшая: ',
-    disclaimer: 'Примечание: ранг (S–D) и потеря EV рассчитаны только по этим пяти проверенным спотам солвера и не измеряют дистанционный винрейт. Стартовая рука оценена поиском веб-солвера («Точнее»), улицы S2–S4 — точным расчётом и полным перебором легальных ходов.',
+    pickPrefix: 'Ваш ход: ',
+    bestPrefix: 'Лучший: ',
+    discShort: 'сброс',
+    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на этих 5 проверенных спотах (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt) и не измеряет дистанционный винрейт. Все 99 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
     appBoxTitle: 'Разбирайте свои раздачи бесплатно каждый день',
-    appBoxDesc: 'Веб-версия без регистрации и iPhone-приложение офлайн: 1 расчёт улицы, 1 ИИ-разбор всей раздачи и Задача дня бесплатно каждый день.',
+    appBoxDesc: 'Та же удобная раскладка в браузере без регистрации и офлайн на iPhone: 1 расчёт улицы, 1 ИИ-разбор раздачи и Задача дня каждый день.',
     appWebBtn: 'Открыть веб-солвер ↗',
     appIosBtn: 'Приложение для iPhone ↗',
     canvasHeader: '5-SPOT OFC SKILL TEST',
     canvasRankLabel: 'RANK',
+    canvasTotalEv: (u, opt) => `Total EV ${u} / ${opt}`,
+    canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'ГЛАВНЫЙ ЛИК',
-    canvasCleanLabel: '5/5 ОПТИМАЛЬНО · ZERO LEAKS',
-    canvasFootNote: 'Оценка по 5 проверенным спотам солвера',
+    canvasCleanLabel: '5/5 ОПТИМАЛЬНО · 0.00 PT LOSS',
+    canvasFootNote: 'Оценка по всем 99 легальным ходам WASM-солвера (по общему ΔEV)',
     canvasShortUrl: 'ofcoptimizer.com/ru/ofc-skill-test/'
   }
 };
 
-function ofcSkillBuildSpots(lang) {
-  const safeLang = OFC_SKILL_COPY[lang] ? lang : 'en';
-  const expanded = typeof ofcExpandedQuizzes === 'function' ? ofcExpandedQuizzes(safeLang) : [];
-  const byId = new Map(expanded.map(item => [item.id, item]));
-
-  function fromExpanded(id, pillarKey) {
-    const src = byId.get(id);
-    if (!src) throw new Error('Missing expanded spot: ' + id);
-    return {
-      ...src,
-      pillarKey,
-      pillarName: OFC_SKILL_COPY[safeLang].pillars[pillarKey],
-      pillarShort: OFC_SKILL_COPY[safeLang].pillarShort[pillarKey]
-    };
-  }
-
-  function fromExtra(id) {
-    const base = OFC_SKILL_EXTRA_SPOTS[id];
-    const c = base.copy[safeLang];
-    return {
-      id: base.id,
-      pillarKey: base.pillarKey,
-      pillarName: OFC_SKILL_COPY[safeLang].pillars[base.pillarKey],
-      pillarShort: OFC_SKILL_COPY[safeLang].pillarShort[base.pillarKey],
-      article: base.article,
-      streetNumber: base.streetNumber,
-      position: base.position,
-      flRule: base.flRule,
-      players: base.players,
-      useJokers: base.useJokers,
-      discards: base.discards,
-      draw: base.draw,
-      myBoard: base.myBoard,
-      oppBoard: base.oppBoard,
-      oppBoard2: base.oppBoard2,
-      deck: c.deck,
-      stack: c.stack,
-      street: c.street,
-      title: c.title,
-      sub: c.sub,
-      explain: c.explain,
-      method: c.method,
-      flipNote: '',
-      bestIdx: base.bestIdx,
-      options: base.options.map((opt, idx) => ({
-        ...opt,
-        name: c.names[idx],
-        move: c.moves[idx]
-      }))
-    };
-  }
-
-  return [
-    fromExpanded('opening-aaakk', 'opening'),
-    fromExtra('pro-d3-s2-11'),
-    fromExtra('pro-d3-s3-02'),
-    fromExpanded('classic-queens', 'classic-fl'),
-    fromExpanded('three-way-final', 'three-way')
-  ];
+function ofcSkillFormatCard(code) {
+  if (code === 'JK') return 'JK';
+  const suitMap = { s: '♠', h: '♥', d: '♦', c: '♣' };
+  return code.slice(0, -1) + (suitMap[code.slice(-1)] || code.slice(-1));
 }
 
-function ofcSkillEvaluate(spots, answers) {
-  let correct = 0;
+function ofcSkillCanonicalKey(placed, discard) {
+  const top = [...(placed.top || [])].sort();
+  const middle = [...(placed.middle || [])].sort();
+  const bottom = [...(placed.bottom || [])].sort();
+  return `t:${top.join(',')}|m:${middle.join(',')}|b:${bottom.join(',')}|d:${discard}`;
+}
+
+function ofcSkillCreateEmptyDraft() {
+  return { placed: { top: [], middle: [], bottom: [] }, explicitDiscard: null };
+}
+
+function ofcSkillDraftSummary(spot, draft) {
+  const placedSet = new Set([...draft.placed.top, ...draft.placed.middle, ...draft.placed.bottom]);
+  const placedCount = placedSet.size;
+  const remaining = spot.draw.filter((c) => !placedSet.has(c) && c !== draft.explicitDiscard);
+  const autoDiscard = !draft.explicitDiscard && placedCount === 2 && remaining.length === 1 ? remaining[0] : null;
+  const resolvedDiscard = draft.explicitDiscard || autoDiscard;
+  const visibleDraw = autoDiscard ? [] : remaining;
+  const ready = placedCount === 2 && resolvedDiscard !== null;
+  return { placedCount, remaining, autoDiscard, resolvedDiscard, visibleDraw, ready };
+}
+
+function ofcSkillCanPlaceInRow(spot, draft, row) {
+  const summary = ofcSkillDraftSummary(spot, draft);
+  if (summary.placedCount >= 2) return false;
+  return spot.board[row].length + draft.placed[row].length < OFC_SKILL_ROW_CAPS[row];
+}
+
+function ofcSkillPlaceCard(spot, draft, card, row) {
+  if (!spot.draw.includes(card)) return draft;
+  const next = {
+    placed: {
+      top: draft.placed.top.filter((c) => c !== card),
+      middle: draft.placed.middle.filter((c) => c !== card),
+      bottom: draft.placed.bottom.filter((c) => c !== card)
+    },
+    explicitDiscard: draft.explicitDiscard === card ? null : draft.explicitDiscard
+  };
+  const nextCount = next.placed.top.length + next.placed.middle.length + next.placed.bottom.length;
+  if (nextCount >= 2) return draft;
+  if (spot.board[row].length + next.placed[row].length >= OFC_SKILL_ROW_CAPS[row]) return draft;
+  next.placed[row].push(card);
+  return next;
+}
+
+function ofcSkillSetDiscard(spot, draft, card) {
+  if (!spot.draw.includes(card)) return draft;
+  return {
+    placed: {
+      top: draft.placed.top.filter((c) => c !== card),
+      middle: draft.placed.middle.filter((c) => c !== card),
+      bottom: draft.placed.bottom.filter((c) => c !== card)
+    },
+    explicitDiscard: card
+  };
+}
+
+function ofcSkillRemoveCard(draft, card) {
+  return {
+    placed: {
+      top: draft.placed.top.filter((c) => c !== card),
+      middle: draft.placed.middle.filter((c) => c !== card),
+      bottom: draft.placed.bottom.filter((c) => c !== card)
+    },
+    explicitDiscard: draft.explicitDiscard === card ? null : draft.explicitDiscard
+  };
+}
+
+function ofcSkillBuildSpots(lang) {
+  const safeLang = OFC_SKILL_UI[lang] ? lang : 'en';
+  const ui = OFC_SKILL_UI[safeLang];
+  if (typeof OFC_SKILL_SPOTS_DATA === 'undefined') {
+    throw new Error('OFC_SKILL_SPOTS_DATA is not loaded');
+  }
+  return OFC_SKILL_SPOTS_DATA.map((raw) => {
+    const sc = OFC_SKILL_SPOT_COPY[raw.id][safeLang];
+    const movesByKey = new Map(raw.moves.map((m) => [m.key, m]));
+    return {
+      ...raw,
+      streetNumber: raw.street,
+      flRule: raw.rule,
+      myBoard: { top: raw.board.top, mid: raw.board.middle, bot: raw.board.bottom },
+      oppBoard: { top: raw.opp.top, mid: raw.opp.middle, bot: raw.opp.bottom },
+      oppBoard2: raw.opp2 ? { top: raw.opp2.top, mid: raw.opp2.middle, bot: raw.opp2.bottom } : null,
+      pillarName: ui.pillars[raw.pillarKey],
+      pillarShort: ui.pillarShort[raw.pillarKey],
+      deck: raw.useJokers ? ui.deck54 : ui.deck52,
+      stack: ui.stackInf,
+      streetLabel: ui.streetTag(raw),
+      title: sc.title,
+      sub: sc.sub,
+      explain: sc.explain,
+      method: sc.method,
+      bestMove: raw.moves[0],
+      movesByKey
+    };
+  });
+}
+
+function ofcSkillLookupMove(spot, draft) {
+  const summary = ofcSkillDraftSummary(spot, draft);
+  if (!summary.ready) return null;
+  const key = ofcSkillCanonicalKey(draft.placed, summary.resolvedDiscard);
+  return spot.movesByKey.get(key) || null;
+}
+
+function ofcSkillFormatMove(move, lang) {
+  const ui = OFC_SKILL_UI[lang] || OFC_SKILL_UI.en;
+  const rowName = { top: ui.rowTop, middle: ui.rowMid, bottom: ui.rowBot };
+  const parts = move.placements.map((p) => `${ofcSkillFormatCard(p.card)}→${rowName[p.row]}`);
+  return `${parts.join(', ')} (${ui.discShort} ${ofcSkillFormatCard(move.discard)})`;
+}
+
+function ofcSkillGradeFromTotalLoss(totalLoss) {
+  if (totalLoss <= OFC_SKILL_GRADE_THRESHOLDS.S) return 'S';
+  if (totalLoss <= OFC_SKILL_GRADE_THRESHOLDS.A) return 'A';
+  if (totalLoss <= OFC_SKILL_GRADE_THRESHOLDS.B) return 'B';
+  if (totalLoss <= OFC_SKILL_GRADE_THRESHOLDS.C) return 'C';
+  return 'D';
+}
+
+function ofcSkillEvaluateAll(spots, chosenMoves) {
+  let userTotalEv = 0;
+  let optimalTotalEv = 0;
   let totalLoss = 0;
-  let hasAvoidableFoul = false;
+  let optimalCount = 0;
+
   const breakdown = spots.map((spot, idx) => {
-    const pickedIdx = answers[idx];
-    const bestOpt = spot.options[spot.bestIdx];
-    const pickedOpt = spot.options[pickedIdx] || bestOpt;
-    const isBest = pickedIdx === spot.bestIdx;
-    const evLoss = isBest ? 0 : Math.max(0, Number((bestOpt.ev - pickedOpt.ev).toFixed(2)));
-    const avoidableFoul = !isBest && pickedOpt.foul === 100 && bestOpt.foul < 100;
-    if (isBest) correct += 1;
-    if (avoidableFoul) hasAvoidableFoul = true;
+    const move = chosenMoves[idx] || spot.bestMove;
+    const bestMove = spot.bestMove;
+    const isBest = move.rank === 1;
+    const evLoss = Math.max(0, Number((bestMove.ev - move.ev).toFixed(2)));
+    const avoidableFoul = !isBest && move.foul === 100 && bestMove.foul < 100;
+
+    userTotalEv = Number((userTotalEv + move.ev).toFixed(2));
+    optimalTotalEv = Number((optimalTotalEv + bestMove.ev).toFixed(2));
     totalLoss = Number((totalLoss + evLoss).toFixed(2));
+    if (isBest) optimalCount += 1;
+
     const score = isBest
       ? 100
       : avoidableFoul
         ? 10
-        : Math.max(20, Math.round(100 - Math.min(80, evLoss * 14)));
+        : Math.max(15, Math.round(100 - Math.min(85, evLoss * 11)));
+
     return {
       spot,
-      pickedIdx,
-      pickedOpt,
-      bestOpt,
+      move,
+      bestMove,
       isBest,
       evLoss,
       avoidableFoul,
@@ -482,16 +577,7 @@ function ofcSkillEvaluate(spots, answers) {
     };
   });
 
-  let grade = 'D';
-  if (correct === spots.length && totalLoss === 0) {
-    grade = 'S';
-  } else if (correct === spots.length - 1 && !hasAvoidableFoul) {
-    grade = 'A';
-  } else if ((correct === spots.length - 2 && !hasAvoidableFoul) || (correct === spots.length - 1 && hasAvoidableFoul)) {
-    grade = 'B';
-  } else if (correct >= 2) {
-    grade = 'C';
-  }
+  const grade = ofcSkillGradeFromTotalLoss(totalLoss);
 
   let biggestLeak = null;
   for (const row of breakdown) {
@@ -502,27 +588,32 @@ function ofcSkillEvaluate(spots, answers) {
 
   return {
     grade,
-    correct,
-    total: spots.length,
+    userTotalEv,
+    optimalTotalEv,
     totalLoss,
-    hasAvoidableFoul,
+    optimalCount,
+    total: spots.length,
     biggestLeak,
     breakdown
   };
 }
 
+function ofcSkillFmtSigned(v) {
+  return `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)}pt`;
+}
+
 function ofcSkillShareText(lang, result) {
-  const safeLang = OFC_SKILL_COPY[lang] ? lang : 'en';
+  const safeLang = OFC_SKILL_UI[lang] ? lang : 'en';
   const url = OFC_SKILL_TEST_URLS[safeLang];
-  const marks = result.breakdown.map(row => (row.isBest ? '✓' : '×')).join(' ');
   const lossStr = result.totalLoss === 0 ? '0.00' : '-' + result.totalLoss.toFixed(2);
+  const marks = result.breakdown.map((r) => `#${r.move.rank}`).join(' / ');
   if (safeLang === 'ja') {
     const leak = result.biggestLeak
       ? `最大のリーク：${result.biggestLeak.spot.pillarName}（-${result.biggestLeak.evLoss.toFixed(2)}pt）`
-      : '全 5 問ソルバー最善手（リークなし）';
+      : '全 5 問 #1 最善手（リークなし）';
     return [
-      `OFC 実力診断（5 問）：ランク ${result.grade}｜${result.correct}/${result.total} 正解（合計 EV ロス ${lossStr}pt）`,
-      `結果：[${marks}]`,
+      `5問 OFC 実力診断：ランク ${result.grade}｜合計 EV ${ofcSkillFmtSigned(result.userTotalEv)} / 最適 ${ofcSkillFmtSigned(result.optimalTotalEv)}（トータル ΔEV ${lossStr}pt）`,
+      `各問順位：[${marks}]`,
       leak,
       url
     ].join('\n');
@@ -530,41 +621,41 @@ function ofcSkillShareText(lang, result) {
   if (safeLang === 'ru') {
     const leak = result.biggestLeak
       ? `Главный лик: ${result.biggestLeak.spot.pillarName} (-${result.biggestLeak.evLoss.toFixed(2)} pt)`
-      : 'Все 5 спотов — #1 линия солвера (без ликов)';
+      : 'Все 5 спотов — #1 ход солвера (без ликов)';
     return [
-      `Тест уровня OFC (5 задач): Ранг ${result.grade} | ${result.correct}/${result.total} верно (потеря EV ${lossStr} pt)`,
-      `Споты: [${marks}]`,
+      `Тест уровня OFC (5 спотов): Ранг ${result.grade} | Итого EV ${ofcSkillFmtSigned(result.userTotalEv)} / ${ofcSkillFmtSigned(result.optimalTotalEv)} (ΔEV ${lossStr} pt)`,
+      `Места: [${marks}]`,
       leak,
       url
     ].join('\n');
   }
   const leak = result.biggestLeak
     ? `Biggest leak: ${result.biggestLeak.spot.pillarName} (-${result.biggestLeak.evLoss.toFixed(2)} pt)`
-    : 'All 5 spots matched the #1 solver play (Zero leaks)';
+    : 'All 5 spots #1 optimal (Zero leaks)';
   return [
-    `OFC Skill Test (5 Spots): Rank ${result.grade} | ${result.correct}/${result.total} (${lossStr} pt EV loss)`,
-    `Spots: [${marks}]`,
+    `5-Spot OFC Skill Test: Rank ${result.grade} | Total EV ${ofcSkillFmtSigned(result.userTotalEv)} / ${ofcSkillFmtSigned(result.optimalTotalEv)} (Total ΔEV ${lossStr} pt)`,
+    `Ranks: [${marks}]`,
     leak,
     url
   ].join('\n');
 }
 
 function ofcSkillShareXUrl(lang, result) {
-  const safeLang = OFC_SKILL_COPY[lang] ? lang : 'en';
+  const safeLang = OFC_SKILL_UI[lang] ? lang : 'en';
   const url = OFC_SKILL_TEST_URLS[safeLang];
   const lossStr = result.totalLoss === 0 ? '0.00' : '-' + result.totalLoss.toFixed(2);
   const textByLang = {
-    ja: `5問でわかる OFC 実力診断の結果は【ランク ${result.grade}】（${result.correct}/${result.total} 正解・合計 EV ロス ${lossStr}pt）でした！あなたは何ランク？`,
-    en: `I scored Rank ${result.grade} (${result.correct}/${result.total}, ${lossStr} pt EV loss) on the 5-Spot OFC Skill Test. What rank do you get?`,
-    ru: `Мой результат в тесте уровня OFC (5 задач): Ранг ${result.grade} (${result.correct}/${result.total}, потеря EV ${lossStr} pt). Какой ранг у вас?`
+    ja: `実際にカードを置いて挑む「5問 OFC 実力診断」の結果は【ランク ${result.grade}】合計 EV ${ofcSkillFmtSigned(result.userTotalEv)}（トータル ΔEV ${lossStr}pt）でした！あなたは何ランク？`,
+    en: `I scored Rank ${result.grade} (Total EV ${ofcSkillFmtSigned(result.userTotalEv)}, Total ΔEV ${lossStr} pt) on the playable 5-Spot OFC Skill Test. What rank do you get?`,
+    ru: `Мой результат в интерактивном тесте OFC (5 спотов): Ранг ${result.grade}, Итого EV ${ofcSkillFmtSigned(result.userTotalEv)} (ΔEV ${lossStr} pt). Какой ранг у вас?`
   };
   return `https://x.com/intent/tweet?text=${encodeURIComponent(textByLang[safeLang])}&url=${encodeURIComponent(url)}`;
 }
 
 function ofcSkillRenderCardCanvas(canvas, lang, result) {
-  const safeLang = OFC_SKILL_COPY[lang] ? lang : 'en';
-  const copy = OFC_SKILL_COPY[safeLang];
-  const gradeInfo = copy.grades[result.grade];
+  const safeLang = OFC_SKILL_UI[lang] ? lang : 'en';
+  const ui = OFC_SKILL_UI[safeLang];
+  const gradeInfo = ui.grades[result.grade];
   const W = 1200;
   const H = 630;
   canvas.width = W;
@@ -597,7 +688,6 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
     ctx.closePath();
   }
 
-  // Background
   ctx.fillStyle = '#070709';
   ctx.fillRect(0, 0, W, H);
 
@@ -607,7 +697,6 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   ctx.fillStyle = rad;
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle top accent border
   const topGrad = ctx.createLinearGradient(0, 0, W, 0);
   topGrad.addColorStop(0, '#eab308');
   topGrad.addColorStop(0.5, gradePalette.main);
@@ -615,7 +704,6 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   ctx.fillStyle = topGrad;
   ctx.fillRect(0, 0, W, 6);
 
-  // Outer card frame
   roundRect(28, 28, W - 56, H - 56, 24);
   ctx.fillStyle = '#111115';
   ctx.fill();
@@ -631,23 +719,21 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   ctx.fillStyle = '#9b9ba8';
   ctx.font = `700 17px ${fontMono}`;
   ctx.textAlign = 'right';
-  ctx.fillText(copy.canvasHeader, W - 64, 82);
+  ctx.fillText(ui.canvasHeader, W - 64, 82);
   ctx.textAlign = 'left';
 
-  // Divider
   ctx.fillStyle = '#262630';
   ctx.fillRect(64, 104, W - 128, 1);
 
-  // Left Column — Grade Emblem & Headline Stats
-  roundRect(64, 134, 370, 392, 20);
+  // Left Column — Rank Emblem + Total EV + Total ΔEV
+  roundRect(64, 134, 376, 392, 20);
   ctx.fillStyle = '#16161c';
   ctx.fill();
   ctx.lineWidth = 1.5;
   ctx.strokeStyle = '#2e2e3b';
   ctx.stroke();
 
-  // Grade Box
-  roundRect(159, 166, 180, 174, 28);
+  roundRect(162, 162, 180, 170, 28);
   ctx.fillStyle = gradePalette.bg;
   ctx.fill();
   ctx.lineWidth = 3;
@@ -657,61 +743,68 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   ctx.fillStyle = gradePalette.main;
   ctx.textAlign = 'center';
   ctx.font = `900 104px ${fontSans}`;
-  ctx.fillText(result.grade, 249, 272);
+  ctx.fillText(result.grade, 252, 266);
 
   ctx.font = `700 16px ${fontMono}`;
-  ctx.fillText(copy.canvasRankLabel, 249, 314);
+  ctx.fillText(ui.canvasRankLabel, 252, 308);
 
-  // Grade Title
   ctx.fillStyle = '#f5f5f7';
-  ctx.font = `800 23px ${fontSans}`;
-  ctx.fillText(gradeInfo.title, 249, 386, 336);
+  ctx.font = `800 22px ${fontSans}`;
+  ctx.fillText(gradeInfo.title, 252, 376, 344);
 
-  // Score & EV Loss pills
-  ctx.fillStyle = '#d4d4dc';
-  ctx.font = `700 21px ${fontMono}`;
-  ctx.fillText(copy.scorePill(result.correct, result.total), 249, 438, 336);
+  ctx.fillStyle = '#e4e4ec';
+  ctx.font = `700 18px ${fontMono}`;
+  ctx.fillText(
+    ui.canvasTotalEv(ofcSkillFmtSigned(result.userTotalEv), ofcSkillFmtSigned(result.optimalTotalEv)),
+    252,
+    426,
+    344
+  );
 
-  ctx.fillStyle = result.totalLoss === 0 ? '#34d399' : '#f87171';
-  ctx.font = `700 20px ${fontMono}`;
-  ctx.fillText(copy.lossPill(result.totalLoss), 249, 480, 336);
+  ctx.fillStyle = result.totalLoss <= 1.0 ? '#34d399' : result.totalLoss <= 8.0 ? '#f5d061' : '#f87171';
+  ctx.font = `800 20px ${fontMono}`;
+  ctx.fillText(ui.canvasTotalDelta(result.totalLoss), 252, 466, 344);
+
+  ctx.fillStyle = '#9b9ba8';
+  ctx.font = `700 15px ${fontMono}`;
+  ctx.fillText(ui.optimalCountPill(result.optimalCount, result.total), 252, 502, 344);
   ctx.textAlign = 'left';
 
-  // Right Column — 5-Pillar Bars
-  const rightX = 468;
+  // Right Column — 5-Spot Breakdown Bars
+  const rightX = 474;
   const rightW = W - rightX - 64;
 
   ctx.fillStyle = '#f5d061';
   ctx.font = `800 19px ${fontSans}`;
-  ctx.fillText(copy.axesHeading, rightX, 162);
+  ctx.fillText(ui.axesHeading, rightX, 162);
 
   result.breakdown.forEach((row, idx) => {
     const y = 192 + idx * 54;
     ctx.fillStyle = '#f5f5f7';
-    ctx.font = `700 17px ${fontSans}`;
+    ctx.font = `700 16.5px ${fontSans}`;
     const prefix = row.isBest ? '✓ ' : '△ ';
-    ctx.fillText(prefix + row.spot.pillarName, rightX, y, rightW - 140);
+    ctx.fillText(prefix + row.spot.pillarName, rightX, y, rightW - 190);
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = row.isBest ? '#34d399' : '#f87171';
-    ctx.font = `700 17px ${fontMono}`;
-    const deltaLabel = row.isBest ? '0.00 pt' : `−${row.evLoss.toFixed(2)} pt`;
+    ctx.fillStyle = row.isBest ? '#34d399' : row.evLoss <= 2.5 ? '#f5d061' : '#f87171';
+    ctx.font = `700 16px ${fontMono}`;
+    const deltaLabel = row.isBest
+      ? `#1/${row.spot.totalLegal} · 0.00 pt`
+      : `#${row.move.rank}/${row.spot.totalLegal} · −${row.evLoss.toFixed(2)} pt`;
     ctx.fillText(deltaLabel, rightX + rightW, y);
     ctx.textAlign = 'left';
 
-    // Bar track
     roundRect(rightX, y + 12, rightW, 12, 6);
     ctx.fillStyle = '#1d1d26';
     ctx.fill();
 
-    // Bar fill
     const fillW = Math.max(18, Math.round((rightW * row.score) / 100));
     roundRect(rightX, y + 12, fillW, 12, 6);
-    ctx.fillStyle = row.isBest ? '#34d399' : row.score >= 55 ? '#eab308' : '#f87171';
+    ctx.fillStyle = row.isBest ? '#34d399' : row.evLoss <= 2.5 ? '#eab308' : '#f87171';
     ctx.fill();
   });
 
-  // Leak / Zero-Leak Callout Box
+  // Leak / Zero-Leak Callout
   const leakY = 462;
   roundRect(rightX, leakY, rightW, 64, 14);
   ctx.fillStyle = result.biggestLeak ? 'rgba(234, 179, 8, 0.10)' : 'rgba(52, 211, 153, 0.10)';
@@ -723,7 +816,7 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   if (result.biggestLeak) {
     ctx.fillStyle = '#f5d061';
     ctx.font = `800 13px ${fontMono}`;
-    ctx.fillText(copy.canvasLeakLabel, rightX + 18, leakY + 24);
+    ctx.fillText(ui.canvasLeakLabel, rightX + 18, leakY + 24);
     ctx.fillStyle = '#f5f5f7';
     ctx.font = `700 18px ${fontSans}`;
     ctx.fillText(
@@ -735,35 +828,38 @@ function ofcSkillRenderCardCanvas(canvas, lang, result) {
   } else {
     ctx.fillStyle = '#34d399';
     ctx.font = `800 18px ${fontSans}`;
-    ctx.fillText(copy.canvasCleanLabel, rightX + 18, leakY + 39, rightW - 36);
+    ctx.fillText(ui.canvasCleanLabel, rightX + 18, leakY + 39, rightW - 36);
   }
 
   // Footer
   ctx.fillStyle = '#8e8ea0';
-  ctx.font = `600 15px ${fontSans}`;
-  ctx.fillText(copy.canvasFootNote, 64, 574);
+  ctx.font = `600 14.5px ${fontSans}`;
+  ctx.fillText(ui.canvasFootNote, 64, 574);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#f5d061';
   ctx.font = `700 16px ${fontMono}`;
-  ctx.fillText(copy.canvasShortUrl, W - 64, 574);
+  ctx.fillText(ui.canvasShortUrl, W - 64, 574);
   ctx.textAlign = 'left';
 }
 
 if (typeof document !== 'undefined') (() => {
   'use strict';
   const root = document.getElementById('skill-test-root') || document.querySelector('[data-skill-test="1"]');
-  if (!root) return;
+  if (!root || typeof OFC_SKILL_SPOTS_DATA === 'undefined') return;
 
-  const lang = OFC_SKILL_COPY[root.dataset.lang] ? root.dataset.lang : 'en';
-  const copy = OFC_SKILL_COPY[lang];
+  const lang = OFC_SKILL_UI[root.dataset.lang] ? root.dataset.lang : 'en';
+  const ui = OFC_SKILL_UI[lang];
   const spots = ofcSkillBuildSpots(lang);
   const WEB_APP_URL = 'https://app.ofcoptimizer.com/';
   const APP_STORE_URL = 'https://apps.apple.com/app/id6757732173';
 
   const state = {
     step: 0,
-    answers: Array(spots.length).fill(null),
+    drafts: spots.map(() => ofcSkillCreateEmptyDraft()),
+    selectedCard: spots[0].draw[0],
+    confirmedMoves: Array(spots.length).fill(null),
+    boardPreview: 'user',
     finished: false
   };
 
@@ -787,46 +883,41 @@ if (typeof document !== 'undefined') (() => {
     return node;
   }
 
-  function renderCard(code, large) {
-    if (code === 'JK') {
-      return el('span', { className: `pcard suit-jk${large ? ' pcard-lg' : ''}`, text: 'JK' });
-    }
-    const rank = code.slice(0, -1);
-    const suit = code.slice(-1);
-    const map = { s: '♠', h: '♥', d: '♦', c: '♣' };
+  function suitClass(code) {
+    return code === 'JK' ? 'suit-jk' : `suit-${code.slice(-1)}`;
+  }
+
+  function renderSmallCard(code) {
     return el('span', {
-      className: `pcard suit-${suit}${large ? ' pcard-lg' : ''}`,
-      text: `${rank}${map[suit] || suit}`
+      className: `pcard st-pcard-sm ${suitClass(code)}`,
+      text: ofcSkillFormatCard(code)
     });
   }
 
-  function renderBoardRow(label, cards, cap) {
-    const strip = el('div', { className: 'card-strip' });
-    for (const c of cards) strip.appendChild(renderCard(c, false));
-    for (let i = cards.length; i < cap; i++) {
-      strip.appendChild(el('span', { className: 'pcard-slot', text: '·' }));
-    }
-    return el('div', { className: 'board-row' }, [
-      el('span', { className: 'row-lbl', text: label }),
-      strip
-    ]);
-  }
-
-  function renderBoardBox(title, board) {
-    const count = board.top.length + board.mid.length + board.bot.length;
-    return el('div', { className: 'board-box' }, [
-      el('div', { className: 'board-box-title' }, [
+  function renderOppCard(title, board) {
+    const count = board.top.length + board.middle.length + board.bottom.length;
+    const rows = [
+      [ui.rowTop, board.top, 3],
+      [ui.rowMid, board.middle, 5],
+      [ui.rowBot, board.bottom, 5]
+    ].map(([label, cards, cap]) => {
+      const strip = el('div', { className: 'card-strip' });
+      for (const c of cards) strip.appendChild(renderSmallCard(c));
+      for (let i = cards.length; i < cap; i++) {
+        strip.appendChild(el('span', { className: 'pcard-slot st-slot-sm', text: '·' }));
+      }
+      return el('div', { className: 'st-opp-row' }, [
+        el('span', { className: 'st-opp-lbl', text: label }),
+        strip
+      ]);
+    });
+    return el('div', { className: 'st-opp-card' }, [
+      el('div', { className: 'st-opp-head' }, [
         el('span', { text: title }),
         el('span', { text: `${count}/13` })
       ]),
-      renderBoardRow(copy.rowTop, board.top, 3),
-      renderBoardRow(copy.rowMid, board.mid, 5),
-      renderBoardRow(copy.rowBot, board.bot, 5)
+      ...rows
     ]);
-  }
-
-  function fmtEv(v) {
-    return `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(2)} pt`;
   }
 
   function solverHref(spot) {
@@ -835,38 +926,79 @@ if (typeof document !== 'undefined') (() => {
       : `${WEB_APP_URL}?mode=flat&lang=${lang}`;
   }
 
-  function renderQuestion(focusFeedback) {
+  function syncSelectedCard() {
     const spot = spots[state.step];
-    const picked = state.answers[state.step];
-    const isAnswered = picked !== null;
-    const answeredCount = state.answers.filter(v => v !== null).length;
-    const progressPct = Math.round(((isAnswered ? state.step + 1 : state.step) / spots.length) * 100);
+    const draft = state.drafts[state.step];
+    const summary = ofcSkillDraftSummary(spot, draft);
+    if (summary.visibleDraw.length === 0) {
+      state.selectedCard = null;
+    } else if (!summary.visibleDraw.includes(state.selectedCard)) {
+      state.selectedCard = summary.visibleDraw[0];
+    }
+  }
+
+  function currentRunningLoss() {
+    let loss = 0;
+    state.confirmedMoves.forEach((move, idx) => {
+      if (!move) return;
+      loss = Number((loss + Math.max(0, Number((spots[idx].bestMove.ev - move.ev).toFixed(2)))).toFixed(2));
+    });
+    return loss;
+  }
+
+  function moveToBoardObj(move) {
+    const res = { top: [], middle: [], bottom: [] };
+    for (const p of move.placements) res[p.row].push(p.card);
+    return res;
+  }
+
+  function renderQuestion(focusFeedback) {
+    syncSelectedCard();
+    const spot = spots[state.step];
+    const draft = state.drafts[state.step];
+    const summary = ofcSkillDraftSummary(spot, draft);
+    const confirmed = state.confirmedMoves[state.step];
+    const isLocked = confirmed !== null;
+    const confirmedCount = state.confirmedMoves.filter(Boolean).length;
+    const runLoss = currentRunningLoss();
+    const progressPct = Math.round(((isLocked ? state.step + 1 : state.step) / spots.length) * 100);
 
     const card = el('div', { className: 'st-card' });
 
-    // Progress header
+    // Top HUD
+    const runCls = runLoss === 0 ? 'is-clean' : runLoss <= 3.5 ? 'is-warn' : 'is-loss';
     card.appendChild(
-      el('div', { className: 'st-progress-head' }, [
-        el('span', { className: 'st-step-label', text: copy.stepFmt(state.step + 1, spots.length) }),
-        el('span', { className: 'st-pillar-badge', text: spot.pillarName })
+      el('div', { className: 'st-hud' }, [
+        el('div', { className: 'st-hud-left' }, [
+          el('span', { className: 'st-step-label', text: ui.stepFmt(state.step + 1, spots.length) }),
+          el('span', { className: 'st-pillar-badge', text: spot.pillarName })
+        ]),
+        el('span', { className: `st-running-ev ${runCls}`, text: ui.runningEv(runLoss) })
       ])
     );
 
-    const track = el('div', { className: 'st-progress-track', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(spots.length), 'aria-valuenow': String(answeredCount) });
+    const track = el('div', {
+      className: 'st-progress-track',
+      role: 'progressbar',
+      'aria-valuemin': '0',
+      'aria-valuemax': String(spots.length),
+      'aria-valuenow': String(confirmedCount)
+    });
     track.appendChild(el('div', { className: 'st-progress-fill', style: `width:${progressPct}%` }));
     card.appendChild(track);
 
-    // Step dots
+    // 5 Step Dots
     const dots = el('div', { className: 'st-step-dots' });
     spots.forEach((item, idx) => {
-      const ans = state.answers[idx];
-      const unlocked = ans !== null || idx === state.step || (idx > 0 && state.answers[idx - 1] !== null);
+      const m = state.confirmedMoves[idx];
+      const unlocked = m !== null || idx === state.step || (idx > 0 && state.confirmedMoves[idx - 1] !== null);
+      const loss = m ? Math.max(0, Number((item.bestMove.ev - m.ev).toFixed(2))) : null;
       const cls = [
         'st-step-dot',
         idx === state.step ? 'is-current' : '',
-        ans !== null ? (ans === item.bestIdx ? 'is-ok' : 'is-miss') : ''
+        m ? (m.rank === 1 ? 'is-ok' : loss <= 2.5 ? 'is-close' : 'is-miss') : ''
       ].filter(Boolean).join(' ');
-      const prefix = ans !== null ? (ans === item.bestIdx ? '✓ ' : '× ') : '';
+      const prefix = m ? (m.rank === 1 ? '✓ ' : '△ ') : '';
       dots.appendChild(
         el(
           'button',
@@ -877,6 +1009,7 @@ if (typeof document !== 'undefined') (() => {
             'aria-current': idx === state.step ? 'step' : null,
             onClick: () => {
               state.step = idx;
+              state.boardPreview = 'user';
               renderQuestion(false);
             }
           },
@@ -889,147 +1022,419 @@ if (typeof document !== 'undefined') (() => {
     });
     card.appendChild(dots);
 
-    // Meta pills
+    // Meta pills + Title
     card.appendChild(
       el('div', { className: 'st-meta-pills' }, [
         el('span', { className: 'st-meta-pill', text: spot.deck }),
         el('span', { className: 'st-meta-pill', text: spot.stack }),
-        el('span', { className: 'st-meta-pill', text: spot.street })
+        el('span', { className: 'st-meta-pill', text: spot.streetLabel })
       ])
     );
-
     card.appendChild(el('h2', { className: 'st-spot-title', text: spot.title }));
     card.appendChild(el('p', { className: 'st-spot-sub', text: spot.sub }));
 
-    // Boards (skip empty boards on Street 0 to keep focus on the 5 opening cards)
-    const hasBoards = spot.streetNumber > 0;
-    if (hasBoards) {
-      const gridCls = spot.oppBoard2 ? 'st-boards-grid has-three' : 'st-boards-grid has-two';
-      const grid = el('div', { className: gridCls }, [
-        renderBoardBox(copy.myBoard, spot.myBoard),
-        renderBoardBox(spot.oppBoard2 ? copy.oppBoard1 : copy.oppBoard, spot.oppBoard)
-      ]);
-      if (spot.oppBoard2) {
-        grid.appendChild(renderBoardBox(copy.oppBoard2, spot.oppBoard2));
-      }
-      card.appendChild(grid);
-    }
+    // Opponent board(s)
+    const oppGrid = el('div', { className: spot.opp2 ? 'st-opp-grid has-two' : 'st-opp-grid' }, [
+      renderOppCard(spot.opp2 ? ui.oppBoard1 : ui.oppBoard, spot.opp),
+      spot.opp2 ? renderOppCard(ui.oppBoard2, spot.opp2) : null
+    ]);
+    card.appendChild(oppGrid);
 
-    // Dealt cards bar
-    const drawStrip = el('div', { className: 'card-strip' });
-    for (const c of spot.draw) drawStrip.appendChild(renderCard(c, true));
-    card.appendChild(
-      el('div', { className: 'draw-bar' }, [
-        el('span', { className: 'draw-label', text: spot.streetNumber === 0 ? copy.draw5 : copy.draw3 }),
-        drawStrip
-      ])
-    );
-
-    // Discards bar (if known)
+    // Known discards (from prior streets)
     if (spot.discards && spot.discards.length > 0) {
-      const discStrip = el('div', { className: 'card-strip' });
-      for (const c of spot.discards) discStrip.appendChild(renderCard(c, false));
+      const strip = el('div', { className: 'card-strip' });
+      for (const c of spot.discards) strip.appendChild(renderSmallCard(c));
       card.appendChild(
-        el('div', { className: 'st-discards-bar' }, [
-          el('span', { text: copy.discardsLabel + ':' }),
-          discStrip
+        el('div', { className: 'st-known-discards' }, [
+          el('span', { text: ui.knownDiscards + ':' }),
+          strip
         ])
       );
     }
 
-    // Options
-    const bestOpt = spot.options[spot.bestIdx];
-    const optionsWrap = el('div', { className: 'st-options' });
-    spot.options.forEach((opt, idx) => {
-      const isBest = idx === spot.bestIdx;
-      const isPicked = idx === picked;
-      const cls = [
-        'st-opt-btn',
-        isAnswered && isBest ? 'is-best' : '',
-        isAnswered && isPicked && !isBest ? 'is-picked-wrong' : ''
-      ].filter(Boolean).join(' ');
+    // Player Interactive Board
+    const previewBest = isLocked && confirmed.rank > 1 && state.boardPreview === 'best';
+    const displayedPlaced = previewBest ? moveToBoardObj(spot.bestMove) : draft.placed;
+    const displayedDiscard = previewBest ? spot.bestMove.discard : summary.resolvedDiscard;
 
-      const body = el('div', { className: 'st-opt-body' }, [
-        el('div', { className: 'st-opt-name', text: opt.name }),
-        el('div', { className: 'st-opt-move', text: opt.move })
-      ]);
+    const boardHeadChildren = [
+      el('span', { className: 'st-board-head-title', text: isLocked ? ui.boardLocked : ui.yourBoard })
+    ];
 
-      if (isAnswered) {
-        const loss = Math.max(0, Number((bestOpt.ev - opt.ev).toFixed(2)));
-        const metrics = el('div', { className: 'st-opt-metrics' }, [
-          isBest
-            ? el('span', { className: 'st-metric-chip is-best-tag', text: copy.bestTag })
-            : el('span', { className: 'st-metric-chip is-loss-tag', text: `ΔEV −${loss.toFixed(2)} pt` }),
-          el('span', { className: 'st-metric-chip', text: `EV ${fmtEv(opt.ev)}` }),
-          el('span', { className: 'st-metric-chip', text: `FL ${opt.fl}%` }),
-          el('span', { className: 'st-metric-chip', text: `Foul ${opt.foul}%` })
-        ]);
-        body.appendChild(metrics);
-      }
+    if (isLocked && confirmed.rank > 1) {
+      boardHeadChildren.push(
+        el('div', { className: 'st-view-toggle', role: 'group' }, [
+          el('button', {
+            type: 'button',
+            className: `st-view-btn ${!previewBest ? 'is-active' : ''}`,
+            'aria-pressed': String(!previewBest),
+            'data-view': 'user',
+            text: ui.viewUser,
+            onClick: () => {
+              state.boardPreview = 'user';
+              renderQuestion(false);
+            }
+          }),
+          el('button', {
+            type: 'button',
+            className: `st-view-btn ${previewBest ? 'is-best-active' : ''}`,
+            'aria-pressed': String(previewBest),
+            'data-view': 'best',
+            text: ui.viewBest,
+            onClick: () => {
+              state.boardPreview = 'best';
+              renderQuestion(false);
+            }
+          })
+        ])
+      );
+    } else if (!isLocked) {
+      const hintText = summary.ready
+        ? ui.hintReady
+        : state.selectedCard
+          ? ui.hintSelect(ofcSkillFormatCard(state.selectedCard))
+          : ui.hintPickCard;
+      boardHeadChildren.push(el('span', { className: 'st-board-hint', text: hintText }));
+    }
 
-      optionsWrap.appendChild(
+    const rowLabels = { top: ui.rowTop, middle: ui.rowMid, bottom: ui.rowBot };
+    const playRows = el('div', { className: 'st-play-rows' });
+
+    for (const row of OFC_SKILL_ROWS) {
+      const cap = OFC_SKILL_ROW_CAPS[row];
+      const fixedCards = spot.board[row];
+      const placedCards = displayedPlaced[row];
+      const placeable = !isLocked && state.selectedCard !== null && ofcSkillCanPlaceInRow(spot, draft, row);
+
+      const handlePlaceHere = () => {
+        if (!placeable || !state.selectedCard) return;
+        state.drafts[state.step] = ofcSkillPlaceCard(spot, state.drafts[state.step], state.selectedCard, row);
+        renderQuestion(false);
+      };
+
+      const rowEl = el('div', {
+        className: `st-play-row ${placeable ? 'is-placeable' : ''}`,
+        'data-row': row,
+        onClick: (e) => {
+          if (placeable && !e.target.closest('button')) handlePlaceHere();
+        },
+        onDragover: (e) => {
+          if (isLocked) return;
+          e.preventDefault();
+          rowEl.classList.add('is-drag-over');
+        },
+        onDragleave: () => rowEl.classList.remove('is-drag-over'),
+        onDrop: (e) => {
+          rowEl.classList.remove('is-drag-over');
+          if (isLocked) return;
+          e.preventDefault();
+          const dragged = e.dataTransfer?.getData('text/plain');
+          if (!dragged) return;
+          state.drafts[state.step] = ofcSkillPlaceCard(spot, state.drafts[state.step], dragged, row);
+          renderQuestion(false);
+        }
+      });
+
+      rowEl.appendChild(
         el(
           'button',
           {
             type: 'button',
-            className: cls,
-            disabled: isAnswered,
-            'data-option-idx': String(idx),
-            onClick: () => {
-              state.answers[state.step] = idx;
-              renderQuestion(true);
-            }
+            className: 'st-row-trigger',
+            disabled: !placeable,
+            'data-place-row': row,
+            onClick: handlePlaceHere
           },
           [
-            el('span', { className: 'opt-letter', text: opt.label }),
-            body
+            el('span', { className: 'st-row-name', text: rowLabels[row] }),
+            el('span', { className: 'st-row-count', text: `${fixedCards.length + placedCards.length}/${cap}` })
           ]
         )
       );
-    });
-    card.appendChild(optionsWrap);
 
-    // Feedback box
-    let feedbackEl = null;
-    if (isAnswered) {
-      const pickedOpt = spot.options[picked];
-      const ok = picked === spot.bestIdx;
-      const loss = ok ? 0 : Math.max(0, Number((bestOpt.ev - pickedOpt.ev).toFixed(2)));
-      const allAnswered = state.answers.every(v => v !== null);
-      const isLast = state.step === spots.length - 1;
+      const slotsWrap = el('div', { className: 'st-row-slots' });
+      for (const c of fixedCards) {
+        slotsWrap.appendChild(
+          el('span', {
+            className: `st-card-chip is-fixed ${suitClass(c)}`,
+            text: ofcSkillFormatCard(c)
+          })
+        );
+      }
+      for (const c of placedCards) {
+        const chipCls = [
+          'st-card-chip',
+          previewBest ? 'is-best-preview' : 'is-placed',
+          suitClass(c)
+        ].join(' ');
+        slotsWrap.appendChild(
+          el('button', {
+            type: 'button',
+            className: chipCls,
+            disabled: isLocked,
+            draggable: !isLocked,
+            'data-placed-card': c,
+            'aria-label': `${ofcSkillFormatCard(c)} (${rowLabels[row]})`,
+            text: ofcSkillFormatCard(c),
+            onClick: (e) => {
+              e.stopPropagation();
+              if (isLocked) return;
+              state.drafts[state.step] = ofcSkillRemoveCard(state.drafts[state.step], c);
+              state.selectedCard = c;
+              renderQuestion(false);
+            },
+            onDragstart: (e) => {
+              if (isLocked) return;
+              e.dataTransfer?.setData('text/plain', c);
+            }
+          })
+        );
+      }
+      const emptyCount = cap - fixedCards.length - placedCards.length;
+      for (let i = 0; i < emptyCount; i++) {
+        slotsWrap.appendChild(el('span', { className: 'st-empty-slot', text: placeable ? '+' : '·' }));
+      }
 
-      const nextBtn = el('button', {
-        type: 'button',
-        className: 'btn btn-gold',
-        text: isLast || allAnswered ? copy.finishBtn : copy.nextBtn,
-        onClick: () => {
-          if (isLast || allAnswered) {
-            state.finished = true;
-            renderResults();
-          } else {
-            state.step += 1;
-            renderQuestion(false);
-            root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
+      rowEl.appendChild(slotsWrap);
+      playRows.appendChild(rowEl);
+    }
+
+    card.appendChild(
+      el('div', { className: 'st-board-card', 'data-preview': previewBest ? 'best' : 'user' }, [
+        el('div', { className: 'st-board-head' }, boardHeadChildren),
+        playRows
+      ])
+    );
+
+    // Draw Tray + Discard Dock
+    const drawLeft = Math.max(0, 2 - summary.placedCount);
+    const drawCardsWrap = el('div', { className: 'st-draw-cards' });
+    if (!isLocked && summary.visibleDraw.length > 0) {
+      for (const c of summary.visibleDraw) {
+        const selected = c === state.selectedCard;
+        drawCardsWrap.appendChild(
+          el('button', {
+            type: 'button',
+            className: `st-draw-card-btn ${suitClass(c)} ${selected ? 'is-selected' : ''}`,
+            draggable: true,
+            'aria-pressed': String(selected),
+            'data-draw-card': c,
+            text: ofcSkillFormatCard(c),
+            onClick: () => {
+              state.selectedCard = c;
+              renderQuestion(false);
+            },
+            onDragstart: (e) => {
+              state.selectedCard = c;
+              e.dataTransfer?.setData('text/plain', c);
+            }
+          })
+        );
+      }
+    } else if (!isLocked) {
+      drawCardsWrap.appendChild(el('span', { className: 'st-draw-done-note', text: ui.drawDone }));
+    } else {
+      drawCardsWrap.appendChild(
+        el('span', { className: 'st-draw-done-note', text: ofcSkillFormatMove(previewBest ? spot.bestMove : confirmed, lang) })
+      );
+    }
+
+    const drawTray = el(
+      'div',
+      {
+        className: 'st-draw-tray',
+        onDragover: (e) => {
+          if (!isLocked) e.preventDefault();
+        },
+        onDrop: (e) => {
+          if (isLocked) return;
+          e.preventDefault();
+          const dragged = e.dataTransfer?.getData('text/plain');
+          if (!dragged) return;
+          state.drafts[state.step] = ofcSkillRemoveCard(state.drafts[state.step], dragged);
+          state.selectedCard = dragged;
+          renderQuestion(false);
         }
+      },
+      [
+        el('div', { className: 'st-dock-label' }, [
+          el('span', { text: ui.drawLabel(isLocked ? 0 : drawLeft) })
+        ]),
+        drawCardsWrap
+      ]
+    );
+
+    const canDropDiscard = !isLocked && state.selectedCard !== null && !displayedDiscard;
+    const discardDock = el(
+      'div',
+      {
+        className: `st-discard-dock ${displayedDiscard ? 'is-filled' : canDropDiscard ? 'is-target' : ''}`,
+        role: isLocked ? null : 'button',
+        tabindex: isLocked ? null : '0',
+        'data-discard-dock': '1',
+        onClick: () => {
+          if (isLocked) return;
+          if (draft.explicitDiscard) {
+            const pulled = draft.explicitDiscard;
+            state.drafts[state.step] = ofcSkillRemoveCard(draft, pulled);
+            state.selectedCard = pulled;
+            renderQuestion(false);
+          } else if (state.selectedCard && !displayedDiscard) {
+            state.drafts[state.step] = ofcSkillSetDiscard(spot, draft, state.selectedCard);
+            renderQuestion(false);
+          }
+        },
+        onKeydown: (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            discardDock.click();
+          }
+        },
+        onDragover: (e) => {
+          if (isLocked) return;
+          e.preventDefault();
+          discardDock.classList.add('is-drag-over');
+        },
+        onDragleave: () => discardDock.classList.remove('is-drag-over'),
+        onDrop: (e) => {
+          discardDock.classList.remove('is-drag-over');
+          if (isLocked) return;
+          e.preventDefault();
+          const dragged = e.dataTransfer?.getData('text/plain');
+          if (!dragged) return;
+          state.drafts[state.step] = ofcSkillSetDiscard(spot, draft, dragged);
+          renderQuestion(false);
+        }
+      },
+      [
+        el('span', { className: 'st-discard-title', text: ui.discardTitle }),
+        displayedDiscard
+          ? el('span', {
+              className: `st-card-chip ${previewBest ? 'is-best-preview' : 'is-placed'} ${suitClass(displayedDiscard)}`,
+              text: ofcSkillFormatCard(displayedDiscard)
+            })
+          : el('span', { className: 'st-step-dot-sub', text: ui.discardEmpty })
+      ]
+    );
+
+    card.appendChild(el('div', { className: 'st-dock' }, [drawTray, discardDock]));
+
+    // Action Bar (Confirm / Reset) while unlocked
+    if (!isLocked) {
+      const hasDraft = summary.placedCount > 0 || draft.explicitDiscard !== null;
+      card.appendChild(
+        el('div', { className: 'st-action-bar' }, [
+          el('button', {
+            type: 'button',
+            className: 'btn btn-gold st-confirm-btn',
+            disabled: !summary.ready,
+            'data-confirm-btn': '1',
+            text: ui.confirmBtn,
+            onClick: () => {
+              const found = ofcSkillLookupMove(spot, state.drafts[state.step]);
+              if (!found) return;
+              state.confirmedMoves[state.step] = found;
+              state.boardPreview = 'user';
+              renderQuestion(true);
+            }
+          }),
+          el('button', {
+            type: 'button',
+            className: 'btn btn-ghost',
+            disabled: !hasDraft,
+            'data-reset-btn': '1',
+            text: ui.resetBtn,
+            onClick: () => {
+              state.drafts[state.step] = ofcSkillCreateEmptyDraft();
+              state.selectedCard = spot.draw[0];
+              renderQuestion(false);
+            }
+          })
+        ])
+      );
+    }
+
+    // Post-Confirm Solver Verdict Panel
+    let feedbackEl = null;
+    if (isLocked) {
+      const loss = Math.max(0, Number((spot.bestMove.ev - confirmed.ev).toFixed(2)));
+      const tone = confirmed.rank === 1 ? 'is-ok' : loss <= 2.5 ? 'is-close' : 'is-miss';
+      const verdictText =
+        confirmed.rank === 1
+          ? ui.verdictBest(confirmed.rank, spot.totalLegal)
+          : loss <= 2.5
+            ? ui.verdictClose(confirmed.rank, spot.totalLegal, loss)
+            : ui.verdictMiss(confirmed.rank, spot.totalLegal, loss);
+
+      // Show Top 3 moves + user's move if outside Top 3
+      const shownMoves = spot.moves.slice(0, 3);
+      if (!shownMoves.some((m) => m.key === confirmed.key)) {
+        shownMoves.push(confirmed);
+      }
+      const topMovesWrap = el('div', { className: 'st-top-moves' });
+      shownMoves.forEach((m) => {
+        const isYours = m.key === confirmed.key;
+        const isOpt = m.rank === 1;
+        const mLoss = Math.max(0, Number((spot.bestMove.ev - m.ev).toFixed(2)));
+        const tag = isYours ? ` [${ui.yoursTag}]` : isOpt ? ` [${ui.bestTag}]` : '';
+        topMovesWrap.appendChild(
+          el('div', { className: `st-top-move-row ${isYours ? 'is-yours' : ''} ${isOpt ? 'is-optimal' : ''}` }, [
+            el('span', { className: 'st-top-move-desc', text: `#${m.rank} ${ofcSkillFormatMove(m, lang)}${tag}` }),
+            el('span', {
+              className: 'st-top-move-ev',
+              style: `color:${isOpt ? 'var(--emerald)' : mLoss <= 2.5 ? 'var(--gold-soft)' : 'var(--red)'}`,
+              text: `${ofcSkillFmtSigned(m.ev)} (${isOpt ? '0.00' : '−' + mLoss.toFixed(2)})`
+            })
+          ])
+        );
       });
+
+      const allDone = state.confirmedMoves.every(Boolean);
+      const isLast = state.step === spots.length - 1;
 
       feedbackEl = el(
         'div',
-        { className: `st-feedback ${ok ? 'is-ok' : 'is-miss'}`, tabindex: '-1', role: 'status' },
+        { className: `st-feedback ${tone}`, tabindex: '-1', role: 'status' },
         [
-          el('p', { className: 'st-verdict', text: ok ? copy.verdictOk : copy.verdictMiss(loss) }),
+          el('p', { className: 'st-verdict', text: verdictText }),
+          el('div', { className: 'st-eval-stats' }, [
+            el('span', { className: 'st-metric-chip', text: ui.yourEvChip(ofcSkillFmtSigned(confirmed.ev)) }),
+            el('span', { className: 'st-metric-chip is-best-tag', text: ui.bestEvChip(ofcSkillFmtSigned(spot.bestMove.ev)) }),
+            el('span', {
+              className: `st-metric-chip ${loss === 0 ? 'is-best-tag' : 'is-loss-tag'}`,
+              text: `ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`
+            }),
+            el('span', { className: 'st-metric-chip', text: `FL ${confirmed.fl}%` }),
+            el('span', { className: 'st-metric-chip', text: `Foul ${confirmed.foul}%` })
+          ]),
           el('p', { className: 'st-explain', text: spot.explain }),
-          spot.flipNote ? el('p', { className: 'st-method-line', text: spot.flipNote }) : null,
+          el('div', { className: 'st-dock-label', style: 'margin-bottom:6px;', text: ui.topMovesHeading }),
+          topMovesWrap,
           el('p', { className: 'st-method-line', text: spot.method }),
           el('div', { className: 'st-feedback-actions' }, [
-            nextBtn,
+            el('button', {
+              type: 'button',
+              className: 'btn btn-gold',
+              'data-next-btn': '1',
+              text: isLast || allDone ? ui.finishBtn : ui.nextBtn,
+              onClick: () => {
+                if (isLast || allDone) {
+                  state.finished = true;
+                  renderResults();
+                } else {
+                  state.step += 1;
+                  state.boardPreview = 'user';
+                  renderQuestion(false);
+                  root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+              }
+            }),
             el('a', {
               className: 'btn btn-ghost btn-sm',
               href: solverHref(spot),
               target: '_blank',
               rel: 'noopener',
-              text: copy.openInSolver
+              text: ui.openInSolver
             })
           ])
         ]
@@ -1044,40 +1449,55 @@ if (typeof document !== 'undefined') (() => {
   }
 
   function renderResults() {
-    const result = ofcSkillEvaluate(spots, state.answers);
-    const gradeInfo = copy.grades[result.grade];
+    const result = ofcSkillEvaluateAll(spots, state.confirmedMoves);
+    const gradeInfo = ui.grades[result.grade];
     const card = el('div', { className: 'st-card', id: 'skill-test-results' });
 
-    // Hero Grade Banner
     const badge = el('div', { className: `st-grade-badge st-grade-${result.grade}` }, [
       el('span', { className: 'st-grade-letter', text: result.grade }),
-      el('span', { className: 'st-grade-caption', text: copy.canvasRankLabel })
+      el('span', { className: 'st-grade-caption', text: ui.canvasRankLabel })
     ]);
 
-    const hero = el('div', { className: 'st-result-hero' }, [
-      badge,
-      el('div', null, [
-        el('div', { className: 'st-result-kicker', text: copy.resultKicker }),
-        el('h2', { className: 'st-result-title', text: gradeInfo.title }),
-        el('p', { className: 'st-spot-sub', text: gradeInfo.summary, style: 'margin-bottom:12px;' }),
-        el('div', { className: 'st-result-stats' }, [
-          el('span', { className: 'st-stat-pill', text: copy.scorePill(result.correct, result.total) }),
-          el('span', { className: 'st-stat-pill', text: copy.lossPill(result.totalLoss) })
+    const rubricChips = ['S', 'A', 'B', 'C', 'D'].map((g, i) =>
+      el('span', {
+        className: `st-rubric-chip ${g === result.grade ? 'is-current' : ''}`,
+        text: ui.rubricLabels[i]
+      })
+    );
+
+    card.appendChild(
+      el('div', { className: 'st-result-hero' }, [
+        badge,
+        el('div', null, [
+          el('div', { className: 'st-result-kicker', text: ui.resultKicker }),
+          el('h2', { className: 'st-result-title', text: gradeInfo.title }),
+          el('p', { className: 'st-spot-sub', text: gradeInfo.summary, style: 'margin-bottom:12px;' }),
+          el('div', { className: 'st-result-stats' }, [
+            el('span', {
+              className: 'st-stat-pill',
+              text: ui.totalEvPill(ofcSkillFmtSigned(result.userTotalEv), ofcSkillFmtSigned(result.optimalTotalEv))
+            }),
+            el('span', { className: 'st-stat-pill', text: ui.totalLossPill(result.totalLoss) }),
+            el('span', { className: 'st-stat-pill', text: ui.optimalCountPill(result.optimalCount, result.total) })
+          ]),
+          el('div', { className: 'st-rubric-bar' }, rubricChips)
         ])
       ])
-    ]);
-    card.appendChild(hero);
+    );
 
-    // 5-Pillar Skill Breakdown
+    // 5-Spot Breakdown
     const axesList = el('div', { className: 'st-axes-list' });
     result.breakdown.forEach((row) => {
-      const tier = row.isBest ? 'tier-high' : row.score >= 55 ? 'tier-mid' : 'tier-low';
-      const deltaLabel = row.isBest ? '✓ 0.00 pt' : `× −${row.evLoss.toFixed(2)} pt`;
+      const tier = row.isBest ? 'tier-high' : row.evLoss <= 2.5 ? 'tier-mid' : 'tier-low';
+      const deltaCls = row.isBest ? 'is-ok' : row.evLoss <= 2.5 ? 'is-close' : 'is-miss';
+      const deltaLabel = row.isBest
+        ? `✓ #1/${row.spot.totalLegal} · 0.00 pt`
+        : `#${row.move.rank}/${row.spot.totalLegal} · −${row.evLoss.toFixed(2)} pt`;
       axesList.appendChild(
         el('div', { className: 'st-axis-row' }, [
           el('div', { className: 'st-axis-head' }, [
             el('span', { className: 'st-axis-name', text: row.spot.pillarName }),
-            el('span', { className: `st-axis-delta ${row.isBest ? 'is-ok' : 'is-miss'}`, text: deltaLabel })
+            el('span', { className: `st-axis-delta ${deltaCls}`, text: deltaLabel })
           ]),
           el('div', { className: 'st-axis-bar' }, [
             el('div', { className: `st-axis-fill ${tier}`, style: `width:${row.score}%` })
@@ -1087,7 +1507,7 @@ if (typeof document !== 'undefined') (() => {
     });
     card.appendChild(
       el('div', { className: 'st-section-box' }, [
-        el('h3', { text: copy.axesHeading }),
+        el('h3', { text: ui.axesHeading }),
         axesList
       ])
     );
@@ -1097,7 +1517,7 @@ if (typeof document !== 'undefined') (() => {
       const leakSpot = result.biggestLeak.spot;
       card.appendChild(
         el('div', { className: 'st-leak-box' }, [
-          el('h3', { text: copy.leakHeading(leakSpot.pillarName, result.biggestLeak.evLoss) }),
+          el('h3', { text: ui.leakHeading(leakSpot.pillarName, result.biggestLeak.evLoss) }),
           el('p', { text: leakSpot.explain }),
           el('div', { className: 'st-share-actions', style: 'margin-bottom:0;' }, [
             el('a', {
@@ -1105,12 +1525,12 @@ if (typeof document !== 'undefined') (() => {
               href: solverHref(leakSpot),
               target: '_blank',
               rel: 'noopener',
-              text: copy.fixSolverBtn
+              text: ui.fixSolverBtn
             }),
             el('a', {
               className: 'btn btn-ghost btn-sm',
               href: `../${leakSpot.article}/`,
-              text: copy.guideBtn
+              text: ui.guideBtn
             })
           ])
         ])
@@ -1118,27 +1538,27 @@ if (typeof document !== 'undefined') (() => {
     } else {
       card.appendChild(
         el('div', { className: 'st-leak-box is-clean' }, [
-          el('h3', { text: copy.cleanHeading }),
-          el('p', { text: copy.cleanBody }),
+          el('h3', { text: ui.cleanHeading }),
+          el('p', { text: ui.cleanBody }),
           el('div', { className: 'st-share-actions', style: 'margin-bottom:0;' }, [
             el('a', {
               className: 'btn btn-gold btn-sm',
               href: `${WEB_APP_URL}?mode=daily&lang=${lang}`,
               target: '_blank',
               rel: 'noopener',
-              text: copy.dailySolverBtn
+              text: ui.dailySolverBtn
             })
           ])
         ])
       );
     }
 
-    // Shareable Score Card Canvas + Download / Share / Copy
+    // Score Card Canvas + Download / Share / Copy
     const canvas = el('canvas', {
       id: 'skill-score-canvas',
       width: '1200',
       height: '630',
-      'aria-label': `${gradeInfo.title} — ${copy.scorePill(result.correct, result.total)}`
+      'aria-label': `${gradeInfo.title} — ${ui.totalLossPill(result.totalLoss)}`
     });
     ofcSkillRenderCardCanvas(canvas, lang, result);
 
@@ -1148,13 +1568,13 @@ if (typeof document !== 'undefined') (() => {
       rows: '4',
       readonly: true,
       hidden: true,
-      'aria-label': copy.copyManual
+      'aria-label': ui.copyManual
     });
 
     const downloadBtn = el('button', {
       type: 'button',
       className: 'btn btn-gold',
-      text: copy.downloadPng,
+      text: ui.downloadPng,
       onClick: () => {
         const filename = `ofc-skill-test-rank-${result.grade}.png`;
         if (typeof canvas.toBlob === 'function') {
@@ -1180,19 +1600,11 @@ if (typeof document !== 'undefined') (() => {
       }
     });
 
-    const shareXLink = el('a', {
-      className: 'btn btn-share',
-      href: ofcSkillShareXUrl(lang, result),
-      target: '_blank',
-      rel: 'noopener',
-      text: copy.shareX
-    });
-
     let copyAttempt = 0;
     const copyBtn = el('button', {
       type: 'button',
       className: 'btn btn-ghost',
-      text: copy.copyResult,
+      text: ui.copyResult,
       onClick: async () => {
         const attempt = ++copyAttempt;
         const text = ofcSkillShareText(lang, result);
@@ -1201,10 +1613,10 @@ if (typeof document !== 'undefined') (() => {
         try {
           await navigator.clipboard.writeText(text);
           if (attempt !== copyAttempt || !copyBtn.isConnected) return;
-          copyStatus.textContent = copy.copied;
+          copyStatus.textContent = ui.copied;
         } catch {
           if (attempt !== copyAttempt || !copyBtn.isConnected) return;
-          copyStatus.textContent = copy.copyManual;
+          copyStatus.textContent = ui.copyManual;
           copyFallback.value = text;
           copyFallback.hidden = false;
           copyFallback.focus();
@@ -1216,10 +1628,13 @@ if (typeof document !== 'undefined') (() => {
     const retryBtn = el('button', {
       type: 'button',
       className: 'btn btn-ghost',
-      text: copy.retryBtn,
+      text: ui.retryBtn,
       onClick: () => {
         state.step = 0;
-        state.answers = Array(spots.length).fill(null);
+        state.drafts = spots.map(() => ofcSkillCreateEmptyDraft());
+        state.selectedCard = spots[0].draw[0];
+        state.confirmedMoves = Array(spots.length).fill(null);
+        state.boardPreview = 'user';
         state.finished = false;
         renderQuestion(false);
         root.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1228,38 +1643,51 @@ if (typeof document !== 'undefined') (() => {
 
     card.appendChild(
       el('div', { className: 'st-section-box' }, [
-        el('h3', { text: copy.cardHeading }),
-        el('p', { className: 'st-spot-sub', text: copy.cardHint, style: 'margin-bottom:12px;' }),
+        el('h3', { text: ui.cardHeading }),
+        el('p', { className: 'st-spot-sub', text: ui.cardHint, style: 'margin-bottom:12px;' }),
         el('div', { className: 'st-canvas-wrap' }, [canvas]),
-        el('div', { className: 'st-share-actions' }, [downloadBtn, shareXLink, copyBtn, retryBtn]),
+        el('div', { className: 'st-share-actions' }, [
+          downloadBtn,
+          el('a', {
+            className: 'btn btn-share',
+            href: ofcSkillShareXUrl(lang, result),
+            target: '_blank',
+            rel: 'noopener',
+            text: ui.shareX
+          }),
+          copyBtn,
+          retryBtn
+        ]),
         copyStatus,
         copyFallback
       ])
     );
 
-    // All 5 Spots Review List
+    // All 5 Placements Review
     const reviewList = el('div', { className: 'st-review-list' });
     result.breakdown.forEach((row, idx) => {
       reviewList.appendChild(
         el('div', { className: 'st-review-item' }, [
           el('div', { className: 'st-review-meta' }, [
-            el('strong', { text: `Q${idx + 1} · ${row.spot.pillarName} (${row.isBest ? '✓ 0.00 pt' : `−${row.evLoss.toFixed(2)} pt`})` }),
-            el('span', { text: `${copy.pickPrefix}${row.pickedOpt.name}` }),
-            !row.isBest ? el('span', { text: `${copy.bestPrefix}${row.bestOpt.name}` }) : null
+            el('strong', {
+              text: `Q${idx + 1} · ${row.spot.pillarName} (#${row.move.rank}/${row.spot.totalLegal} · EV ${ofcSkillFmtSigned(row.move.ev)} · ${row.isBest ? '0.00 pt' : '−' + row.evLoss.toFixed(2) + ' pt'})`
+            }),
+            el('span', { text: `${ui.pickPrefix}${ofcSkillFormatMove(row.move, lang)}` }),
+            !row.isBest ? el('span', { text: `${ui.bestPrefix}${ofcSkillFormatMove(row.bestMove, lang)}` }) : null
           ]),
           el('a', {
             className: 'btn btn-ghost btn-sm',
             href: solverHref(row.spot),
             target: '_blank',
             rel: 'noopener',
-            text: copy.openInSolver
+            text: ui.openInSolver
           })
         ])
       );
     });
     card.appendChild(
       el('div', { className: 'st-section-box' }, [
-        el('h3', { text: copy.reviewHeading }),
+        el('h3', { text: ui.reviewHeading }),
         reviewList
       ])
     );
@@ -1267,28 +1695,28 @@ if (typeof document !== 'undefined') (() => {
     // App Conversion Box
     card.appendChild(
       el('div', { className: 'st-section-box', style: 'margin-bottom:0;' }, [
-        el('h3', { text: copy.appBoxTitle }),
-        el('p', { className: 'st-spot-sub', text: copy.appBoxDesc, style: 'margin-bottom:12px;' }),
+        el('h3', { text: ui.appBoxTitle }),
+        el('p', { className: 'st-spot-sub', text: ui.appBoxDesc, style: 'margin-bottom:12px;' }),
         el('div', { className: 'st-share-actions', style: 'margin-bottom:0;' }, [
           el('a', {
             className: 'btn btn-gold btn-sm',
             href: `${WEB_APP_URL}?mode=flat&lang=${lang}`,
             target: '_blank',
             rel: 'noopener',
-            text: copy.appWebBtn
+            text: ui.appWebBtn
           }),
           el('a', {
             className: 'btn btn-ghost btn-sm',
             href: APP_STORE_URL,
             target: '_blank',
             rel: 'noopener',
-            text: copy.appIosBtn
+            text: ui.appIosBtn
           })
         ])
       ])
     );
 
-    card.appendChild(el('p', { className: 'st-disclaimer', text: copy.disclaimer }));
+    card.appendChild(el('p', { className: 'st-disclaimer', text: ui.disclaimer }));
 
     root.replaceChildren(card);
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
