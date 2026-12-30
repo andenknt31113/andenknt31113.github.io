@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Probabilities, Re-Fantasy Odds &amp; Calculator | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,10 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
+    <style>
+      [data-odds-scroll]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +47,7 @@
         "headline": "OFC Pineapple Probabilities, Re-Fantasy Odds & Outs Calculator",
         "description": "Exact hypergeometric odds, Joker deal frequencies, Street 1–4 outs hit probabilities, and 10,000-hand exact solver empirical Re-Fantasy rates for 54-card and 52-card OFC Pineapple.",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -96,6 +100,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +124,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer Home</a>
@@ -138,65 +143,76 @@
         </p>
 
         <h2>1. Interactive OFC Outs &amp; Hit-Probability Calculator</h2>
-        <div class="flip-card gold" id="outs-calc" style="margin:16px 0 26px;">
+        <div class="flip-card gold guide-calculator" id="outs-calc" style="margin:16px 0 26px;">
           <h3 style="margin-top:0;">⚡ Exact Hypergeometric Hit Probability Through Street 4</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:12px 0 16px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Current Street</span>
-              <select id="oc-street" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="12|10">Before Street 1 (12 draws left)</option>
-                <option value="9|15" selected>Before Street 2 (9 draws left)</option>
-                <option value="6|20">Before Street 3 (6 draws left)</option>
-                <option value="3|25">Before Street 4 (3 draws left)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Deck Format</span>
-              <select id="oc-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="54" selected>54-Card (2 Jokers)</option>
-                <option value="52">52-Card (No Jokers)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Live Outs Remaining (1–20)</span>
-              <input
-                id="oc-outs"
-                type="number"
-                min="1"
-                max="20"
-                value="4"
-                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;"
-              />
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Extra Exposed Cards (3P etc.)</span>
-              <input
-                id="oc-extra"
-                type="number"
-                min="0"
-                max="20"
-                value="0"
-                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;"
-              />
-            </label>
+          <p id="oc-unavailable">The calculator couldn’t load. Enable JavaScript and reload, or read the guide below.</p>
+          <div id="oc-live" hidden>
+            <p id="oc-baseline-note" class="table-note">This calculator uses an illustrative heads-up baseline of 10, 15, 20 and 25 known cards before Streets 1–4, respectively. Extra known cards entered below reduce the unseen-card count. If fewer cards are known in your actual position, these presets cannot reproduce it.</p>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Current Street</span>
+                <select id="oc-street">
+                  <option value="12|10">Before Street 1 (12 draws left)</option>
+                  <option value="9|15" selected>Before Street 2 (9 draws left)</option>
+                  <option value="6|20">Before Street 3 (6 draws left)</option>
+                  <option value="3|25">Before Street 4 (3 draws left)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Deck Format</span>
+                <select id="oc-deck">
+                  <option value="54" selected>54-Card (2 Jokers)</option>
+                  <option value="52">52-Card (No Jokers)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Live Outs Remaining (0–20)</span>
+                <input
+                  id="oc-outs" inputmode="numeric" aria-describedby="oc-error"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="4"
+                />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Extra Exposed Cards (3P etc.)</span>
+                <input
+                  id="oc-extra" inputmode="numeric" aria-describedby="oc-error"
+                  type="number"
+                  min="0"
+                  max="20"
+                  value="0"
+                />
+              </label>
+            </div>
+            <p class="calc-error" id="oc-invalid-share" role="status" hidden>The shared settings could not be loaded. The calculator shows the default inputs and probabilities. Enter the values you want to use.</p>
+            <p class="calc-error" id="oc-error" role="status" hidden>Enter whole numbers in the displayed ranges and no more outs than unseen cards.</p>
+            <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Hit ≥ 1 Out by Street 4</span>
+                <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
+                <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">9 draws from 39 unseen cards</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Hit ≥ 2 of the specified outs</span>
+                <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">22.3%</strong>
+                <span style="display:block;font-size:12px;color:var(--text-muted);">Any two or more of the specified outs, not the chance of completing a particular combination (such as drawing one ace and one king).</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Miss Completely (0 Hits)</span>
+                <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
+                <span style="display:block;font-size:12px;color:var(--text-muted);">The chance of drawing none of these outs, not the chance of fouling.</span>
+              </div>
+            </div>
           </div>
-          <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Hit ≥ 1 Out by Street 4</span>
-              <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
-              <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">9 draws from 39 unseen cards</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Hit ≥ 2 Outs (Runner-Runner)</span>
-              <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">22.3%</strong>
-              <span style="display:block;font-size:12px;color:var(--text-muted);">For 2-card completion targets</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Miss Completely (0 Hits)</span>
-              <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
-              <span style="display:block;font-size:12px;color:var(--text-muted);">Baseline foul-risk gauge</span>
-            </div>
+          <div class="guide-calculator-links">
+            <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=en" target="_blank" rel="noopener">Open the Hand Solver ↗</a>
+            <button id="oc-copy" type="button" class="btn btn-ghost btn-sm" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%;display:none" data-copied="Link copied" hidden>Copy this calculation link</button>
+            <a href="#outs-calc" class="guide-calculator-permalink">Link to this calculator #</a>
           </div>
+          <p id="oc-copy-status" role="status"></p>
+          <input id="oc-copy-fallback" type="url" readonly hidden aria-label="Copy this link manually" style="box-sizing:border-box;width:100%;font-size:16px;padding:8px;" />
         </div>
         <script>
           (function () {
@@ -208,6 +224,7 @@
             var hit2El = document.getElementById('oc-hit2');
             var missEl = document.getElementById('oc-miss');
             var metaEl = document.getElementById('oc-meta');
+            var errorEl = document.getElementById('oc-error');
             function comb(n, k) {
               if (k < 0 || k > n) return 0;
               var r = 1;
@@ -219,9 +236,24 @@
               var draws = Number(parts[0]);
               var baseSeen = Number(parts[1]);
               var deck = Number(dkEl.value);
-              var extra = Math.max(0, Math.min(20, Math.round(Number(exEl.value) || 0)));
-              var N = Math.max(draws + 1, deck - baseSeen - extra);
-              var K = Math.max(1, Math.min(N, Math.round(Number(outEl.value) || 1)));
+              var extra = Number(exEl.value);
+              var K = Number(outEl.value);
+              var N = deck - baseSeen - extra;
+              var extraValid = exEl.value !== '' && Number.isInteger(extra)
+                && extra >= Number(exEl.min) && extra <= Number(exEl.max) && N >= draws;
+              var outsValid = outEl.value !== '' && Number.isInteger(K)
+                && K >= Number(outEl.min) && K <= Number(outEl.max) && (!extraValid || K <= N);
+              exEl.setAttribute('aria-invalid', String(!extraValid));
+              outEl.setAttribute('aria-invalid', String(!outsValid));
+              errorEl.hidden = extraValid && outsValid;
+              if (!errorEl.hidden) {
+                errorEl.textContent = !extraValid
+                  ? 'Enter a whole number from 0 to 20 for additional exposed cards.'
+                  : 'The current maximum is {max} outs. Enter a whole number from 0 to {max}.'.replaceAll('{max}', Math.min(Number(outEl.max), N));
+                hit1El.textContent = hit2El.textContent = missEl.textContent = '—';
+                metaEl.textContent = '';
+                return;
+              }
               var total = comb(N, draws);
               var p0 = comb(N - K, draws) / total;
               var p1Exact = (comb(K, 1) * comb(N - K, draws - 1)) / total;
@@ -237,14 +269,16 @@
             outEl.addEventListener('input', recalc);
             exEl.addEventListener('input', recalc);
             recalc();
+            document.getElementById('oc-live').hidden = false;
+            document.getElementById('oc-unavailable').hidden = true;
           })();
         </script>
 
-        <h2>2. Empirical Re-Fantasy Repeat Rates (14–17 Cards, 10,000 Exact Solves Each)</h2>
+        <h2 id="refantasy-odds">2. Empirical Re-Fantasy Repeat Rates (14–17 Cards, 10,000 Exact Solves Each)</h2>
         <p>
           Measured directly with OFC Optimizer's exact Fantasyland solver across <strong>10,000 random deals per cell (80,000 total exact solves)</strong> using infinite-stack 1-on-1 FL values:
         </p>
-        <div class="data-table-wrap">
+        <div class="data-table-wrap" data-odds-scroll role="region" aria-labelledby="refantasy-odds" tabindex="0">
           <table class="data-table" style="min-width:0;">
             <thead>
               <tr>
@@ -331,8 +365,8 @@
           </table>
         </div>
 
-        <h2>4. Quick Street 1–4 Outs Hit Chart (Heads-Up 54-Card Baseline)</h2>
-        <div class="data-table-wrap">
+        <h2 id="street-outs-odds">4. Quick Street 1–4 Outs Hit Chart (Heads-Up 54-Card Baseline)</h2>
+        <div class="data-table-wrap" data-odds-scroll role="region" aria-labelledby="street-outs-odds" tabindex="0">
           <table class="data-table" style="min-width:0;">
             <thead>
               <tr>
@@ -355,7 +389,7 @@
           </table>
         </div>
         <p class="table-note">
-          * Unseen deck baseline: 44 (S1), 39 (S2), 34 (S3), 29 (S4) in heads-up 54-card play. Each unseen Joker still live in the deck adds +1 extra wildcard out to virtually every draw!
+          * Unseen deck baseline: 44 (S1), 39 (S2), 34 (S3), 29 (S4) in heads-up 54-card play. Count each unseen Joker as one additional out only if it can complete your target hand legally and has not already been counted.
         </p>
 
         <section class="section" style="padding-bottom:12px;margin-top:32px;">
@@ -408,6 +442,8 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
+    <script src="../../outs-share.js?v=20261222-2" defer></script>
+    <script src="../../odds-table-scroll.js?v=1" defer></script>
   </body>
 </html>

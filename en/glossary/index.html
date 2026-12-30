@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Pineapple Poker Glossary (25 Key Terms) | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -66,6 +67,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -89,7 +91,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer Home</a>
@@ -116,13 +118,13 @@
             <tbody>
               <tr><td><strong>OFC Pineapple</strong></td><td>The standard modern Open Face Chinese Poker variant: 5 cards dealt on Street 0 (set all 5), followed by 4 streets of drawing 3 cards, setting 2 face-up, and discarding 1 face-down.</td></tr>
               <tr><td><strong>Top (Front) Row</strong></td><td>The 3-card top hand. Straights and flushes do not count; only High Card, One Pair, and Three of a Kind are evaluated.</td></tr>
-              <tr><td><strong>Middle Row</strong></td><td>The 5-card middle hand. Pays double Bottom royalties (Trips +2 pts up to Royal Flush +50 pts).</td></tr>
+              <tr><td><strong>Middle Row</strong></td><td>The 5-card middle hand. Pays double Bottom royalties for straights or better. Trips earn +2 pts in Middle and 0 in Bottom.</td></tr>
               <tr><td><strong>Bottom (Back) Row</strong></td><td>The 5-card bottom hand. Must be the strongest (or tied for strongest) of your three rows.</td></tr>
               <tr><td><strong>Streets (S0–S4)</strong></td><td>The five dealing rounds: S0 is the opening 5-card set; S1 through S4 are the four 3-card draw-and-discard rounds.</td></tr>
               <tr><td><strong>Discard</strong></td><td>The single card buried face-down on each of Streets 1–4. Invisible to opponents and permanently dead from the deck.</td></tr>
               <tr><td><strong>54-Card (Joker) Deck</strong></td><td>Standard 52 cards plus 2 wild Jokers, which dramatically boost Fantasyland qualification and repeat rates.</td></tr>
               <tr><td><strong>52-Card (No Jokers)</strong></td><td>Classic Pineapple deck without wildcards, emphasizing pure outs math and tighter foul control.</td></tr>
-              <tr><td><strong>Joker Auto-Demotion</strong></td><td>The 54-card rule that automatically evaluates a Joker as the strongest legal hand that avoids fouling whenever its highest rank would outrank the row below.</td></tr>
+              <tr><td><strong>Joker Auto-Demotion</strong></td><td>The 54-card rule that automatically evaluates a Joker as the strongest hand preserving Bottom ≥ Middle ≥ Top if a legal interpretation exists, even when its maximum rank would outrank the row below. If no interpretation preserves that order, the board fouls.</td></tr>
             </tbody>
           </table>
         </div>
@@ -206,6 +208,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

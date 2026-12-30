@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC パイナップル）点数計算＆ファウル清算の実戦例 4 選 — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "チャイポ（OFC パイナップル）点数計算＆ファウル清算の実戦例 4 選",
         "description": "OFC パイナップルの行ポイント、スクープボーナス、ロイヤリティ差、ファウル清算のやり方を 4 つの具体例で解説。",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -94,8 +95,10 @@
         ]
       }
     </script>
+    <link rel="stylesheet" href="../score-lab.css?v=2" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -125,7 +128,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -140,13 +143,20 @@
           チャイポ（OFC パイナップル）<br /><span class="gold">点数計算＆ファウル清算の実戦例</span>
         </h1>
         <p class="lead">
-          OFC パイナップルの清算は<strong>「① 行ポイント」「② スクープ（+3 pt）」「③ ロイヤリティ差」</strong>の 3 つを足すだけです。初心者が迷いやすい 4 つの実戦パターンを、具体的な計算式つきで解説します。
+          OFC パイナップルの清算は<strong>「① 行ポイント」「② スクープ（+3 pt）」「③ ロイヤリティ差」</strong>の 3 つを足すだけです。初心者が迷いやすい 4 つの実戦パターンを、具体的な計算式つきで解説します。以下のファンタジー突入枚数は Progressive / Ultimate の例です。Classic では突入時は一律14枚です。
         </p>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算ツールを開く ↗</a>
           <a class="btn btn-ghost btn-sm" href="../rules-and-royalties/">完全ロイヤリティ点数表を見る →</a>
         </div>
+
+        <section id="score-lab" class="score-lab" data-lang="ja" aria-labelledby="score-lab-title">
+          <h2 id="score-lab-title">点数計算を試す</h2>
+          <p>2人か3人を選び、各プレイヤーの有効な盤面とファウルを切り替えると、行ポイント・スクープ加点・ロイヤリティ差がどう清算に反映されるか分かります。</p>
+          <div class="score-lab-body" hidden></div>
+          <p id="score-lab-unavailable">清算ツールを読み込めません。ページを再読み込みするか、下の実例をご覧ください。</p>
+        </section>
 
         <h2>実例 1：2 勝 1 敗なのに大敗するパターン（ロイヤリティ大逆転）</h2>
         <p>行の勝敗では A が 2 勝 1 敗で勝ち越していますが、B のトップ・スリーカード（KKK = +21 pt）のロイヤリティにより最終清算では B の大勝になります。</p>
@@ -267,6 +277,8 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
+    <script src="../score-lab-data.js?v=1" defer></script>
+    <script src="../score-lab.js?v=6" defer></script>
   </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Таблица роялти и правила Китайского покера Ананас | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,15 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
+    <style>
+      .score-jumps { display: flex; flex-wrap: wrap; gap: 0 12px; }
+      .score-jumps a { color: var(--gold); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+      .article-body :is(h2, h3)[id] { scroll-margin-top: 112px; }
+      @media (max-width: 719px) {
+        .article-body :is(h2, h3)[id] { scroll-margin-top: 148px; }
+      }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +52,7 @@
         "headline": "Правила и таблица роялти Китайского покера Ананас (OFC Pineapple)",
         "description": "Полный справочник правил, таблицы роялти (Верх, Середина, Низ), штрафов за фол, скупа и условий Прогрессивной Фантазии в Китайском покере Ананас.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -96,6 +105,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +129,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -142,6 +152,13 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ru" target="_blank" rel="noopener">Попробовать Задачу дня →</a>
         </div>
 
+        <nav class="score-jumps" aria-label="Быстрые ссылки на расчёт очков">
+          <a href="#top-points">Верх</a>
+          <a href="#lower-points">Середина и низ</a>
+          <a href="#mini-royalty-calc">Калькулятор роялти</a>
+          <a href="#settlement">Пример подсчёта</a>
+        </nav>
+
         <h2>1. Базовые правила раздачи (Ананас)</h2>
         <ul>
           <li><strong>Три бокса (13 карт):</strong> Верх — 3 карты, Середина — 5 карт, Низ — 5 карт. Доска должна идти по убыванию силы: <strong>Низ ≥ Середина ≥ Верх</strong>.</li>
@@ -151,7 +168,9 @@
           <li><strong>Фол (мёртвая рука):</strong> если Низ &lt; Середины или Середина &lt; Верха, все ваши роялти сгорают; против живой доски вы платите <strong>−6 очков</strong> и все роялти оппонента. При обоюдном фоле — 0 очков.</li>
         </ul>
 
-        <h2>2. Таблица роялти: Верхний бокс (3 карты)</h2>
+        <p>Не уверены, какая линия старше при одинаковом типе комбинации? Посмотрите <a href="../hand-rankings/">старшинство комбинаций и примеры сравнения кикеров</a>.</p>
+
+        <h2 id="top-points">2. Таблица роялти: Верхний бокс (3 карты)</h2>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:13px;">
             <thead>
@@ -166,14 +185,14 @@
               <tr><td style="padding:9px 8px;"><strong>QQ</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+7</td><td style="padding:9px 8px;">Вход · <strong>14 карт</strong></td></tr>
               <tr><td style="padding:9px 8px;"><strong>KK</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+8</td><td style="padding:9px 8px;">Вход · <strong>15 карт</strong></td></tr>
               <tr><td style="padding:9px 8px;"><strong>AA</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+9</td><td style="padding:9px 8px;">Вход · <strong>16 карт</strong></td></tr>
-              <tr><td style="padding:9px 8px;"><strong>222 – KKK</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+10 … +21</td><td style="padding:9px 8px;">Вход / Повтор · <strong>17 карт</strong></td></tr>
-              <tr><td style="padding:9px 8px;"><strong>AAA (Сет)</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+22</td><td style="padding:9px 8px;">Вход / Повтор · <strong>17 карт</strong></td></tr>
+              <tr><td style="padding:9px 8px;"><strong>222 – KKK</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+10 … +21</td><td style="padding:9px 8px;">Вход: <strong>17 карт</strong>. Условие повтора выполнено</td></tr>
+              <tr><td style="padding:9px 8px;"><strong>AAA (Сет)</strong></td><td class="hi" style="padding:9px 8px;white-space:nowrap;">+22</td><td style="padding:9px 8px;">Вход: <strong>17 карт</strong>. Условие повтора выполнено</td></tr>
             </tbody>
           </table>
         </div>
         <p class="table-note">* Шаг бонуса: +1 за каждый следующий ранг (66=+1, 77=+2 … JJ=+6; 222=+10, 333=+11 … AAA=+22).</p>
 
-        <h2>3. Таблица роялти: Середина и Низ (5 карт)</h2>
+        <h2 id="lower-points">3. Таблица роялти: Середина и Низ (5 карт)</h2>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:13.5px;">
             <thead>
@@ -198,71 +217,79 @@
           * Для повтора (удержания) Фантазии нужен <strong>Сет (222+) наверху</strong> или <strong>Каре+ внизу</strong> без фола.
         </p>
 
-        <div class="flip-card gold" id="mini-royalty-calc" style="margin:18px 0 24px;">
+        <div class="flip-card gold guide-calculator" id="mini-royalty-calc" aria-describedby="rc-scope" style="margin:18px 0 24px;">
           <h2 style="margin-top:0;">Калькулятор роялти OFC Ананас</h2>
-          <p>Выберите комбинацию для каждого бокса, чтобы сразу посчитать сумму роялти и проверить вход в Фантазию или фол. При одинаковом типе комбинации в двух боксах сравните старшинство рангов самостоятельно.</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Верхний бокс (3 карты)</span>
-              <select id="rc-top" style="width:100%;min-width:0;min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">55 и ниже (0 pt)</option>
-                <option value="1|">66 (+1 pt)</option>
-                <option value="2|">77 (+2 pt)</option>
-                <option value="3|">88 (+3 pt)</option>
-                <option value="4|">99 (+4 pt)</option>
-                <option value="5|">TT (+5 pt)</option>
-                <option value="6|">JJ (+6 pt)</option>
-                <option value="7|fl14" selected>QQ (+7 pt · ФЛ 14 карт)</option>
-                <option value="8|fl15">KK (+8 pt · ФЛ 15 карт)</option>
-                <option value="9|fl16">AA (+9 pt · ФЛ 16 карт)</option>
-                <option value="10|fl17">222 (+10 pt · ФЛ 17 / Повтор)</option>
-                <option value="11|fl17">333 (+11 pt · ФЛ 17 / Повтор)</option>
-                <option value="12|fl17">444 (+12 pt · ФЛ 17 / Повтор)</option>
-                <option value="13|fl17">555 (+13 pt · ФЛ 17 / Повтор)</option>
-                <option value="14|fl17">666 (+14 pt · ФЛ 17 / Повтор)</option>
-                <option value="15|fl17">777 (+15 pt · ФЛ 17 / Повтор)</option>
-                <option value="16|fl17">888 (+16 pt · ФЛ 17 / Повтор)</option>
-                <option value="17|fl17">999 (+17 pt · ФЛ 17 / Повтор)</option>
-                <option value="18|fl17">TTT (+18 pt · ФЛ 17 / Повтор)</option>
-                <option value="19|fl17">JJJ (+19 pt · ФЛ 17 / Повтор)</option>
-                <option value="20|fl17">QQQ (+20 pt · ФЛ 17 / Повтор)</option>
-                <option value="21|fl17">KKK (+21 pt · ФЛ 17 / Повтор)</option>
-                <option value="22|fl17">AAA (+22 pt · ФЛ 17 / Повтор)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Средний бокс (5 карт)</span>
-              <select id="rc-mid" style="width:100%;min-width:0;min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0">Две пары и ниже (0 pt)</option>
-                <option value="2">Сет (+2 pt)</option>
-                <option value="4">Стрит (+4 pt)</option>
-                <option value="8" selected>Флеш (+8 pt)</option>
-                <option value="12">Фулл-хаус (+12 pt)</option>
-                <option value="20">Каре (+20 pt)</option>
-                <option value="30">Стрит-флеш (+30 pt)</option>
-                <option value="50">Роял-флеш (+50 pt)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Нижний бокс (5 карт)</span>
-              <select id="rc-bot" style="width:100%;min-width:0;min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">Сет и ниже (0 pt)</option>
-                <option value="2|">Стрит (+2 pt)</option>
-                <option value="4|">Флеш (+4 pt)</option>
-                <option value="6|" selected>Фулл-хаус (+6 pt)</option>
-                <option value="10|rep">Каре (+10 pt · Повтор ФЛ)</option>
-                <option value="15|rep">Стрит-флеш (+15 pt · Повтор ФЛ)</option>
-                <option value="25|rep">Роял-флеш (+25 pt · Повтор ФЛ)</option>
-              </select>
-            </label>
+          <p id="rc-scope">Этот калькулятор показывает, сколько карт раздают при входе в Фантазию по правилам Progressive. Если вы уже в Фантазии и выполнили условие повтора, в следующей раздаче получите 14 карт. Он не сравнивает комбинации одного типа и не различает руки в группе с нулевым роялти.</p>
+          <p id="rc-unavailable">Не удалось загрузить калькулятор. Включите JavaScript и обновите страницу или прочитайте пояснения в статье.</p>
+          <div id="rc-live" hidden>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Верхний бокс (3 карты)</span>
+                <select id="rc-top">
+                  <option value="0|">55 и ниже (0 pt)</option>
+                  <option value="1|">66 (+1 pt)</option>
+                  <option value="2|">77 (+2 pt)</option>
+                  <option value="3|">88 (+3 pt)</option>
+                  <option value="4|">99 (+4 pt)</option>
+                  <option value="5|">TT (+5 pt)</option>
+                  <option value="6|">JJ (+6 pt)</option>
+                  <option value="7|fl14" selected>QQ (+7 pt · ФЛ 14 карт)</option>
+                  <option value="8|fl15">KK (+8 pt · ФЛ 15 карт)</option>
+                  <option value="9|fl16">AA (+9 pt · ФЛ 16 карт)</option>
+                  <option value="10|fl17">222 (+10 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="11|fl17">333 (+11 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="12|fl17">444 (+12 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="13|fl17">555 (+13 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="14|fl17">666 (+14 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="15|fl17">777 (+15 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="16|fl17">888 (+16 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="17|fl17">999 (+17 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="18|fl17">TTT (+18 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="19|fl17">JJJ (+19 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="20|fl17">QQQ (+20 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="21|fl17">KKK (+21 pt · Вход в ФЛ: 17 карт)</option>
+                  <option value="22|fl17">AAA (+22 pt · Вход в ФЛ: 17 карт)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Средний бокс (5 карт)</span>
+                <select id="rc-mid">
+                  <option value="0">Две пары и ниже (0 pt)</option>
+                  <option value="2">Сет (+2 pt)</option>
+                  <option value="4">Стрит (+4 pt)</option>
+                  <option value="8" selected>Флеш (+8 pt)</option>
+                  <option value="12">Фулл-хаус (+12 pt)</option>
+                  <option value="20">Каре (+20 pt)</option>
+                  <option value="30">Стрит-флеш (+30 pt)</option>
+                  <option value="50">Роял-флеш (+50 pt)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Нижний бокс (5 карт)</span>
+                <select id="rc-bot">
+                  <option value="0|">Сет и ниже (0 pt)</option>
+                  <option value="2|">Стрит (+2 pt)</option>
+                  <option value="4|">Флеш (+4 pt)</option>
+                  <option value="6|" selected>Фулл-хаус (+6 pt)</option>
+                  <option value="10|rep">Каре (+10 pt · Повтор ФЛ)</option>
+                  <option value="15|rep">Стрит-флеш (+15 pt · Повтор ФЛ)</option>
+                  <option value="25|rep">Роял-флеш (+25 pt · Повтор ФЛ)</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--border);">
-            <div role="status" aria-live="polite">
-              <span style="font-size:12px;color:var(--text-muted);display:block;">Сумма роялти на доске</span>
+            <div id="rc-result" role="status" aria-live="polite" aria-atomic="true" hidden>
+              <span style="font-size:12px;color:var(--text-muted);display:block;" id="rc-result-label">Роялти и Фантазия, если нет фола</span>
               <strong id="rc-total" style="font-size:26px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">+21 pt</strong>
               <span id="rc-fl" style="margin-left:8px;font-size:12px;font-weight:700;color:#34d399;">★ Вход в Фантазию (14 карт)</span>
             </div>
-            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener">Подсчёт раздачи HU / 3-Way ↗</a>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ru" target="_blank" rel="noopener" aria-describedby="rc-app-note">Ввести карты и посчитать очки ↗</a>
+          </div>
+          <p id="rc-app-note" style="font-size:12px;color:var(--text-muted);margin:4px 0 0;">Выбранные комбинации не переносятся в приложение.</p>
+          <div class="guide-calculator-links">
+            <a href="../scoring-examples/#score-lab">Посмотреть расчёт на 2 и 3 игроков →</a>
+            <a href="#mini-royalty-calc" class="guide-calculator-permalink">Ссылка на калькулятор #</a>
           </div>
         </div>
         <script>
@@ -295,7 +322,7 @@
               if (t[1] === 'fl14') tags.push('Вход в Фантазию (14 карт)');
               else if (t[1] === 'fl15') tags.push('Вход в Фантазию (15 карт)');
               else if (t[1] === 'fl16') tags.push('Вход в Фантазию (16 карт)');
-              else if (t[1] === 'fl17') tags.push('Вход в Фантазию (17 карт) / Повтор');
+              else if (t[1] === 'fl17') tags.push('Вход в Фантазию: 17 карт; верхний бокс также даёт право на повтор');
               if (b[1] === 'rep' && t[1] !== 'fl17') tags.push('Повтор Фантазии по нижнему боксу');
               flEl.textContent = tags.length ? '★ ' + tags.join(' · ') : '';
             }
@@ -303,10 +330,13 @@
             midEl.addEventListener('change', update);
             botEl.addEventListener('change', update);
             update();
+            document.getElementById('rc-live').hidden = false;
+            document.getElementById('rc-result').hidden = false;
+            document.getElementById('rc-unavailable').hidden = true;
           })();
         </script>
 
-        <h2>4. Быстрый пример расчёта раздачи</h2>
+        <h2 id="settlement">4. Быстрый пример расчёта раздачи</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
             <h3>Доска игрока A (без фола)</h3>
@@ -352,6 +382,7 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
+    <script src="../../royalty-locale.js?v=20261222-4" defer></script>
   </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC）ファウル条件・失点計算・回避のコツ完全ガイド — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "チャイポ（OFC）ファウル条件・失点計算・回避のコツ完全ガイド",
         "description": "オープンフェイスチャイニーズポーカー（OFC Pineapple）におけるファウル（バースト）の定義、点数清算、ジョーカー自動降格の特例、最適ファウル率の考え方をまとめた実践ガイド。",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -146,7 +148,7 @@
 
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">ファウル清算を 5 秒で自動計算（無料）↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=8h,9s,7h,2h,Jh&amp;j=1&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">FL 攻め vs 安全策を実戦クイズで試す →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=0&amp;h=8h,9s,7h,2h,Jh&amp;j=1&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">FL 攻め vs 安全策を実戦クイズで試す →</a>
         </div>
 
         <h2>1. ファウル（バースト）になる条件と境界例</h2>
@@ -238,9 +240,13 @@
           具体的な清算ステップは <a href="../scoring-examples/" style="color:var(--gold);font-weight:700;">点数計算＆ファウル清算の実戦例 4 選</a> でも詳しく確認できます。
         </p>
 
+        <div class="guide-calculator-links">
+          <a class="btn btn-ghost btn-sm" href="../scoring-examples/?seats=3&amp;a=1&amp;b=0&amp;c=0#score-lab">3人卓で自分だけファウルした場合の清算を試す →</a>
+        </div>
+
         <h2>3. 知らないと損する「ジョーカー自動降格」ルール</h2>
         <div class="methodology-box" style="margin-top:0;">
-          54 枚（ジョーカー 2 枚）ルールでは、ジョーカーを最強の役として読むと下の段より強くなってファウルしてしまう場合でも、<strong>ファウルを避けられる最強の合法役へ自動で降格</strong>します。<br />
+          54 枚（ジョーカー 2 枚）ルールでは、ジョーカーを最強の役として読むと下の段より強くなってファウルしてしまう場合でも、合法な解釈があれば<strong>ボトム ≥ ミドル ≥ トップを満たす範囲で最強の役へ自動で降格</strong>します。どの解釈でも段の順序を満たせない場合はファウルです。<br />
           例：トップに「K♠ K♥ JK」（最強は KKK）でミドルがツーペアの場合、ジョーカーを <strong>K 以外のキッカー（例：A）へ降格</strong>させて「KK + A キッカー」にできれば、ミドルより弱くなりファウルを回避できます（詳細：<a href="../joker-vs-52card/" style="color:var(--gold);font-weight:700;">54 枚 vs 52 枚ルール比較</a>）。
         </div>
 
@@ -310,6 +316,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

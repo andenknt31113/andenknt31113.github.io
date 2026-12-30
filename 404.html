@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page Not Found — OFC Optimizer</title>
     <link rel="icon" type="image/png" href="/assets/favicon-64.png" />
-    <link rel="stylesheet" href="/styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="/styles.css?v=20261220-2" />
     <script>
       (function () {
         var p = window.location.pathname.replace(/\/+$/, '').toLowerCase();
@@ -55,14 +55,14 @@
     <main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
       <div class="panel" style="max-width:560px;width:100%;text-align:center;padding:36px 24px;">
         <div class="eyebrow" style="margin-bottom:14px;">404 · PAGE NOT FOUND</div>
-        <h1 class="section-title" style="margin-bottom:10px;">ページが見つかりません</h1>
-        <p class="section-desc" style="margin:0 auto 24px;">
+        <h1 id="not-found-heading" class="section-title" style="margin-bottom:10px;">ページが見つかりません</h1>
+        <p id="not-found-description" class="section-desc" style="margin:0 auto 24px;">
           URL が移動したか、入力に誤りがある可能性があります。<br />
           This page could not be found. Страница не найдена.
         </p>
         <div class="hero-ctas" style="justify-content:center;margin-bottom:12px;">
-          <a class="btn btn-gold" href="https://app.ofcoptimizer.com/">Web 版アプリを開く →</a>
-          <a class="btn btn-ghost" href="/guides/">攻略ガイド一覧（21 本）</a>
+          <a id="not-found-app" class="btn btn-gold" href="https://app.ofcoptimizer.com/">Web 版アプリを開く →</a>
+          <a id="not-found-guides" class="btn btn-ghost" href="/guides/">攻略ガイド一覧（21 本）</a>
         </div>
         <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
           <a class="btn btn-ghost btn-sm" href="/">日本語トップ</a>
@@ -73,5 +73,25 @@
         </div>
       </div>
     </main>
+    <script id="not-found-locale">
+      (function () {
+        var match = location.pathname.match(/^\/(en|ru)(?:\/|$)/i);
+        if (!match) return;
+        var lang = match[1].toLowerCase();
+        var copy = {
+          en: ['Page not found', 'This page may have moved, or its address may be incorrect.', 'Open Web App →', 'Browse guides'],
+          ru: ['Страница не найдена', 'Возможно, страница переехала или в адресе опечатка.', 'Открыть веб-приложение →', 'Все гайды']
+        }[lang];
+        document.documentElement.lang = lang;
+        document.getElementById('not-found-heading').textContent = copy[0];
+        document.getElementById('not-found-description').textContent = copy[1];
+        var app = document.getElementById('not-found-app');
+        app.href = 'https://app.ofcoptimizer.com/?lang=' + lang;
+        app.textContent = copy[2];
+        var guides = document.getElementById('not-found-guides');
+        guides.href = '/' + lang + '/guides/';
+        guides.textContent = copy[3];
+      })();
+    </script>
   </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Стратегия эффективного стека в OFC (50pt–∞) | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "Стратегия эффективного стека в Китайском покере Ананас (50pt, 100pt, 200pt, ∞)",
         "description": "Как кэп эффективного стека меняет истинное EV Фантазии 1-на-1 и оптимальные линии на улицах S0–S4 в OFC Pineapple.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -88,6 +89,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -111,7 +113,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -142,6 +144,8 @@
             54 карты (2 джокера), истинное EV Фантазии 1-на-1: при 50pt Сет (17к) падает с 76.4pt до 21.5pt (−72%), KK (15к) — с 13.0pt до 10.0pt (−23%), а QQ (14к) почти не меняется (2.6pt → 3.3pt).
           </figcaption>
         </figure>
+
+        <p>Эффективный стек влияет на одну раздачу, но не ограничивает потери за всю сессию. Для оценки возможных колебаний отдельно используйте <a href="../bankroll-and-variance/#bankroll-calc">калькулятор банкролла и дисперсии</a>.</p>
 
         <h2>1. Таблица истинного EV Фантазии 1-на-1 (54 карты, 2 джокера)</h2>
         <div class="data-table-wrap">
@@ -230,18 +234,25 @@
         var lbImg = document.getElementById('lightbox-img');
         var closeBtn = lb && lb.querySelector('.lightbox-close');
         var lastTrigger = null;
+        var background = document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer');
+        var previousInert = [];
         function openLb(img) {
           lastTrigger = img || document.activeElement;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
           lb.inert = false;
           lb.removeAttribute('inert');
+          if (!lb.classList.contains('open')) {
+            previousInert = Array.from(background, function (node) { return node.inert; });
+          }
           lb.classList.add('open');
+          background.forEach(function (node) { node.inert = true; });
           lb.setAttribute('aria-hidden', 'false');
           if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
         }
         function closeLb() {
           if (!lb.classList.contains('open')) return;
+          background.forEach(function (node, index) { node.inert = previousInert[index]; });
           var trigger = lastTrigger;
           lastTrigger = null;
           if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
@@ -284,6 +295,6 @@
         });
       })();
     </script>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

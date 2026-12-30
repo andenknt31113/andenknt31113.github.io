@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Optimizer — Солвер для китайского покера Ананас</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <style>
       .hero-links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; font-size: 14px; }
       .hero-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
@@ -142,6 +143,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="#">
@@ -151,10 +153,10 @@
         <nav class="nav-links" aria-label="Основная навигация">
           <a class="nav-mobile-webapp" href="https://app.ofcoptimizer.com/?lang=ru" target="_blank" rel="noopener">Web-версия ↗</a>
           <a href="#quiz">Квиз</a>
+          <a href="./guides/">Гайды</a>
           <a href="#features">Функции</a>
           <a href="#data">Данные ФЛ</a>
           <a href="#pricing">Тарифы</a>
-          <a href="./guides/">Гайды</a>
           <a class="nav-webapp" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">App Store ↗</a>
         </nav>
         <div class="header-actions">
@@ -173,7 +175,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <!-- Hero -->
       <section class="hero">
         <div class="container hero-grid">
@@ -219,29 +221,33 @@
                 width="660"
                 height="1434"
               />
-              <img
-                class="hero-shot-secondary"
-                src="../assets/02-flat-solver-pro-ru.webp?v=20261227"
-                alt="Скриншот солвера раздач Pro OFC Optimizer на русском языке"
-                width="660"
-                height="1434"
-              />
+              <picture class="hero-secondary-picture">
+                <source media="(min-width: 960px)" srcset="../assets/02-flat-solver-pro-ru.webp?v=20261227" />
+                <img
+                  class="hero-shot-secondary"
+                  alt="Скриншот солвера раздач Pro OFC Optimizer на русском языке"
+                  width="660"
+                  height="1434"
+                />
+              </picture>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Interactive Exact OFC Quiz -->
+      <!-- Interactive OFC quiz -->
       <section class="section" id="quiz">
         <div class="container">
           <div class="section-head">
-            <span class="section-kicker">Интерактивный квиз по OFC</span>
-            <h2 class="section-title">Какие две карты вы оставите?</h2>
+            <span class="section-kicker">Задачи по OFC</span>
+            <h2 class="section-title">Как вы разложите эти карты?</h2>
             <p class="section-desc">
-              Сравните EV и риск фола в трёх бесплатных задачах. Один на один, 54 карты с двумя джокерами, стек без ограничения. При повторной Фантазии в режиме Ultimate число карт сохраняется.
+              Попробуйте бесплатно разыграть стартовые руки и споты один на один и на троих. Сравните EV и риск фола. Колода и правила указаны в каждой задаче. EV стартовой руки — оценка солвера.
             </p>
           </div>
-          <div class="panel" id="quiz-root"></div>
+          <div class="panel" id="quiz-root">
+            <p>Если задачи не загрузились, откройте <a class="gold" href="beginner-guide/">руководство по OFC для начинающих</a>.</p>
+          </div>
           <p><a class="gold" href="joker-on-top/">Разбор двух задач с джокером наверху</a></p>
         </div>
       </section>
@@ -619,7 +625,9 @@
       <img id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     </div>
 
-    <script src="../quiz-link.js?v=20261219-2"></script>
+    <script src="../quiz-expansion-data.js?v=20261226-1"></script>
+    <script src="../quiz-expansion.js?v=20261220-1"></script>
+    <script src="../quiz-link.js?v=20261221-5"></script>
     <script src="../ru-quiz.js?v=20261227-1"></script>
     <script>
       (() => {
@@ -629,12 +637,17 @@
         if (!lightbox || !lightboxImg) return;
         let lastTrigger = null;
         lightbox.inert = true;
+        const background = document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer');
+        const previousInert = Array.from(background, node => node.inert);
+        const restoreBackground = () => background.forEach((node, i) => { node.inert = previousInert[i]; });
+
         const open = (img) => {
           lastTrigger = img || document.activeElement;
-          lightboxImg.src = img.src;
+          lightboxImg.src = img.currentSrc || img.src;
           lightboxImg.alt = img.alt || '';
           lightbox.inert = false;
           lightbox.classList.add('open');
+          for (const node of background) node.inert = true;
           lightbox.setAttribute('aria-hidden', 'false');
           if (closeBtn) {
             requestAnimationFrame(() => {
@@ -644,6 +657,7 @@
         };
         const close = () => {
           if (!lightbox.classList.contains('open')) return;
+          restoreBackground();
           const trigger = lastTrigger;
           lastTrigger = null;
           if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
@@ -686,6 +700,6 @@
         });
       })();
     </script>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

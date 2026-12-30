@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC パイナップル）資金管理（バンクロール）＆分散計算ツール — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "チャイポ（OFC パイナップル）資金管理（バンクロール）＆分散計算ツール",
         "description": "オープンフェイスチャイニーズポーカー（OFC Pineapple）の1局あたり振れ幅、54枚vs52枚やスタック上限による分散差、1点レート別のバンクロール計算ツールと資金管理の原則をまとめた実践ガイド。",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -138,69 +140,77 @@
         </p>
 
         <h2>1. チャイポ専用バンクロール＆想定振れ幅計算ツール</h2>
-        <div class="flip-card gold" id="bankroll-calc" style="margin:16px 0 26px;">
+        <div class="flip-card gold guide-calculator" id="bankroll-calc" style="margin:16px 0 26px;">
           <h3 style="margin-top:0;">⚡ 卓条件から推奨バイイン・安全資金を自動計算</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:12px 0 16px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>1 ポイントの価値（円 / チップ）</span>
-              <input
-                id="bk-unit"
-                type="number"
-                min="1"
-                step="any"
-                value="50"
-                style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;"
-              />
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>デッキルール</span>
-              <select id="bk-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="54" selected>54 枚（ジョーカー 2 枚）</option>
-                <option value="52">52 枚（ジョーカーなし）</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>実効スタック上限（キャップ）</span>
-              <select id="bk-cap" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="50">50 pt キャップ（浅い卓）</option>
-                <option value="100" selected>100 pt キャップ（標準）</option>
-                <option value="200">200 pt キャップ（深い卓）</option>
-                <option value="inf">上限なし（∞）</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>プレイ人数</span>
-              <select id="bk-players" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="2" selected>2 人卓（HU）</option>
-                <option value="3">3 人卓（3-Max）</option>
-              </select>
-            </label>
+          <p id="bk-unavailable">計算機を読み込めません。JavaScript を有効にして再読み込みするか、本文の解説をご覧ください。</p>
+          <div id="bk-live" hidden>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>1 ポイントの価値（円 / チップ）</span>
+                <input
+                  id="bk-unit" aria-describedby="bk-error bk-locale-note" inputmode="decimal"
+                  type="number"
+                  min="1"
+                  step="any" max="10000000"
+                  value="50"
+                />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>デッキルール</span>
+                <select id="bk-deck">
+                  <option value="54" selected>54 枚（ジョーカー 2 枚）</option>
+                  <option value="52">52 枚（ジョーカーなし）</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>実効スタック上限（キャップ）</span>
+                <select id="bk-cap">
+                  <option value="50">50 pt キャップ（浅い卓）</option>
+                  <option value="100" selected>100 pt キャップ（標準）</option>
+                  <option value="200">200 pt キャップ（深い卓）</option>
+                  <option value="inf">上限なし（∞）</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>プレイ人数</span>
+                <select id="bk-players">
+                  <option value="2" selected>2 人卓（HU）</option>
+                  <option value="3">3 人卓（3-Max）</option>
+                </select>
+              </label>
+            </div>
+            <p id="bk-locale-note">言語を切り替えると卓の設定は引き継がれます。1点の金額は切替先で初期値に戻ります。換算はしないので、必要なら入力し直してください。</p>
+            <p class="calc-error" id="bk-error" role="status" hidden>1点の金額は ¥1〜¥10,000,000 で入力してください。</p>
+            <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">推奨テーブル持ち込み</span>
+                <strong id="bk-buyin" style="font-size:20px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">100 pt</strong>
+                <span id="bk-buyin-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 5,000</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">1 セッション想定振れ幅（目安）</span>
+                <strong id="bk-swing" style="font-size:20px;color:var(--text);font-family:ui-monospace,Menlo,monospace;">±112 pt</strong>
+                <span id="bk-swing-val" style="display:block;font-size:12px;color:var(--text-muted);">±5,600</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">ストップロス目安（1 日）</span>
+                <strong id="bk-stop" style="font-size:20px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">-170 pt</strong>
+                <span id="bk-stop-val" style="display:block;font-size:12px;color:var(--text-muted);">-8,500</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">安全バンクロール目安</span>
+                <strong id="bk-roll" style="font-size:20px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">800 pt</strong>
+                <span id="bk-roll-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 40,000</span>
+              </div>
+            </div>
+            <p class="table-note" style="margin-top:10px;margin-bottom:0;">
+              ※ 1 セッション（約 80〜100 局）の経験的目安値です。レートやルールに応じて、まず無理のないチップ単位から始めてください。
+            </p>
           </div>
-          <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">推奨テーブル持ち込み</span>
-              <strong id="bk-buyin" style="font-size:20px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">100 pt</strong>
-              <span id="bk-buyin-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 5,000</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">1 セッション想定振れ幅（目安）</span>
-              <strong id="bk-swing" style="font-size:20px;color:var(--text);font-family:ui-monospace,Menlo,monospace;">±112 pt</strong>
-              <span id="bk-swing-val" style="display:block;font-size:12px;color:var(--text-muted);">±5,600</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">ストップロス目安（1 日）</span>
-              <strong id="bk-stop" style="font-size:20px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">-170 pt</strong>
-              <span id="bk-stop-val" style="display:block;font-size:12px;color:var(--text-muted);">-8,500</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">安全バンクロール目安</span>
-              <strong id="bk-roll" style="font-size:20px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">800 pt</strong>
-              <span id="bk-roll-val" style="display:block;font-size:12px;color:var(--text-muted);">目安 40,000</span>
-            </div>
+          <div class="guide-calculator-links">
+            <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=ja" target="_blank" rel="noopener">無料の点数計算を開く ↗</a>
+            <a href="#bankroll-calc" class="guide-calculator-permalink">計算欄へのリンク #</a>
           </div>
-          <p class="table-note" style="margin-top:10px;margin-bottom:0;">
-            ※ 1 セッション（約 80〜100 局）の経験的目安値です。レートやルールに応じて、まず無理のないチップ単位から始めてください。
-          </p>
         </div>
         <script>
           (function () {
@@ -216,12 +226,16 @@
             var stopValEl = document.getElementById('bk-stop-val');
             var rollEl = document.getElementById('bk-roll');
             var rollValEl = document.getElementById('bk-roll-val');
+            var errorEl = document.getElementById('bk-error');
             function fmtNum(n) {
               return Math.round(n).toLocaleString('ja-JP');
             }
             function recalc() {
-              var rawUnit = Number(unitEl.value);
-              var unit = Number.isFinite(rawUnit) && rawUnit > 0 ? Math.min(10000000, Math.max(1, rawUnit)) : 100;
+              var unit = Number(unitEl.value);
+              var unitValid = unitEl.value !== '' && Number.isFinite(unit)
+                && unit >= Number(unitEl.min) && unit <= Number(unitEl.max);
+              unitEl.setAttribute('aria-invalid', String(!unitValid));
+              errorEl.hidden = unitValid;
               var deckF = deckEl.value === '54' ? 1.0 : 0.72;
               var capRaw = capEl.value;
               var capF = capRaw === '50' ? 0.62 : capRaw === '100' ? 0.8 : capRaw === '200' ? 0.93 : 1.0;
@@ -232,19 +246,21 @@
               var stopPts = Math.round((swingPts * 1.5) / 10) * 10;
               var rollPts = Math.round((1000 * deckF * capF * pF) / 50) * 50;
               buyinEl.textContent = buyinPts + ' pt';
-              buyinValEl.textContent = '目安 ' + fmtNum(buyinPts * unit);
+              buyinValEl.textContent = unitValid ? '目安 ' + fmtNum(buyinPts * unit) : '—';
               swingEl.textContent = '±' + swingPts + ' pt';
-              swingValEl.textContent = '±' + fmtNum(swingPts * unit);
+              swingValEl.textContent = unitValid ? '±' + fmtNum(swingPts * unit) : '—';
               stopEl.textContent = '-' + stopPts + ' pt';
-              stopValEl.textContent = '-' + fmtNum(stopPts * unit);
+              stopValEl.textContent = unitValid ? '-' + fmtNum(stopPts * unit) : '—';
               rollEl.textContent = rollPts + ' pt';
-              rollValEl.textContent = '目安 ' + fmtNum(rollPts * unit);
+              rollValEl.textContent = unitValid ? '目安 ' + fmtNum(rollPts * unit) : '—';
             }
             unitEl.addEventListener('input', recalc);
             deckEl.addEventListener('change', recalc);
             capEl.addEventListener('change', recalc);
             playersEl.addEventListener('change', recalc);
             recalc();
+            document.getElementById('bk-live').hidden = false;
+            document.getElementById('bk-unavailable').hidden = true;
           })();
         </script>
 
@@ -369,6 +385,7 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
+    <script src="../bankroll-locale.js?v=20261222-3" defer></script>
   </body>
 </html>

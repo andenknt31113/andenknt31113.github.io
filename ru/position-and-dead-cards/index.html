@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Позиция (IP/OOP) и мёртвые карты в OFC Ананас | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "Позиция (IP/OOP), мёртвые карты и сбросы в Китайском покере Ананас",
         "description": "Роль позиции баттона (IP) против хода первым (OOP), точная таблица живых аутов S2–S4 и стратегия блокер-сбросов в OFC Pineapple.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "Насколько сильно одна мёртвая карта снижает шанс доезда?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "На улице 2 (осталось добрать 6 карт из 36 неизвестных) потеря 1 аута из 3 снижает вероятность доезда с 43.1% до 31.0% (−12.1%). На улице 3 (3 карты из 31) шанс падает с 27.1% до 18.7%."
+              "text": "На улице 2 (осталось добрать 6 карт из 36 неизвестных) потеря 1 аута из 3 снижает вероятность доезда с 43.1% до 31.0% (на 12.1 процентного пункта). На улице 3 (3 карты из 31) шанс падает с 27.1% до 18.7%."
             }
           }
         ]
@@ -88,6 +89,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -111,7 +113,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -130,7 +132,8 @@
         </p>
 
         <h2>1. Точная таблица вероятностей живых аутов (54 карты, 1-на-1)</h2>
-        <p>Точный шанс поймать хотя бы 1 живой аут после 2-й улицы (6 карт добора из 36) и после 3-й улицы (3 карты из 31):</p>
+        <p>Точный шанс поймать хотя бы 1 живой аут после 2-й улицы (6 карт добора из 36) и после 3-й улицы (3 карты из 31).</p>
+        <p>Чтобы сравнить другие колоды или число аутов в типовых ситуациях, откройте <a href="../probabilities-and-odds/#outs-calc">калькулятор вероятностей доезда</a>. Перед S3 он использует 34 неизвестные карты (3 аута: 45.3%), а в этой таблице — 36 (3 аута: 43.1%). Напрямую воспроизвести эту ситуацию в калькуляторе нельзя.</p>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:12px;">
             <thead>
@@ -143,11 +146,11 @@
             </thead>
             <tbody>
               <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>9 аутов</strong></td><td class="hi" style="padding:8px 4px;white-space:nowrap;">84.8%</td><td class="hi" style="padding:8px 4px;white-space:nowrap;">65.7%</td><td style="padding:8px 4px;">Чистый флеш-дро (0 карт у оппа)</td></tr>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>7 аутов</strong></td><td style="padding:8px 4px;white-space:nowrap;">75.6%</td><td style="padding:8px 4px;white-space:nowrap;">55.0%</td><td style="padding:8px 4px;">2 мёртвые карты уже срезают −10.7%</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>7 аутов</strong></td><td style="padding:8px 4px;white-space:nowrap;">75.6%</td><td style="padding:8px 4px;white-space:nowrap;">55.0%</td><td style="padding:8px 4px;">Две мёртвые карты снижают шанс на 10.7 процентного пункта</td></tr>
               <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>5 аутов</strong></td><td style="padding:8px 4px;white-space:nowrap;">62.2%</td><td style="padding:8px 4px;white-space:nowrap;">42.2%</td><td style="padding:8px 4px;">Ниже 50% на S3 — риск фола</td></tr>
               <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>4 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">53.5%</td><td style="padding:8px 4px;white-space:nowrap;">34.9%</td><td style="padding:8px 4px;">Фулл-дро / пара + джокеры</td></tr>
               <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>3 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">43.1%</td><td style="padding:8px 4px;white-space:nowrap;">27.1%</td><td style="padding:8px 4px;">Чистая покупка пары наверх</td></tr>
-              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>2 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">31.0%</td><td style="padding:8px 4px;white-space:nowrap;">18.7%</td><td style="padding:8px 4px;">1 мёртвая карта = −12.1% на S2</td></tr>
+              <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>2 аута</strong></td><td style="padding:8px 4px;white-space:nowrap;">31.0%</td><td style="padding:8px 4px;white-space:nowrap;">18.7%</td><td style="padding:8px 4px;">Одна мёртвая карта снижает шанс на S2 на 12.1 процентного пункта</td></tr>
               <tr><td style="padding:8px 4px;white-space:nowrap;"><strong>1 аут</strong></td><td style="padding:8px 4px;white-space:nowrap;">16.7%</td><td style="padding:8px 4px;white-space:nowrap;">9.7%</td><td style="padding:8px 4px;">Игра на 1 аут ведёт к фолам</td></tr>
             </tbody>
           </table>
@@ -167,7 +170,7 @@
           <div class="flip-card">
             <h3>Ход первым (OOP)</h3>
             <p>
-              На старте без информации держите гибкую структуру. На S2–S4, если оппонент близок к фолу, переключение на безопасную доску приносит лёгкие +6 pt и все ваши роялти.
+              На старте без информации держите гибкую структуру. На S2–S4, если оппонент близок к фолу, можно предпочесть надёжную раскладку рискованной. Если ваша доска без фола, а оппонент действительно сфолил, вы получаете +6 pt и все ваши роялти. Если обе доски без фола, очки за линии, скуп и разницу роялти считают как обычно, поэтому вы всё равно можете проиграть.
             </p>
           </div>
         </div>
@@ -208,6 +211,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

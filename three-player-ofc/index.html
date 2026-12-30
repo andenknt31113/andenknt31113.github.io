@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC パイナップル）3人卓ルール・総当たり点数計算＆戦略ガイド — OFC Optimizer</title>
     <meta
       name="description"
-      content="3人打ちチャイポ（OFC パイナップル）の総当たり清算（A vs B / A vs C / B vs C）、17枚×3＝51枚消費による残り山札の厳密計算（54枚卓は残り3枚・52枚卓は残り1枚）、ファウル2人払い（-12pt＋両者ロイヤリティ）と3人卓の戦略修正を完全解説。"
+      content="3人打ちチャイポ（OFC パイナップル）の総当たり清算（A vs B / A vs C / B vs C）、17枚×3＝51枚消費による残り山札の厳密計算（54枚卓は残り3枚・52枚卓は残り1枚）、単独ファウル時の支払いと3人卓の戦略修正を完全解説。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/three-player-ofc/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/three-player-ofc/" />
@@ -21,7 +22,7 @@
     <meta property="og:title" content="チャイポ（OFC パイナップル）3人卓ルール・総当たり点数計算＆戦略ガイド" />
     <meta
       property="og:description"
-      content="3人卓の総当たりゼロサム計算例、51枚配り切りによる山札残数、ファウル時の2人同時払い、2人卓から変えるべき4つの戦略を整理。"
+      content="3人卓の総当たりゼロサム計算例、51枚配り切りによる山札残数、単独ファウル時の支払い、2人卓から変えるべき4つの戦略を整理。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/three-player-ofc/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
@@ -30,20 +31,20 @@
     <meta name="twitter:title" content="チャイポ 3人卓ルール・総当たり点数計算＆戦略ガイド" />
     <meta
       name="twitter:description"
-      content="3人打ち OFC の総当たり清算表・ファウル2人払い・残り山札 3 枚／1 枚のデッドカード戦略を 1 ページで解説。"
+      content="3人打ち OFC の総当たり清算表・ファウル時の支払い・残り山札 3 枚／1 枚のデッドカード戦略を 1 ページで解説。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "チャイポ（OFC パイナップル）3人卓ルール・総当たり点数計算＆戦略ガイド",
-        "description": "3人打ちオープンフェイスチャイニーズポーカー（OFC Pineapple）の総当たり点数計算、山札消費枚数、ファウル時の2人同時支払い、実戦での4つの戦略調整をまとめた実践ガイド。",
+        "description": "3人打ちオープンフェイスチャイニーズポーカー（OFC Pineapple）の総当たり点数計算、山札消費枚数、単独ファウル時の支払い、実戦での4つの戦略調整をまとめた実践ガイド。",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "3人卓で自分だけファウルすると何点失いますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "正常に完成した残り 2 人それぞれに「-6 pt ＋ 相手のロイヤリティ合計」を支払うため、最低でも -12 pt ＋ 2 人分のロイヤリティ合計を一気に失います。2 人卓の 2 倍の痛手になるため、3 人卓ではファウル管理がさらに重要になります。"
+              "text": "ファウルしていない相手1人につき、6点とその相手のロイヤリティを支払います。自分だけがファウルした場合、失うのは12点と両者のロイヤリティの合計です。双方がファウルした組は0点です。"
             }
           },
           {
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -134,20 +136,29 @@
           チャイポ（OFC パイナップル）<br /><span class="gold">3人卓ルール・総当たり計算＆戦略</span>
         </h1>
         <p class="lead">
-          リアル卓やホームゲームで定番の<strong>3 人打ち OFC パイナップル（3-Max）</strong>は、2 人卓と同じルールに見えて、実は<strong>総当たり清算・ファウル 2 人払い・51 枚配り切り</strong>の 3 点でゲーム性が大きく変わります。清算表の作り方から実戦で効く 4 つの調整までをまとめました。
+          リアル卓やホームゲームで定番の<strong>3 人打ち OFC パイナップル（3-Max）</strong>は、2 人卓と同じルールに見えて、実は<strong>総当たり清算・単独ファウルの負担・51 枚配り切り</strong>の 3 点でゲーム性が大きく変わります。清算表の作り方から実戦で効く 4 つの調整までをまとめました。
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>結論（30 秒まとめ）：</strong><br />
           ① <strong>清算：</strong>A vs B・A vs C・B vs C の 3 組をそれぞれ 1 対 1 で計算して合算（3 人合計は必ず 0 pt）。<br />
           ② <strong>山札：</strong>1 人 17 枚 × 3 人 ＝ <strong>51 枚</strong> 消費。54 枚卓は残り 3 枚、52 枚卓は残り 1 枚しか余らず、<strong>公開盤面の見え札が 2 倍</strong>になる。<br />
-          ③ <strong>戦略：</strong>ファウルは 2 人同時払い（最低 -12 pt＋両者ロイヤリティ）で超致命傷。一方、FL の利益も 2 人から回収できるため、<strong>堅実なファウル回避＋ロイヤリティ確保</strong>の重要度が上がる。
+          ③ <strong>戦略：</strong>自分だけがファウルすると、両方の相手にそれぞれ6点とその相手のロイヤリティを支払います。双方がファウルした組は0点です。こうした清算を踏まえ、<strong>堅実なファウル回避＋ロイヤリティ確保</strong>の重要度が上がる。
         </div>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate" target="_blank" rel="noopener">3-Way（3人卓）ソルバーで解析 ↗</a>
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">3-Way（3人卓）ソルバーで解析 ↗</a>
           <a class="btn btn-ghost btn-sm" href="../fantasyland-ev-guide/">3-Way FL 期待値表を見る →</a>
         </div>
+
+        <aside class="panel" style="margin:24px 0;padding:16px;" aria-labelledby="practice-spot-heading">
+          <h2 id="practice-spot-heading">2人卓と3人卓：清算の違い</h2>
+          <p>2人卓は1組、3人卓は3組を別々に比べます。3人卓で自分だけがファウルした場合、ファウルしていない両方の相手に支払います。</p>
+          <div class="calc-btn-group">
+            <a class="btn btn-ghost btn-sm" href="../?spot=three-way-final#quiz">3人卓の最終手を解く →</a>
+            <a class="btn btn-ghost btn-sm" href="../scoring-examples/?seats=3&amp;a=1#score-lab">3人卓の清算を試す →</a>
+          </div>
+        </aside>
 
         <h2>1. 3 人卓の進行ルールと山札の厳密枚数</h2>
         <p>
@@ -216,7 +227,7 @@
           </div>
         </div>
         <div class="methodology-box" style="margin-top:12px;">
-          <strong>C さん（ファウル）：</strong>ボトムよりミドルが強くなりファウル → ロイヤリティ無効（0 pt）。A・B 両名に対して -6 pt ＋ 相手ロイヤリティ全額を支払います。
+          <strong>C さん（ファウル）：</strong>ボトムよりミドルが強くなりファウル → ロイヤリティ無効（0 pt）。A・Bそれぞれに6点とその相手のロイヤリティを支払います。
         </div>
 
         <div class="data-table-wrap" style="margin-top:16px;">
@@ -258,27 +269,27 @@
           </table>
         </div>
         <p class="table-note">
-          ※ A さんは +15 pt のロイヤリティを B・C の<strong>2 人両方から回収</strong>しているため、ロイヤリティだけで +30 pt 稼いでいます。逆に C さんは単独ファウルで一気に -31 pt を失っています。
+          ※ A さんは +15 pt のロイヤリティを B・C の<strong>2 人両方から回収</strong>しているため、ロイヤリティだけで +30 pt 稼いでいます。逆に C さんは単独ファウルで31点を失っています。
         </p>
 
         <h2>3. 2 人卓から変えるべき 3 人卓の 4 つの戦略</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>① ロイヤリティの期待値が最大 2 倍になる</h3>
+            <h3>① ロイヤリティは相手 2 人から受け取る</h3>
             <p>
-              自分がファウルせずに完成させたロイヤリティは、相手 2 人からそれぞれ受け取れます（B・C とも正常なら×2、相手がファウルしても受け取れる）。行の勝ち負け（±1 pt）より<strong>ミドル・ボトムのロイヤリティやトップ高ペアの価値が相対的に大きく上がります</strong>。
+              自分がファウルせずに完成させたロイヤリティは、相手 2 人からそれぞれ受け取れます（相手がファウルしても受け取れる）。ロイヤリティが 1 点増えれば受取分は 2 点増えますが、清算では相手の有効なロイヤリティを差し引きます。<strong>行ポイントもスクープ加点も相手ごとに清算する</strong>ため、ロイヤリティだけが相対的に重要になるわけではありません。両方の相手の盤面を見て配置を判断しましょう。
             </p>
           </div>
           <div class="flip-card">
-            <h3>② 単独ファウルの罰金が 2 倍（最低 -12 pt〜）</h3>
+            <h3>② 単独ファウルは両方の相手に支払う</h3>
             <p>
-              2 人卓なら片方ファウルは -6 pt − 相手 R ですが、3 人卓では<strong>正常な 2 人に同時支払い</strong>します。特に相手 2 人がすでに強いボトム・ミドルを完成させている終盤 S3〜S4 では、無理な FL 特攻よりも「確実に生き残る」選択の期待値が大幅に上がります。
+              すべての組を個別に計算し、ファウルしていない相手にだけ支払います。自分だけがファウルしたときは<strong>両方の相手に支払い</strong>ます。特に相手 2 人がすでに強いボトム・ミドルを完成させている終盤 S3〜S4 では、無理な FL 特攻よりも「確実に生き残る」選択の期待値が大幅に上がります。
             </p>
           </div>
           <div class="flip-card">
             <h3>③ 公開デッドカードが 2 倍 → アウツ確認が生命線</h3>
             <p>
-              終盤には相手 2 人分の最大 26 枚が表向きになり、54 枚卓でも山札のほぼすべてが見えます。欲しいスートやペアのアウツがすでに<strong>2 人の盤面で枯れている</strong>ことが非常に多いため、S1 以降は必ず両脇の盤面をスキャンしてから配置を決めましょう。
+              相手 2 人が通常局なら、終盤には相手の配置済みカードが最大 26 枚まで表向きになります。ただし、相手の捨て札や未配布のカードは見えず、FL 中の相手の盤面も公開まで伏せられています。欲しいスートやペアのアウツが<strong>相手の公開盤面で枯れている</strong>ことがあるため、S1 以降は両脇の公開盤面を確認してから配置を決めましょう。
             </p>
           </div>
           <div class="flip-card gold">
@@ -291,8 +302,8 @@
 
         <h2>4. リアル 3 人卓でよくあるローカルルール確認ポイント</h2>
         <ul>
-          <li><strong>FL 同時突入時の順番：</strong>2 人以上が同時に FL へ入った場合、全員が同時に 14〜17 枚を伏せてセットし、通常局のプレイヤーが完了してから一斉にオープンするのが一般的です。</li>
-          <li><strong>3 人全員 FL の場合：</strong>通常局の進行がなくなり、3 人全員が同時に 14〜17 枚をセットして一斉公開・総当たり清算します。</li>
+          <li><strong>FL 同時突入時の順番：</strong>2 人以上が同時に FL へ入った場合、それぞれが配られた 14〜17 枚から 13 枚を選んで同時に伏せてセットし、残りを捨てます。通常局のプレイヤーが完了してから一斉にオープンするのが一般的です。</li>
+          <li><strong>3 人全員 FL の場合：</strong>通常局の進行がなくなり、3 人全員が同時に配られた 14〜17 枚から 13 枚を伏せてセットし、残りを捨てて一斉公開・総当たり清算します。</li>
           <li><strong>スタック上限（キャップ）の扱い：</strong>1 局の支払いが所持スタックを超える場合、「対戦相手ごとに均等配分する」「時計回りに清算する」など卓ごとの取り決めを最初に合意しておくとトラブルを防げます。</li>
         </ul>
 
@@ -303,7 +314,7 @@
               OFC Optimizer は <strong>3-Way（相手 2 人の公開盤面・UTG/MP/BTN ポジション・専用 3-Way FL 期待値表）</strong>に対応。50pt の浅いスタックや、51 枚を配り切る終盤の最適配置をブラウザですぐ検証できます。
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
-              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate" target="_blank" rel="noopener">3-Way ソルバーを開く（無料）↗</a>
+              <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">3-Way ソルバーを開く（無料）↗</a>
               <a class="btn btn-ghost" href="https://app.ofcoptimizer.com/?mode=score&amp;pl=3" target="_blank" rel="noopener">3-Way 点数計算ツール（無料）↗</a>
               <a class="btn btn-ghost" href="../fantasyland-ev-guide/">3-Way FL 期待値表を見る →</a>
               <a class="btn btn-ghost" href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener">iPhone アプリ（App Store）↗</a>
@@ -347,6 +358,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

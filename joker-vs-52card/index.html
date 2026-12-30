@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC パイナップル）ジョーカー 54 枚 vs 52 枚ルール＆戦略の違い — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "チャイポ（OFC パイナップル）ジョーカー 54 枚 vs 52 枚ルール＆戦略の違い",
         "description": "OFC パイナップルの 54 枚（ジョーカー 2 枚）ルールと 52 枚（ジョーカーなし）ルールの細則、自動降格、1対1実戦ファンタジーランド期待値の差をソルバーデータで解説。",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "ジョーカーが強すぎて下の段より強くなるとファウルになりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "いいえ。標準ルールでは「ボトム >= ミドル >= トップ」を満たす範囲で最も強い合法役へ自動的に降格します（例：トップのジョーカーを AAA に読むとミドルより強くなってしまう場合、ミドル以下に収まる最強のペア等として評価されます）。"
+              "text": "必ずしもファウルになるわけではありません。「ボトム >= ミドル >= トップ」を満たす解釈があれば、最も強い合法役へ自動的に降格します。どの解釈でもこの順序を満たせない場合はファウルです。"
             }
           },
           {
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -125,7 +127,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -151,7 +153,7 @@
         <h2>1. リアル卓で揉めないためのジョーカー 3 原則（54 枚ルール）</h2>
         <ul>
           <li><strong>① ワイルドカード（他段との重複 OK／同一段内の完全重複は不可）：</strong>ジョーカー 2 枚は、別の段や相手ボードに出ているカードと同じスート・ランクにも変身できます（同一段内でまったく同じカードに重複変身させることだけは不可）。</li>
-          <li><strong>② 自動降格（ファウル回避）：</strong>たとえばトップにジョーカーを置いて最強解釈（AAA 等）をするとミドルより強くなってファウルしてしまう場合、<strong>「ボトム ≥ ミドル ≥ トップ」を満たす範囲で最も強い合法役へ自動降格</strong>して評価されます。</li>
+          <li><strong>② 自動降格（ファウル回避）：</strong>たとえばトップの最強解釈（AAA 等）がミドルより強い場合でも、合法な解釈があれば<strong>「ボトム ≥ ミドル ≥ トップ」を満たす範囲で最も強い合法役へ自動降格</strong>します。ミドルにジョーカーを含んでいても、固定のカードでできた77のペアは消せません。ボトムが55のペアならどの解釈でもファウルです。</li>
           <li><strong>③ ファイブカードは存在しない：</strong>フォーカード＋ジョーカーの組み合わせでも、最高役はフォーカード（キッカー A、AAAA＋JK の場合は K）止まりです。</li>
         </ul>
 
@@ -201,8 +203,8 @@
           ※ OFC Optimizer 厳密ソルバーによる 1対1 実戦純期待値（同枚数リファンタジー・相手の反撃 FL 込み）。52 枚・50pt 卓では QQ 7.5 / KK 13.0 / AA 19.6 / Trips 19.6 pt。
         </p>
         <div class="hero-ctas" style="margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=1&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">A♠A♥A♣K♥2♦ を 54枚で解析 ↗</a>
-          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=0&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">52枚（JKなし）の逆転を見る ↗</a>
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=1&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">A♠A♥A♣K♥2♦ を 54枚で解析 ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ac,Kh,2d&amp;j=0&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">52枚（JKなし）の逆転を見る ↗</a>
         </div>
 
         <h2>3. 54 枚から 52 枚へ切り替わるときに変えるべき 4 つの戦略</h2>
@@ -281,6 +283,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

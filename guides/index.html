@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC パイナップル）攻略ガイド・点数表・計算ツール一覧 全21本 — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -60,6 +61,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -83,7 +85,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body" style="max-width:980px;">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -104,28 +106,41 @@
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">無料 5 秒点数計算を開く ↗</a>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
-          <input
-            id="guide-search"
-            type="search"
-            placeholder="キーワードで絞り込み（例：ファウル、ジョーカー、50pt、3人、確率）"
-            aria-label="ガイドを検索"
-            style="flex:1 1 260px;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:16px;"
-          />
-          <span id="guide-count" role="status" aria-live="polite" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">全 21 件を表示中</span>
-        </div>
+        <nav id="guide-tools" aria-labelledby="guide-tools-heading" style="margin:0 0 24px;">
+          <h2 id="guide-tools-heading" style="margin:0 0 6px;font-size:1.1rem;">無料の計算ツール</h2>
+          <ul style="display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0;">
+            <li style="max-width:100%;"><a class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;" href="../probabilities-and-odds/#outs-calc">アウツの確率</a></li>
+            <li style="max-width:100%;"><a class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;" href="../rules-and-royalties/#mini-royalty-calc">ロイヤリティ合計</a></li>
+            <li style="max-width:100%;"><a class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;" href="../scoring-examples/#score-lab">2人・3人の清算例</a></li>
+            <li style="max-width:100%;"><a class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere;" href="../bankroll-and-variance/#bankroll-calc">資金と振れ幅</a></li>
+          </ul>
+        </nav>
 
-        <div id="guide-filter-bar" role="group" aria-label="テーマ絞り込み" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">
-          <button type="button" class="btn btn-gold btn-sm" data-filter="all" aria-pressed="true">すべて (21)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-filter="rules" aria-pressed="false">ルール＆点数 (6)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-filter="fl" aria-pressed="false">ファンタジー (3)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-filter="strategy" aria-pressed="false">実戦戦略＆確率 (8)</button>
-          <button type="button" class="btn btn-ghost btn-sm" data-filter="beginner" aria-pressed="false">初心者・ツール・用語 (4)</button>
-        </div>
+        <p id="guide-search-fallback">検索と絞り込みは使えません。以下の一覧からガイドを選べます。</p>
+        <div id="guide-search-controls" hidden>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px;">
+            <input
+              id="guide-search"
+              type="search"
+              placeholder="キーワードで絞り込み（例：ファウル、ジョーカー、50pt、3人、確率）"
+              aria-label="ガイドを検索"
+              style="flex:1 1 260px;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg-card);color:var(--text);font-size:16px;"
+            />
+            <span id="guide-count" role="status" aria-live="polite" style="font-size:12.5px;color:var(--text-muted);white-space:nowrap;">全 21 件を表示中</span>
+          </div>
 
-        <div id="guide-empty" style="display:none;text-align:center;padding:28px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);margin-bottom:24px;">
-          <p style="margin:0 0 12px;color:var(--text-muted);">条件に一致するガイドが見つかりませんでした。</p>
-          <button type="button" id="guide-reset" class="btn btn-ghost btn-sm">絞り込みをリセット</button>
+          <div id="guide-filter-bar" role="group" aria-label="テーマ絞り込み" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;">
+            <button type="button" class="btn btn-gold btn-sm" style="min-height:44px;min-width:44px;" data-filter="all" aria-pressed="true">すべて (21)</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;" data-filter="rules" aria-pressed="false">ルール＆点数 (6)</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;" data-filter="fl" aria-pressed="false">ファンタジー (3)</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;" data-filter="strategy" aria-pressed="false">実戦戦略＆確率 (8)</button>
+            <button type="button" class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;" data-filter="beginner" aria-pressed="false">初心者・ツール・用語 (4)</button>
+          </div>
+
+          <div id="guide-empty" style="display:none;text-align:center;padding:28px 16px;border:1px solid var(--border);border-radius:14px;background:var(--bg-card);margin-bottom:24px;">
+            <p style="margin:0 0 12px;color:var(--text-muted);">条件に一致するガイドが見つかりませんでした。</p>
+            <button type="button" id="guide-reset" class="btn btn-ghost btn-sm" style="min-height:44px;min-width:44px;">絞り込みをリセット</button>
+          </div>
         </div>
 
         <section data-theme="rules">
@@ -236,6 +251,7 @@
           </div>
         </section>
 
+        <script src="../guide-search.js?v=20261221-1"></script>
         <script>
           (function () {
             var bar = document.getElementById('guide-filter-bar');
@@ -243,12 +259,13 @@
             var countEl = document.getElementById('guide-count');
             var emptyEl = document.getElementById('guide-empty');
             var resetEl = document.getElementById('guide-reset');
-            if (!bar) return;
+            if (!bar || typeof ofcGuideSearchKey !== 'function') return;
             var buttons = bar.querySelectorAll('button[data-filter]');
             var sections = document.querySelectorAll('section[data-theme]');
             var currentTheme = 'all';
             function render() {
-              var q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+              var q = ofcGuideSearchKey(searchEl ? searchEl.value : '');
+              var terms = q ? q.split(' ') : [];
               for (var i = 0; i < buttons.length; i++) {
                 var btn = buttons[i];
                 var active = btn.getAttribute('data-filter') === currentTheme;
@@ -263,8 +280,8 @@
                 var secVisible = 0;
                 for (var c = 0; c < cards.length; c++) {
                   var card = cards[c];
-                  var text = card.textContent.toLowerCase();
-                  var showCard = themeMatch && (!q || text.indexOf(q) !== -1);
+                  var text = ofcGuideSearchKey(card.textContent);
+                  var showCard = themeMatch && terms.every(function (term) { return text.includes(term); });
                   card.style.display = showCard ? 'block' : 'none';
                   if (showCard) secVisible++;
                 }
@@ -291,11 +308,19 @@
             if (resetEl) {
               resetEl.addEventListener('click', function () {
                 currentTheme = 'all';
+                var returnFocus = document.activeElement === resetEl;
                 if (searchEl) searchEl.value = '';
                 render();
+                if (returnFocus && searchEl) searchEl.focus();
               });
             }
             render();
+            var controls = document.getElementById('guide-search-controls');
+            var fallback = document.getElementById('guide-search-fallback');
+            if (controls && fallback) {
+              controls.hidden = false;
+              fallback.hidden = true;
+            }
           })();
         </script>
 
@@ -330,6 +355,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

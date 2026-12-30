@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Point Chart &amp; Royalties Calculator — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,22 +36,24 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <style>
       .score-jumps { display: flex; flex-wrap: wrap; gap: 0 12px; }
       .score-jumps a { color: var(--gold); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
       .score-jumps + h2 { margin-top: 12px; }
-      .article-body :is(h2, .flip-card)[id] { scroll-margin-top: 112px; }
       .article-body .data-table { min-width: 0; }
       .article-body .data-table :is(th, td) { padding: 8px 12px; }
       .article-body .data-table tbody th { border-bottom: 1px solid var(--border); }
       .article-body .data-table tbody tr:last-child th { border-bottom: 0; }
       .article-body .data-table td.hi { color: var(--gold); }
-      #queens-example { scroll-margin-top: 112px; }
       #mini-royalty-calc select { width: 100%; min-width: 0; }
       @media (max-width: 480px) {
         .article-body .data-table :is(th, td) { padding: 8px 6px; }
         .score-jumps { column-gap: 10px; }
+      }
+      .article-body :is(h2, h3)[id] { scroll-margin-top: 112px; }
+      @media (max-width: 719px) {
+        .article-body :is(h2, h3)[id] { scroll-margin-top: 148px; }
       }
     </style>
     <script type="application/ld+json">
@@ -60,7 +63,7 @@
         "headline": "OFC Point Chart & Royalties Calculator",
         "description": "In Pineapple OFC, QQ on top earns 7 points. A flush earns 8 in the middle or 4 on the bottom. Look up all three rows and calculate royalties, scoops and fouls.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -113,6 +116,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -142,7 +146,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer Home</a>
@@ -157,6 +161,7 @@
         </h1>
         <p>In Pineapple OFC, <strong>QQ on top earns 7 points</strong>. A flush earns <strong>8 in the middle</strong> or <strong>4 on the bottom</strong>. You keep these bonuses even if you lose the row, as long as your board is valid.</p>
         <nav class="score-jumps" aria-label="Scoring shortcuts">
+          <a href="#top-points">Top row</a>
           <a href="#lower-points">Middle &amp; bottom</a>
           <a href="#mini-royalty-calc">Calculator</a>
           <a href="#settlement">Scoring</a>
@@ -206,71 +211,79 @@
           </table>
         </div>
 
-        <div class="flip-card gold" id="mini-royalty-calc" style="margin:18px 0 24px;">
+        <div class="flip-card gold guide-calculator" id="mini-royalty-calc" aria-describedby="rc-scope" style="margin:18px 0 24px;">
           <h2 style="margin-top:0;">OFC royalty calculator</h2>
-          <p>Choose one hand per row. Check the order yourself when two rows share a hand category or fall in a zero-point group.</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Top Row (3 Cards)</span>
-              <select id="rc-top" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">55 or less (0 pt)</option>
-                <option value="1|">66 (+1 pt)</option>
-                <option value="2|">77 (+2 pt)</option>
-                <option value="3|">88 (+3 pt)</option>
-                <option value="4|">99 (+4 pt)</option>
-                <option value="5|">TT (+5 pt)</option>
-                <option value="6|">JJ (+6 pt)</option>
-                <option value="7|fl14" selected>QQ (+7 pt · FL 14c)</option>
-                <option value="8|fl15">KK (+8 pt · FL 15c)</option>
-                <option value="9|fl16">AA (+9 pt · FL 16c)</option>
-                <option value="10|fl17">222 (+10 pt · FL 17c / Repeat)</option>
-                <option value="11|fl17">333 (+11 pt · FL 17c / Repeat)</option>
-                <option value="12|fl17">444 (+12 pt · FL 17c / Repeat)</option>
-                <option value="13|fl17">555 (+13 pt · FL 17c / Repeat)</option>
-                <option value="14|fl17">666 (+14 pt · FL 17c / Repeat)</option>
-                <option value="15|fl17">777 (+15 pt · FL 17c / Repeat)</option>
-                <option value="16|fl17">888 (+16 pt · FL 17c / Repeat)</option>
-                <option value="17|fl17">999 (+17 pt · FL 17c / Repeat)</option>
-                <option value="18|fl17">TTT (+18 pt · FL 17c / Repeat)</option>
-                <option value="19|fl17">JJJ (+19 pt · FL 17c / Repeat)</option>
-                <option value="20|fl17">QQQ (+20 pt · FL 17c / Repeat)</option>
-                <option value="21|fl17">KKK (+21 pt · FL 17c / Repeat)</option>
-                <option value="22|fl17">AAA (+22 pt · FL 17c / Repeat)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Middle Row (5 Cards)</span>
-              <select id="rc-mid" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0">Two Pair or less (0 pt)</option>
-                <option value="2">Three of a Kind (+2 pt)</option>
-                <option value="4">Straight (+4 pt)</option>
-                <option value="8" selected>Flush (+8 pt)</option>
-                <option value="12">Full House (+12 pt)</option>
-                <option value="20">Four of a Kind (+20 pt)</option>
-                <option value="30">Straight Flush (+30 pt)</option>
-                <option value="50">Royal Flush (+50 pt)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Bottom Row (5 Cards)</span>
-              <select id="rc-bot" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">Trips or less (0 pt)</option>
-                <option value="2|">Straight (+2 pt)</option>
-                <option value="4|">Flush (+4 pt)</option>
-                <option value="6|" selected>Full House (+6 pt)</option>
-                <option value="10|rep">Four of a Kind (+10 pt · Repeat)</option>
-                <option value="15|rep">Straight Flush (+15 pt · Repeat)</option>
-                <option value="25|rep">Royal Flush (+25 pt · Repeat)</option>
-              </select>
-            </label>
+          <p id="rc-scope">This quick calculator shows the number of cards dealt on entry under Progressive rules. If you are already in Fantasyland and qualify to stay, you get 14 cards next hand. It cannot compare hands of the same rank category or distinguish hands grouped at zero points.</p>
+          <p id="rc-unavailable">The calculator couldn’t load. Enable JavaScript and reload, or read the guide on this page.</p>
+          <div id="rc-live" hidden>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Top Row (3 Cards)</span>
+                <select id="rc-top">
+                  <option value="0|">55 or less (0 pt)</option>
+                  <option value="1|">66 (+1 pt)</option>
+                  <option value="2|">77 (+2 pt)</option>
+                  <option value="3|">88 (+3 pt)</option>
+                  <option value="4|">99 (+4 pt)</option>
+                  <option value="5|">TT (+5 pt)</option>
+                  <option value="6|">JJ (+6 pt)</option>
+                  <option value="7|fl14" selected>QQ (+7 pt · FL 14c)</option>
+                  <option value="8|fl15">KK (+8 pt · FL 15c)</option>
+                  <option value="9|fl16">AA (+9 pt · FL 16c)</option>
+                  <option value="10|fl17">222 (+10 pt · 17-card FL entry)</option>
+                  <option value="11|fl17">333 (+11 pt · 17-card FL entry)</option>
+                  <option value="12|fl17">444 (+12 pt · 17-card FL entry)</option>
+                  <option value="13|fl17">555 (+13 pt · 17-card FL entry)</option>
+                  <option value="14|fl17">666 (+14 pt · 17-card FL entry)</option>
+                  <option value="15|fl17">777 (+15 pt · 17-card FL entry)</option>
+                  <option value="16|fl17">888 (+16 pt · 17-card FL entry)</option>
+                  <option value="17|fl17">999 (+17 pt · 17-card FL entry)</option>
+                  <option value="18|fl17">TTT (+18 pt · 17-card FL entry)</option>
+                  <option value="19|fl17">JJJ (+19 pt · 17-card FL entry)</option>
+                  <option value="20|fl17">QQQ (+20 pt · 17-card FL entry)</option>
+                  <option value="21|fl17">KKK (+21 pt · 17-card FL entry)</option>
+                  <option value="22|fl17">AAA (+22 pt · 17-card FL entry)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Middle Row (5 Cards)</span>
+                <select id="rc-mid">
+                  <option value="0">Two Pair or less (0 pt)</option>
+                  <option value="2">Three of a Kind (+2 pt)</option>
+                  <option value="4">Straight (+4 pt)</option>
+                  <option value="8" selected>Flush (+8 pt)</option>
+                  <option value="12">Full House (+12 pt)</option>
+                  <option value="20">Four of a Kind (+20 pt)</option>
+                  <option value="30">Straight Flush (+30 pt)</option>
+                  <option value="50">Royal Flush (+50 pt)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Bottom Row (5 Cards)</span>
+                <select id="rc-bot">
+                  <option value="0|">Trips or less (0 pt)</option>
+                  <option value="2|">Straight (+2 pt)</option>
+                  <option value="4|">Flush (+4 pt)</option>
+                  <option value="6|" selected>Full House (+6 pt)</option>
+                  <option value="10|rep">Four of a Kind (+10 pt · Repeat)</option>
+                  <option value="15|rep">Straight Flush (+15 pt · Repeat)</option>
+                  <option value="25|rep">Royal Flush (+25 pt · Repeat)</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--border);">
-            <div role="status" aria-live="polite">
-              <span style="font-size:12px;color:var(--text-muted);display:block;">Total Board Royalties</span>
+            <div id="rc-result" role="status" aria-live="polite" aria-atomic="true" hidden>
+              <span style="font-size:12px;color:var(--text-muted);display:block;" id="rc-result-label">Royalties and Fantasyland if the board is valid</span>
               <strong id="rc-total" style="font-size:26px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">+21 pt</strong>
               <span id="rc-fl" style="margin-left:8px;font-size:12px;font-weight:700;color:#34d399;">★ Fantasyland Entry (14 cards)</span>
             </div>
-            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener">Score a 2- or 3-player hand ↗</a>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score&amp;lang=en" target="_blank" rel="noopener" aria-describedby="rc-app-note">Enter cards to score the hand ↗</a>
+          </div>
+          <p id="rc-app-note" style="font-size:12px;color:var(--text-muted);margin:4px 0 0;">Your hand categories are not carried over to the app.</p>
+          <div class="guide-calculator-links">
+            <a href="../scoring-examples/#score-lab">Try 2- and 3-player settlements →</a>
+            <a href="#mini-royalty-calc" class="guide-calculator-permalink">Link to this calculator #</a>
           </div>
         </div>
         <script>
@@ -303,7 +316,7 @@
               if (t[1] === 'fl14') tags.push('Fantasyland Entry (14 cards)');
               else if (t[1] === 'fl15') tags.push('Fantasyland Entry (15 cards)');
               else if (t[1] === 'fl16') tags.push('Fantasyland Entry (16 cards)');
-              else if (t[1] === 'fl17') tags.push('Fantasyland Entry (17c) / Repeat');
+              else if (t[1] === 'fl17') tags.push('Initial Fantasyland entry: 17 cards; top row also qualifies for a repeat');
               if (b[1] === 'rep' && t[1] !== 'fl17') tags.push('Bottom FL Repeat Qualified');
               flEl.textContent = tags.length ? '★ ' + tags.join(' · ') : '';
             }
@@ -311,6 +324,9 @@
             midEl.addEventListener('change', update);
             botEl.addEventListener('change', update);
             update();
+            document.getElementById('rc-live').hidden = false;
+            document.getElementById('rc-result').hidden = false;
+            document.getElementById('rc-unavailable').hidden = true;
           })();
         </script>
 
@@ -371,7 +387,7 @@
 
         <h2>How jokers work in a 54-card deck</h2>
         <div class="methodology-box" style="margin-top:0;">
-          In 54-card Joker OFC, each Joker acts as any card (even duplicating a rank/suit already placed on another row, though not an exact duplicate within the same row). If the highest interpretation of a Joker would cause a foul against an adjacent row, the Joker automatically demotes to the strongest legal hand that preserves Bottom ≥ Middle ≥ Top.
+          In 54-card Joker OFC, each Joker acts as any card (even duplicating a rank/suit already placed on another row, though not an exact duplicate within the same row). If the highest interpretation of a Joker would cause a foul against an adjacent row, the Joker automatically demotes to the strongest hand that preserves Bottom ≥ Middle ≥ Top, if a legal interpretation exists. If no interpretation preserves that order, the board fouls.
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">
@@ -424,6 +440,7 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
+    <script src="../../royalty-locale.js?v=20261222-4" defer></script>
   </body>
 </html>

@@ -1,0 +1,19 @@
+.score-lab { margin: 2rem 0; padding: clamp(12px, 3vw, 24px); border: 1px solid var(--border, #353535); border-radius: 12px; scroll-margin-top: 96px; }
+.score-lab label, .score-lab legend { font-weight: 600; }
+.score-lab select, .score-lab .btn, .score-lab input { min-height: 44px; max-width: 100%; font-size: 1rem; }
+.score-lab select, .score-lab input { display: block; width: 100%; margin: .25rem 0 .75rem; background: var(--bg, #101010); color: var(--text, #eee); border: 1px solid var(--border, #545454); border-radius: 6px; padding: 6px; }
+.score-lab [hidden] { display: none; }
+.score-lab-boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: .75rem; }
+.score-lab fieldset { min-width: 0; margin: 0; border: 1px solid var(--border, #545454); padding: .5rem .75rem; border-radius: 8px; }
+.score-lab dl { margin: 0; }
+.score-lab dt { font-size: .875rem; }
+.score-lab dd { margin: 0 0 .4rem; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.score-lab .data-table { min-width: 0; margin: 0 0 1rem; table-layout: fixed; width: 100%; }
+.score-lab caption { text-align: left; font-weight: 600; padding: 0 0 .5rem; }
+.score-lab .data-table :is(th, td) { padding: .4rem .2rem; overflow-wrap: anywhere; white-space: normal; font-size: .875rem; }
+.score-lab .calc-btn-group { flex-wrap: wrap; }
+.score-lab .btn { white-space: normal; text-align: center; }
+
+.score-lab-setup { margin-bottom: .75rem; }
+#score-lab-settlement, #score-lab-players { scroll-margin-top: 148px; }
+#score-lab-settlement:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }

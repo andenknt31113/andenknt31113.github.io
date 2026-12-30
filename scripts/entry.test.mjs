@@ -13,7 +13,7 @@ function render({ lang = 'en', search = '', referrer = '', navigator = {}, secti
     URL, URLSearchParams, navigator, location: { search },
     document: {
       documentElement: { lang }, referrer,
-      getElementById: () => quiz,
+      getElementById: id => id === 'quiz-root' ? quiz : null,
       querySelectorAll: () => [link]
     },
     MutationObserver: class {
@@ -59,5 +59,56 @@ test('does not modify other sites, non-root paths, or visits with privacy signal
   }
   for (const navigator of [{ globalPrivacyControl: true }, { doNotTrack: '1' }]) {
     assert.equal(render({ navigator }).link.href, origin + '/');
+  }
+});
+
+test('score-lab link initialization and seat changes retain only existing buckets, except on privacy opt-out', () => {
+  for (const lang of ['ja', 'en', 'ru']) {
+    for (const navigator of [{}, { doNotTrack: '1' }, { globalPrivacyControl: true }]) {
+      const optedOut = navigator.doNotTrack === '1' || navigator.globalPrivacyControl;
+      const scoreLinks = [];
+      const root = { querySelectorAll: () => scoreLinks };
+      const observers = [];
+      let value;
+      let writes = 0;
+      const link = {
+        get href() { return value; },
+        set href(href) { writes++; value = href; },
+        closest: () => false
+      };
+      script.runInNewContext({
+        URL, URLSearchParams, navigator,
+        location: { search: '?utm_source=google' },
+        document: {
+          documentElement: { lang },
+          referrer: 'https://www.google.co.jp/search?q=private',
+          getElementById: id => id === 'score-lab' ? root : null,
+          querySelectorAll: () => []
+        },
+        MutationObserver: class {
+          constructor(callback) { this.callback = callback; }
+          observe(target, options) { observers.push({ target, options, callback: this.callback }); }
+        }
+      });
+      assert.equal(observers.length, optedOut ? 0 : 1);
+      if (!optedOut) {
+        assert.equal(observers[0].target, root);
+        assert.equal(observers[0].options.childList, true);
+        assert.equal(observers[0].options.subtree, true);
+        assert.deepEqual(Array.from(observers[0].options.attributeFilter), ['href']);
+      }
+      for (const seats of [2, 3, 2]) {
+        value = origin + '/?mode=score&lang=' + lang + '&pl=' + seats;
+        if (scoreLinks.length === 0) scoreLinks.push(link);
+        const before = writes;
+        for (const observer of observers) observer.callback();
+        const path = optedOut ? '/' : '/via-' + lang + '-google-score';
+        assert.equal(value, origin + path + '?mode=score&lang=' + lang + '&pl=' + seats);
+        assert.equal(writes, before + (optedOut ? 0 : 1));
+        // A mutation from our own href write must not generate another write.
+        for (const observer of observers) observer.callback();
+        assert.equal(writes, before + (optedOut ? 0 : 1));
+      }
+    }
   }
 });

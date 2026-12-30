@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Joker Rules: 54-Card vs. 52-Card Strategy | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "OFC Pineapple Joker Rules: 54-Card vs. 52-Card EV & Strategy Guide",
         "description": "Exact rules for wild Jokers in 54-card OFC Pineapple, automatic foul-avoiding demotion, and solver-verified true 1-on-1 EV comparison against 52-card No-Joker OFC.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "Does a Joker ever force you to foul if its highest value beats the row below?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Under standard OFC rules, a Joker automatically demotes to the strongest legal hand that preserves Bottom >= Middle >= Top, preventing accidental fouls caused by over-evaluating a wildcard."
+              "text": "Not necessarily. If a legal interpretation exists, a Joker automatically demotes to the strongest legal hand that preserves Bottom >= Middle >= Top. If no interpretation preserves that order, the board fouls."
             }
           },
           {
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -125,7 +127,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer Home</a>
@@ -151,7 +153,7 @@
         <h2>1. Three Official Wildcard Rules for 54-Card Joker OFC</h2>
         <ul>
           <li><strong>Wildcard (Cross-Row Duplicates Allowed, No Same-Row Exact Duplicate):</strong> Each Joker can represent any card—even duplicating an exact rank and suit on another row or your opponent's board (though not an exact rank+suit duplicate within the same row).</li>
-          <li><strong>Automatic Legal Downgrade (No Forced Fouls):</strong> If reading a Joker as its highest possible hand would beat the row below it and foul your board, the Joker automatically demotes to the strongest legal hand that satisfies Bottom ≥ Middle ≥ Top.</li>
+          <li><strong>Automatic Legal Downgrade (When Possible):</strong> If a Joker’s strongest reading would foul the board, it automatically demotes to the strongest legal hand that satisfies Bottom ≥ Middle ≥ Top, if one exists. A Joker cannot remove a fixed pair of sevens in Middle: if Bottom has only a pair of fives, the board still fouls under every interpretation.</li>
           <li><strong>No Five of a Kind:</strong> Quads + a Joker still ranks as Four of a Kind (Ace kicker, or King kicker for Quad Aces).</li>
         </ul>
 
@@ -281,6 +283,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Подсчёт очков в OFC Ананас: 4 примера и фолы | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "Подсчёт очков в Китайском покере Ананас (OFC): 4 подробных примера",
         "description": "Четыре практических примера взаиморасчёта 1-на-1 в Китайском покере Ананас: линии, скуп, роялти и фол.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,10 +70,10 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Засчитываются ли роялти в проигранной линии?",
+            "name": "Засчитываются ли роялти за проигранный бокс?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Да. Если ваша доска валидна (без фола), все ваши роялти учитываются даже в тех линиях, где оппонент собрал более сильную руку. Итоговый расчёт всегда считается как разница сумм роялти."
+              "text": "Да. Если у вас нет фола, роялти начисляются даже за бокс, который выиграл соперник. Разница роялти прибавляется к очкам за боксы и бонусу за скуп, если он есть."
             }
           },
           {
@@ -80,7 +81,7 @@
             "name": "Сколько очков даёт чистый скуп (3–0) в Китайском покере Ананас?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Победа во всех трёх боксах приносит +3 очка за линии и +3 бонусных очка за скуп — итого +6 очков до прибавления разницы роялти."
+              "text": "Победа во всех трёх боксах приносит +3 очка за боксы и +3 бонусных очка за скуп — итого +6 очков до прибавления разницы роялти."
             }
           },
           {
@@ -88,14 +89,16 @@
             "name": "Что происходит при фоле одного игрока или обоюдном фоле?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "При фоле одного игрока его роялти обнуляются, и он платит валидному оппоненту 6 очков плюс все роялти оппонента. При обоюдном фоле обе руки мертвы, и раздача завершается со счётом 0."
+              "text": "При фоле одного игрока его роялти обнуляются, и он платит сопернику без фола 6 очков плюс все роялти соперника. При обоюдном фоле обе руки мертвы, и раздача завершается со счётом 0."
             }
           }
         ]
       }
     </script>
+    <link rel="stylesheet" href="../../score-lab.css?v=2" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +122,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -134,7 +137,7 @@
           Подсчёт очков в <span class="gold">Китайском покере Ананас</span>: 4 примера
         </h1>
         <p class="lead">
-          Каждая раздача 1-на-1 считается в три шага: <strong>(1) очки за линии</strong>, <strong>(2) бонус за скуп (+3)</strong> и <strong>(3) разница роялти</strong>. Разбираем 4 ситуации, в которых чаще всего путаются за живым столом.
+          Каждая раздача 1-на-1 считается в три шага: <strong>(1) очки за боксы</strong>, <strong>(2) бонус за скуп (+3)</strong> и <strong>(3) разница роялти</strong>. Разбираем четыре типичные ситуации за столом. Количество карт при входе в Фантазию указано для Progressive и Ultimate; в Classic при входе всегда сдают 14 карт.
         </p>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -142,7 +145,14 @@
           <a class="btn btn-ghost btn-sm" href="../rules-and-royalties/">Таблица роялти →</a>
         </div>
 
-        <h2>Пример 1: Победа на 2 линиях из 3 — и проигрыш −19 очков</h2>
+        <section id="score-lab" class="score-lab" data-lang="ru" aria-labelledby="score-lab-title">
+          <h2 id="score-lab-title">Попробуйте посчитать очки</h2>
+          <p>Выберите двух или трёх игроков и меняйте их доски. Посмотрите, как победы на линиях, скуп, роялти и фол влияют на расчёт в каждой паре.</p>
+          <div class="score-lab-body" hidden></div>
+          <p id="score-lab-unavailable">Не удалось загрузить калькулятор. Обновите страницу или посмотрите примеры разбора ниже.</p>
+        </section>
+
+        <h2>Пример 1: Два выигранных бокса из трёх, но итог −19 очков</h2>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;font-size:12.5px;">
             <thead>
@@ -161,7 +171,7 @@
           </table>
         </div>
         <div class="methodology-box" style="margin-top:0;">
-          1. <strong>Линии:</strong> A выигрывает 2–1 = <strong>A +1 pt</strong> · 2. <strong>Скуп:</strong> 0 · 3. <strong>Роялти:</strong> A (9) − B (29) = <strong>−20 pt</strong>.<br />
+          1. <strong>Очки за боксы:</strong> A выигрывает 2–1 = <strong>A +1 pt</strong> · 2. <strong>Скуп:</strong> 0 · 3. <strong>Роялти:</strong> A (9) − B (29) = <strong>−20 pt</strong>.<br />
           👉 <strong>Итог: Игрок B выигрывает +19 pt и заходит в Фантазию 17 карт!</strong>
         </div>
 
@@ -169,7 +179,7 @@
         <div class="flip-card gold" style="margin:14px 0 24px;">
           <h3 style="margin-top:0;">A: Верх KK (+8) / Сер Сет (+2) / Низ Стрит (+2) = 12 роялти · B: 0 роялти</h3>
           <p style="margin-bottom:0;">
-            • Линии (+3) + Скуп (+3) + Роялти (+12) = <strong>A +18 pt (+ Фантазия 15 карт)</strong>.
+            • Очки за боксы (+3) + скуп (+3) + роялти (+12) = <strong>A +18 pt (+ Фантазия 15 карт)</strong>.
           </p>
         </div>
 
@@ -177,7 +187,7 @@
         <div class="flip-card" style="margin:14px 0 24px;">
           <h3 style="margin-top:0;">A: ФОЛ (QQ наверху сгорают) · B: Живая доска (AA +9 / ФХ +12 / ФХ +6 = 27 роялти)</h3>
           <p style="margin-bottom:0;">
-            • A теряет все роялти и платит B: <strong>−6 (скуп) − 27 (роялти B) = −33 pt</strong>.
+            • A теряет все роялти и платит B: <strong>−3 (боксы) − 3 (скуп) − 27 (роялти B) = −33 очка</strong>.
           </p>
         </div>
 
@@ -219,6 +229,8 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
+    <script src="../../score-lab-data.js?v=1" defer></script>
+    <script src="../../score-lab.js?v=6" defer></script>
   </body>
 </html>

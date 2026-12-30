@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC ソルバー＆AI 練習アプリの使い方（iOS / Web）— OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "OFC ソルバー＆AI 練習アプリの使い方完全ガイド（PC・Android・iPhone 対応）",
         "description": "OFC パイナップルの AI ソルバー（S0〜S4）・AI 1 局レビュー・ファンタジーソルバーを活用した実戦的な勉強法と、PC・Android・iPhone での環境構築手順を解説。",
         "datePublished": "2026-12-05",
-        "dateModified": "2026-12-27",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -134,7 +136,7 @@
           OFC ソルバー＆AI 練習アプリの<br /><span class="gold">最短上達ワークフロー完全ガイド</span>
         </h1>
         <p class="lead">
-          「ソルバーをどう使えば実戦で本当に勝てるようになるの？」「PC や Android でもアプリ感覚で使える？」——OFC Optimizer の端末内 AI ソルバーと AI 1 局レビューを使って、<strong>1 日 5 分からリーク（期待値損）を確実に潰す勉強法</strong>をまとめました。
+          「ソルバーをどう使えば実戦で本当に勝てるようになるの？」「PC や Android でもアプリ感覚で使える？」——OFC Optimizer の端末内 AI ソルバーと AI 1 局レビューを使って、<strong>1 日 5 分から期待値を落とした判断を見直す勉強法</strong>をまとめました。
         </p>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
@@ -147,7 +149,7 @@
           <div class="flip-card gold">
             <h3>① 「#1 と自分の手の ΔEV（損失）」に注目</h3>
             <p>
-              すべての手を丸暗記する必要はありません。<strong>ΔEV が -1.0 pt を超える大きなミス</strong>だけ拾い上げるのが最速です。たとえば初手 66 局面の実測でも #1 と #2 の平均差は <strong>+1.69 pt（最大 +4.87 pt）</strong>あり、ここを直すだけで収支が激変します。
+              すべての手を丸暗記する必要はありません。<strong>ΔEV が -1.0 pt を超える大きなミス</strong>だけ拾い上げるのが最速です。たとえば初手 66 局面の実測でも #1 と #2 の平均差は <strong>+1.69 pt（最大 +4.87 pt）</strong>あり、大きな差がついた判断から見直す目安になります。これはソルバーの比較で、実戦の収支改善を測った結果ではありません。
             </p>
           </div>
           <div class="flip-card">
@@ -159,7 +161,7 @@
           <div class="flip-card">
             <h3>③ 卓条件（FL 3 ルール・HU/3-Way・任意スタック・54/52 枚）を必ず合わせる</h3>
             <p>
-              同じ手札でも <strong>50pt vs ∞ で 22.7% の局面が逆転</strong>し、54 枚 vs 52 枚・<strong>FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>・<strong>HU（2 人卓）vs 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）</strong>でも最適解が大きく変わります。ルールチップから 1 タップで条件を揃えて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt ↗</a>
+              同じ手札でも <strong>50pt vs ∞ で 22.7% の局面が逆転</strong>し、54 枚 vs 52 枚・<strong>FL 3 ルール（Ultimate / Progressive 継続 14 枚 / Classic 一律 14 枚）</strong>・<strong>HU（2 人卓）vs 3-Way（3 人卓：相手 2 人盤面・UTG/MP/BTN）</strong>でも最適解が大きく変わります。ルールチップから 1 タップで条件を揃えて解析してください。<a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=classic&amp;lang=ja" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">52枚 Classic ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=As,Ah,Ks,Kh,Qc&amp;j=0&amp;fl=progressive&amp;lang=ja" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">Progressive ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">3-Way 50pt ↗</a> ・ <a href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=Ks,Kh,JK1,6d,5d&amp;j=1&amp;es=100,60&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">実効 60pt ↗</a>
             </p>
           </div>
           <div class="flip-card gold">
@@ -195,8 +197,8 @@
             <tbody>
               <tr>
                 <td><strong>iPhone / iPad</strong></td>
-                <td><a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">App Store 版アプリ ↗</a>（または Safari ホーム画面追加）</td>
-                <td>100% オフライン動作。機内や地下のポーカールームでも待ち時間ゼロ。</td>
+                <td><a href="https://apps.apple.com/app/id6757732173" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;">App Store 版アプリ ↗</a>。Web版は Safari の「ホーム画面に追加」からも開けます。</td>
+                <td>App Store版はソルバーを端末内で実行します。ホーム画面に追加してもWeb版のままで、解析時の利用枠やプランの確認には通信が必要です。</td>
               </tr>
               <tr>
                 <td><strong>Android スマホ</strong></td>
@@ -219,7 +221,7 @@
           <div class="cta-banner">
             <h2>登録不要・今すぐブラウザで AI ソルバーを動かしてみよう。</h2>
             <p>
-              サーバー待ち時間ゼロの端末内解析。無料でも毎日 1 回の通常ハンドソルバー、AI 1 局レビュー、今日の 1 問、無制限 CPU 対戦＆5 秒点数計算が使えます。
+              解析は端末内で行います。Web版の利用枠やプランの確認には通信が必要です。無料でも毎日 1 回の通常ハンドソルバー、AI 1 局レビュー、今日の 1 問、無制限 CPU 対戦＆5 秒点数計算が使えます。
             </p>
             <div class="hero-ctas" style="justify-content:center;margin-bottom:0;">
               <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">通常ハンドソルバーを開く（無料）↗</a>
@@ -264,6 +266,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

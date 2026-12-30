@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>ちゃいぽ点数表｜トップ・ミドル・ボトムの早見表と無料点数計算 — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,12 +36,15 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <style>
       .score-jumps { display: flex; flex-wrap: wrap; gap: 0 12px; }
       .score-jumps a { color: var(--gold); font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
       .score-jumps + h2 { margin-top: 12px; }
-      .article-body :is(h2, .flip-card)[id] { scroll-margin-top: 112px; }
+      .article-body :is(h2, h3)[id] { scroll-margin-top: 112px; }
+      @media (max-width: 719px) {
+        .article-body :is(h2, h3)[id] { scroll-margin-top: 148px; }
+      }
     </style>
     <script type="application/ld+json">
       {
@@ -49,7 +53,7 @@
         "headline": "ちゃいぽ点数表｜トップ・ミドル・ボトムの早見表と無料点数計算",
         "description": "チャイポ（OFC）のロイヤリティを一覧で確認。トップのQQは7点、KKは8点、AAは9点。フラッシュはミドル8点、ボトム4点です。3段の合計や、スクープ・ファウルを含む対戦の点数を無料で計算できます。",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -67,7 +71,7 @@
             "name": "チャイポ（OFC パイナップル）でファンタジーランドに入る条件は何ですか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ファウルせずにトップ（3枚）に QQ 以上を作ると、次局ファンタジーランドへ突入します。QQ で 14 枚、KK で 15 枚、AA で 16 枚、スリーカード（222〜AAA）で 17 枚が一括配布されます。"
+              "text": "ファウルせずにトップ（3枚）に QQ 以上を作ると、次局ファンタジーランドへ突入します。Progressive と Ultimate の初回配布は QQ で 14 枚、KK で 15 枚、AA で 16 枚、スリーカード（222〜AAA）で 17 枚です。Classic は QQ 以上で一律 14 枚です。"
             }
           },
           {
@@ -75,7 +79,7 @@
             "name": "ファンタジーランドの継続（リファンタジー）条件は？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ファウルせずに「トップでスリーカード（222以上）」または「ボトムでフォーカード以上」を完成させると、次局もファンタジーランドが継続します。"
+              "text": "ファウルせずに「トップでスリーカード（222以上）」または「ボトムでフォーカード以上」を完成させると、次局もファンタジーランドが継続します。継続時は Progressive と Classic が一律 14 枚、Ultimate は直前の枚数を維持します。"
             }
           },
           {
@@ -102,6 +106,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -131,7 +136,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -146,12 +151,14 @@
         </h1>
         <p>チャイポのトップは <strong>QQで7点、KKで8点、AAで9点</strong>。ファウルしなければ、負けた段のロイヤリティ（役のボーナス点）も加算します。</p>
         <nav class="score-jumps" aria-label="点数表の目次">
+          <a href="#top-points">トップ</a>
           <a href="#lower-points">ミドル・ボトム</a>
           <a href="#mini-royalty-calc">合計を計算</a>
           <a href="#settlement">清算方法</a>
         </nav>
 
         <h2 id="top-points">トップの点数表（3枚）</h2>
+        <p>表の FL 初回配布枚数は Progressive と Ultimate の場合です。Classic は QQ 以上で一律 14 枚です。</p>
         <div class="data-table-wrap">
           <table class="data-table" aria-labelledby="top-points" style="min-width:0;">
             <thead>
@@ -171,10 +178,10 @@
               <tr><td><strong>QQ</strong></td><td style="white-space:nowrap;"><strong>+7&nbsp;pt</strong></td><td><strong>突入 14 枚</strong></td></tr>
               <tr><td><strong>KK</strong></td><td style="white-space:nowrap;"><strong>+8&nbsp;pt</strong></td><td><strong>突入 15 枚</strong></td></tr>
               <tr><td><strong>AA</strong></td><td style="white-space:nowrap;"><strong>+9&nbsp;pt</strong></td><td><strong>突入 16 枚</strong></td></tr>
-              <tr><td>222</td><td style="white-space:nowrap;">+10&nbsp;pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td>333〜666</td><td style="white-space:nowrap;">+11〜+14 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td>777〜KKK</td><td style="white-space:nowrap;">+15〜+21 pt</td><td><strong>突入 17 枚 / 継続</strong></td></tr>
-              <tr><td><strong>AAA</strong></td><td style="white-space:nowrap;"><strong>+22&nbsp;pt</strong></td><td><strong>突入 17 枚 / 継続</strong></td></tr>
+              <tr><td>222</td><td style="white-space:nowrap;">+10&nbsp;pt</td><td><strong>初回突入：17 枚。継続条件も達成</strong></td></tr>
+              <tr><td>333〜666</td><td style="white-space:nowrap;">+11〜+14 pt</td><td><strong>初回突入：17 枚。継続条件も達成</strong></td></tr>
+              <tr><td>777〜KKK</td><td style="white-space:nowrap;">+15〜+21 pt</td><td><strong>初回突入：17 枚。継続条件も達成</strong></td></tr>
+              <tr><td><strong>AAA</strong></td><td style="white-space:nowrap;"><strong>+22&nbsp;pt</strong></td><td><strong>初回突入：17 枚。継続条件も達成</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -205,71 +212,79 @@
         <p>トップではストレートとフラッシュは成立しません。ミドルはストレート以上ならボトムの2倍で、スリーカードにも2点がつきます。</p>
         <p>FLはファンタジーランドの略です。配られる枚数と継続条件は卓のルールで変わります。<a href="#fantasy" style="color:var(--gold);">この表のFL条件を見る</a></p>
 
-        <div class="flip-card gold" id="mini-royalty-calc" style="margin:18px 0 24px;">
+        <div class="flip-card gold guide-calculator" id="mini-royalty-calc" aria-describedby="rc-scope" style="margin:18px 0 24px;">
           <h2 style="margin-top:0;">3段のロイヤリティを計算</h2>
-          <p>同じ役どうしの強さや、0点にまとめた役の順序は判定できません。ボトム ≧ ミドル ≧ トップの順になっているか確認してください。</p>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>トップ（3 枚）</span>
-              <select id="rc-top" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">55 以下（0 pt）</option>
-                <option value="1|">66（+1 pt）</option>
-                <option value="2|">77（+2 pt）</option>
-                <option value="3|">88（+3 pt）</option>
-                <option value="4|">99（+4 pt）</option>
-                <option value="5|">TT（+5 pt）</option>
-                <option value="6|">JJ（+6 pt）</option>
-                <option value="7|fl14" selected>QQ（+7 pt · FL 14枚）</option>
-                <option value="8|fl15">KK（+8 pt · FL 15枚）</option>
-                <option value="9|fl16">AA（+9 pt · FL 16枚）</option>
-                <option value="10|fl17">222（+10 pt · FL 17枚/継続）</option>
-                <option value="11|fl17">333（+11 pt · FL 17枚/継続）</option>
-                <option value="12|fl17">444（+12 pt · FL 17枚/継続）</option>
-                <option value="13|fl17">555（+13 pt · FL 17枚/継続）</option>
-                <option value="14|fl17">666（+14 pt · FL 17枚/継続）</option>
-                <option value="15|fl17">777（+15 pt · FL 17枚/継続）</option>
-                <option value="16|fl17">888（+16 pt · FL 17枚/継続）</option>
-                <option value="17|fl17">999（+17 pt · FL 17枚/継続）</option>
-                <option value="18|fl17">TTT（+18 pt · FL 17枚/継続）</option>
-                <option value="19|fl17">JJJ（+19 pt · FL 17枚/継続）</option>
-                <option value="20|fl17">QQQ（+20 pt · FL 17枚/継続）</option>
-                <option value="21|fl17">KKK（+21 pt · FL 17枚/継続）</option>
-                <option value="22|fl17">AAA（+22 pt · FL 17枚/継続）</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>ミドル（5 枚）</span>
-              <select id="rc-mid" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0">ツーペア以下（0 pt）</option>
-                <option value="2">スリーカード（+2 pt）</option>
-                <option value="4">ストレート（+4 pt）</option>
-                <option value="8" selected>フラッシュ（+8 pt）</option>
-                <option value="12">フルハウス（+12 pt）</option>
-                <option value="20">フォーカード（+20 pt）</option>
-                <option value="30">ストレートフラッシュ（+30 pt）</option>
-                <option value="50">ロイヤルフラッシュ（+50 pt）</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>ボトム（5 枚）</span>
-              <select id="rc-bot" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="0|">スリーカード以下（0 pt）</option>
-                <option value="2|">ストレート（+2 pt）</option>
-                <option value="4|">フラッシュ（+4 pt）</option>
-                <option value="6|" selected>フルハウス（+6 pt）</option>
-                <option value="10|rep">フォーカード（+10 pt · 継続）</option>
-                <option value="15|rep">ストレートフラッシュ（+15 pt · 継続）</option>
-                <option value="25|rep">ロイヤルフラッシュ（+25 pt · 継続）</option>
-              </select>
-            </label>
+          <p id="rc-scope">この簡易計算は、プログレッシブで初めてファンタジーに入るときの枚数を示します。すでにファンタジー中なら、継続条件を満たした次局は14枚です。同じ種類の役の強弱や、0点にまとめた役の順序は判定できません。</p>
+          <p id="rc-unavailable">計算機を読み込めません。JavaScript を有効にして再読み込みするか、本文の解説をご覧ください。</p>
+          <div id="rc-live" hidden>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>トップ（3 枚）</span>
+                <select id="rc-top">
+                  <option value="0|">55 以下（0 pt）</option>
+                  <option value="1|">66（+1 pt）</option>
+                  <option value="2|">77（+2 pt）</option>
+                  <option value="3|">88（+3 pt）</option>
+                  <option value="4|">99（+4 pt）</option>
+                  <option value="5|">TT（+5 pt）</option>
+                  <option value="6|">JJ（+6 pt）</option>
+                  <option value="7|fl14" selected>QQ（+7 pt · FL 14枚）</option>
+                  <option value="8|fl15">KK（+8 pt · FL 15枚）</option>
+                  <option value="9|fl16">AA（+9 pt · FL 16枚）</option>
+                  <option value="10|fl17">222（+10 pt · 初回FL 17枚）</option>
+                  <option value="11|fl17">333（+11 pt · 初回FL 17枚）</option>
+                  <option value="12|fl17">444（+12 pt · 初回FL 17枚）</option>
+                  <option value="13|fl17">555（+13 pt · 初回FL 17枚）</option>
+                  <option value="14|fl17">666（+14 pt · 初回FL 17枚）</option>
+                  <option value="15|fl17">777（+15 pt · 初回FL 17枚）</option>
+                  <option value="16|fl17">888（+16 pt · 初回FL 17枚）</option>
+                  <option value="17|fl17">999（+17 pt · 初回FL 17枚）</option>
+                  <option value="18|fl17">TTT（+18 pt · 初回FL 17枚）</option>
+                  <option value="19|fl17">JJJ（+19 pt · 初回FL 17枚）</option>
+                  <option value="20|fl17">QQQ（+20 pt · 初回FL 17枚）</option>
+                  <option value="21|fl17">KKK（+21 pt · 初回FL 17枚）</option>
+                  <option value="22|fl17">AAA（+22 pt · 初回FL 17枚）</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>ミドル（5 枚）</span>
+                <select id="rc-mid">
+                  <option value="0">ツーペア以下（0 pt）</option>
+                  <option value="2">スリーカード（+2 pt）</option>
+                  <option value="4">ストレート（+4 pt）</option>
+                  <option value="8" selected>フラッシュ（+8 pt）</option>
+                  <option value="12">フルハウス（+12 pt）</option>
+                  <option value="20">フォーカード（+20 pt）</option>
+                  <option value="30">ストレートフラッシュ（+30 pt）</option>
+                  <option value="50">ロイヤルフラッシュ（+50 pt）</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>ボトム（5 枚）</span>
+                <select id="rc-bot">
+                  <option value="0|">スリーカード以下（0 pt）</option>
+                  <option value="2|">ストレート（+2 pt）</option>
+                  <option value="4|">フラッシュ（+4 pt）</option>
+                  <option value="6|" selected>フルハウス（+6 pt）</option>
+                  <option value="10|rep">フォーカード（+10 pt · 継続）</option>
+                  <option value="15|rep">ストレートフラッシュ（+15 pt · 継続）</option>
+                  <option value="25|rep">ロイヤルフラッシュ（+25 pt · 継続）</option>
+                </select>
+              </label>
+            </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--border);">
-            <div role="status" aria-live="polite">
-              <span style="font-size:12px;color:var(--text-muted);display:block;">合計ロイヤリティ</span>
+            <div id="rc-result" role="status" aria-live="polite" aria-atomic="true" hidden>
+              <span style="font-size:12px;color:var(--text-muted);display:block;" id="rc-result-label">ファウルしていない場合のロイヤリティ・FL条件</span>
               <strong id="rc-total" style="font-size:26px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">+21 pt</strong>
               <span id="rc-fl" style="margin-left:8px;font-size:12px;font-weight:700;color:#34d399;">★ 次局 FL 14 枚突入</span>
             </div>
-            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener">2人・3人の点数を無料で計算 ↗</a>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=score" target="_blank" rel="noopener" aria-describedby="rc-app-note">カードを入力して対戦を清算 ↗</a>
+          </div>
+          <p id="rc-app-note" style="font-size:12px;color:var(--text-muted);margin:4px 0 0;">役の選択はアプリに引き継がれません。</p>
+          <div class="guide-calculator-links">
+            <a href="../scoring-examples/#score-lab">2人・3人の清算例を試す →</a>
+            <a href="#mini-royalty-calc" class="guide-calculator-permalink">計算欄へのリンク #</a>
           </div>
         </div>
         <script>
@@ -302,7 +317,7 @@
               if (t[1] === 'fl14') tags.push('次局 FL 14 枚突入');
               else if (t[1] === 'fl15') tags.push('次局 FL 15 枚突入');
               else if (t[1] === 'fl16') tags.push('次局 FL 16 枚突入');
-              else if (t[1] === 'fl17') tags.push('次局 FL 17 枚突入 / 継続');
+              else if (t[1] === 'fl17') tags.push('初回突入：17 枚／トップで継続条件達成');
               if (b[1] === 'rep' && t[1] !== 'fl17') tags.push('ボトム FL 継続条件達成');
               flEl.textContent = tags.length ? '★ ' + tags.join(' · ') : '';
             }
@@ -310,6 +325,9 @@
             midEl.addEventListener('change', update);
             botEl.addEventListener('change', update);
             update();
+            document.getElementById('rc-live').hidden = false;
+            document.getElementById('rc-result').hidden = false;
+            document.getElementById('rc-unavailable').hidden = true;
           })();
         </script>
 
@@ -351,8 +369,8 @@
 
         <h2 id="fantasy">ファンタジーランド（FL）突入・継続条件と期待値</h2>
         <ul>
-          <li><strong>突入条件：</strong>通常局でファウルせずにトップへ <strong>QQ 以上</strong> を作ると、次局は手札を一括配布される「ファンタジーランド」に突入します（QQ=14枚 / KK=15枚 / AA=16枚 / Trips=17枚）。</li>
-          <li><strong>継続（リファンタジー）条件：</strong>ファンタジー局でファウルせずに<strong>「トップでスリーカード」</strong>または<strong>「ボトムでフォーカード以上」</strong>を作ると、次局もファンタジーが継続します。</li>
+          <li><strong>突入条件：</strong>通常局でファウルせずにトップへ <strong>QQ 以上</strong> を作ると、次局は手札を一括配布される「ファンタジーランド」に突入します。Progressive と Ultimate の初回配布は QQ=14枚 / KK=15枚 / AA=16枚 / Trips=17枚、Classic は QQ 以上で一律 14 枚です。</li>
+          <li><strong>継続（リファンタジー）条件：</strong>ファンタジー局でファウルせずに<strong>「トップでスリーカード」</strong>または<strong>「ボトムでフォーカード以上」</strong>を作ると、次局もファンタジーが継続します。継続時は Progressive と Classic が一律 14 枚、Ultimate は直前の枚数を維持します。</li>
           <li><strong>54 枚（ジョーカー 2 枚）vs 52 枚（ジョーカーなし）：</strong>ジョーカー入りではワイルドカードにより継続率が大きく跳ね上がります（例：1対1実戦値の Trips 17枚 FL はスタック無限で 54枚 <strong>76.4 pt</strong>、52枚 <strong>45.9 pt</strong>）。</li>
         </ul>
         <p>
@@ -362,7 +380,7 @@
 
         <h2>ジョーカー（ワイルドカード）の扱い</h2>
         <div class="methodology-box" style="margin-top:0;">
-          54 枚ルールではジョーカー 2 枚が任意のカード（別の段に置かれたカードと同じスート・ランクを含む／同一段内の完全重複のみ不可）として機能します。また、ある段でジョーカーを最も強い役として読むと下の段より強くなってファウルしてしまう場合でも、<strong>ファウルを回避できる最も強い合法役へ自動的に降格</strong>して評価されます。
+          54 枚ルールではジョーカー 2 枚が任意のカード（別の段に置かれたカードと同じスート・ランクを含む／同一段内の完全重複のみ不可）として機能します。また、ある段でジョーカーを最も強い役として読むと下の段より強くなってファウルしてしまう場合でも、合法な解釈があれば<strong>ボトム ≥ ミドル ≥ トップを満たす範囲で最強の役へ自動的に降格</strong>して評価されます。どの解釈でも段の順序を満たせない場合はファウルです。
         </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:36px;">
@@ -415,6 +433,7 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
+    <script src="../royalty-locale.js?v=20261222-4" defer></script>
   </body>
 </html>

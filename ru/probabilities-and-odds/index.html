@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Вероятности OFC Ананас и калькулятор аутов | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,10 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
+    <style>
+      [data-odds-scroll]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    </style>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +47,7 @@
         "headline": "Вероятности в Китайском покере Ананас, шансы Re-Fantasy и калькулятор аутов",
         "description": "Точные гипергеометрические вероятности, частоты джокеров, шансы доезда аутов S1–S4 и эмпирическая частота повторной Фантазии (10 000 точных расчётов) в OFC Pineapple.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -88,6 +92,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -111,7 +116,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -130,51 +135,64 @@
         </p>
 
         <h2>1. Интерактивный калькулятор аутов (до 4-й улицы)</h2>
-        <div class="flip-card gold" id="outs-calc" style="margin:16px 0 26px;">
+        <div class="flip-card gold guide-calculator" id="outs-calc" style="margin:16px 0 26px;">
           <h3 style="margin-top:0;">⚡ Точная вероятность доезда (гипергеометрическая)</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0 16px;">
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Текущая улица</span>
-              <select id="oc-street" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="12|10">Перед S1 (12 карт добора)</option>
-                <option value="9|15" selected>Перед S2 (9 карт добора)</option>
-                <option value="6|20">Перед S3 (6 карт добора)</option>
-                <option value="3|25">Перед S4 (3 карты добора)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Колода</span>
-              <select id="oc-deck" style="min-height:38px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;">
-                <option value="54" selected>54 карты (2 джокера)</option>
-                <option value="52">52 карты (без джокеров)</option>
-              </select>
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Живые ауты (1–20)</span>
-              <input id="oc-outs" type="number" min="1" max="20" value="4" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;" />
-            </label>
-            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
-              <span>Доп. открытые карты (3-Max)</span>
-              <input id="oc-extra" type="number" min="0" max="20" value="0" style="min-height:38px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:16px;" />
-            </label>
+          <p id="oc-unavailable">Не удалось загрузить калькулятор. Включите JavaScript и обновите страницу или читайте объяснение ниже.</p>
+          <div id="oc-live" hidden>
+            <p id="oc-baseline-note" class="table-note">Калькулятор использует условный пример для игры 1-на-1: перед S1–S4 известны соответственно 10, 15, 20 и 25 карт. Дополнительные известные карты уменьшают число неизвестных. Если в вашей ситуации известно меньше карт, эти настройки не позволяют её воспроизвести.</p>
+            <div class="guide-calculator-fields">
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Текущая улица</span>
+                <select id="oc-street">
+                  <option value="12|10">Перед S1 (12 карт добора)</option>
+                  <option value="9|15" selected>Перед S2 (9 карт добора)</option>
+                  <option value="6|20">Перед S3 (6 карт добора)</option>
+                  <option value="3|25">Перед S4 (3 карты добора)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Колода</span>
+                <select id="oc-deck">
+                  <option value="54" selected>54 карты (2 джокера)</option>
+                  <option value="52">52 карты (без джокеров)</option>
+                </select>
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Живые ауты (0–20)</span>
+                <input id="oc-outs" inputmode="numeric" aria-describedby="oc-error" type="number" min="0" max="20" value="4" />
+              </label>
+              <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted);">
+                <span>Доп. открытые карты (3-Max)</span>
+                <input id="oc-extra" inputmode="numeric" aria-describedby="oc-error" type="number" min="0" max="20" value="0" />
+              </label>
+            </div>
+            <p class="calc-error" id="oc-invalid-share" role="status" hidden>Не удалось загрузить настройки по ссылке. Показаны исходные значения и вероятности для них. Введите нужные значения.</p>
+            <p class="calc-error" id="oc-error" role="status" hidden>Введите целые числа в указанных пределах. Аутов не может быть больше, чем неизвестных карт.</p>
+            <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 1 аут до S4</span>
+                <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
+                <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">9 доборов из 39 неизвестных</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 2 из указанных аутов</span>
+                <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">22.3%</strong>
+                <span style="display:block;font-size:12px;color:var(--text-muted);">Вероятность поймать любые два или больше указанных аутов, а не собрать конкретную комбинацию (например, по одному тузу и королю).</span>
+              </div>
+              <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
+                <span style="font-size:11.5px;color:var(--text-muted);display:block;">Промах (0 аутов)</span>
+                <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
+                <span style="display:block;font-size:12px;color:var(--text-muted);">Вероятность не поймать ни одного из указанных аутов, а не вероятность фола.</span>
+              </div>
+            </div>
           </div>
-          <div aria-live="polite" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding-top:12px;border-top:1px solid var(--border);">
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 1 аут до S4</span>
-              <strong id="oc-hit1" style="font-size:22px;color:var(--gold);font-family:ui-monospace,Menlo,monospace;">66.7%</strong>
-              <span id="oc-meta" style="display:block;font-size:12px;color:var(--text-muted);">9 доборов из 39 неизвестных</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Поймать ≥ 2 аута</span>
-              <strong id="oc-hit2" style="font-size:22px;color:#34d399;font-family:ui-monospace,Menlo,monospace;">22.3%</strong>
-              <span style="display:block;font-size:12px;color:var(--text-muted);">Для 2-карточных доездов</span>
-            </div>
-            <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;">
-              <span style="font-size:11.5px;color:var(--text-muted);display:block;">Промах (0 аутов)</span>
-              <strong id="oc-miss" style="font-size:22px;color:#fda4af;font-family:ui-monospace,Menlo,monospace;">33.3%</strong>
-              <span style="display:block;font-size:12px;color:var(--text-muted);">Базовый риск фола</span>
-            </div>
+          <div class="guide-calculator-links">
+            <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;lang=ru" target="_blank" rel="noopener">Открыть солвер раздач ↗</a>
+            <button id="oc-copy" type="button" class="btn btn-ghost btn-sm" style="min-height:44px;white-space:normal;overflow-wrap:anywhere;max-width:100%;display:none" data-copied="Ссылка скопирована" hidden>Скопировать ссылку на расчёт</button>
+            <a href="#outs-calc" class="guide-calculator-permalink">Ссылка на калькулятор #</a>
           </div>
+          <p id="oc-copy-status" role="status"></p>
+          <input id="oc-copy-fallback" type="url" readonly hidden aria-label="Скопируйте ссылку вручную" style="box-sizing:border-box;width:100%;font-size:16px;padding:8px;" />
         </div>
         <script>
           (function () {
@@ -186,6 +204,7 @@
             var hit2El = document.getElementById('oc-hit2');
             var missEl = document.getElementById('oc-miss');
             var metaEl = document.getElementById('oc-meta');
+            var errorEl = document.getElementById('oc-error');
             function comb(n, k) {
               if (k < 0 || k > n) return 0;
               var r = 1;
@@ -197,9 +216,24 @@
               var draws = Number(parts[0]);
               var baseSeen = Number(parts[1]);
               var deck = Number(dkEl.value);
-              var extra = Math.max(0, Math.min(20, Math.round(Number(exEl.value) || 0)));
-              var N = Math.max(draws + 1, deck - baseSeen - extra);
-              var K = Math.max(1, Math.min(N, Math.round(Number(outEl.value) || 1)));
+              var extra = Number(exEl.value);
+              var K = Number(outEl.value);
+              var N = deck - baseSeen - extra;
+              var extraValid = exEl.value !== '' && Number.isInteger(extra)
+                && extra >= Number(exEl.min) && extra <= Number(exEl.max) && N >= draws;
+              var outsValid = outEl.value !== '' && Number.isInteger(K)
+                && K >= Number(outEl.min) && K <= Number(outEl.max) && (!extraValid || K <= N);
+              exEl.setAttribute('aria-invalid', String(!extraValid));
+              outEl.setAttribute('aria-invalid', String(!outsValid));
+              errorEl.hidden = extraValid && outsValid;
+              if (!errorEl.hidden) {
+                errorEl.textContent = !extraValid
+                  ? 'Введите целое число от 0 до 20 для дополнительных открытых карт.'
+                  : 'При текущих условиях максимум аутов: {max}. Введите целое число от 0 до {max}.'.replaceAll('{max}', Math.min(Number(outEl.max), N));
+                hit1El.textContent = hit2El.textContent = missEl.textContent = '—';
+                metaEl.textContent = '';
+                return;
+              }
               var total = comb(N, draws);
               var p0 = comb(N - K, draws) / total;
               var p1Exact = (comb(K, 1) * comb(N - K, draws - 1)) / total;
@@ -216,11 +250,13 @@
             outEl.addEventListener('input', recalc);
             exEl.addEventListener('input', recalc);
             recalc();
+            document.getElementById('oc-live').hidden = false;
+            document.getElementById('oc-unavailable').hidden = true;
           })();
         </script>
 
-        <h2>2. Частота повтора Фантазии (14–17 карт, 10 000 точных расчётов)</h2>
-        <div class="data-table-wrap">
+        <h2 id="refantasy-odds">2. Частота повтора Фантазии (14–17 карт, 10 000 точных расчётов)</h2>
+        <div class="data-table-wrap" data-odds-scroll role="region" aria-labelledby="refantasy-odds" tabindex="0">
           <table class="data-table" style="min-width:0;font-size:12px;">
             <thead>
               <tr>
@@ -288,6 +324,8 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
+    <script src="../../outs-share.js?v=20261222-2" defer></script>
+    <script src="../../odds-table-scroll.js?v=1" defer></script>
   </body>
 </html>

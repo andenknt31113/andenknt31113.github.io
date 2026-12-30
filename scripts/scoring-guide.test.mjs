@@ -25,6 +25,7 @@ function calculator(html) {
   }
   fields['rc-total'] = { style: {} };
   fields['rc-fl'] = { style: {} };
+  for (const id of ['rc-live', 'rc-result', 'rc-unavailable']) fields[id] = {};
   const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m => m[1].includes('rc-top'));
   vm.runInNewContext(script[1], { document: { getElementById: id => fields[id] } });
   return fields;
@@ -102,4 +103,26 @@ test('English point chart matches the calculator for all 13 ranks and 8 lower ha
     ['Flush', 8, 4], ['Full House', 12, 6], ['Four of a Kind', 20, 10],
     ['Straight Flush', 30, 15], ['Royal Flush', 50, 25]
   ]);
+});
+
+test('Progressive entry card count is not presented as the repeat card count', () => {
+  for (const [lang, option, initial, qualifies, scope] of [
+    ['ja', /初回FL 17枚/, /初回突入：17 枚/, /トップで継続条件達成/, /継続条件を満たした次局は14枚/],
+    ['en', /17-card FL entry/, /Initial Fantasyland entry: 17 cards/, /top row also qualifies for a repeat/, /qualify to stay, you get 14 cards/],
+    ['ru', /Вход в ФЛ: 17 карт/, /Вход в Фантазию: 17 карт/, /верхний бокс также даёт право на повтор/, /выполнили условие повтора, в следующей раздаче получите 14 карт/]
+  ]) {
+    const html = guide(lang);
+    assert.match(html.match(/<p id="rc-scope">([^<]+)<\/p>/)[1], scope, lang);
+    const fields = calculator(html);
+    const { 'rc-top': top, 'rc-total': total, 'rc-fl': fantasy } = fields;
+    for (const [index, value] of top.values.entries()) {
+      if (!value.endsWith('|fl17')) continue;
+      assert.match(top.labels[index], option, lang);
+      top.value = value;
+      top.change();
+      assert.match(fantasy.textContent, initial, lang);
+      assert.match(fantasy.textContent, qualifies, lang);
+      assert.equal(total.textContent, '+' + (Number(value.split('|')[0]) + 14) + ' pt', lang);
+    }
+  }
 });

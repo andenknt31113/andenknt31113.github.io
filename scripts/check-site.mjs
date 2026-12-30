@@ -125,6 +125,18 @@ function fileExists(relPath) {
   return fs.existsSync(path.join(ROOT, relPath));
 }
 
+// A directory or empty file at an asset URL is just as unusable as a missing file.
+function hasAssetFile(relPath) {
+  try {
+    const stat = fs.statSync(path.join(ROOT, relPath));
+    return stat.isFile() && stat.size > 0;
+  } catch {
+    return false;
+  }
+}
+
+const STATIC_ASSET_RE = /\.(?:css|m?js|png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf)$/i;
+
 function isDir(relPath) {
   const p = path.join(ROOT, relPath);
   return fs.existsSync(p) && fs.statSync(p).isDirectory();
@@ -412,14 +424,14 @@ for (const relHtml of htmlFiles) {
       addError('seo', `${relHtml}: og:image "${ogImage}" must start with ${ORIGIN}/`);
     } else {
       const imgPath = urlPathToLocalTarget(new URL(ogImage).pathname);
-      if (!fileExists(imgPath)) {
-        addError('asset', `${relHtml}: og:image local file missing (${imgPath})`);
+      if (!hasAssetFile(imgPath)) {
+        addError('asset', `${relHtml}: og:image local file missing or empty/invalid (${imgPath})`);
       }
     }
     if (twImage && twImage.startsWith(`${ORIGIN}/`)) {
       const twPath = urlPathToLocalTarget(new URL(twImage).pathname);
-      if (!fileExists(twPath)) {
-        addError('asset', `${relHtml}: twitter:image local file missing (${twPath})`);
+      if (!hasAssetFile(twPath)) {
+        addError('asset', `${relHtml}: twitter:image local file missing or empty/invalid (${twPath})`);
       }
     }
 
@@ -462,8 +474,8 @@ for (const relHtml of htmlFiles) {
         }
         if (typeof parsed.image === 'string' && parsed.image.startsWith(`${ORIGIN}/`)) {
           const imgTarget = urlPathToLocalTarget(new URL(parsed.image).pathname);
-          if (!fileExists(imgTarget)) {
-            addError('json-ld', `${relHtml}: JSON-LD block #${idx + 1} image missing (${imgTarget})`);
+          if (!hasAssetFile(imgTarget)) {
+            addError('json-ld', `${relHtml}: JSON-LD block #${idx + 1} image missing or empty/invalid (${imgTarget})`);
           }
         }
       } catch (err) {
@@ -507,6 +519,8 @@ for (const relHtml of htmlFiles) {
         const target = urlPathToLocalTarget(u.pathname);
         if (!fileExists(target)) {
           addError('link', `${relHtml}: broken internal absolute ${attr}="${rawVal}" (missing ${target})`);
+        } else if (STATIC_ASSET_RE.test(target) && !hasAssetFile(target)) {
+          addError('asset', `${relHtml}: invalid or empty asset ${attr}="${rawVal}" (${target})`);
         } else if (u.hash && target.endsWith('.html')) {
           const targetIds = getHtmlIds(target);
           if (!targetIds.has(u.hash.slice(1))) {
@@ -535,6 +549,8 @@ for (const relHtml of htmlFiles) {
 
     if (!fileExists(target)) {
       addError('link', `${relHtml}: broken relative ${attr}="${rawVal}" -> missing ${target}`);
+    } else if (STATIC_ASSET_RE.test(target) && !hasAssetFile(target)) {
+      addError('asset', `${relHtml}: invalid or empty asset ${attr}="${rawVal}" (${target})`);
     } else if (hashPart && target.endsWith('.html')) {
       const targetIds = getHtmlIds(target);
       if (!targetIds.has(hashPart)) {
@@ -550,7 +566,9 @@ const publicCssVersions = new Set(
     .filter(([f]) => !PUBLIC_EXCLUDED_HTML.has(f))
     .map(([, v]) => v)
 );
-if (publicCssVersions.size === 1) {
+if (publicCssVersions.size > 1) {
+  addWarning('cache-buster', `Public pages use multiple styles.css cache keys: ${[...publicCssVersions].sort().join(', ')}`);
+} else if (publicCssVersions.size === 1) {
   const canonicalCssVer = [...publicCssVersions][0];
   for (const [f, v] of cssVersionsByFile.entries()) {
     if (v !== canonicalCssVer) {
@@ -571,8 +589,8 @@ for (const relCss of allFiles.filter((f) => f.endsWith('.css'))) {
     const target = clean.startsWith('/')
       ? clean.replace(/^\/+/, '')
       : path.posix.normalize(path.posix.join(path.posix.dirname(relCss), clean));
-    if (!fileExists(target)) {
-      addError('asset', `${relCss}: missing url(${ref}) -> ${target}`);
+    if (!hasAssetFile(target)) {
+      addError('asset', `${relCss}: missing or empty/invalid url(${ref}) -> ${target}`);
     }
   }
 }
@@ -632,8 +650,8 @@ if (fileExists('app.js')) {
   for (const m of appJs.matchAll(/\bshot\s*:\s*['"]([a-z0-9-]+)['"]/gi)) {
     for (const lang of ['ja', 'en']) {
       const asset = `assets/${m[1]}-${lang}.webp`;
-      if (!fileExists(asset)) {
-        addError('asset', `app.js: missing feature screenshot ${asset}`);
+      if (!hasAssetFile(asset)) {
+        addError('asset', `app.js: missing or empty/invalid feature screenshot ${asset}`);
       }
     }
   }
@@ -649,13 +667,13 @@ if (fileExists('app.js')) {
   for (const s of dataShots) {
     for (const lang of ['ja', 'en']) {
       const asset = `assets/${s}-${lang}.webp`;
-      if (!fileExists(asset)) addError('asset', `data-shot="${s}": missing ${asset}`);
+      if (!hasAssetFile(asset)) addError('asset', `data-shot="${s}": missing or empty/invalid ${asset}`);
     }
   }
   for (const c of dataCharts) {
     for (const lang of ['ja', 'en']) {
       const asset = `assets/${c}-${lang}.webp`;
-      if (!fileExists(asset)) addError('asset', `data-chart="${c}": missing ${asset}`);
+      if (!hasAssetFile(asset)) addError('asset', `data-chart="${c}": missing or empty/invalid ${asset}`);
     }
   }
 

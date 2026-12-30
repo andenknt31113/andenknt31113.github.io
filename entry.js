@@ -64,4 +64,12 @@
   // The quiz replaces its result links every time an answer is selected.
   const quiz = document.getElementById('quiz-root');
   if (quiz) new MutationObserver(() => labelLinks(quiz)).observe(quiz, { childList: true });
+  // Scoring examples mount a link late and update its href on table changes.
+  // labelLinks ignores already-labeled paths, so our own href write settles.
+  const scoreLab = document.getElementById('score-lab');
+  if (scoreLab) new MutationObserver(() => labelLinks(scoreLab)).observe(scoreLab, {
+    childList: true,
+    subtree: true,
+    attributeFilter: ['href']
+  });
 })();

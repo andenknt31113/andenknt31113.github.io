@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>3-Player OFC Pineapple Rules, Scoring &amp; Strategy | OFC Optimizer</title>
     <meta
       name="description"
-      content="Complete 3-Max Open Face Chinese Poker guide: pairwise zero-sum scoring (A–B, A–C, B–C), 51-card deck math, double foul penalties, and 4 key strategy shifts."
+      content="Complete 3-Max Open Face Chinese Poker guide: pairwise zero-sum scoring (A–B, A–C, B–C), 51-card deck math, solo-foul payouts, and 4 key strategy shifts."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/en/three-player-ofc/" />
     <link rel="alternate" hreflang="en" href="https://ofcoptimizer.com/en/three-player-ofc/" />
@@ -21,7 +22,7 @@
     <meta property="og:title" content="3-Player OFC Pineapple Rules, Scoring &amp; Strategy | OFC Optimizer" />
     <meta
       property="og:description"
-      content="Complete 3-Max Open Face Chinese Poker guide: pairwise zero-sum scoring (A–B, A–C, B–C), 51-card deck math, double foul penalties, and 4 key strategy shifts."
+      content="Complete 3-Max Open Face Chinese Poker guide: pairwise zero-sum scoring (A–B, A–C, B–C), 51-card deck math, solo-foul payouts, and 4 key strategy shifts."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/en/three-player-ofc/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
@@ -30,20 +31,20 @@
     <meta name="twitter:title" content="3-Player OFC Pineapple Rules, Scoring &amp; Strategy" />
     <meta
       name="twitter:description"
-      content="How 3-handed OFC scoring works, why fouls cost double, and how 51 cards dealt reshape dead-card play."
+      content="How 3-handed OFC scoring works, what a solo foul costs, and how 51 cards dealt reshape dead-card play."
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "3-Player OFC Pineapple Rules, Pairwise Scoring & Strategy Guide",
-        "description": "Complete guide to 3-handed Open Face Chinese (OFC) Pineapple Poker rules, pairwise zero-sum scoring, 51-card deck depletion math, double foul penalties, and strategic adjustments.",
+        "description": "Complete guide to 3-handed Open Face Chinese (OFC) Pineapple Poker rules, pairwise zero-sum scoring, 51-card deck depletion math, solo-foul payouts, and strategic adjustments.",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "What happens when one player fouls in 3-handed OFC?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The fouling player loses all royalties and pays 6 pts plus each opponent's royalties to BOTH valid opponents independently—a minimum loss of 12 pts plus both opponents' combined royalties."
+              "text": "A fouled board pays each valid opponent 6 points plus that opponent’s royalties. If only you foul, you pay 12 points plus both opponents’ combined royalties. A pairing with two fouled boards settles at zero."
             }
           },
           {
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer Home</a>
@@ -134,20 +136,29 @@
           3-Player OFC Pineapple:<br /><span class="gold">Pairwise Scoring, Deck Math &amp; Strategy</span>
         </h1>
         <p class="lead">
-          <strong>3-handed (3-Max)</strong> is the standard live home-game and casino format for Open Face Chinese Pineapple. While the row rules stay identical to heads-up, <strong>pairwise scoring, double foul payouts, and 51-card deck depletion</strong> dramatically reshape optimal strategy.
+          <strong>3-handed (3-Max)</strong> is the standard live home-game and casino format for Open Face Chinese Pineapple. While the row rules stay identical to heads-up, <strong>pairwise scoring, solo-foul payouts, and 51-card deck depletion</strong> dramatically reshape optimal strategy.
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>30-Second Takeaway:</strong><br />
           1. <strong>Scoring:</strong> Settle all 3 pairs (A vs B, A vs C, B vs C) individually and sum each player's two results (always sums to 0).<br />
           2. <strong>Deck Depletion:</strong> 17 cards × 3 players = <strong>51 cards dealt</strong> — only 3 stub cards left in 54-card games and 1 in 52-card games.<br />
-          3. <strong>Strategy:</strong> Fouling pays <em>both</em> opponents (-12 pts minus both royalties), while valid royalties collect twice — making foul control and dead-card tracking far more valuable.
+          3. <strong>Strategy:</strong> If only you foul, you pay both opponents 6 points each plus their respective royalties. A pairing with two fouled boards settles at zero. Watch for fouls and track dead cards carefully.
         </div>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
           <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=0&amp;h=4s,4h,4d,3s,3c&amp;j=1&amp;p=50&amp;pl=3&amp;fl=ultimate&amp;lang=en" target="_blank" rel="noopener">Solve in 3-Way (3-Max) Mode ↗</a>
           <a class="btn btn-ghost btn-sm" href="../fantasyland-ev-guide/">See 3-Way FL EV Tables →</a>
         </div>
+
+        <aside class="panel" style="margin:24px 0;padding:16px;" aria-labelledby="practice-spot-heading">
+          <h2 id="practice-spot-heading">Heads-up vs. 3-way settlement</h2>
+          <p>Score one pairing heads-up, or three pairings independently at a 3-player table. If only you foul at a 3-player table, you pay both opponents.</p>
+          <div class="calc-btn-group">
+            <a class="btn btn-ghost btn-sm" href="../?spot=three-way-final#quiz">Try the 3-way last draw →</a>
+            <a class="btn btn-ghost btn-sm" href="../scoring-examples/?seats=3&amp;a=1#score-lab">Try scoring a 3-way hand →</a>
+          </div>
+        </aside>
 
         <h2>1. Heads-Up vs. 3-Handed Deck &amp; Payout Math</h2>
         <p>
@@ -261,13 +272,13 @@
         <h2>3. Four Key Strategy Shifts From Heads-Up to 3-Handed</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>1. Royalties Pay Double</h3>
+            <h3>1. Royalties Are Collected From Both Opponents</h3>
             <p>
-              Every valid royalty you complete is collected from <strong>both</strong> opponents (even if one fouls). Building Middle/Bottom royalties and strong Top pairs carries nearly twice the weight relative to winning individual 1-point rows.
+              Every valid royalty you complete is collected from <strong>both</strong> opponents (even if one fouls). One extra royalty point adds two points to your gross receipts, but the net settlement subtracts your opponents’ valid royalties. <strong>Row points and scoop bonuses are also assessed per opponent</strong>, so royalties do not automatically become more important relative to row wins. Consider both opponents’ boards when deciding where to place cards.
             </p>
           </div>
           <div class="flip-card">
-            <h3>2. Solo Fouls Hurt Twice as Hard</h3>
+            <h3>2. A Solo Foul Pays Both Opponents</h3>
             <p>
               Paying 6 pts plus royalties to two opponents simultaneously turns a thin late-street gamble into a -25 to -45 pt disaster. On Streets 3–4 when both opponents already hold live boards, tighten your foul tolerance compared to heads-up.
             </p>
@@ -275,7 +286,7 @@
           <div class="flip-card">
             <h3>3. Twice the Exposed Dead Cards</h3>
             <p>
-              With up to 26 opponent cards visible by Street 4, flush suits and specific pair outs dry up dramatically faster than in 2-player play. Always scan <strong>both</strong> opponent boards before committing to a thin Middle or Bottom draw.
+              When both opponents play regular hands, up to 26 of their placed cards are face up by Street 4. Opponents’ discards and undealt cards remain hidden, and Fantasyland boards stay face down until revealed. Flush suits and specific pair outs can already be exhausted on the visible boards, so check <strong>both</strong> opponents’ exposed cards before committing to a thin Middle or Bottom draw.
             </p>
           </div>
           <div class="flip-card gold">
@@ -288,7 +299,7 @@
 
         <h2>4. House Rules Worth Confirming Before First Deal</h2>
         <ul>
-          <li><strong>Simultaneous Fantasyland:</strong> If 2 players enter FL together, both set their 14–17 cards face down and reveal simultaneously once the regular player finishes Street 4. If all 3 enter FL, all 3 set blind and reveal together.</li>
+          <li><strong>Simultaneous Fantasyland:</strong> If 2 players enter FL together, each selects 13 cards from their dealt 14–17, sets them face down and discards the rest. They reveal simultaneously once the regular player finishes Street 4. If all 3 enter FL, all 3 select and set 13 cards face down, discard the rest and reveal together.</li>
           <li><strong>Effective Stack Caps:</strong> Agree upfront on how short-stack caps settle when a player owes points to two opponents simultaneously (proportional split vs. clockwise order).</li>
         </ul>
 
@@ -343,6 +354,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

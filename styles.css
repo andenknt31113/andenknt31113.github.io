@@ -54,7 +54,8 @@ body {
     var(--bg);
   color: var(--text);
   line-height: 1.6;
-  overflow-x: hidden;
+  /* Keep the root scrollport, rather than the body, as the sticky container. */
+  overflow-x: clip;
 }
 
 img {
@@ -100,6 +101,33 @@ select {
   max-width: var(--max-w);
   margin: 0 auto;
   padding: 0 20px;
+}
+
+/* The first keyboard stop bypasses repeated navigation without requiring JS. */
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: fixed;
+  z-index: 100;
+  inset: 8px auto auto 8px;
+  max-width: calc(100vw - 16px);
+  padding: 10px 16px;
+  background: var(--bg-elev);
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Keep the keyboard destination visible under the two-line mobile header. */
+#main-content {
+  scroll-margin-top: 145px;
 }
 
 /* Header */
@@ -247,6 +275,11 @@ select {
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
+}
+
+.lang-btn:focus-visible {
+  position: relative;
+  z-index: 1;
 }
 
 .lang-btn.active {
@@ -421,8 +454,11 @@ select {
   cursor: zoom-in;
 }
 
-.hero-shot-secondary {
+.hero-secondary-picture {
   display: none;
+}
+
+.hero-shot-secondary {
   width: 210px;
   border-radius: 22px;
   border: 1px solid var(--border);
@@ -492,6 +528,7 @@ select {
 }
 
 .quiz-tab {
+  min-height: 44px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-muted);
@@ -1509,6 +1546,97 @@ a.flip-card:hover h3::after {
   }
 }
 
+/* Keep deep-linked calculators below the sticky header. */
+#bankroll-calc,
+#outs-calc,
+#mini-royalty-calc {
+  scroll-margin-top: 72px;
+}
+
+/* Touch controls stay usable without widening desktop navigation. */
+@media (max-width: 719px) {
+  .lang-btn,
+  .site-header .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .lang-btn {
+    padding: 4px 7px;
+  }
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+  .section,
+  #bankroll-calc,
+  #outs-calc,
+  #mini-royalty-calc {
+    scroll-margin-top: 148px;
+  }
+}
+
+
+.guide-calculator-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.guide-calculator-fields label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.guide-calculator-fields :is(input, select) {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+}
+
+.guide-calculator-fields [aria-invalid="true"] {
+  border-color: #fda4af;
+}
+
+.guide-calculator-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 8px;
+}
+
+.guide-calculator-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.guide-calculator-permalink {
+  color: var(--gold);
+  text-decoration: underline;
+}
+
+.calc-error {
+  color: #fda4af;
+  font-size: 0.875rem;
+  margin: 0 0 10px;
+}
+
 /* Responsive Breakpoints */
 @media (min-width: 720px) {
   .header-inner {
@@ -1556,7 +1684,7 @@ a.flip-card:hover h3::after {
     grid-template-columns: 1.15fr 0.85fr;
     gap: 44px;
   }
-  .hero-shot-secondary {
+  .hero-secondary-picture {
     display: block;
   }
   .panel {

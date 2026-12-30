@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>OFC Fantasyland EV Chart (HU &amp; 3-Way, 50pt–∞) | OFC Optimizer</title>
     <meta
       name="description"
@@ -34,7 +35,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-en.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -42,7 +43,7 @@
         "headline": "OFC Pineapple Fantasyland EV Chart: Ultimate, Progressive, Classic & 3-Way (50pt–∞)",
         "description": "True heads-up and 3-Way (3-Max) Fantasyland expected value benchmarks for Open Face Chinese Pineapple Poker across Ultimate, Progressive, and Classic rules, stack depths (50pt–∞), and 54-card vs 52-card decks.",
         "datePublished": "2026-11-25",
-        "dateModified": "2026-12-27",
+        "dateModified": "2026-12-30",
         "inLanguage": "en",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -103,6 +104,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -132,7 +134,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer (EN)</a>
@@ -758,18 +760,25 @@
         var lbImg = document.getElementById('lightbox-img');
         var closeBtn = lb && lb.querySelector('.lightbox-close');
         var lastTrigger = null;
+        var background = document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer');
+        var previousInert = [];
         function openLb(img) {
           lastTrigger = img || document.activeElement;
           lbImg.src = img.src;
           lbImg.alt = img.alt;
           lb.inert = false;
           lb.removeAttribute('inert');
+          if (!lb.classList.contains('open')) {
+            previousInert = Array.from(background, function (node) { return node.inert; });
+          }
           lb.classList.add('open');
+          background.forEach(function (node) { node.inert = true; });
           lb.setAttribute('aria-hidden', 'false');
           if (closeBtn) { requestAnimationFrame(function () { if (lb.classList.contains('open')) closeBtn.focus(); }); }
         }
         function closeLb() {
           if (!lb.classList.contains('open')) return;
+          background.forEach(function (node, index) { node.inert = previousInert[index]; });
           var trigger = lastTrigger;
           lastTrigger = null;
           if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
@@ -812,6 +821,6 @@
         });
       })();
     </script>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

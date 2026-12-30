@@ -20,7 +20,7 @@
     web_cta: 'Открыть раздачу в солвере ↗',
     app_cta: 'iOS-приложение (App Store) ↗',
     share_x: 'Поделиться в X',
-    tablist_aria: 'Точный квиз по OFC'
+    tablist_aria: 'Задачи по OFC'
   };
 
   /* ---------------- Verified Quiz Data (True 1-on-1 FL Table) ---------------- */
@@ -148,8 +148,8 @@
       deck: '54 карты (2 джокера)',
       stack: 'Эффективный стек: ∞',
       street: 'Улица 2 (осталось 2 улицы)',
-      title: 'Наверху «JK» и приходит Q♣! Сразу фиксировать QQ ФЛ или сбросить Q♣?',
-      sub: '[Стол ∞ стек] Внизу уже надёжные две пары 9-7. Поставить Q♣ наверх к джокеру, закрепив QQ+, или осознанно сбросить Q♣ в ожидании K / A?',
+      title: 'Наверху джокер. Положить туда Q♣ или сбросить?',
+      sub: 'Стек без ограничения. Внизу две пары: девятки и семёрки. Положить Q♣ рядом с джокером или сбросить её и оставить наверху два свободных места?',
       myBoard: {
         top: ['JK'],
         mid: ['6c', '3s'],
@@ -186,7 +186,7 @@
         },
         {
           label: 'C',
-          name: 'Усилить середину картой Q♣',
+          name: 'Положить Q♣ в середину',
           move: '6♦→Мид, Q♣→Мид (сброс 2♥)',
           ev: 10.84,
           fl: 45.3,
@@ -200,6 +200,8 @@
       method: 'Точный расчёт S2–S4 (Exact S2) · Стек ∞ vs 50pt'
     }
   ];
+  if (typeof ofcExpandedQuizzes === 'function') QUIZZES.push(...ofcExpandedQuizzes('ru'));
+
 
   let activeQuizIdx = ofcQuizStart(QUIZZES, window.location.search);
   window.addEventListener('hashchange', () => ofcQuizLanguageLinks(QUIZZES[activeQuizIdx].id));
@@ -256,12 +258,6 @@
     return `${v >= 0 ? '+' : ''}${v.toFixed(2)}pt`;
   }
 
-  function buildShareUrl(solvedCorrect, total, q) {
-    const pageUrl = ofcQuizPageUrl(q.id, 'ru');
-    const text = `Набрал ${solvedCorrect}/${total} в точном OFC Ананас квизе от OFC Optimizer (${q.tab})! Обыграете солвер?`;
-    return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
-  }
-
   function renderQuiz(focusTarget) {
     const root = document.getElementById('quiz-root');
     if (!root) return;
@@ -288,28 +284,35 @@
             role: 'tab',
             tabindex: idx === activeQuizIdx ? '0' : '-1',
             'aria-selected': idx === activeQuizIdx ? 'true' : 'false',
+            id: `quiz-tab-${item.id}`,
+            'aria-controls': 'quiz-panel',
             'data-quiz-tab': item.id,
             className: cls,
             onClick: () => {
               activeQuizIdx = idx;
+              ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
               renderQuiz('tab');
             },
             onKeydown: (e) => {
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 activeQuizIdx = (idx + 1) % QUIZZES.length;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 activeQuizIdx = (idx - 1 + QUIZZES.length) % QUIZZES.length;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'Home') {
                 e.preventDefault();
                 activeQuizIdx = 0;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'End') {
                 e.preventDefault();
                 activeQuizIdx = QUIZZES.length - 1;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               }
             }
@@ -348,7 +351,7 @@
 
     const oppBox = el('div', { className: 'board-box' }, [
       el('div', { className: 'board-box-title' }, [
-        el('span', { text: COPY.opp_board }),
+        el('span', { text: COPY.opp_board + (q.oppBoard2 ? ' A' : '') }),
         el('span', { text: q.oppCount })
       ]),
       renderBoardRow(COPY.row_top, q.oppBoard.top, 3),
@@ -356,8 +359,18 @@
       renderBoardRow(COPY.row_bot, q.oppBoard.bot, 5)
     ]);
 
+    const oppBox2 = q.oppBoard2 ? el('div', { className: 'board-box' }, [
+      el('div', { className: 'board-box-title' }, [
+        el('span', { text: COPY.opp_board + ' B' }),
+        el('span', { text: (q.oppBoard2.top.length + q.oppBoard2.mid.length + q.oppBoard2.bot.length) + '/13' })
+      ]),
+      renderBoardRow(COPY.row_top, q.oppBoard2.top, 3),
+      renderBoardRow(COPY.row_mid, q.oppBoard2.mid, 5),
+      renderBoardRow(COPY.row_bot, q.oppBoard2.bot, 5)
+    ]) : null;
+
     const drawBar = el('div', { className: 'draw-bar' }, [
-      el('span', { className: 'draw-label', text: COPY.draw_label }),
+      el('span', { className: 'draw-label', text: q.streetNumber === 0 ? 'Первые 5 карт (разложите все)' : COPY.draw_label }),
       el(
         'div',
         { className: 'card-strip' },
@@ -401,11 +414,12 @@
       el('div', { className: 'quiz-meta-row' }, [
         el('span', { className: 'pill-tag pill-tag-gold', text: q.stack }),
         el('span', { className: 'pill-tag', text: q.deck }),
-        el('span', { className: 'pill-tag', text: q.street })
+        el('span', { className: 'pill-tag', text: q.street }),
+        !q.flRule ? el('span', { className: 'pill-tag', text: 'HU · Ultimate' }) : null
       ]),
       el('h3', { className: 'quiz-q-title', text: q.title }),
       el('p', { className: 'quiz-q-sub', text: q.sub }),
-      el('div', { className: 'boards-grid' }, [myBox, oppBox]),
+      el('div', { className: 'boards-grid' }, [q.streetNumber === 0 ? null : myBox, q.streetNumber === 0 ? null : oppBox, oppBox2]),
       drawBar,
       el('div', { style: 'height:14px;' }),
       optsWrap
@@ -437,7 +451,7 @@
         el('div', { className: 'result-verdict' }, [
           el('span', {
             className: `verdict-badge ${isRight ? 'ok' : 'miss'}`,
-            text: isRight ? COPY.ok_badge : COPY.miss_badge(loss)
+            text: isRight ? (q.article ? 'Верно. Лучший из этих вариантов.' : COPY.ok_badge) : COPY.miss_badge(loss)
           }),
           el('div', { className: 'calc-btn-group' }, [
             el('button', {
@@ -455,20 +469,22 @@
               text: COPY.next_btn,
               onClick: () => {
                 activeQuizIdx = nextIdx;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz(quizAnswers[QUIZZES[nextIdx].id] === undefined ? 'first-opt' : 'tab');
               }
             })
           ])
         ]),
         el('div', { className: 'ev-table' }, evRows),
-        el('div', { className: 'stack-flip-box', text: q.flipNote }),
+        q.flipNote ? el('div', { className: 'stack-flip-box', text: q.flipNote }) : null,
         el('p', { className: 'quiz-explain', text: q.explain }),
+        q.article ? el('p', {}, [el('a', { href: './' + q.article + '/', text: 'Читать разбор →' })]) : null,
         el('div', { className: 'result-footer' }, [
           el('span', { className: 'method-note', text: q.method }),
           el('div', { className: 'calc-btn-group' }, [
             el('a', {
               className: 'btn btn-share btn-sm',
-              href: buildShareUrl(solvedCorrect, QUIZZES.length, q),
+              href: ofcQuizResultShareUrl(q.id, 'ru', solvedCorrect, QUIZZES.length, q.tab),
               target: '_blank',
               rel: 'noopener noreferrer',
               text: COPY.share_x
@@ -493,7 +509,12 @@
       nodes.push(resultBox);
     }
 
-    root.replaceChildren(...nodes);
+    const panel = el('div', {
+      id: 'quiz-panel',
+      role: 'tabpanel',
+      'aria-labelledby': `quiz-tab-${q.id}`
+    }, nodes.slice(1));
+    root.replaceChildren(headerBar, panel);
     ofcQuizLanguageLinks(q.id);
 
     if (focusTarget === 'tab') {
@@ -501,7 +522,7 @@
       if (activeTab) activeTab.focus();
     } else if (focusTarget === 'result') {
       const resultEl = root.querySelector('[data-testid="quiz-result"]');
-      if (resultEl) resultEl.focus({ preventScroll: true });
+      if (resultEl) ofcQuizRevealResult(resultEl);
     } else if (focusTarget === 'first-opt') {
       const firstOpt = root.querySelector('[data-quiz-opt]');
       if (firstOpt) firstOpt.focus();

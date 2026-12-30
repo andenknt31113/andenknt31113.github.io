@@ -4,10 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Китайский покер Ананас на троих (3-Max): правила | OFC Optimizer</title>
     <meta
       name="description"
-      content="Руководство по OFC Pineapple на 3 игроков: попарный расчёт (A–B, A–C, B–C), истощение колоды (51 карта), двойной фол и 4 ключевых сдвига стратегии."
+      content="Руководство по OFC Pineapple на 3 игроков: попарный расчёт (A–B, A–C, B–C), истощение колоды (51 карта), расчёт при фоле и 4 поправки к стратегии."
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ru/three-player-ofc/" />
     <link rel="alternate" hreflang="ru" href="https://ofcoptimizer.com/ru/three-player-ofc/" />
@@ -21,7 +22,7 @@
     <meta property="og:title" content="Китайский покер Ананас на троих (3-Max): правила | OFC Optimizer" />
     <meta
       property="og:description"
-      content="Руководство по OFC Pineapple на 3 игроков: попарный расчёт (A–B, A–C, B–C), истощение колоды (51 карта), двойной фол и 4 ключевых сдвига стратегии."
+      content="Руководство по OFC Pineapple на 3 игроков: попарный расчёт (A–B, A–C, B–C), истощение колоды (51 карта), расчёт при фоле и 4 поправки к стратегии."
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ru/three-player-ofc/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
@@ -30,20 +31,20 @@
     <meta name="twitter:title" content="Китайский покер Ананас на троих (3-Max)" />
     <meta
       name="twitter:description"
-      content="Как считать очки на 3 игроков, почему фолы стоят вдвое дороже и как 51 розданная карта меняет стратегию."
+      content="Как считать очки на 3 игроков, как считать штраф за фол и как 51 розданная карта меняет стратегию."
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Article",
         "headline": "Китайский покер Ананас на троих (3-Max): подсчёт очков, колода и стратегия",
-        "description": "Правила и стратегия игры в OFC Pineapple на 3 игроков: попарные взаиморасчёты, истощение 54/52-карточной колоды, двойные штрафы за фол и учёт двух чужих досок.",
+        "description": "Правила и стратегия игры в OFC Pineapple на 3 игроков: попарные взаиморасчёты, истощение 54/52-карточной колоды, расчёт при фоле и учёт двух чужих досок.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "Что происходит при фоле одного игрока за столом на троих?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Сфоливший игрок теряет все свои роялти и выплачивает (−6 pt минус роялти соперника) КАЖДОМУ из двух собравших доску оппонентов — минимум −12 pt плюс сумма их роялти."
+              "text": "Игрок с фолом платит каждому сопернику без фола 6 очков и его роялти. Если сфолили только вы, всего вы теряете 12 очков и сумму роялти обоих соперников. Если в паре сфолили оба, расчёт по этой паре — 0 очков."
             }
           },
           {
@@ -96,6 +97,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -119,7 +121,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -134,15 +136,24 @@
           OFC Ананас на троих:<br /><span class="gold">попарный подсчёт, колода и стратегия</span>
         </h1>
         <p class="lead">
-          <strong>3-Max (игра на троих)</strong> — главный формат живых и клубных столов в Китайский покер Ананас. Правила линий те же, что в 1-на-1, но <strong>попарный расчёт, двойные штрафы за фол и выход 51 карты из колоды</strong> серьёзно меняют стратегию.
+          <strong>3-Max (игра на троих)</strong> — главный формат живых и клубных столов в Китайский покер Ананас. Правила линий те же, что в 1-на-1, но <strong>попарный расчёт, расчёт при фоле и выход 51 карты из колоды</strong> серьёзно меняют стратегию.
         </p>
 
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>Главное за 30 секунд:</strong><br />
           1. <strong>Подсчёт:</strong> считаем 3 пары (A–B, A–C, B–C) отдельно и суммируем для каждого игрока (сумма всегда равна 0).<br />
           2. <strong>Колода:</strong> 17 × 3 = <strong>51 карта в игре</strong> — в остатке всего 3 карты (54к) или 1 карта (52к).<br />
-          3. <strong>Стратегия:</strong> фол платится <em>обоим</em> соперникам (−12 pt и их роялти), а ваши роялти собираются дважды — контроль фола и учёт мёртвых карт вдвое важнее.
+          3. <strong>Стратегия:</strong> если сфолили только вы, платите каждому сопернику по 6 очков и его роялти. Если в паре сфолили оба, расчёт по этой паре — 0 очков. Следите за риском фола и считайте мёртвые карты.
         </div>
+
+        <aside class="panel" style="margin:24px 0;padding:16px;" aria-labelledby="practice-spot-heading">
+          <h2 id="practice-spot-heading">Сравнение: один на один и на троих</h2>
+          <p>Один на один считают одну пару, за столом на троих — три пары по отдельности. Если сфолили только вы, платить придётся обоим соперникам.</p>
+          <div class="calc-btn-group">
+            <a class="btn btn-ghost btn-sm" href="../?spot=three-way-final#quiz">Решить задачу на троих →</a>
+            <a class="btn btn-ghost btn-sm" href="../scoring-examples/?seats=3&amp;a=1#score-lab">Попробовать расчёт на троих →</a>
+          </div>
+        </aside>
 
         <h2>1. Сравнение 1-на-1 и 3-Max</h2>
         <div class="data-table-wrap">
@@ -181,7 +192,7 @@
                 <td class="hi" style="padding:8px 4px;white-space:nowrap;">×2</td>
               </tr>
               <tr>
-                <td style="padding:8px 4px;">Штраф за фол</td>
+                <td style="padding:8px 4px;">Штраф, если сфолили только вы</td>
                 <td style="padding:8px 4px;white-space:nowrap;">−6 − R</td>
                 <td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">−12 − R(A+B)</td>
                 <td style="padding:8px 4px;color:#fda4af;font-weight:700;white-space:nowrap;">−12 − R(A+B)</td>
@@ -202,7 +213,7 @@
           </div>
         </div>
         <div class="methodology-box" style="margin-top:12px;">
-          <strong>Игрок C (Фол):</strong> середина перебила низ → 0 роялти. Платит −6 pt + чужие роялти <strong>обоим</strong> игрокам (A и B).
+          <strong>Игрок C (Фол):</strong> середина перебила низ → 0 роялти. Платит каждому из соперников (A и B) 6 очков и его роялти.
         </div>
         <div class="data-table-wrap" style="margin-top:14px;">
           <table class="data-table" style="min-width:0;font-size:12px;">
@@ -241,16 +252,16 @@
         <h2>3. Четыре главных стратегических сдвига в 3-Max</h2>
         <div class="flip-grid">
           <div class="flip-card gold">
-            <h3>1. Роялти оплачиваются дважды</h3>
-            <p>Каждое собранное роялти приходит от <strong>обоих</strong> оппонентов (даже если один сфолил). Роялти в середине/низу и сильные пары наверху весят почти вдвое больше относительно +1 pt за линию.</p>
+            <h3>1. Роялти начисляются за обоих соперников</h3>
+            <p>Роялти за доску без фола начисляются от <strong>обоих</strong> соперников (даже если один сфолил). Один дополнительный балл роялти даёт два очка до вычета роялти соперников без фола. <strong>Очки за линии и бонусы за скуп тоже считаются отдельно с каждым соперником</strong>, поэтому роялти не становятся автоматически важнее побед на линиях. При раскладке учитывайте обе чужие доски.</p>
           </div>
           <div class="flip-card">
-            <h3>2. Фол бьёт по стеку вдвое больнее</h3>
+            <h3>2. Если сфолили только вы, платите обоим</h3>
             <p>Проигрыш обоим соперникам сразу превращает рискованный добор в −25…−45 pt. На улицах 3–4 против двух живых досок снижайте риск фола сильнее, чем в 1-на-1.</p>
           </div>
           <div class="flip-card">
             <h3>3. Вдвое больше мёртвых карт</h3>
-            <p>К 4-й улице открыто до 26 чужих карт — масти и нужные ранги «высыхают» вдвое быстрее. Всегда проверяйте <strong>обе</strong> чужие доски перед добором дро.</p>
+            <p>Если оба соперника играют обычную раздачу, к 4-й улице на их досках открыто до 26 карт. Сбросы соперников и неразданные карты остаются скрытыми, а доски в Фантазии закрыты до вскрытия. Нужные масти и ранги уже могут быть недоступны, поэтому перед выбором раскладки проверяйте открытые карты <strong>обоих</strong> соперников.</p>
           </div>
           <div class="flip-card gold">
             <h3>4. Усиление позиции баттона (BTN)</h3>
@@ -286,6 +297,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>

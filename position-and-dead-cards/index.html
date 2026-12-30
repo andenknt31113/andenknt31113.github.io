@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>チャイポ（OFC）先手・後手（IP/OOP）とデッドカード・中盤捨て札戦略 — OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ja.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "チャイポ（OFC）先手・後手（IP/OOP）とデッドカード・中盤捨て札戦略",
         "description": "OFC パイナップルにおけるポジション（OOP vs IP）の情報優位、S2〜S4 の厳密アウツ確率表、中盤の捨て札とブロッカー戦略を解説。",
         "datePublished": "2026-12-04",
-        "dateModified": "2026-12-18",
+        "dateModified": "2026-12-30",
         "inLanguage": "ja",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -69,7 +70,7 @@
             "name": "相手の盤面に自分の欲しいカードが 1 枚見えているだけでどれくらい確率が下がりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "たとえば 2 巡目（残り 6 枚ドロー・未公開 36 枚）で、残りアウツが 3 枚から 2 枚へ 1 枚減るだけで的中率は 43.1% から 31.0% へ -12.1% も下がります。3 巡目（残り 3 枚ドロー・未公開 31 枚）でも 27.1% から 18.7% へ低下します。"
+              "text": "たとえば 2 巡目（残り 6 枚ドロー・未公開 36 枚）で、残りアウツが 3 枚から 2 枚へ 1 枚減るだけで的中率は 43.1% から 31.0% へ、12.1 パーセントポイント下がります。3 巡目（残り 3 枚ドロー・未公開 31 枚）でも 27.1% から 18.7% へ低下します。"
             }
           }
         ]
@@ -88,6 +89,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">本文へ移動</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -111,7 +113,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">OFC Optimizer トップ</a>
@@ -132,12 +134,12 @@
         <div class="methodology-box" style="margin-top:0;margin-bottom:24px;">
           <strong>結論（中盤で差がつく 3 点）：</strong><br />
           ① <strong>後手（IP）の優位：</strong>初手から相手 5 枚を見て枯れスートを避けられ、最終 4 巡目は相手完成盤面を見て勝敗を詰められる。<br />
-          ② <strong>デッドカード 1 枚の重み：</strong>S2 でアウツが 3 枚 → 2 枚に減るだけで的中率は <strong>43.1% → 31.0%（-12.1%）</strong> 低下。<br />
+          ② <strong>デッドカード 1 枚の重み：</strong>S2 でアウツが 3 枚 → 2 枚に減るだけで的中率は <strong>43.1% → 31.0%</strong>（12.1 パーセントポイント低下）。<br />
           ③ <strong>捨て札の原則：</strong>自分のボードに不要な 1 枚を捨てるときは、<strong>相手がトップ FL やフラッシュに欲しがるカード</strong>を優先して殺す（ブロッカー捨て）。
         </div>
 
         <div class="hero-ctas" style="margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">デッドカード S2 クイズに挑戦（答え隠し）→</a>
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">デッドカード S2 クイズに挑戦（答え隠し）→</a>
           <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat" target="_blank" rel="noopener">相手盤面込みソルバーを試す ↗</a>
         </div>
 
@@ -145,6 +147,7 @@
         <p>
           2 巡目終了時（自分 11 枚＋相手 7 枚＝18 枚判明、未公開 36 枚から残り 6 枚ドロー）と、3 巡目終了時（未公開 31 枚から残り 3 枚ドロー）の厳密な 1 枚以上ヒット確率です。
         </p>
+        <p>デッキやアウツ枚数を変える参考に、<a href="../probabilities-and-odds/#outs-calc">アウツ計算機</a>をご利用ください。計算機のS3開始前の参考条件は未公開34枚のため、3アウツで45.3%となります。この表の未公開36枚・43.1%とは条件が異なり、そのまま再現はできません。</p>
         <div class="data-table-wrap">
           <table class="data-table" style="min-width:0;">
             <thead>
@@ -166,7 +169,7 @@
                 <td><strong>7 アウツ</strong>（相手盤面に同スート 2 枚見え）</td>
                 <td>75.6%</td>
                 <td>55.0%</td>
-                <td>2 枚枯れで S3 的中率が -10.7% 低下</td>
+                <td>2 枚枯れで S3 的中率が 10.7 パーセントポイント低下</td>
               </tr>
               <tr>
                 <td><strong>5 アウツ</strong>（相手盤面に同スート 4 枚見え）</td>
@@ -190,7 +193,7 @@
                 <td><strong>2 アウツ</strong>（相手盤面に 1 枚見え）</td>
                 <td>31.0%</td>
                 <td>18.7%</td>
-                <td>1 枚枯れで S2 的中率が -12.1% 急落</td>
+                <td>1 枚枯れで S2 的中率が 12.1 パーセントポイント低下</td>
               </tr>
               <tr>
                 <td><strong>1 アウツ</strong>（残り 1 枚のみ）</td>
@@ -218,7 +221,7 @@
           <div class="flip-card">
             <h3>先手（OOP）で意識すること</h3>
             <p>
-              先手は初手で相手盤面が見えないため、<strong>特定の狭いアウツに依存しすぎない柔軟な形</strong>が有効です。また中盤以降に相手がファウル寸前のときは、自分の無理な攻めを控えて安全に生還するだけでも +6pt＋ロイヤリティを総取りできます。
+              先手は初手で相手盤面が見えないため、<strong>特定の狭いアウツに依存しすぎない柔軟な形</strong>が有効です。また中盤以降に相手がファウル寸前なら、自分の無理な攻めを控えてファウル回避を優先する選択肢があります。自分が正常な盤面を完成させ、相手が実際にファウルした場合は +6pt＋自分のロイヤリティ全額を得ます。両者とも正常なら行勝敗・スクープ・ロイヤリティ差で清算するため、負ける場合もあります。
             </p>
           </div>
         </div>
@@ -235,8 +238,8 @@
           下のクイズ局面では、自分の 2 巡目の引き札に <strong>8♣ 8♦</strong>（8 のポケット）が来ています。一瞬「8 のスリーカード／フルハウス狙い」に見えますが、相手のボトムにはすでに <strong>8♠ 8♥</strong> が見えているため<strong>山札の 8 は残り 0 枚</strong>です。実際に自分で配置して AI 採点を試してみてください。
         </p>
         <div class="hero-ctas" style="margin-top:14px;margin-bottom:28px;">
-          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">この S2 クイズを自分で置いて採点 →</a>
-          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate" target="_blank" rel="noopener">ソルバーで全候補を見る ↗</a>
+          <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=quiz&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">この S2 クイズを自分で置いて採点 →</a>
+          <a class="btn btn-ghost btn-sm" href="https://app.ofcoptimizer.com/?mode=flat&amp;s=2&amp;t=Ah&amp;m=3h,4s&amp;b=9d,9s,Qd,Qc&amp;d=Js,8c,8d&amp;x=7h&amp;om=4d,3d,4c,5c&amp;ob=8s,2s,Th,Td,8h&amp;j=1&amp;p=inf&amp;fl=ultimate&amp;lang=ja" target="_blank" rel="noopener">ソルバーで全候補を見る ↗</a>
         </div>
 
         <h2>関連ガイド</h2>
@@ -277,6 +280,6 @@
         </div>
       </div>
     </footer>
-    <script src="../entry.js?v=20261212-1"></script>
+    <script src="../entry.js?v=20261224-1"></script>
   </body>
 </html>

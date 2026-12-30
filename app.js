@@ -28,10 +28,10 @@
       pill_decks: '54枚・52枚 両対応',
       pill_stacks: '2人卓・3人卓（3-Way）',
       pill_webapp: 'FL 3 ルール・50pt〜∞',
-      quiz_kicker: '厳密 OFC クイズ',
-      quiz_heading: '2枚を置いて1枚を捨てる。あなたならどうする？',
+      quiz_kicker: '実戦 OFC クイズ',
+      quiz_heading: 'この手札、どう置く？',
       quiz_desc:
-        '無料の3問で、選んだ手の期待値とファウル率を比べられます。2人卓・54枚（ジョーカー2枚）・スタック無制限。Ultimate FLは継続時も同じ枚数です。',
+        '初手・2人卓・3人卓の例題で、置き方ごとの期待値とファウル率を比較。デッキとルールは問題ごとに表示します。初手の期待値は探索による推定です。',
       feat_kicker: '主要機能',
       feat_heading: '強くなるために必要な道具を、スマホにも PC にも。',
       feat_desc:
@@ -99,10 +99,10 @@
       pill_decks: '52 or 54 cards',
       pill_stacks: '2 or 3 players',
       pill_webapp: '3 Fantasyland rules',
-      quiz_kicker: 'Free OFC trainer',
-      quiz_heading: 'Which two cards would you play?',
+      quiz_kicker: 'Free OFC puzzles',
+      quiz_heading: 'How would you play this hand?',
       quiz_desc:
-        'Try three free hands and compare expected points and foul risk. Heads-up, 54 cards with two jokers, no stack cap. Ultimate Fantasyland keeps the same card count on a repeat.',
+        'Try free opening, heads-up, and 3-way puzzles. Compare expected points and foul risk; each puzzle shows its deck and rules. Opening-hand EV is a search estimate.',
       feat_kicker: 'How to practice',
       feat_heading: 'Replay the decision that cost you the most',
       feat_desc:
@@ -317,10 +317,10 @@
       stackEn: 'Effective Stack: ∞',
       streetJa: 'ストリート 2（残り 2 ストリート）',
       streetEn: 'Street 2 (2 Streets Left)',
-      titleJa: 'トップ「JK」に Q♣ を引いた！ 即 QQ FL 確定にする？ 捨てる？',
-      titleEn: 'Top Has "JK" and You Draw Q♣! Lock QQ FL or Discard Q♣?',
-      subJa: '【実効スタック：無限の卓】ボトムはすでに 9-7 ツーペアで安泰。トップの「JK」に Q♣ を置いて QQ 以上を確定させるか、あえて Q♣ を捨てて A・K を待つか？',
-      subEn: '[∞ Stack Table] Bottom is safe with 9-7 two pair. Should you snap Q♣ onto Top next to your Joker to lock QQ+, or discard Q♣ to draw for K/A?',
+      titleJa: 'トップにジョーカー、引き札に Q♣。トップに置く？ 捨てる？',
+      titleEn: 'A joker on top. Place Q♣ or discard it?',
+      subJa: '【実効スタック：無制限】ボトムは9と7のツーペア。ジョーカーの横に Q♣ を置くか、捨ててトップの2枠を残すか？',
+      subEn: 'With no stack cap, you have nines and sevens on the bottom. Do you place Q♣ next to the joker or discard it and leave two slots open on top?',
       myBoard: {
         top: ['JK'],
         mid: ['6c', '3s'],
@@ -363,8 +363,8 @@
         },
         {
           label: 'C',
-          nameJa: 'Q♣ をミドルへ（ミドル強化）',
-          nameEn: 'Place Q♣ in Middle for Safety',
+          nameJa: 'Q♣ をミドルへ',
+          nameEn: 'Place Q♣ in the middle',
           moveJa: '6♦→MID, Q♣→MID（捨て 2♥）',
           moveEn: '6♦→MID, Q♣→MID (disc 2♥)',
           ev: 10.84,
@@ -383,6 +383,19 @@
       methodEn: 'Exact S2–S4 Solver · ∞ Stack vs 50pt Stack'
     }
   ];
+  if (typeof ofcExpandedQuizzes === 'function') {
+    const ja = ofcExpandedQuizzes('ja');
+    const en = ofcExpandedQuizzes('en');
+    const keys = ['tab','deck','stack','street','title','sub','explain','method','flipNote'];
+    QUIZZES.push(...ja.map((q,j) => {
+      const localized = Object.fromEntries(keys.flatMap(k => [[k+'Ja',q[k]],[k+'En',en[j][k]]]));
+      return {...q,...localized,options:q.options.map((option,i)=>({
+        ...option,nameJa:option.name,nameEn:en[j].options[i].name,
+        moveJa:option.move,moveEn:en[j].options[i].move,noteJa:'',noteEn:''
+      }))};
+    }));
+  }
+
 
   /* ---------------- Features, Pricing & FAQ Data ---------------- */
   const FEATURES = [
@@ -676,15 +689,6 @@
     return `${v >= 0 ? '+' : ''}${v.toFixed(2)}pt`;
   }
 
-  function buildShareUrl(solvedCorrect, total, isRight, q) {
-    const pageUrl = ofcQuizPageUrl(q.id, lang);
-    const text =
-      lang === 'en'
-        ? `Scored ${solvedCorrect}/${total} on the OFC Optimizer exact Pineapple OFC quiz (${isRight ? 'nailed' : 'tested'} ${q.tabEn})! Can you beat the solver?`
-        : `OFC Optimizer の厳密クイズで ${solvedCorrect}/${total} 問正解！（${q.tabJa}）あなたの直感はソルバーに勝てる？`;
-    return `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(pageUrl)}`;
-  }
-
   /* ---------------- Render: Quiz ---------------- */
   function renderQuiz(focusTarget) {
     const root = document.getElementById('quiz-root');
@@ -715,28 +719,35 @@
             role: 'tab',
             tabindex: idx === activeQuizIdx ? '0' : '-1',
             'aria-selected': idx === activeQuizIdx ? 'true' : 'false',
+            id: `quiz-tab-${item.id}`,
+            'aria-controls': 'quiz-panel',
             'data-quiz-tab': item.id,
             className: cls,
             onClick: () => {
               activeQuizIdx = idx;
+              ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
               renderQuiz('tab');
             },
             onKeydown: (e) => {
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
                 activeQuizIdx = (idx + 1) % QUIZZES.length;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'ArrowLeft') {
                 e.preventDefault();
                 activeQuizIdx = (idx - 1 + QUIZZES.length) % QUIZZES.length;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'Home') {
                 e.preventDefault();
                 activeQuizIdx = 0;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               } else if (e.key === 'End') {
                 e.preventDefault();
                 activeQuizIdx = QUIZZES.length - 1;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz('tab');
               }
             }
@@ -775,7 +786,7 @@
 
     const oppBox = el('div', { className: 'board-box' }, [
       el('div', { className: 'board-box-title' }, [
-        el('span', { text: t.quiz_opp_board }),
+        el('span', { text: t.quiz_opp_board + (q.oppBoard2 ? ' A' : '') }),
         el('span', { text: q.oppCount })
       ]),
       renderBoardRow(t.quiz_row_top, q.oppBoard.top, 3),
@@ -783,8 +794,18 @@
       renderBoardRow(t.quiz_row_bot, q.oppBoard.bot, 5)
     ]);
 
+    const oppBox2 = q.oppBoard2 ? el('div', { className: 'board-box' }, [
+      el('div', { className: 'board-box-title' }, [
+        el('span', { text: t.quiz_opp_board + ' B' }),
+        el('span', { text: (q.oppBoard2.top.length + q.oppBoard2.mid.length + q.oppBoard2.bot.length) + '/13' })
+      ]),
+      renderBoardRow(t.quiz_row_top, q.oppBoard2.top, 3),
+      renderBoardRow(t.quiz_row_mid, q.oppBoard2.mid, 5),
+      renderBoardRow(t.quiz_row_bot, q.oppBoard2.bot, 5)
+    ]) : null;
+
     const drawBar = el('div', { className: 'draw-bar' }, [
-      el('span', { className: 'draw-label', text: t.quiz_draw_label }),
+      el('span', { className: 'draw-label', text: q.streetNumber === 0 ? (isJa ? '初手の5枚（すべて置く）' : 'Opening hand (place all 5)') : t.quiz_draw_label }),
       el(
         'div',
         { className: 'card-strip' },
@@ -828,11 +849,12 @@
       el('div', { className: 'quiz-meta-row' }, [
         el('span', { className: 'pill-tag pill-tag-gold', text: isJa ? q.stackJa : q.stackEn }),
         el('span', { className: 'pill-tag', text: isJa ? q.deckJa : q.deckEn }),
-        el('span', { className: 'pill-tag', text: isJa ? q.streetJa : q.streetEn })
+        el('span', { className: 'pill-tag', text: isJa ? q.streetJa : q.streetEn }),
+        !q.flRule ? el('span', { className: 'pill-tag', text: 'HU · Ultimate' }) : null
       ]),
       el('h3', { className: 'quiz-q-title', text: isJa ? q.titleJa : q.titleEn }),
       el('p', { className: 'quiz-q-sub', text: isJa ? q.subJa : q.subEn }),
-      el('div', { className: 'boards-grid' }, [myBox, oppBox]),
+      el('div', { className: 'boards-grid' }, [q.streetNumber === 0 ? null : myBox, q.streetNumber === 0 ? null : oppBox, oppBox2]),
       drawBar,
       el('div', { style: 'height:14px;' }),
       optsWrap
@@ -849,8 +871,8 @@
           ]),
           el('div', { className: 'ev-row-metrics' }, [
             el('span', { className: 'ev-val', text: `EV ${fmtEv(opt.ev)}` }),
-            el('span', { text: `FL ${opt.fl.toFixed(1)}%` }),
-            el('span', { text: `Foul ${opt.foul.toFixed(1)}%` }),
+            el('span', { text: `${isJa ? 'ファンタジー突入率' : 'Fantasyland'} ${opt.fl.toFixed(1)}%` }),
+            el('span', { text: `${isJa ? 'ファウル率' : 'Foul'} ${opt.foul.toFixed(1)}%` }),
             el('span', { text: isJa ? opt.noteJa : opt.noteEn })
           ])
         ])
@@ -864,7 +886,7 @@
         el('div', { className: 'result-verdict' }, [
           el('span', {
             className: `verdict-badge ${isRight ? 'ok' : 'miss'}`,
-            text: isRight ? t.quiz_ok_badge : t.quiz_miss_badge(loss)
+            text: isRight ? (q.article ? (isJa ? '正解。この中では最も高評価' : 'Correct. Best of these choices.') : t.quiz_ok_badge) : t.quiz_miss_badge(loss)
           }),
           el('div', { className: 'calc-btn-group' }, [
             el('button', {
@@ -882,20 +904,22 @@
               text: t.quiz_next_btn,
               onClick: () => {
                 activeQuizIdx = nextIdx;
+                ofcQuizRememberSpot(QUIZZES[activeQuizIdx].id);
                 renderQuiz(quizAnswers[QUIZZES[nextIdx].id] === undefined ? 'first-opt' : 'tab');
               }
             })
           ])
         ]),
         el('div', { className: 'ev-table' }, evRows),
-        el('div', { className: 'stack-flip-box', text: isJa ? q.flipNoteJa : q.flipNoteEn }),
+        (isJa ? q.flipNoteJa : q.flipNoteEn) ? el('div', { className: 'stack-flip-box', text: isJa ? q.flipNoteJa : q.flipNoteEn }) : null,
         el('p', { className: 'quiz-explain', text: isJa ? q.explainJa : q.explainEn }),
+        q.article ? el('p', {}, [el('a', { href: './' + q.article + '/', text: isJa ? '関連ガイドを読む →' : 'Read the related guide →' })]) : null,
         el('div', { className: 'result-footer' }, [
           el('span', { className: 'method-note', text: isJa ? q.methodJa : q.methodEn }),
           el('div', { className: 'calc-btn-group' }, [
             el('a', {
               className: 'btn btn-share btn-sm',
-              href: buildShareUrl(solvedCorrect, QUIZZES.length, isRight, q),
+              href: ofcQuizResultShareUrl(q.id, lang, solvedCorrect, QUIZZES.length, isJa ? q.tabJa : q.tabEn),
               target: '_blank',
               rel: 'noopener noreferrer',
               text: t.quiz_share_x
@@ -920,7 +944,12 @@
       nodes.push(resultBox);
     }
 
-    root.replaceChildren(...nodes);
+    const panel = el('div', {
+      id: 'quiz-panel',
+      role: 'tabpanel',
+      'aria-labelledby': `quiz-tab-${q.id}`
+    }, nodes.slice(1));
+    root.replaceChildren(headerBar, panel);
     ofcQuizLanguageLinks(q.id);
 
     if (focusTarget === 'tab') {
@@ -928,7 +957,7 @@
       if (activeTab) activeTab.focus();
     } else if (focusTarget === 'result') {
       const resultEl = root.querySelector('[data-testid="quiz-result"]');
-      if (resultEl) resultEl.focus({ preventScroll: true });
+      if (resultEl) ofcQuizRevealResult(resultEl);
     } else if (focusTarget === 'first-opt') {
       const firstOpt = root.querySelector('[data-quiz-opt]');
       if (firstOpt) firstOpt.focus();
@@ -1045,6 +1074,10 @@
   let lightboxTrigger = null;
   let lightboxCloseBtn = null;
 
+  const background = document.querySelectorAll('body > .skip-link, body > header, body > main, body > footer');
+  const previousInert = Array.from(background, node => node.inert);
+  const restoreBackground = () => background.forEach((node, i) => { node.inert = previousInert[i]; });
+
   function ensureLightboxCloseBtn() {
     if (!lightbox) return null;
     if (!lightboxCloseBtn) {
@@ -1070,6 +1103,7 @@
     lightboxImg.alt = alt || '';
     lightbox.inert = false;
     lightbox.classList.add('open');
+    for (const node of background) node.inert = true;
     lightbox.setAttribute('aria-hidden', 'false');
     if (closeBtn) {
       requestAnimationFrame(() => {
@@ -1080,6 +1114,7 @@
 
   function closeLightbox() {
     if (!lightbox || !lightbox.classList.contains('open')) return;
+    restoreBackground();
     const trigger = lightboxTrigger;
     lightboxTrigger = null;
     if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
@@ -1133,7 +1168,9 @@
 
     document.querySelectorAll('[data-shot]').forEach((img) => {
       const name = img.getAttribute('data-shot');
-      img.src = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261226`;
+      const url = `${ASSET_BASE}assets/${name}-${lang}.webp?v=20261226`;
+      if (img.tagName === 'SOURCE') img.srcset = url;
+      else img.src = url;
     });
     document.querySelectorAll('[data-chart]').forEach((img) => {
       const name = img.getAttribute('data-chart');
@@ -1160,11 +1197,6 @@
           e.preventDefault();
           return;
         }
-        const hash = window.location.hash;
-        if (hash && !btn.getAttribute('href').includes('#')) {
-          e.preventDefault();
-          window.location.href = `${btn.getAttribute('href')}${hash}`;
-        }
         return;
       }
       applyLang(targetLang);
@@ -1175,11 +1207,11 @@
     img.setAttribute('tabindex', '0');
     img.setAttribute('role', 'button');
     img.setAttribute('aria-haspopup', 'dialog');
-    img.addEventListener('click', () => openLightbox(img.src, img.alt, img));
+    img.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt, img));
     img.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        openLightbox(img.src, img.alt, img);
+        openLightbox(img.currentSrc || img.src, img.alt, img);
       }
     });
   });

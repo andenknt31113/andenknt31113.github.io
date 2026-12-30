@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
+    <meta name="apple-itunes-app" content="app-id=6757732173" />
     <title>Стратегия Фантазии (14–17 карт) в OFC Ананас | OFC Optimizer</title>
     <meta
       name="description"
@@ -35,7 +36,7 @@
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-v3-ru.jpg?v=20261226" />
     <link rel="icon" type="image/png" href="../../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
-    <link rel="stylesheet" href="../../styles.css?v=20261210-1" />
+    <link rel="stylesheet" href="../../styles.css?v=20261220-2" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,7 +44,7 @@
         "headline": "Стратегия Фантазии (14–17 карт) и повторной Фантазии в OFC Ананас",
         "description": "Практическое руководство по раскладке 14–17 карт в Фантазии и оценке стоимости повторной Фантазии в Китайском покере Ананас.",
         "datePublished": "2026-12-06",
-        "dateModified": "2026-12-24",
+        "dateModified": "2026-12-30",
         "inLanguage": "ru",
         "author": { "@type": "Organization", "name": "OFC Optimizer" },
         "publisher": { "@type": "Organization", "name": "OFC Optimizer" },
@@ -80,6 +81,7 @@
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Перейти к основному содержанию</a>
     <header class="site-header">
       <div class="container header-inner">
         <a class="brand" href="../">
@@ -103,7 +105,7 @@
       </div>
     </header>
 
-    <main class="section" style="border-top:0;padding-top:36px;">
+    <main id="main-content" tabindex="-1" class="section" style="border-top:0;padding-top:36px;">
       <div class="container article-wrap article-body">
         <nav class="breadcrumb" aria-label="Навигация">
           <a href="../">OFC Optimizer</a>
@@ -128,6 +130,15 @@
 
         <p><a class="gold" href="../?spot=queens#quiz">Дамы наверху или фулл-хаус внизу? Решить задачу бесплатно →</a></p>
 
+        <aside class="panel" style="margin:24px 0;padding:16px;" aria-labelledby="practice-spot-heading">
+          <h2 id="practice-spot-heading">Те же карты, разные правила Фантазии</h2>
+          <p>В Classic лучше пара дам, в Progressive — фулл-хаус. Доски и карты в двух задачах одинаковые; меняются только правила Фантазии.</p>
+          <div class="calc-btn-group">
+            <a class="btn btn-ghost btn-sm" href="../?spot=classic-queens#quiz">Решить в Classic →</a>
+            <a class="btn btn-ghost btn-sm" href="../?spot=progressive-queens#quiz">Решить в Progressive →</a>
+          </div>
+        </aside>
+
         <h2>1. Сколько роялти можно отдать ради повторной Фантазии?</h2>
         <p>
           Повторная Фантазия даётся за <strong>Сет (222+) наверху</strong> или <strong>Каре+ внизу</strong>. Принимайте решение по реальной ценности следующей Фантазии (с учётом ответной ФЛ соперника и кэпа стека):
@@ -151,6 +162,8 @@
           </table>
         </div>
 
+        <p>Данные для этой таблицы и сравнение разных глубин стека — в <a href="../fantasyland-ev-guide/">гайде по ожидаемой ценности Фантазии</a>.</p>
+
         <h2>2. Четыре шага безошибочной раскладки 14–17 карт</h2>
         <ol>
           <li><strong>Шаг 1 — Проверьте наличие повтора (Каре+ внизу или Сет наверху):</strong> сначала найдите лучший вариант с повтором и зафиксируйте его суммарные роялти.</li>
@@ -158,6 +171,29 @@
           <li><strong>Шаг 3 — Сравните разницу с таблицей выше:</strong> если жертва роялти меньше истинного EV следующей Фантазии — берите повтор; если больше — забирайте роялти и скуп сейчас.</li>
           <li><strong>Шаг 4 — Учитывайте открытую доску оппонента:</strong> если у соперника уже собрано сильное поле, используйте режим «Против оппонента» в солвере Фантазии OFC Optimizer, чтобы выиграть максимум линий и скуп.</li>
         </ol>
+
+        <p>Чтобы применить эти шаги, разберите <a href="../refantasy-guide/">пример выбора между повтором Фантазии и роялти</a>.</p>
+
+        <h2>3. Две раздачи для практики в солвере</h2>
+        <p>Откройте пример: карты уже будут в солвере Фантазии. Сравните раскладки, прежде чем смотреть результат.</p>
+        <div class="flip-grid">
+          <div class="flip-card">
+            <h3>Раздача 1: 14 карт</h3>
+            <p>
+              <code>A♥ A♦ K♣ Q♥ Q♣ Q♠ 8♦ 2♥ 9♥ 9♣ 9♠ 4♦ 4♥ 3♥</code><br />
+              Сравните два фулл-хауса с раскладкой, где наверху AA, а в середине — сет.
+            </p>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru&amp;cards=Ah,Ad,Kc,Qh,Qc,Qs,8d,2h,9h,9c,9s,4d,4h,3h" target="_blank" rel="noopener">Открыть 14 карт в солвере ↗</a>
+          </div>
+          <div class="flip-card gold">
+            <h3>Раздача 2: 15 карт, в том числе джокер</h3>
+            <p>
+              <code>JK1 A♠ K♠ Q♠ J♠ 9♠ K♥ K♦ 8♥ 8♦ 8♣ 5♣ 5♦ 2♠ 3♣</code><br />
+              Сравните роял-флеш внизу с раскладкой, где наверху три короля.
+            </p>
+            <a class="btn btn-gold btn-sm" href="https://app.ofcoptimizer.com/?mode=solver&amp;lang=ru&amp;cards=JK1,As,Ks,Qs,Js,9s,Kh,Kd,8h,8d,8c,5c,5d,2s,3c" target="_blank" rel="noopener">Открыть 15 карт в солвере ↗</a>
+          </div>
+        </div>
 
         <section class="section" style="padding-bottom:12px;margin-top:32px;">
           <div class="cta-banner">
@@ -189,6 +225,6 @@
         </div>
       </div>
     </footer>
-    <script src="../../entry.js?v=20261212-1"></script>
+    <script src="../../entry.js?v=20261224-1"></script>
   </body>
 </html>
