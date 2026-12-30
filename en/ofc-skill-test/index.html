@@ -132,12 +132,12 @@
           <span>5-Spot OFC Skill Test</span>
         </nav>
 
-        <div class="eyebrow">PLAYABLE 5-SPOT DIAGNOSTIC · ALL 99 LEGAL MOVES SOLVED</div>
+        <div class="eyebrow">PLAYABLE 5-SPOT DIAGNOSTIC · 54-CARD ULTIMATE · 200PT</div>
         <h1 class="hero-title" style="font-size:clamp(1.7rem,4vw,2.5rem);margin-bottom:12px;">
           Playable 5-Spot <span class="gold">OFC Skill Test</span>
         </h1>
         <p class="lead" style="margin-bottom:14px;">
-          <strong>Place real cards onto Top, Middle, and Bottom</strong> across Streets 1–4 just like the app. Every legal placement is graded by our WASM solver to compute your <strong>Total EV, Total ΔEV, Rank S–D</strong>, and a downloadable <strong>1200×630 PNG score card</strong>.
+          Unified under the standard <strong>54-Card (2 Jokers) · Ultimate · 200pt Heads-Up</strong> rules. <strong>Place real cards onto Top, Middle, and Bottom</strong> across Streets 1–4 just like the app—every legal placement (99 moves total) is graded by our WASM solver for <strong>Total EV, Total ΔEV, Rank S–D</strong>, and a downloadable <strong>1200×630 PNG score card</strong>.
         </p>
         <div class="hero-ctas" style="margin-bottom:20px;">
           <a class="btn btn-gold" href="https://app.ofcoptimizer.com/?mode=skill-test&amp;lang=en" target="_blank" rel="noopener">Launch in the Full Web App (Drag &amp; Tap · Free) ↗</a>
@@ -149,25 +149,24 @@
               <p>Loading the interactive OFC board. If JavaScript is disabled, you can review the five benchmark streets in our strategy guides:</p>
               <ul>
                 <li><a class="gold" href="../mid-game-and-endgame/">S1 Foundation (Avoiding the Early Top KK Trap)</a></li>
-                <li><a class="gold" href="../joker-on-top/">S2 Joker Top Slots &amp; S3 Kicker Precision</a></li>
-                <li><a class="gold" href="../fantasyland-strategy/">S3 52-Card Classic FL Rule Adaptation (QQ vs Full House)</a></li>
-                <li><a class="gold" href="../three-player-ofc/">S4 3-Way Endgame &amp; Double-Foul Prevention</a></li>
+                <li><a class="gold" href="../joker-on-top/">S2 Joker Top Slots · S3 Kicker Math &amp; Quads vs Foul Trap</a></li>
+                <li><a class="gold" href="../fantasyland-strategy/">S4 Final Draw: 54-Card Ultimate 200pt QQ FL vs Quads &amp; Scoop</a></li>
               </ul>
             </div>
           </div>
         </section>
 
         <section class="article-body" style="margin-top:36px;">
-          <h2>Five Real Streets, Every Legal Placement Graded</h2>
+          <h2>Five Real Streets (All 54-Card Ultimate · 200pt HU)</h2>
           <p>
-            Instead of multiple-choice guesses, you choose <strong>which two cards to place on Top, Middle, or Bottom and which card to discard</strong>. All 99 legal placements across the five spots are precomputed by our Web WASM solver, so small inaccuracies (−0.62 pt) and huge blunders (−77.38 pt) weigh accurately in your final Total EV rank.
+            Instead of multiple-choice guesses, you choose <strong>which two cards to place on Top, Middle, or Bottom and which card to discard</strong>. Every spot uses the mainstream 54-card Ultimate 200pt ruleset with all 99 legal placements precomputed by our Web WASM solver, so small kicker inaccuracies (−0.62 pt), mid-street foul traps (−6.27 pt), and final-street FL vs royalty decisions (−5.29 pt) weigh accurately in your Total EV rank.
           </p>
           <ul>
-            <li><strong>Q1 Street 1 (54c Ultimate)</strong>: Avoiding the early Top KK foul trap before building your Bottom foundation (27 legal moves).</li>
-            <li><strong>Q2 Street 2 (54c Ultimate)</strong>: Placing Q♣ next to a Top Joker vs discarding it to keep two open Top slots (24 legal moves).</li>
-            <li><strong>Q3 Street 3 (54c Ultimate)</strong>: Why placing 2♠ next to JK 9♦ beats 4♦ when Middle can finish on 33 (21 legal moves).</li>
-            <li><strong>Q4 Street 3 (52c Classic)</strong>: Adjusting when every Fantasyland entry receives 14 cards (21 legal moves).</li>
-            <li><strong>Q5 Street 4 (52c 3-Way)</strong>: Finishing cleanly without paying a −77.38 pt double foul to two completed opponents (6 legal moves).</li>
+            <li><strong>Q1 Street 1 (OOP)</strong>: Avoiding the early Top KK foul trap before building your Bottom foundation (27 legal moves).</li>
+            <li><strong>Q2 Street 2 (IP)</strong>: Placing Q♣ next to a Top Joker vs discarding it to keep two open Top slots (24 legal moves).</li>
+            <li><strong>Q3 Street 3 (OOP)</strong>: Why placing 2♠ next to JK 9♦ beats 4♦ when Middle can finish on 33 (21 legal moves).</li>
+            <li><strong>Q4 Street 3 (OOP)</strong>: Completing Middle Straight + Bottom Quads (0% foul) vs rushing JK to Top into a 58% foul trap (21 legal moves).</li>
+            <li><strong>Q5 Street 4 (IP · Final Draw)</strong>: Why Quads + 3-row Scoop beats locking QQ Fantasyland by +5.29 pt at 200pt Ultimate (6 legal moves).</li>
           </ul>
           <p>
             Want more practice? Browse all <a class="gold" href="../guides/">21 free OFC Pineapple guides</a> or play <a class="gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=en" target="_blank" rel="noopener">Today’s Daily Spot (Free) ↗</a>.
@@ -196,9 +195,9 @@
       </div>
     </footer>
 
-    <script src="../../quiz-link.js?v=1" defer></script>
-    <script src="../../skill-test-data.js?v=1" defer></script>
-    <script src="../../skill-test.js?v=2" defer></script>
+    <script src="../../quiz-link.js?v=2" defer></script>
+    <script src="../../skill-test-data.js?v=2" defer></script>
+    <script src="../../skill-test.js?v=3" defer></script>
     <script src="../../entry.js?v=20261224-1" defer></script>
   </body>
 </html>

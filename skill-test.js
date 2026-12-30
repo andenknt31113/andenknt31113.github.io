@@ -22,101 +22,101 @@ const OFC_SKILL_SPOT_COPY = {
   's1-kk-trap': {
     ja: {
       title: 'S1：トップに K♠、引き札に K♥・6♠・3♠。どこに置く？',
-      sub: '2人卓・54枚 Ultimate・先手（OOP）・スタック無制限。3 枚から 2 枚を盤面へ置き、残り 1 枚を捨てよう。',
-      explain: '最善は 3♠・6♠ をボトムへ置いて K♥ を捨てる手（EV +3.38、ファウル率 19.7%）。ミドル・ボトムの土台がないまま K♥→トップで KK を早置きするとファウル率が 58.4% へ跳ね上がり −1.26 pt の損になります。',
-      method: 'WASM ソルバー全 27 合法手（deep）・54枚 Ultimate・1対1実戦 FL テーブル'
+      sub: '2人卓・54枚 Ultimate・200pt・先手（OOP）。3 枚から 2 枚を盤面へ置き、残り 1 枚を捨てよう。',
+      explain: '最善は 3♠・6♠ をボトムへ置いて K♥ を捨てる手（EV +3.18、ファウル率 19.5%）。ミドル・ボトムの土台がないまま K♥→トップで KK を早置きするとファウル率が 58.1% へ跳ね上がり −1.42 pt の損になります。',
+      method: 'WASM ソルバー全 27 合法手（deep）・54枚 Ultimate · 200pt'
     },
     en: {
       title: 'S1: K♠ on Top, dealt K♥ 6♠ 3♠ — how do you place them?',
-      sub: 'Heads-Up · 54-Card Ultimate · OOP · No stack cap. Place 2 of the 3 cards on your board and discard 1.',
-      explain: 'Best move is 3♠ & 6♠ to Bottom, discarding K♥ (EV +3.38, 19.7% foul). Making KK early on Top without Middle/Bottom foundation spikes foul risk to 58.4% and costs −1.26 pt EV.',
-      method: 'Web WASM Solver (all 27 legal moves, deep) · 54-Card Ultimate · True 1-on-1 FL Table'
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · OOP. Place 2 of the 3 cards on your board and discard 1.',
+      explain: 'Best move is 3♠ & 6♠ to Bottom, discarding K♥ (EV +3.18, 19.5% foul). Making KK early on Top without Middle/Bottom foundation spikes foul risk to 58.1% and costs −1.42 pt EV.',
+      method: 'Web WASM Solver (all 27 legal moves, deep) · 54-Card Ultimate · 200pt'
     },
     ru: {
       title: 'S1: K♠ наверху, пришли K♥ 6♠ 3♠ — куда положить карты?',
-      sub: '1-на-1 · 54 карты Ultimate · OOP · без лимита стека. Положите 2 карты на доску и сбросьте 1.',
-      explain: 'Лучший ход — 3♠ и 6♠ вниз со сбросом K♥ (EV +3.38, фол 19.7%). Ранняя пара KK наверху без опоры в середине и низу поднимает риск фола до 58.4% и теряет −1.26 pt EV.',
-      method: 'Веб-солвер WASM (все 27 легальных ходов, deep) · 54 карты Ultimate'
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · OOP. Положите 2 карты на доску и сбросьте 1.',
+      explain: 'Лучший ход — 3♠ и 6♠ вниз со сбросом K♥ (EV +3.18, фол 19.5%). Ранняя пара KK наверху без опоры в середине и низу поднимает риск фола до 58.1% и теряет −1.42 pt EV.',
+      method: 'Веб-солвер WASM (все 27 легальных ходов, deep) · 54 карты Ultimate · 200pt'
     }
   },
   'pro-d3-s2-11': {
     ja: {
       title: 'S2：トップに JK、引き札に Q♣・6♦・2♥。Q♣ は置く？ 捨てる？',
-      sub: '2人卓・54枚 Ultimate・後手（IP）・スタック無制限。ボトムは 9・7 のツーペア。2 枚を盤面へ配置しよう。',
-      explain: '最善は 6♦ と 2♥ をミドルへ置き、Q♣ を捨てる手（EV +15.25、ファウル率 2.8%）。トップの 2 枠を空けておくことで KK・AA の上位ファンタジーを残せます（Q♣→トップは +13.05 で −2.20 pt 差）。',
-      method: '終盤厳密計算（全 24 合法手）・54枚 Ultimate・1対1実戦 FL テーブル'
+      sub: '2人卓・54枚 Ultimate・200pt・後手（IP）。ボトムは 9・7 のツーペア。2 枚を盤面へ配置しよう。',
+      explain: '最善は 6♦ と 2♥ をミドルへ置き、Q♣ を捨てる手（EV +14.98、ファウル率 2.7%）。トップの 2 枠を空けておくことで KK・AA の上位ファンタジーを残せます（Q♣→トップは +12.95 で −2.03 pt 差）。',
+      method: '終盤厳密計算（全 24 合法手）・54枚 Ultimate · 200pt'
     },
     en: {
       title: 'S2: Joker on Top, dealt Q♣ 6♦ 2♥ — place Q♣ or discard it?',
-      sub: 'Heads-Up · 54-Card Ultimate · IP · No stack cap. Bottom holds 9s & 7s two pair. Place 2 cards on your board.',
-      explain: 'Best move puts 6♦ and 2♥ in the Middle and discards Q♣ (EV +15.25, 2.8% foul). Leaving two open Top slots preserves KK/AA Fantasyland equity (+2.20 pt over placing Q♣ on Top).',
-      method: 'Exact S2 Solver (all 24 legal moves) · 54-Card Ultimate · True 1-on-1 FL Table'
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · IP. Bottom holds 9s & 7s two pair. Place 2 cards on your board.',
+      explain: 'Best move puts 6♦ and 2♥ in the Middle and discards Q♣ (EV +14.98, 2.7% foul). Leaving two open Top slots preserves KK/AA Fantasyland equity (+2.03 pt over placing Q♣ on Top).',
+      method: 'Exact S2 Solver (all 24 legal moves) · 54-Card Ultimate · 200pt'
     },
     ru: {
       title: 'S2: Джокер наверху, пришли Q♣ 6♦ 2♥ — ставить Q♣ или сбросить?',
-      sub: '1-на-1 · 54 карты Ultimate · IP · без лимита стека. Внизу две пары 9 и 7. Разложите 2 карты на доску.',
-      explain: 'Лучший ход — 6♦ и 2♥ в середину, а Q♣ в сброс (EV +15.25, фол 2.8%). Два пустых слота наверху сохраняют шансы на KK/AA Фантазию (+2.20 pt к постановке Q♣ наверх).',
-      method: 'Точный расчёт S2 (все 24 легальных хода) · 54 карты Ultimate'
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · IP. Внизу две пары 9 и 7. Разложите 2 карты на доску.',
+      explain: 'Лучший ход — 6♦ и 2♥ в середину, а Q♣ в сброс (EV +14.98, фол 2.7%). Два пустых слота наверху сохраняют шансы на KK/AA Фантазию (+2.03 pt к постановке Q♣ наверх).',
+      method: 'Точный расчёт S2 (все 24 легальных хода) · 54 карты Ultimate · 200pt'
     }
   },
   'pro-d3-s3-02': {
     ja: {
       title: 'S3：トップ「JK・9♦」の残り 1 枠。4♦・3♥・2♠ をどう配置する？',
-      sub: '2人卓・54枚 Ultimate・先手（OOP）・残り 1 ストリート。ボトムはクラブ 4 枚のフラッシュ待ち。',
-      explain: '最善は 2♠→トップ、3♥→ミドル（捨て 4♦、EV −18.90）。ミドルが 33 で止まったときに 2♠ ならジョーカーで 22 を作って相手の A ハイに勝てます（4♦→トップは 44 が 33 を超えるため −0.62 pt 損）。',
-      method: '終盤厳密計算（全 21 合法手）・54枚 Ultimate・上級実戦スポット'
+      sub: '2人卓・54枚 Ultimate・200pt・先手（OOP）・残り 1 ストリート。ボトムはクラブ 4 枚のフラッシュ待ち。',
+      explain: '最善は 2♠→トップ、3♥→ミドル（捨て 4♦、EV −18.54）。ミドルが 33 で止まったときに 2♠ ならジョーカーで 22 を作って相手の A ハイに勝てます（4♦→トップは 44 が 33 を超えるため −0.62 pt 損）。',
+      method: '終盤厳密計算（全 21 合法手）・54枚 Ultimate · 200pt'
     },
     en: {
       title: 'S3: Top holds JK 9♦, dealt 4♦ 3♥ 2♠ — set your Street 3 cards',
-      sub: 'Heads-Up · 54-Card Ultimate · OOP · 1 street left. Bottom has a 4-card club flush draw.',
-      explain: 'Best move puts 2♠ on Top and 3♥ in the Middle, discarding 4♦ (EV −18.90). When Middle finishes on 33, the smaller 2♠ lets the Joker make 22 to beat Ace-high (+0.62 pt over 4♦ on Top, where 44 would foul).',
-      method: 'Exact S3 Solver (all 21 legal moves) · 54-Card Ultimate · Master Spot'
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · OOP · 1 street left. Bottom has a 4-card club flush draw.',
+      explain: 'Best move puts 2♠ on Top and 3♥ in the Middle, discarding 4♦ (EV −18.54). When Middle finishes on 33, the smaller 2♠ lets the Joker make 22 to beat Ace-high (+0.62 pt over 4♦ on Top, where 44 would foul).',
+      method: 'Exact S3 Solver (all 21 legal moves) · 54-Card Ultimate · 200pt'
     },
     ru: {
       title: 'S3: Наверху JK 9♦, пришли 4♦ 3♥ 2♠ — разложите 3-ю улицу',
-      sub: '1-на-1 · 54 карты Ultimate · OOP · осталась 1 улица. Внизу 4 трефы на флеш.',
-      explain: 'Лучший ход — 2♠ наверх и 3♥ в середину, сброс 4♦ (EV −18.90). Если середина останется парой 33, двойка позволяет джокеру собрать 22 и побить туз-хай соперника (+0.62 pt к 4♦ наверху).',
-      method: 'Точный расчёт S3 (все 21 легальный ход) · 54 карты Ultimate'
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · OOP · осталась 1 улица. Внизу 4 трефы на флеш.',
+      explain: 'Лучший ход — 2♠ наверх и 3♥ в середину, сброс 4♦ (EV −18.54). Если середина останется парой 33, двойка позволяет джокеру собрать 22 и побить туз-хай соперника (+0.62 pt к 4♦ наверху).',
+      method: 'Точный расчёт S3 (все 21 легальный ход) · 54 карты Ultimate · 200pt'
     }
   },
-  'classic-queens': {
+  'pro-d2-s3-08': {
     ja: {
-      title: 'S3（52枚 Classic）：9♠・Q♦・J♥ で QQ 確定か、下段フルハウスか？',
-      sub: '2人卓・52枚ジョーカーなし・Classic（QQ 以上はすべて 14 枚）・後手（IP）。2 枚を盤面へ置こう。',
-      explain: 'Classic ではどの FL 役も一律 14 枚。そのため Q♦→トップ、9♠→ボトム（捨て J♥）で 100% FL を確定する手が最善（EV +26.48、下段フルハウス +24.78 より +1.70 pt 有利）。',
-      method: '終盤厳密計算（全 21 合法手）・52枚 Classic・1対1実戦 FL テーブル'
+      title: 'S3：トップ Q♣・中段 3-4-5-6・下段 JJJ。K♥・7♥・JK はどう置く？',
+      sub: '2人卓・54枚 Ultimate・200pt・先手（OOP）。JK はトップで QQ か、ボトムでフォーカードか？',
+      explain: '最善は 7♥→ミドル（ストレート完成）＋ JK→ボトム（JJJJ フォーカード +10pt、捨て K♥）で EV +5.73（ファウル率 0.0%、FL 率 38.0%）。JK→トップで QQ を急ぐと、下段 JJJ が中段ストレートに負けてファウル率 58.1%・EV −0.54（−6.27 pt 損）へ転落します。',
+      method: '終盤厳密計算（全 21 合法手）・54枚 Ultimate · 200pt'
     },
     en: {
-      title: 'S3 (52-Card Classic): Dealt 9♠ Q♦ J♥ — lock QQ or make a full house?',
-      sub: 'Heads-Up · 52-Card No Jokers · Classic FL (flat 14 cards) · IP. Place 2 cards on your board.',
-      explain: 'Under Classic rules, every Fantasyland tier deals 14 cards. Locking 100% FL with Q♦ on Top and 9♠ on Bottom (discarding J♥) leads at +26.48 EV (+1.70 pt over the bottom full house).',
-      method: 'Exact S3 Solver (all 21 legal moves) · 52-Card Classic · True 1-on-1 FL Table'
+      title: 'S3: Top Q♣ · Mid 3-4-5-6 · Bot JJJ, dealt K♥ 7♥ JK — where does the Joker go?',
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · OOP. Put JK on Top for QQ or on Bottom for Quads?',
+      explain: 'Best move completes the Middle straight (7♥) and puts JK on Bottom for JJJJ Quads (+10 royalty, discard K♥): EV +5.73, 0.0% foul, 38.0% FL. Slamming JK on Top leaves Bottom trips behind the Middle straight—58.1% foul and EV −0.54 (−6.27 pt loss).',
+      method: 'Exact S3 Solver (all 21 legal moves) · 54-Card Ultimate · 200pt'
     },
     ru: {
-      title: 'S3 (52 карты Classic): Пришли 9♠ Q♦ J♥ — пара дам или фулл-хаус?',
-      sub: '1-на-1 · 52 карты без джокеров · Classic FL (всегда 14 карт) · IP. Положите 2 карты на доску.',
-      explain: 'В Classic любая Фантазия даёт 14 карт. Гарантированный вход парой дам (Q♦ наверх, 9♠ вниз, сброс J♥) лидирует с EV +26.48 (+1.70 pt к фулл-хаусу внизу).',
-      method: 'Точный расчёт S3 (все 21 легальный ход) · 52 карты Classic'
+      title: 'S3: Верх Q♣ · Мид 3-4-5-6 · Низ JJJ, пришли K♥ 7♥ JK — куда джокера?',
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · OOP. Поставить JK наверх под QQ или вниз в каре?',
+      explain: 'Лучший ход — 7♥ в середину (стрит) и JK вниз в каре валетов (+10, сброс K♥): EV +5.73, фол 0.0%, FL 38.0%. Если поставить JK наверх, сет внизу проигрывает стриту в середине — фол взлетает до 58.1%, EV −0.54 (−6.27 pt).',
+      method: 'Точный расчёт S3 (все 21 легальный ход) · 54 карты Ultimate · 200pt'
     }
   },
-  'three-way-final': {
+  's4-ultimate-quads-scoop': {
     ja: {
-      title: 'S4（3人卓・最終手）：K♣・4♥・T♣ でファウルを防いで完成させよう',
-      sub: '3人卓（3-Way）・52枚 Classic・BTN・最終ストリート。相手 2 人は配置完了済み。残る上段 1 枠・下段 1 枠を埋めよう。',
-      explain: '4♥ をボトムへ置けばフルハウスが完成し、中段 QQQ を上回って大勝（EV +61.38、清算 +42 pt）。上段は K♣ でも T♣ でも同点最善。ファウルすると相手 2 人に支払うため −16.00（−77.38 pt 差）へ転落します。',
-      method: '最終ストリート全 6 合法手厳密評価・52枚 Classic・3人卓（3-Way）'
+      title: 'S4（最終手）：トップ Q♦・6♠、下段 TTT。JK・A♦・3♣ でどう締める？',
+      sub: '2人卓・54枚 Ultimate・200pt・後手（IP）・最終ストリート。相手は配置完了済み。QQ FL か、フォーカード＋スクープか？',
+      explain: '最善は A♦→トップ＋JK→ボトム（捨て 3♣）で EV +12.00（TTTT フォーカード +10pt＋3段全勝スクープ +6pt）。54枚 Ultimate（200pt）では QQ の FL 価値が +2.71 pt と軽いため、JK→トップで QQ FL を確定する手は +6.71（−5.29 pt 損）にとどまります。',
+      method: '最終ストリート全 6 合法手厳密評価・54枚 Ultimate · 200pt'
     },
     en: {
-      title: 'S4 (3-Way Final Draw): Place K♣ 4♥ T♣ to finish without fouling',
-      sub: '3-Way · 52-Card Classic · BTN · Final street. Both opponents are done. Fill your last Top and Bottom slots.',
-      explain: 'Placing 4♥ on Bottom completes a 9s full house to beat Middle trips (EV +61.38, +42 settlement). K♣ and T♣ tie on Top as #1. Fouling pays both opponents and drops to −16.00 (−77.38 pt swing).',
-      method: 'Exact Final-Street Evaluation (all 6 legal moves) · 52-Card Classic · 3-Way'
+      title: 'S4 (Final Draw): Top Q♦ 6♠ · Bot TTT, dealt JK A♦ 3♣ — finish the hand',
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · IP · Final street. Opponent is done. Lock QQ FL or take Quads + Scoop?',
+      explain: 'Best move puts A♦ on Top and JK on Bottom (discard 3♣) for EV +12.00 (TTTT Quads +10 royalty & 3-row scoop). In 54-card Ultimate at 200pt, QQ FL is only worth +2.71 pt, so putting JK on Top for QQ FL drops to +6.71 (−5.29 pt loss).',
+      method: 'Exact Final-Street Evaluation (all 6 legal moves) · 54-Card Ultimate · 200pt'
     },
     ru: {
-      title: 'S4 (финал 3-Way): Разложите K♣ 4♥ T♣ без фола',
-      sub: '3-Way · 52 карты Classic · BTN · последняя улица. Оба соперника закрыли доски. Заполните верх и низ.',
-      explain: '4♥ внизу собирает фулл-хаус старше сета дам в середине (EV +61.38, расчёт +42). K♣ и T♣ наверху делят #1 место. Фол стоит оплаты обоим соперникам и обваливает EV до −16.00 (−77.38 pt).',
-      method: 'Точный перебор всех 6 легальных ходов · 52 карты Classic · 3-Way'
+      title: 'S4 (финал): Верх Q♦ 6♠ · Низ TTT, пришли JK A♦ 3♣ — закройте доску',
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · IP · последняя улица. Соперник закрыл доску. Фантазия QQ или каре со скупом?',
+      explain: 'Лучший ход — A♦ наверх и JK вниз (сброс 3♣) с EV +12.00 (каре десяток +10 и скуп по всем линиям). В 54-карточном Ultimate на 200pt Фантазия QQ стоит лишь +2.71 pt, поэтому JK наверх даёт только +6.71 (−5.29 pt потери).',
+      method: 'Точный перебор всех 6 легальных ходов · 54 карты Ultimate · 200pt'
     }
   }
 };
@@ -124,30 +124,31 @@ const OFC_SKILL_SPOT_COPY = {
 const OFC_SKILL_UI = {
   ja: {
     pillars: {
-      's1-foundation': 'S1 土台構築（54枚）',
+      's1-foundation': 'S1 土台構築',
       'joker-slots': 'S2 JK・上段枠管理',
       'foul-kicker': 'S3 キッカー・ファウル精度',
-      'classic-fl': 'S3 52枚 Classic ルール',
-      'three-way': 'S4 3人卓・終盤清算'
+      'quads-vs-foul': 'S3 フォーカード vs ファウル罠',
+      'ultimate-endgame': 'S4 最終手：QQ FL vs スクープ'
     },
     pillarShort: {
       's1-foundation': 'S1土台',
       'joker-slots': 'S2 JK',
       'foul-kicker': 'S3精度',
-      'classic-fl': 'S3 52c',
-      'three-way': 'S4 3人'
+      'quads-vs-foul': 'S3罠',
+      'ultimate-endgame': 'S4終盤'
     },
     grades: {
-      S: { title: 'ソルバー級（ランク S）', summary: '全 5 問のトータル ΔEV ロスが 1.00 pt 以内。初手後の中盤から 3 人卓終盤まで実戦最強レベルの判断力です。' },
+      S: { title: 'ソルバー級（ランク S）', summary: '全 5 問のトータル ΔEV ロスが 1.00 pt 以内。54枚 Ultimate（200pt）の序盤から最終手まで実戦最強レベルの判断力です。' },
       A: { title: '上級レギュラー（ランク A）', summary: 'トータル EV の取りこぼしが非常に少なく、高い精度で最適手に迫っています。最大のリークを 1 つ潰せば S ランクです。' },
-      B: { title: '実戦中級（ランク B）', summary: '大きなファウル事故は避けられていますが、ジョーカー枠やルール差で合計数点分の期待値を取りこぼしています。' },
+      B: { title: '実戦中級（ランク B）', summary: '大きなファウル事故は避けられていますが、ジョーカー枠や終盤の FL vs ロイヤリティ判断で合計数点分の期待値を取りこぼしています。' },
       C: { title: '改善余地あり（ランク C）', summary: '中終盤の数スポットで大きめの期待値ロスが発生しています。下の弱点スポットをソルバーで復習すると一気に伸びます。' },
       D: { title: '基礎固めフェーズ（ランク D）', summary: 'ファウル回避や土台作りの見直しで大幅に EV が改善する段階です。まずは最大の失点局面から確認しましょう。' }
     },
     deck52: '52枚・ジョーカーなし',
     deck54: '54枚・ジョーカー2枚',
+    stack200: '200pt スタック',
     stackInf: 'スタック無制限',
-    streetTag: (s) => `ストリート${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
+    streetTag: (s) => `ストリート${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `問題 ${i} / ${n}`,
     runningEv: (loss) => `累計 ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: '相手の公開盤面',
@@ -205,7 +206,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'あなたの配置：',
     bestPrefix: '最善手：',
     discShort: '捨',
-    disclaimer: '※ ランク（S〜D）は、この診断に収録された 5 つのソルバー検証済み局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 99 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
+    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）5 局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 99 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
     appBoxTitle: '自分の実戦ハンドも同じ操作感で毎日無料解析',
     appBoxDesc: '登録不要の Web 版・オフライン動作の iPhone アプリで、通常ハンド解析（1 日 1 回無料）・AI 1 局レビュー（1 日 1 局無料）・今日の 1 問が使えます。',
     appWebBtn: 'Web ソルバーを開く ↗',
@@ -216,35 +217,36 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: '最大のリーク',
     canvasCleanLabel: '全問 #1 最善手 · 0.00 PT LOSS',
-    canvasFootNote: '5 局面の全合法手 WASM ソルバー採点（トータル ΔEV 判定）',
+    canvasFootNote: '54枚 Ultimate · 200pt · 全 99 合法手 WASM ソルバー採点（トータル ΔEV 判定）',
     canvasShortUrl: 'ofcoptimizer.com/ofc-skill-test/'
   },
   en: {
     pillars: {
-      's1-foundation': 'S1 Foundation (54c)',
+      's1-foundation': 'S1 Foundation',
       'joker-slots': 'S2 Joker & Top Slots',
       'foul-kicker': 'S3 Kicker & Foul Math',
-      'classic-fl': 'S3 52-Card Classic FL',
-      'three-way': 'S4 3-Way Endgame'
+      'quads-vs-foul': 'S3 Quads vs Foul Trap',
+      'ultimate-endgame': 'S4 Endgame: QQ FL vs Scoop'
     },
     pillarShort: {
       's1-foundation': 'S1 Base',
       'joker-slots': 'S2 JK',
       'foul-kicker': 'S3 Math',
-      'classic-fl': 'S3 52c',
-      'three-way': 'S4 3W'
+      'quads-vs-foul': 'S3 Trap',
+      'ultimate-endgame': 'S4 End'
     },
     grades: {
-      S: { title: 'Solver-Level (Rank S)', summary: 'Under 1.00 pt total EV loss across all five streets. Sharp, disciplined placement from Street 1 through 3-way endgames.' },
+      S: { title: 'Solver-Level (Rank S)', summary: 'Under 1.00 pt total EV loss across all five 54-card Ultimate (200pt) streets. Sharp, disciplined placement from Street 1 to the final draw.' },
       A: { title: 'Sharp Regular (Rank A)', summary: 'Very low total EV loss across the 5 spots. Plugging your single biggest leak brings you right to Rank S.' },
-      B: { title: 'Solid Grinder (Rank B)', summary: 'Clean foul discipline overall, with a few points of EV left on the table in Joker slots, rule shifts, or early structure.' },
+      B: { title: 'Solid Grinder (Rank B)', summary: 'Clean foul discipline overall, with a few points of EV left on the table in Joker slots, FL vs royalty tradeoffs, or early structure.' },
       C: { title: 'Developing Player (Rank C)', summary: 'Noticeable EV leaks surfaced across key mid/late streets. Review your biggest leak in the solver below for the fastest gain.' },
       D: { title: 'Foundation Stage (Rank D)', summary: 'Huge upside ahead—tightening foul prevention and row structure will lift your total EV right away.' }
     },
     deck52: '52 cards · no jokers',
     deck54: '54 cards · two jokers',
+    stack200: '200pt stack',
     stackInf: 'No stack cap',
-    streetTag: (s) => `Street ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
+    streetTag: (s) => `Street ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Spot ${i} / ${n}`,
     runningEv: (loss) => `Running ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: 'Opponent Board',
@@ -302,7 +304,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Your play: ',
     bestPrefix: 'Best: ',
     discShort: 'disc',
-    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 solver-verified spots (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt), not measured live winrate. Every legal placement (99 moves total) is precomputed by the same Web WASM solver.',
+    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 54-card Ultimate (200pt, HU) spots (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt), not measured live winrate. Every legal placement (99 moves total) is precomputed by the same Web WASM solver.',
     appBoxTitle: 'Analyze your own hands free every day',
     appBoxDesc: 'Same board workflow on Web (no signup) and offline iPhone app: 1 free hand solve, 1 AI full-hand review, and a new Daily Spot daily.',
     appWebBtn: 'Open Web Solver ↗',
@@ -313,35 +315,36 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'BIGGEST LEAK',
     canvasCleanLabel: 'ALL 5 OPTIMAL · 0.00 PT LOSS',
-    canvasFootNote: 'Graded across all 99 legal placements via Web WASM solver',
+    canvasFootNote: '54-Card Ultimate · 200pt · All 99 legal placements graded via WASM solver',
     canvasShortUrl: 'ofcoptimizer.com/en/ofc-skill-test/'
   },
   ru: {
     pillars: {
-      's1-foundation': 'S1 База (54 карты)',
+      's1-foundation': 'S1 База',
       'joker-slots': 'S2 Джокер и верх',
       'foul-kicker': 'S3 Кикер и фол',
-      'classic-fl': 'S3 52 карты Classic',
-      'three-way': 'S4 Финал 3-Way'
+      'quads-vs-foul': 'S3 Каре против фола',
+      'ultimate-endgame': 'S4 Финал: QQ FL vs скуп'
     },
     pillarShort: {
       's1-foundation': 'S1 База',
       'joker-slots': 'S2 JK',
-      'foul-kicker': 'S3 Фол',
-      'classic-fl': 'S3 52к',
-      'three-way': 'S4 3W'
+      'foul-kicker': 'S3 Кик',
+      'quads-vs-foul': 'S3 Каре',
+      'ultimate-endgame': 'S4 Фин'
     },
     grades: {
-      S: { title: 'Уровень солвера (Ранг S)', summary: 'Суммарная потеря EV не выше 1.00 pt за все 5 спотов. Точная игра от улицы 1 до финала на троих.' },
+      S: { title: 'Уровень солвера (Ранг S)', summary: 'Суммарная потеря EV не выше 1.00 pt за все 5 спотов 54-карточного Ultimate (200pt). Точная игра от улицы 1 до финала.' },
       A: { title: 'Сильный регуляр (Ранг A)', summary: 'Минимальная потеря EV на дистанции 5 задач. Устраните главный лик — и вы в ранге S.' },
-      B: { title: 'Уверенный игрок (Ранг B)', summary: 'Хороший контроль фолов, но в слотах под джокера или смене правил уходит несколько очков EV.' },
+      B: { title: 'Уверенный игрок (Ранг B)', summary: 'Хороший контроль фолов, но в слотах под джокера или выборе между QQ FL и бонусами уходит несколько очков EV.' },
       C: { title: 'Есть над чем работать (Ранг C)', summary: 'На средних и поздних улицах заметны потери EV. Разберите самый дорогой спот в солвере ниже.' },
       D: { title: 'Базовый уровень (Ранг D)', summary: 'Большой запас роста: защита от фола и порядок сборки линий быстро поднимут итоговый EV.' }
     },
     deck52: '52 карты · без джокеров',
     deck54: '54 карты · два джокера',
+    stack200: 'Стек 200pt',
     stackInf: 'Стек без ограничения',
-    streetTag: (s) => `Улица ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
+    streetTag: (s) => `Улица ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Спот ${i} / ${n}`,
     runningEv: (loss) => `Итого ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: 'Доска соперника',
@@ -399,7 +402,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Ваш ход: ',
     bestPrefix: 'Лучший: ',
     discShort: 'сброс',
-    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на этих 5 проверенных спотах (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt) и не измеряет дистанционный винрейт. Все 99 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
+    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 5 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt) и не измеряет дистанционный винрейт. Все 99 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
     appBoxTitle: 'Разбирайте свои раздачи бесплатно каждый день',
     appBoxDesc: 'Та же удобная раскладка в браузере без регистрации и офлайн на iPhone: 1 расчёт улицы, 1 ИИ-разбор раздачи и Задача дня каждый день.',
     appWebBtn: 'Открыть веб-солвер ↗',
@@ -410,7 +413,7 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'ГЛАВНЫЙ ЛИК',
     canvasCleanLabel: '5/5 ОПТИМАЛЬНО · 0.00 PT LOSS',
-    canvasFootNote: 'Оценка по всем 99 легальным ходам WASM-солвера (по общему ΔEV)',
+    canvasFootNote: '54 карты Ultimate · 200pt · оценка всех 99 ходов WASM-солвера (по ΔEV)',
     canvasShortUrl: 'ofcoptimizer.com/ru/ofc-skill-test/'
   }
 };
@@ -502,13 +505,14 @@ function ofcSkillBuildSpots(lang) {
       ...raw,
       streetNumber: raw.street,
       flRule: raw.rule,
+      stackParam: raw.preset === 'stack200' ? '200' : raw.preset === 'stack100' ? '100' : raw.preset === 'stack50' ? '50' : 'inf',
       myBoard: { top: raw.board.top, mid: raw.board.middle, bot: raw.board.bottom },
       oppBoard: { top: raw.opp.top, mid: raw.opp.middle, bot: raw.opp.bottom },
       oppBoard2: raw.opp2 ? { top: raw.opp2.top, mid: raw.opp2.middle, bot: raw.opp2.bottom } : null,
       pillarName: ui.pillars[raw.pillarKey],
       pillarShort: ui.pillarShort[raw.pillarKey],
       deck: raw.useJokers ? ui.deck54 : ui.deck52,
-      stack: ui.stackInf,
+      stack: raw.preset === 'stack200' ? ui.stack200 : ui.stackInf,
       streetLabel: ui.streetTag(raw),
       title: sc.title,
       sub: sc.sub,

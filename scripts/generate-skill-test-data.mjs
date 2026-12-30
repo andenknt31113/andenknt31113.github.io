@@ -74,31 +74,31 @@ const SPOTS = [
     's1-kk-trap',
     'mid-game-and-endgame',
     's1-foundation',
-    '?mode=flat&s=1&pos=oop&j=1&pl=2&p=inf&fl=ultimate&t=Ks&m=8d,7c&b=As,9s&ot=Qs&om=Jh,Td&ob=Ac,Ad&d=Kh,6s,3s'
+    '?mode=flat&s=1&pos=oop&j=1&pl=2&p=200&fl=ultimate&t=Ks&m=8d,7c&b=As,9s&ot=Qs&om=Jh,Td&ob=Ac,Ad&d=Kh,6s,3s'
   ],
   [
     'pro-d3-s2-11',
     'joker-on-top',
     'joker-slots',
-    '?mode=flat&s=2&pos=ip&j=1&pl=2&p=inf&fl=ultimate&t=JK2&m=6c,3s&b=9d,9s,7c,7s&ot=Ah,Qd&om=4c,4s,3h,2s&ob=Td,Tc,8d&d=Qc,6d,2h&x=Qh'
+    '?mode=flat&s=2&pos=ip&j=1&pl=2&p=200&fl=ultimate&t=JK2&m=6c,3s&b=9d,9s,7c,7s&ot=Ah,Qd&om=4c,4s,3h,2s&ob=Td,Tc,8d&d=Qc,6d,2h&x=Qh'
   ],
   [
     'pro-d3-s3-02',
     'joker-on-top',
     'foul-kicker',
-    '?mode=flat&s=3&pos=oop&j=1&pl=2&p=inf&fl=ultimate&t=JK2,9d&m=Qd,3s,Jd&b=6c,2c,5c,9c&ot=Ah,Ks&om=6d,6s,2d&ob=Th,8h,8d,8c&d=4d,3h,2s&x=5h,4s'
+    '?mode=flat&s=3&pos=oop&j=1&pl=2&p=200&fl=ultimate&t=JK2,9d&m=Qd,3s,Jd&b=6c,2c,5c,9c&ot=Ah,Ks&om=6d,6s,2d&ob=Th,8h,8d,8c&d=4d,3h,2s&x=5h,4s'
   ],
   [
-    'classic-queens',
+    'pro-d2-s3-08',
+    'joker-on-top',
+    'quads-vs-foul',
+    '?mode=flat&s=3&pos=oop&j=1&pl=2&p=200&fl=ultimate&t=Qc&m=3s,6d,4c,5c&b=Jc,Js,Th,Jd&ot=As&om=6s,3c,6h,5s&ob=8d,8c,2c,2d&d=Kh,7h,JK2&x=8h,2h'
+  ],
+  [
+    's4-ultimate-quads-scoop',
     'fantasyland-strategy',
-    'classic-fl',
-    '?mode=flat&s=3&pos=ip&j=0&pl=2&p=inf&fl=classic&t=Ac,Qh&m=8s,8d,8c,4d&b=9h,9c,Jd&ot=Ks,6h,2d&om=7d,7c,5s,5c,2h&ob=Js,Th,8h&d=9s,Qd,Jh&x=6d,4h'
-  ],
-  [
-    'three-way-final',
-    'three-player-ofc',
-    'three-way',
-    '?mode=flat&s=4&pos=btn&j=0&pl=3&p=inf&fl=classic&t=Ah,Ad&m=Qh,Qc,Qs,8d,2h&b=9h,9c,9s,4d&ot=5h,5c,2c&om=Jh,Jc,7d,7h,3c&ob=Ts,8s,6s,3s,2s&ot2=3d,5d,6d&om2=7c,7s,Td,Th,Kd&ob2=Ac,As,8c,8h,Jd&d=Kc,4h,Tc&x=Kh,3h,4c'
+    'ultimate-endgame',
+    '?mode=flat&s=4&pos=ip&j=1&pl=2&p=200&fl=ultimate&t=Qd,6s&m=Ks,Kd,5c,5s,2d&b=Th,Td,Ts,4c&ot=Kh,9c,3d&om=Qs,Qh,4s,4d,2c&ob=Ah,9h,7h,6h,2h&d=JK2,Ad,3c&x=7d,8c,2s'
   ]
 ];
 
@@ -146,7 +146,8 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
     opponentBoard2: seed.opponent2 ?? null,
     useJokers: seed.useJokers
   });
-  const fantasyValues = resolveFlPresetValues('rulesS6', seed.useJokers, seed.flRuleMode, players);
+  const preset = seed.preset ?? 'stack200';
+  const fantasyValues = resolveFlPresetValues(preset, seed.useJokers, seed.flRuleMode, players);
   const run = engine.solveRequest(request, {
     fantasyValues,
     flRuleMode: seed.flRuleMode,
@@ -201,6 +202,7 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
     street: seed.street,
     position: seed.heroPosition,
     rule: seed.flRuleMode,
+    preset,
     useJokers: seed.useJokers,
     players,
     board,

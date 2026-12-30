@@ -4,7 +4,7 @@ function ofcQuizLink(base, quiz, lang) {
   const url = new URL(base);
   const { myBoard, oppBoard, draw, discards, streetNumber, position } = quiz;
   const params = new URLSearchParams({
-    mode: 'flat', lang, s: String(streetNumber), pos: position, j: quiz.useJokers === false ? '0' : '1', pl: String(quiz.players ?? 2), p: 'inf', fl: quiz.flRule ?? 'ultimate'
+    mode: 'flat', lang, s: String(streetNumber), pos: position, j: quiz.useJokers === false ? '0' : '1', pl: String(quiz.players ?? 2), p: quiz.stackParam ?? 'inf', fl: quiz.flRule ?? 'ultimate'
   });
   if (streetNumber === 0) params.set('h', draw.join(','));
   const rows = {
