@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#070709" />
     <meta name="apple-itunes-app" content="app-id=6757732173" />
-    <title>5問でわかる OFC 実力診断（実戦カード配置・トータル EV S〜D 判定）| OFC Optimizer</title>
+    <title>5問でわかる OFC 実力診断 | OFC Optimizer</title>
     <meta
       name="description"
-      content="アプリ同様にカードをトップ・ミドル・ボトムへ実際に配置して挑むチャイポ（OFC パイナップル）5 問実力診断。全 105 通りの合法手を WASM ソルバーで採点し、5 問トータル EV（ΔEV ロス）から S〜D ランク判定＆PNG スコアカードを無料生成。"
+      content="チャイポの5つの局面でカードを置いて、ソルバーの最善手と比べよう。無料・登録不要。結果は友達に送って、同じ5問で勝負できます。"
     />
     <link rel="canonical" href="https://ofcoptimizer.com/ofc-skill-test/" />
     <link rel="alternate" hreflang="ja" href="https://ofcoptimizer.com/ofc-skill-test/" />
@@ -19,31 +19,31 @@
     <meta property="og:locale" content="ja_JP" />
     <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:locale:alternate" content="ru_RU" />
-    <meta property="og:title" content="5問でわかる OFC 実力診断（実戦カード配置・トータル EV S〜D 判定）" />
+    <meta property="og:title" content="3枚から2枚、あなたならどう置く？ | OFC Optimizer" />
     <meta
       property="og:description"
-      content="実際にカードを置いてストリート 1〜4 の 5 問に挑戦。全合法手のソルバー EV で採点し、合計 EV ロスから S〜D ランクと共有用 PNG カードを自動生成（無料・登録不要）。"
+      content="チャイポの5つの局面でカードを置いて、ソルバーの最善手と比べよう。無料・登録不要。結果は友達に送って、同じ5問で勝負できます。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ofc-skill-test/" />
     <meta property="og:image" content="https://ofcoptimizer.com/assets/og-skill-test-ja.jpg?v=20270101-2" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ofcoptimizer" />
-    <meta name="twitter:title" content="5問でわかる OFC 実力診断（カード配置＆トータル EV 判定）" />
+    <meta name="twitter:title" content="3枚から2枚、あなたならどう置く？ | OFC Optimizer" />
     <meta
       name="twitter:description"
-      content="アプリ同様にカードを配置して 5 問に挑戦。トータル EV ロスで S〜D ランク判定＋PNG スコアカード生成。"
+      content="チャイポの5つの局面でカードを置いて、ソルバーの最善手と比べよう。無料・登録不要。結果は友達に送って、同じ5問で勝負できます。"
     />
     <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-skill-test-ja.jpg?v=20270101-2" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261220-2" />
-    <link rel="stylesheet" href="../skill-test.css?v=2" />
+    <link rel="stylesheet" href="../skill-test.css?v=3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "WebApplication",
         "name": "5問でわかる OFC 実力診断",
-        "description": "オープンフェイスチャイニーズポーカー（OFC パイナップル）のストリート 1〜4 の 5 局面で実際にカードを盤面配置し、WASM ソルバーの全合法手 EV からトータル EV・S〜D ランク・最大のリーク・共有用 PNG スコアカードを生成する無料ツール。",
+        "description": "チャイポの5つの局面でカードを置いて、ソルバーの最善手と比べよう。無料・登録不要。結果は友達に送って、同じ5問で勝負できます。",
         "url": "https://ofcoptimizer.com/ofc-skill-test/",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Web",
@@ -82,7 +82,7 @@
             "name": "この OFC 実力診断のランク（S〜D）はどう決まりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "ストリート 1〜4 の 5 局面で実際に配置した手の EV を、Web 版と同一の WASM ソルバーが算出した全合法手（計 105 通り）と比較し、5 問の合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）で S〜D ランクを判定します。"
+              "text": "ストリート 1〜4 の 5 局面で実際に配置した手の EV を、Web 版と同一の WASM ソルバーが算出した全合法手（計 105 通り）と比較し、5 問の合計 ΔEV ロス（S ≤ 1.00 / A ≤ 6.50 / B ≤ 14.00 / C ≤ 25.00 / D > 25.00 pt）で S〜D ランクを判定します。"
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "生成されるスコアカード画像は X や Discord で共有できますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい。5 問終了後にブラウザ内で 1200×630 の PNG スコアカードを自動生成するため、そのまま保存して X・Discord・LINE に添付できます。登録やログインは不要です。"
+              "text": "結果の挑戦リンクか、画像にあるQRコードを友達に送ると、同じ5問で勝負できます。1200×630のPNG画像には手の順位が載り、正解の配置は掲載されません。"
             }
           }
         ]
@@ -132,42 +132,26 @@
           <span>5問でわかる OFC 実力診断</span>
         </nav>
 
-        <div class="eyebrow">PLAYABLE 5-SPOT DIAGNOSTIC · 54-CARD ULTIMATE · 200PT</div>
+        <div class="eyebrow">54 • ULTIMATE • 200pt HU</div>
         <h1 class="hero-title" style="font-size:clamp(1.65rem,4vw,2.5rem);margin-bottom:12px;">
-          5 問でわかる <span class="gold">OFC 実力診断</span>
+          5問でわかる <span class="gold">OFC 実力診断</span>
         </h1>
-        <p class="lead" style="margin-bottom:14px;">
-          実戦主流の<strong>54枚（ジョーカー2枚）・Ultimate・200pt スタック（2人卓）</strong>に統一し、アプリ同様に<strong>実際にカードをトップ・ミドル・ボトムへ配置</strong>して基礎〜終盤の 5 問に挑戦。全 105 合法手のソルバー EV で即時採点し、<strong>5 問トータル EV（ΔEV ロス）から S〜D ランク判定＆1200×630 PNG スコアカード</strong>を無料生成します。
-        </p>
+        <p class="lead" style="margin-bottom:14px;">チャイポの5つの局面でカードを置いて、ソルバーの最善手と比べよう。無料・登録不要。結果は友達に送って、同じ5問で勝負できます。</p>
         <div class="hero-ctas" style="margin-bottom:20px;">
-          <a class="btn btn-gold" href="https://app.ofcoptimizer.com/skill-test?lang=ja" target="_blank" rel="noopener">専用ページ（本物のアプリ盤面）で診断する（無料・登録不要）↗</a>
+          <a class="btn btn-gold" data-skill-start href="https://app.ofcoptimizer.com/skill-test?lang=ja" target="_blank" rel="noopener">無料で5問に挑戦 ↗</a>
         </div>
 
         <section id="quiz" aria-label="5問でわかる OFC 実力診断">
           <div id="quiz-root" data-skill-test="1" data-lang="ja">
-            <div class="st-card">
-              <p>実戦カード配置ボードを読み込んでいます。JavaScript が無効な場合は、各テーマの攻略ガイドから 5 局面の解説を確認できます。</p>
-              <ul>
-                <li><a class="gold" href="../mid-game-and-endgame/">S1 土台構築（トップ KK 早置き罠）</a></li>
-                <li><a class="gold" href="../joker-on-top/">S2 ジョーカー上段枠・S3 キッカー精度＆フォーカード罠</a></li>
-                <li><a class="gold" href="../fantasyland-strategy/">S4 最終手：54枚 Ultimate 200pt の QQ FL vs スクープ</a></li>
-              </ul>
-            </div>
+            <div class="st-card"><p>盤面を読み込んでいます。</p></div>
           </div>
         </section>
 
         <section class="article-body" style="margin-top:36px;">
-          <h2>この診断で測る 5 つのストリート判断（54枚 Ultimate · 200pt 統一）</h2>
-          <p>
-            3 択クイズではなく、<strong>どの 2 枚をどの段へ置き、どの 1 枚を捨てるか</strong>を自分の手で選べる全合法手採点（計 105 通り）です。実戦主流の 54 枚 Ultimate・200pt スタックにルールを統一しており、素直な基本手筋から早期 KK 罠（−1.42 pt）・ファウル罠（−6.27 pt）・最終手の取りこぼし（−5.29 pt）まで正確にトータル EV へ反映されます。
-          </p>
-          <ul>
-            <li><strong>Q1 ストリート 1（OOP・基礎）</strong>：AA ファンタジーを確定しつつミドル 22 で安全に土台を組めるか（全 27 合法手）。</li>
-            <li><strong>Q2 ストリート 1（OOP）</strong>：ボトム未完成でトップ KK を早置きする罠を避けられるか（全 27 合法手）。</li>
-            <li><strong>Q3 ストリート 2（IP）</strong>：トップ JK の隣に Q♣ を置くか、捨てて KK/AA の 2 枠を残すか（全 24 合法手）。</li>
-            <li><strong>Q4 ストリート 3（OOP）</strong>：中段ストレート完成＋下段 JJJJ フォーカードか、トップ JK で QQ 狙い（58% ファウル罠）か（全 21 合法手）。</li>
-            <li><strong>Q5 ストリート 4（IP・最終手）</strong>：54 枚 Ultimate 200pt で QQ ファンタジー確定とフォーカード＋スクープのどちらが得か（全 6 合法手）。</li>
-          </ul>
+          <h2>5問の採点と友達との勝負</h2>
+          <p>引いた3枚のうち<strong>2枚をトップ・ミドル・ボトムに配置</strong>。残りの1枚は自動で捨てられます。5問はすべてジョーカー2枚入りの54枚、Ultimate、200pt、2人卓。全105通りの配置をソルバーで事前に計算しています。</p>
+          <p>何問で最善手を選べたかに加えて、各問で最善手とどれだけ期待値（EV）が違ったかがわかります。<strong>5問の差の合計が小さいほど、ランクは上がります。</strong>友達との勝負でもこの差が小さい方が勝ちです。</p>
+          <p>結果の挑戦リンクか、画像にあるQRコードを友達に送ると、同じ5問で勝負できます。1200×630のPNG画像には手の順位が載り、正解の配置は掲載されません。</p>
           <p>
             さらに深く学びたい方は <a class="gold" href="../guides/">全 21 本の無料攻略ガイド一覧</a>、または登録不要の <a class="gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ja" target="_blank" rel="noopener">今日の 1 問（毎日無料）↗</a> をお試しください。
           </p>
@@ -197,7 +181,8 @@
 
     <script src="../quiz-link.js?v=2" defer></script>
     <script src="../skill-test-data.js?v=3" defer></script>
-    <script src="../skill-test.js?v=4" defer></script>
+    <script src="../skill-test-share.js?v=3" defer></script>
+    <script src="../skill-test.js?v=7" defer></script>
     <script src="../entry.js?v=20261224-1" defer></script>
   </body>
 </html>

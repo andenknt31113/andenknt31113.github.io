@@ -5,6 +5,11 @@
   margin: 0 auto;
 }
 
+/* Keep scrolling text and buttons from showing through the quiz navigation. */
+.site-header {
+  background: var(--bg);
+}
+
 #quiz-root,
 #skill-test-results {
   scroll-margin-top: 140px;
@@ -15,6 +20,12 @@
   #skill-test-results {
     scroll-margin-top: 88px;
   }
+}
+
+/* Leave room for the board on short screens while keeping navigation available above it. */
+@media (max-width: 719px) and (max-height: 720px) {
+  .site-header { position: static; }
+  #quiz-root, #skill-test-results { scroll-margin-top: 8px; }
 }
 
 .st-card {
@@ -37,14 +48,6 @@
     font-size: 13.5px;
     line-height: 1.5;
     margin-bottom: 14px !important;
-  }
-  .st-step-dots {
-    gap: 4px;
-    margin-bottom: 12px;
-  }
-  .st-spot-sub {
-    margin-bottom: 10px;
-    font-size: 12.5px;
   }
 }
 
@@ -182,43 +185,7 @@
   color: var(--red);
 }
 
-.st-step-dot-sub {
-  font-size: 10px;
-  font-weight: 600;
-  color: var(--text-dim);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 100%;
-}
-
 /* Spot Meta & Title */
-.st-meta-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.st-meta-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-
-.st-spot-title {
-  margin: 0 0 6px;
-  font-size: clamp(1.08rem, 2.5vw, 1.32rem);
-  line-height: 1.36;
-  color: var(--text);
-}
-
 .st-spot-sub {
   margin: 0 0 14px;
   font-size: 13.5px;
@@ -457,10 +424,10 @@
 }
 
 .st-row-slots {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 44px));
   align-items: center;
-  gap: 6px;
+  gap: clamp(3px, 1vw, 6px);
   flex: 1;
   min-width: 0;
 }
@@ -544,6 +511,12 @@
   }
 }
 
+.st-row-slots > * {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 0;
+}
+
 .st-play-row.is-placeable .st-empty-slot {
   border-color: rgba(234, 179, 8, 0.6);
   color: var(--gold-soft);
@@ -557,12 +530,6 @@
   gap: 10px;
   align-items: stretch;
   margin-bottom: 12px;
-}
-
-@media (max-width: 520px) {
-  .st-dock {
-    grid-template-columns: 1fr;
-  }
 }
 
 .st-draw-tray {
@@ -697,6 +664,35 @@
 
 .st-confirm-btn {
   flex: 1 1 200px;
+}
+
+/* Keep five slots on each row and the draw beside the discard on small screens. */
+@media (max-width: 540px) {
+  .st-card { padding: 8px; }
+  .st-hud { gap: 3px; margin-bottom: 6px; }
+  .st-hud-left { display: contents; }
+  .st-pillar-badge { order: 1; padding: 1px 6px; }
+  .st-running-ev { padding: 1px 6px; font-size: 11px; }
+  .st-progress-track { margin-bottom: 6px; height: 4px; }
+  .st-step-dots { gap: 4px; margin-bottom: 6px; }
+  .st-opp-grid, .st-board-card, .st-dock { margin-bottom: 6px; }
+  .st-opp-card, .st-board-card { padding: 5px 7px; }
+  .st-opp-head { margin-bottom: 1px; }
+  .st-opp-row { padding: 1px 0; gap: 4px; }
+  .st-opp-lbl { width: 38px; }
+  .st-board-head { gap: 2px 8px; margin-bottom: 5px; }
+  .st-play-rows { gap: 4px; }
+  .st-play-row { padding: 3px 4px; gap: 5px; }
+  .st-row-trigger { min-width: 49px; padding: 3px; }
+  .st-dock { grid-template-columns: minmax(0, 1fr) 27%; gap: 5px; }
+  .st-draw-tray, .st-discard-dock { min-width: 0; padding: 5px; gap: 5px; }
+  .st-draw-cards { gap: 6px; min-height: 46px; }
+  .st-draw-card-btn { min-width: 0; width: min(29%, 54px); padding: 0; height: 46px; }
+  .st-discard-dock { font-size: 11px; text-align: center; }
+  .st-action-bar { flex-wrap: nowrap; gap: 6px; }
+  .st-action-bar .btn { padding-inline: 7px; font-size: 13px; }
+  .st-confirm-btn { flex: 1; }
+  .st-spot-sub { margin-bottom: 8px; font-size: 12.5px; }
 }
 
 .st-confirm-btn:disabled {
@@ -863,9 +859,9 @@
 
 @media (max-width: 560px) {
   .st-result-hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-    justify-items: center;
+    gap: 12px;
+    padding: 12px;
+    grid-template-columns: auto minmax(0, 1fr);
   }
 }
 
@@ -902,15 +898,6 @@
 .st-grade-C { color: #fbbf24; background: rgba(251, 191, 36, 0.14); box-shadow: 0 0 24px rgba(251, 191, 36, 0.16); }
 .st-grade-D { color: #f87171; background: rgba(248, 113, 113, 0.14); box-shadow: 0 0 24px rgba(248, 113, 113, 0.16); }
 
-.st-result-kicker {
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gold-soft);
-  margin-bottom: 4px;
-}
-
 .st-result-title {
   margin: 0 0 8px;
   font-size: clamp(1.3rem, 3.2vw, 1.72rem);
@@ -941,6 +928,12 @@
   font-size: 12.5px;
   font-weight: 700;
   color: var(--text);
+}
+
+.st-rank-help summary {
+  font-size: 13px;
+  margin-top: 8px;
+  cursor: pointer;
 }
 
 .st-rubric-bar {
@@ -1094,8 +1087,13 @@
 }
 
 .st-share-actions .btn {
+  flex: 1 1 auto;
   min-height: 44px;
+  white-space: normal;
+  text-align: center;
 }
+
+.st-copy-status:empty { display: none; }
 
 .st-copy-status {
   margin: 6px 0 0;
@@ -1115,6 +1113,14 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 14px;
   resize: vertical;
+}
+
+.st-review-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 44px;
+  line-height: 1.5;
+  padding-block: 10px;
 }
 
 .st-review-list {
@@ -1162,4 +1168,13 @@
   font-size: 12.5px;
   color: var(--text-dim);
   line-height: 1.55;
+}
+
+@media (max-width: 560px) {
+  .st-grade-badge { width: 62px; height: 70px; border-radius: 14px; }
+  .st-grade-letter { font-size: 38px; }
+  .st-grade-caption { font-size: 9px; letter-spacing: 0; }
+  .st-result-title { font-size: 17px; }
+  .st-result-stats { justify-content: flex-start; }
+  .st-stat-pill { font-size: 11px; padding: 4px; white-space: normal; }
 }
