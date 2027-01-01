@@ -1,6 +1,7 @@
 /* OFC Optimizer — Interactive 8-Spot OFC Skill Test (App-Like Card Placement UI) */
 
 .skill-test-shell {
+  container-type: inline-size;
   max-width: 880px;
   margin: 0 auto;
 }
@@ -41,14 +42,135 @@
     padding: 12px 11px;
     border-radius: var(--radius-md);
   }
-  .skill-test-shell .eyebrow {
-    margin-bottom: 6px;
-  }
-  .skill-test-shell .lead {
-    font-size: 13.5px;
-    line-height: 1.5;
-    margin-bottom: 14px !important;
-  }
+  .skill-test-shell .breadcrumb { display: none; }
+}
+
+#main-content { padding-top: clamp(10px, 3dvh, 28px); }
+
+.st-intro {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: clamp(20px, 4dvh, 40px) 14px 22px;
+  border: 1px solid #355043;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 30%, #11604a, transparent 68%),
+    linear-gradient(#09291f, #081811 78%, #091511);
+  text-align: center;
+  color: #fffdf4;
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.st-count, .st-title, .st-hook, .st-description, .st-free {
+  margin: 0;
+}
+
+.st-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffe18a;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.st-count::before, .st-count::after {
+  content: '';
+  width: 36px;
+  height: 1px;
+  background: #eacc7866;
+}
+
+.st-title {
+  margin-top: 6px;
+  font-size: clamp(25px, 8.2cqi, 42px);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.st-deck {
+  display: flex;
+  justify-content: center;
+  margin: clamp(20px, 4dvh, 32px) auto clamp(28px, 6dvh, 48px);
+  font: 900 clamp(27px, 9cqi, 45px)/1 Arial, sans-serif;
+}
+
+.st-deck span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.9em;
+  aspect-ratio: 5 / 7;
+  border: 1px solid #fffbed;
+  border-radius: 0.22em;
+  color: #0b3027;
+  background: linear-gradient(125deg, #fff, #f9f6e9);
+  box-shadow: 0 5px 12px #001b1677, inset 0 -2px 0 #0002;
+}
+
+.st-deck span::before, .st-deck span::after {
+  content: '\2660\fe0e';
+  position: absolute;
+  font-size: 0.38em;
+}
+
+.st-deck span::before { top: 0.35em; left: 0.35em; }
+.st-deck span::after { bottom: 0.35em; right: 0.85em; transform: rotate(180deg); }
+.st-deck span + span { margin-left: -0.15em; }
+.st-deck span:first-child {
+  background: linear-gradient(125deg, #ffcc44, #fff09d 46%, #f9c446 75%);
+  border-color: #ffe795;
+  box-shadow: 0 0 24px #ffca3855, inset 0 -2px 0 #0002;
+  transform: translateY(14%) rotate(-13deg);
+}
+.st-deck span:nth-child(2) { transform: translateY(3%) rotate(-6deg); }
+.st-deck span:nth-child(4) { transform: translateY(3%) rotate(6deg); }
+.st-deck span:last-child { transform: translateY(14%) rotate(13deg); }
+
+.st-hook {
+  color: #ffdb73;
+  font-size: clamp(21px, 6.5cqi, 30px);
+}
+
+.st-description {
+  margin-top: 10px;
+  color: #e1eee7;
+  font-size: clamp(13px, 3.75cqi, 16px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.st-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: clamp(18px, 3.5dvh, 26px);
+  width: min(100%, 340px);
+  min-height: 54px;
+  padding: 12px;
+  border: 0;
+  border-radius: 14px;
+  background: #ffda64;
+  color: #161608;
+  font: inherit;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.st-start:hover { background: #ffe48e; }
+.st-start:active { background: #f9c446; }
+.st-start:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+.st-start span { font-size: 22px; }
+.st-free { margin-top: 12px; font-size: 13px; color: #c7dacf; }
+
+@media (max-height: 640px) {
+  .st-intro { padding-block: 16px; }
+  .st-deck { margin-block: 16px 24px; }
+  .st-start { margin-top: 14px; min-height: 48px; }
 }
 
 /* Top Progress & Running EV HUD */
@@ -69,6 +191,7 @@
 }
 
 .st-step-label {
+  margin: 0;
   font-size: 12.5px;
   font-weight: 800;
   letter-spacing: 0.05em;

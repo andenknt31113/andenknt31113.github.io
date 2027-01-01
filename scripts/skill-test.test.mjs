@@ -6,8 +6,8 @@ import vm from 'node:vm';
 const root = new URL('../', import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), 'utf8');
 
-function loadSkillTestContext() {
-  const ctx = { URL, URLSearchParams, Map, Set, Math, Number, Object, Array, encodeURIComponent };
+function loadSkillTestContext(environment = {}) {
+  const ctx = { URL, URLSearchParams, Map, Set, Math, Number, Object, Array, encodeURIComponent, ...environment };
   vm.createContext(ctx);
   for (const file of ['quiz-link.js', 'skill-test-data.js', 'skill-test-share.js', 'skill-test.js']) {
     vm.runInContext(read(file), ctx, { filename: file });
@@ -199,15 +199,66 @@ test('shared results invite friends to the same challenge, without giving away t
   }
 });
 
+test('only starting the test mounts and focuses Q1, with no answer recorded yet', () => {
+  for (const [lang, first] of [['ja', '第1問 / 全8問'], ['en', 'Spot 1 / 8'], ['ru', 'Спот 1 / 8']]) {
+    const intro = { hidden: false };
+    let button, heading, focused, rendered = 0;
+    const start = { childNodes: [], replaceWith(node) { button = node; } };
+    const root = {
+      dataset: { lang }, hidden: true,
+      replaceChildren() { rendered++; },
+      querySelector: () => heading,
+      scrollIntoView() {}
+    };
+    const document = {
+      getElementById: () => null,
+      querySelector: selector => ({
+        '[data-skill-test="1"]': root, '[data-skill-start]': start, '[data-skill-intro]': intro
+      })[selector],
+      createTextNode: text => text,
+      createElement(tag) {
+        const node = {
+          tag, appendChild() {}, setAttribute() {},
+          addEventListener(name, handler) { this[name] = handler; },
+          focus() { focused = this; }
+        };
+        if (tag === 'h1') heading = node;
+        return node;
+      }
+    };
+    const requests = [];
+    loadSkillTestContext({
+      document,
+      window: {
+        location: { origin: 'https://ofcoptimizer.com', search: '?utm_source=x' },
+        navigator: {},
+        localStorage: { getItem() { return null; }, setItem() {} }
+      },
+      fetch: async (url, init) => { requests.push(init.headers['X-OFC-Skill']); return { ok: true }; }
+    });
+    assert.equal(button.tag, 'button');
+    assert.equal(rendered, 0);
+    assert.equal(heading, undefined);
+    assert.equal(intro.hidden, false);
+    button.click();
+    assert.equal(rendered, 1);
+    assert.equal(intro.hidden, true);
+    assert.equal(root.hidden, false);
+    assert.equal(heading.textContent, first);
+    assert.equal(focused, heading);
+    assert.deepEqual(requests, []);
+  }
+});
+
 test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scripts, and entry links', () => {
   for (const [prefix, lang] of [['', 'ja'], ['en/', 'en'], ['ru/', 'ru']]) {
     const html = read(prefix + 'ofc-skill-test/index.html');
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.match(html, /<meta name="apple-itunes-app" content="app-id=6757732173" \/>/);
-    assert.match(html, /skill-test\.css\?v=5/);
+    assert.match(html, /skill-test\.css\?v=6/);
     assert.match(html, /quiz-link\.js\?v=2/);
     assert.match(html, /skill-test-data\.js\?v=4/);
-    assert.match(html, /skill-test-share\.js\?v=6[\s\S]+skill-test\.js\?v=10/);
+    assert.match(html, /skill-test-share\.js\?v=6[\s\S]+skill-test\.js\?v=11/);
     for (const kind of ['og', 'twitter']) {
       const title = html.match(new RegExp(kind + ':title" content="([^"]+)'))[1];
       assert.match(title, /実力診断|Skill Test|Тест/);
@@ -217,6 +268,9 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
       assert.match(desc, /S.*D/);
     }
     assert.doesNotMatch(html, /[♥♦♣]|QQ|KK|AA |JK→|31\.39/);
+    assert.match(html, /data-skill-intro>[\s\S]*data-skill-start[\s\S]*data-lang="\w+" hidden><\/div>/);
+    assert.match(html, /診断を始める|Start the test|Начать тест/);
+    assert.doesNotMatch(html, /\bSS\b|Loading the board|盤面を読み込んでいます|Загружаем доску/);
     assert.match(html, /entry\.js\?v=20261224-1/);
     assert.match(html, new RegExp(`id="quiz-root" data-skill-test="1" data-lang="${lang}"`));
     assert.match(html, /S ≤ 3.50 \/ A ≤ 15.00 \/ B ≤ 25.00 \/ C ≤ 40.00 \/ D > 40.00 pt/);

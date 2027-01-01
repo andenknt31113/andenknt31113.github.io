@@ -8,15 +8,14 @@ const OFC_SKILL_ROWS = ['top', 'middle', 'bottom'];
 
 const OFC_SKILL_UI = {
   ja: {
-    start: '無料で診断する',
-    resume: '診断に戻る',
     invite: '友達に挑戦する',
     deck52: '52枚・ジョーカーなし',
     deck54: '54枚・ジョーカー2枚',
     stack200: '200pt スタック',
     stackInf: 'スタック無制限',
     streetTag: (s) => `ストリート${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
-    stepFmt: (i, n) => `問題 ${i} / ${n}`,
+    stepFmt: (i, n) => `第${i}問 / 全${n}問`,
+    progress: '回答済みの問題',
     runningEv: (loss) => `累計 ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: '相手の公開盤面',
     oppBoard1: '相手 1 の盤面',
@@ -78,8 +77,6 @@ const OFC_SKILL_UI = {
     appIosBtn: 'iPhone アプリ（App Store）↗',
   },
   en: {
-    start: 'Play 8 spots free',
-    resume: 'Return to the test',
     invite: 'Challenge a friend',
     deck52: '52 cards · no jokers',
     deck54: '54 cards · two jokers',
@@ -87,6 +84,7 @@ const OFC_SKILL_UI = {
     stackInf: 'No stack cap',
     streetTag: (s) => `Street ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Spot ${i} / ${n}`,
+    progress: 'Spots answered',
     runningEv: (loss) => `Running ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: 'Opponent Board',
     oppBoard1: 'Opponent 1 Board',
@@ -148,8 +146,6 @@ const OFC_SKILL_UI = {
     appIosBtn: 'iPhone App (App Store) ↗',
   },
   ru: {
-    start: 'Решить 8 задач бесплатно',
-    resume: 'Вернуться к тесту',
     invite: 'Вызвать друга',
     deck52: '52 карты · без джокеров',
     deck54: '54 карты · два джокера',
@@ -157,6 +153,7 @@ const OFC_SKILL_UI = {
     stackInf: 'Стек без ограничения',
     streetTag: (s) => `Улица ${s.street} · ${s.players === 3 ? '3-Way' : 'HU'} · ${s.position.toUpperCase()} · ${s.preset === 'stack200' ? '200pt ' : ''}${s.rule[0].toUpperCase() + s.rule.slice(1)}`,
     stepFmt: (i, n) => `Спот ${i} / ${n}`,
+    progress: 'Решённые задачи',
     runningEv: (loss) => `Итого ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     oppBoard: 'Доска соперника',
     oppBoard1: 'Доска соперника 1',
@@ -388,7 +385,9 @@ if (typeof document !== 'undefined') (() => {
 
   const lang = OFC_SKILL_UI[root.dataset.lang] ? root.dataset.lang : 'en';
   const ui = OFC_SKILL_UI[lang];
+  const intro = document.querySelector('[data-skill-intro]');
   const start = document.querySelector('[data-skill-start]');
+  if (!intro || !start) return;
   const spots = ofcSkillBuildSpots(lang);
   const source = OFC_SKILL_SHARE.skillTestSource();
   const WEB_APP_URL = 'https://app.ofcoptimizer.com/';
@@ -510,7 +509,7 @@ if (typeof document !== 'undefined') (() => {
     card.appendChild(
       el('div', { className: 'st-hud' }, [
         el('div', { className: 'st-hud-left' }, [
-          el('span', { className: 'st-step-label', text: ui.stepFmt(state.step + 1, spots.length) }),
+          el('h1', { className: 'st-step-label', tabindex: '-1', text: ui.stepFmt(state.step + 1, spots.length) }),
           el('span', { className: 'st-pillar-badge', text: spot.streetLabel })
         ]),
         el('span', { className: `st-running-ev ${runCls}`, text: ui.runningEv(runLoss) })
@@ -520,7 +519,7 @@ if (typeof document !== 'undefined') (() => {
     const track = el('div', {
       className: 'st-progress-track',
       role: 'progressbar',
-      'aria-label': ui.stepFmt(confirmedCount, spots.length),
+      'aria-label': ui.progress,
       'aria-valuemin': '0',
       'aria-valuemax': String(spots.length),
       'aria-valuenow': String(confirmedCount)
@@ -978,7 +977,6 @@ if (typeof document !== 'undefined') (() => {
     }
 
     root.replaceChildren(card);
-    if (start) start.textContent = (confirmedCount ? ui.resume : ui.start) + ' ↓';
     if (focusFeedback && feedbackEl) {
       feedbackEl.focus({ preventScroll: true });
       feedbackEl.scrollIntoView({ block: 'nearest' });
@@ -1135,7 +1133,7 @@ if (typeof document !== 'undefined') (() => {
       el('div', { className: 'st-result-hero' }, [
         badge,
         el('div', null, [
-          el('h2', { className: 'st-result-title', text: headline }),
+          el('h1', { className: 'st-result-title', text: headline }),
           el('p', { className: 'st-spot-sub', text: detail, style: 'margin-bottom:12px;' }),
           el('div', { className: 'st-result-stats' }, [
             el('span', { className: 'st-stat-pill', text: ui.totalLossPill(result.totalLoss) })
@@ -1296,12 +1294,18 @@ if (typeof document !== 'undefined') (() => {
     root.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  renderQuestion(false);
-  // Keep the direct app link until the interactive board is ready.
-  if (start) {
-    start.href = '#' + root.id;
-    start.removeAttribute('target');
-    start.textContent = ui.start + ' ↓';
-    root.tabIndex = -1;
-  }
+  // Keep the app link as a fallback until this page can start the test in place.
+  const button = el('button', {
+    type: 'button',
+    className: start.className,
+    'data-skill-start': true,
+    onClick: () => {
+      renderQuestion(false);
+      intro.hidden = true;
+      root.hidden = false;
+      root.querySelector('.st-step-label').focus({ preventScroll: true });
+      root.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, [...start.childNodes]);
+  start.replaceWith(button);
 })();
