@@ -71,7 +71,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'あなたの配置：',
     bestPrefix: '最善手：',
     discShort: '捨',
-    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）8 局面における合計 ΔEV ロス（S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 801 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
+    disclaimer: 'このランクは全8問の期待値差で判定します。全801通りの配置を事前に計算しています。',
     appBoxTitle: '自分の実戦ハンドも同じ操作感で毎日無料解析',
     appBoxDesc: '登録不要の Web 版・オフライン動作の iPhone アプリで、通常ハンド解析（1 日 1 回無料）・AI 1 局レビュー（1 日 1 局無料）・今日の 1 問が使えます。',
     appWebBtn: 'Web ソルバーを開く ↗',
@@ -141,7 +141,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Your play: ',
     bestPrefix: 'Best: ',
     discShort: 'disc',
-    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 8 54-card Ultimate (200pt, HU) spots (S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt), not measured live winrate. Every legal placement (801 moves total) is precomputed by the same Web WASM solver.',
+    disclaimer: 'Your rank measures the total EV gap across these 8 hands. All 801 legal moves were evaluated in advance.',
     appBoxTitle: 'Analyze your own hands free every day',
     appBoxDesc: 'Same board workflow on Web (no signup) and offline iPhone app: 1 free hand solve, 1 AI full-hand review, and a new Daily Spot daily.',
     appWebBtn: 'Open Web Solver ↗',
@@ -211,7 +211,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Ваш ход: ',
     bestPrefix: 'Лучший: ',
     discShort: 'сброс',
-    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 8 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt) и не измеряет дистанционный винрейт. Все 801 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
+    disclaimer: 'Ранг зависит от суммарной потери EV в этих 8 задачах. Все 801 вариант хода рассчитаны заранее.',
     appBoxTitle: 'Разбирайте свои раздачи бесплатно каждый день',
     appBoxDesc: 'Та же удобная раскладка в браузере без регистрации и офлайн на iPhone: 1 расчёт улицы, 1 ИИ-разбор раздачи и Задача дня каждый день.',
     appWebBtn: 'Открыть веб-солвер ↗',
@@ -985,49 +985,14 @@ if (typeof document !== 'undefined') (() => {
     }
   }
 
-  function renderResults() {
-    const result = ofcSkillEvaluateAll(spots, state.confirmedMoves);
-    const { headline, detail } = OFC_SKILL_SHARE.describeSkillTestResult(lang, result);
-    const rank = OFC_SKILL_SHARE.SKILL_TEST_GRADE_COPY[lang][result.grade];
-    const card = el('div', { className: 'st-card', id: 'skill-test-results' });
-
-    const badge = el('div', { className: `st-grade-badge st-grade-${result.grade}` }, [
-      el('span', { className: 'st-grade-letter', text: result.grade }),
-      el('span', { className: 'st-grade-caption', text: 'EV RANK' })
-    ]);
-
-    const rubricChips = [...Object.keys(OFC_SKILL_GRADE_THRESHOLDS), 'D'].map((g) =>
-      el('span', {
-        className: `st-rubric-chip ${g === result.grade ? 'is-current' : ''}`,
-        text: g === 'D' ? `D >${OFC_SKILL_GRADE_THRESHOLDS.C}pt` : `${g} ≤${OFC_SKILL_GRADE_THRESHOLDS[g]}pt`
-      })
-    );
-
-    card.appendChild(
-      el('div', { className: 'st-result-hero' }, [
-        badge,
-        el('div', null, [
-          el('h2', { className: 'st-result-title', text: headline }),
-          el('p', { className: 'st-spot-sub', text: detail, style: 'margin-bottom:12px;' }),
-          el('div', { className: 'st-result-stats' }, [
-            el('span', { className: 'st-stat-pill', text: ui.totalLossPill(result.totalLoss) })
-          ]),
-          el('details', { className: 'st-rank-help' }, [
-            el('summary', { text: ui.howScored }),
-            el('p', { text: `${rank.title} · ${rank.summary}` }),
-            el('p', { text: ui.totalEvPill(ofcSkillFmtSigned(result.userTotalEv), ofcSkillFmtSigned(result.optimalTotalEv)) }),
-            el('div', { className: 'st-rubric-bar' }, rubricChips)
-          ])
-        ])
-      ])
-    );
-
-    // Score Card Canvas + Download / Share / Copy
+  // Rebuild only the share controls. A plain invitation has no access to the player's score.
+  function buildShareControls(result) {
+    const copy = OFC_SKILL_SHARE.SKILL_TEST_SHARE_COPY[lang];
     const canvas = el('canvas', {
       id: 'skill-score-canvas',
       width: '1200',
       height: '630',
-      'aria-label': `${headline} — ${ui.totalLossPill(result.totalLoss)}`
+      'aria-label': result ? `${OFC_SKILL_SHARE.describeSkillTestResult(lang, result).headline} — ${ui.totalLossPill(result.totalLoss)}` : copy.post
     });
     ofcSkillRenderCardCanvas(canvas, lang, result);
 
@@ -1043,12 +1008,12 @@ if (typeof document !== 'undefined') (() => {
     const downloadBtn = el('button', {
       type: 'button',
       className: 'btn btn-ghost',
-      text: ui.downloadPng,
+      text: result ? ui.downloadPng : copy.save,
       onClick: () => {
-        const filename = `ofc-skill-test-rank-${result.grade}.png`;
+        const filename = OFC_SKILL_SHARE.skillTestCardFilename(result);
         if (typeof canvas.toBlob === 'function') {
           canvas.toBlob((blob) => {
-            if (!blob) return;
+            if (!blob || !canvas.isConnected) return;
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1113,40 +1078,96 @@ if (typeof document !== 'undefined') (() => {
       }
     });
 
-    const copyLink = copyButton(ui.challenge, OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result), ui.challengeCopied, true);
+    const copyLink = copyButton(result ? ui.challenge : copy.copyLink,
+      OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result), result ? ui.challengeCopied : copy.linkCopied, true);
     const nativeShare = typeof navigator.share === 'function';
     const invite = nativeShare ? el('button', {
       type: 'button',
       className: 'btn btn-gold',
       'data-invite': true,
-      text: ui.invite,
-      onClick: () => ofcSkillInvite(lang, result, navigator, () => copyLink.click())
+      text: result ? ui.invite : copy.share,
+      onClick: () => ofcSkillInvite(lang, result, navigator, () => { if (copyLink.isConnected) copyLink.click(); })
     }) : copyLink;
     if (nativeShare) copyLink.className = 'btn btn-ghost';
 
+    return el('div', null, [
+      el('div', { className: 'st-canvas-wrap' }, [canvas]),
+      el('div', { className: 'st-share-actions' }, [
+        invite,
+        el('a', {
+          className: 'btn btn-share',
+          href: ofcSkillShareXUrl(lang, result),
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: ui.shareX
+        })
+      ]),
+      copyStatus,
+      copyFallback,
+      el('div', { className: 'st-share-actions' }, [
+        downloadBtn,
+        nativeShare ? copyLink : null,
+        copyButton(result ? ui.copyResult : copy.copy, ofcSkillShareText(lang, result), result ? ui.copied : copy.copied),
+        retryBtn
+      ])
+    ]);
+  }
+
+  function renderResults() {
+    const result = ofcSkillEvaluateAll(spots, state.confirmedMoves);
+    const { headline, detail } = OFC_SKILL_SHARE.describeSkillTestResult(lang, result);
+    const rank = OFC_SKILL_SHARE.SKILL_TEST_GRADE_COPY[lang][result.grade];
+    const card = el('div', { className: 'st-card', id: 'skill-test-results' });
+
+    const badge = el('div', { className: `st-grade-badge st-grade-${result.grade}` }, [
+      el('span', { className: 'st-grade-letter', text: result.grade }),
+      el('span', { className: 'st-grade-caption', text: 'EV RANK' })
+    ]);
+
+    const rubricChips = OFC_SKILL_SHARE.skillTestRubric(spots.length).map(([g, label]) =>
+      el('span', {
+        className: `st-rubric-chip ${g === result.grade ? 'is-current' : ''}`,
+        text: label
+      })
+    );
+
     card.appendChild(
-      el('div', { className: 'st-section-box' }, [
-        el('div', { className: 'st-share-actions' }, [
-          invite,
-          el('a', {
-            className: 'btn btn-share',
-            href: ofcSkillShareXUrl(lang, result),
-            target: '_blank',
-            rel: 'noopener',
-            text: ui.shareX
-          })
-        ]),
-        copyStatus,
-        copyFallback,
-        el('div', { className: 'st-canvas-wrap' }, [canvas]),
-        el('div', { className: 'st-share-actions' }, [
-          downloadBtn,
-          nativeShare ? copyLink : null,
-          copyButton(ui.copyResult, ofcSkillShareText(lang, result), ui.copied),
-          retryBtn
+      el('div', { className: 'st-result-hero' }, [
+        badge,
+        el('div', null, [
+          el('h2', { className: 'st-result-title', text: headline }),
+          el('p', { className: 'st-spot-sub', text: detail, style: 'margin-bottom:12px;' }),
+          el('div', { className: 'st-result-stats' }, [
+            el('span', { className: 'st-stat-pill', text: ui.totalLossPill(result.totalLoss) })
+          ]),
+          el('details', { className: 'st-rank-help' }, [
+            el('summary', { text: ui.howScored }),
+            el('p', { text: `${rank.title} · ${rank.summary}` }),
+            el('p', { text: ui.totalEvPill(ofcSkillFmtSigned(result.userTotalEv), ofcSkillFmtSigned(result.optimalTotalEv)) }),
+            result.grade === 'SS' ? null : el('div', { className: 'st-rubric-bar' }, rubricChips)
+          ])
         ])
       ])
     );
+
+    const shareCopy = OFC_SKILL_SHARE.SKILL_TEST_SHARE_COPY[lang];
+    const controls = el('div');
+    function selectMode(inviteOnly) {
+      scoreMode.setAttribute('aria-pressed', String(!inviteOnly));
+      inviteMode.setAttribute('aria-pressed', String(inviteOnly));
+      controls.replaceChildren(buildShareControls(inviteOnly ? null : result));
+    }
+    const scoreMode = el('button', {
+      type: 'button', text: shareCopy.score, 'data-share-mode': 'score', onClick: () => selectMode(false)
+    });
+    const inviteMode = el('button', {
+      type: 'button', text: shareCopy.invite, 'data-share-mode': 'invite', onClick: () => selectMode(true)
+    });
+    selectMode(false);
+    card.appendChild(el('div', { className: 'st-section-box' }, [
+      el('div', { className: 'st-share-mode', role: 'group', 'aria-label': shareCopy.group }, [scoreMode, inviteMode]),
+      controls
+    ]));
 
     // 8-Spot Breakdown
     const axesList = el('div', { className: 'st-axes-list' });

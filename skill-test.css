@@ -915,6 +915,12 @@
   opacity: 0.85;
 }
 
+.st-grade-SS {
+  color: #342105;
+  border-color: #fff0bb;
+  background: linear-gradient(145deg, #ffc745, #fff1b1 45%, #ffcd55 68%, #e5a532);
+}
+.st-grade-SS .st-grade-letter { font-size: 46px; }
 .st-grade-S { color: #f5d061; background: rgba(234, 179, 8, 0.16); }
 .st-grade-A { color: #34d399; background: rgba(52, 211, 153, 0.14); box-shadow: 0 0 24px rgba(52, 211, 153, 0.18); }
 .st-grade-B { color: #60a5fa; background: rgba(96, 165, 250, 0.14); box-shadow: 0 0 24px rgba(96, 165, 250, 0.18); }
@@ -1102,6 +1108,39 @@
   aspect-ratio: 1200 / 630;
 }
 
+.st-share-mode {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: #09090e;
+  margin-bottom: 12px;
+}
+
+.st-share-mode button {
+  min-height: 44px;
+  min-width: 0;
+  padding: 6px 3px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #d9d9e1;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+.st-share-mode button[aria-pressed='true'] {
+  border-color: rgba(245, 208, 97, 0.55);
+  color: #f5d061;
+  background: rgba(245, 208, 97, 0.13);
+}
+
 .st-share-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1196,6 +1235,7 @@
 @media (max-width: 560px) {
   .st-grade-badge { width: 62px; height: 70px; border-radius: 14px; }
   .st-grade-letter { font-size: 38px; }
+  .st-grade-SS .st-grade-letter { font-size: 33px; }
   .st-grade-caption { font-size: 9px; letter-spacing: 0; }
   .st-result-title { font-size: 17px; }
   .st-result-stats { justify-content: flex-start; }

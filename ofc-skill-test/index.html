@@ -25,7 +25,7 @@
       content="チャイポの実戦5問と初手3問に挑戦。ソルバーの最善手との期待値差で、あなたのランクをS〜Dの5段階で診断します。無料・登録不要。"
     />
     <meta property="og:url" content="https://ofcoptimizer.com/ofc-skill-test/" />
-    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-skill-test-8-ja.jpg" />
+    <meta property="og:image" content="https://ofcoptimizer.com/assets/og-skill-test-8-ja.jpg?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@ofcoptimizer" />
     <meta name="twitter:title" content="8問でわかるチャイポ実力診断｜あなたは何ランク？ | OFC Optimizer" />
@@ -33,11 +33,11 @@
       name="twitter:description"
       content="チャイポの実戦5問と初手3問に挑戦。ソルバーの最善手との期待値差で、あなたのランクをS〜Dの5段階で診断します。無料・登録不要。"
     />
-    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-skill-test-8-ja.jpg" />
+    <meta name="twitter:image" content="https://ofcoptimizer.com/assets/og-skill-test-8-ja.jpg?v=2" />
     <link rel="icon" type="image/png" href="../assets/favicon-64.png" />
     <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
     <link rel="stylesheet" href="../styles.css?v=20261220-2" />
-    <link rel="stylesheet" href="../skill-test.css?v=4" />
+    <link rel="stylesheet" href="../skill-test.css?v=5" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -82,7 +82,7 @@
             "name": "この OFC 実力診断のランク（S〜D）はどう決まりますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "初手を含む全8問で実際に配置した手の EV を、Web 版と同一の WASM ソルバーが算出した全合法手（計 801 通り）と比較し、8 問の合計 ΔEV ロス（S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt）で S〜D ランクを判定します。"
+              "text": "初手を含む全8問で実際に配置した手の EV を、Web 版と同一の WASM ソルバーが算出した全合法手（計 801 通り）と比較し、8 問の合計 ΔEV ロス（S ≤ 3.50 / A ≤ 15.00 / B ≤ 25.00 / C ≤ 40.00 / D > 40.00 pt）で S〜D ランクを判定します。"
             }
           },
           {
@@ -90,7 +90,7 @@
             "name": "生成されるスコアカード画像は X や Discord で共有できますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "結果の挑戦リンクか、画像にあるQRコードを友達に送ると、同じ8問で勝負できます。1200×630のPNG画像には手の順位が載り、正解の配置は掲載されません。"
+              "text": "「結果をシェア」なら同じ8問で友達と勝負できます。「成績を隠して誘う」なら、リンクも画像も成績を含まない招待用に切り替わります。どちらもQRコード付きのPNG画像を保存できます。"
             }
           }
         ]
@@ -151,7 +151,7 @@
           <h2>8問の採点と友達との勝負</h2>
           <p>Q1〜5は3枚から2枚を置き、残りの1枚は自動で捨てます。Q6〜8は初手です。<strong>5枚すべてを配置</strong>してください。8問はすべてジョーカー2枚入りの54枚、Ultimate、200pt、2人卓。全801通りの配置をソルバーで事前に計算しています。初手のEVと確率は12回の計算を平均した推定値です。</p>
           <p>何問で最善手を選べたかに加えて、各問で最善手とどれだけ期待値（EV）が違ったかがわかります。<strong>8問の差の合計が小さいほど、ランクは上がります。</strong>友達との勝負でもこの差が小さい方が勝ちです。</p>
-          <p>結果の挑戦リンクか、画像にあるQRコードを友達に送ると、同じ8問で勝負できます。1200×630のPNG画像には手の順位が載り、正解の配置は掲載されません。</p>
+          <p>「結果をシェア」なら同じ8問で友達と勝負できます。「成績を隠して誘う」なら、リンクも画像も成績を含まない招待用に切り替わります。どちらもQRコード付きのPNG画像を保存できます。</p>
           <p>
             さらに深く学びたい方は <a class="gold" href="../guides/">全 21 本の無料攻略ガイド一覧</a>、または登録不要の <a class="gold" href="https://app.ofcoptimizer.com/?mode=daily&amp;lang=ja" target="_blank" rel="noopener">今日の 1 問（毎日無料）↗</a> をお試しください。
           </p>
@@ -181,8 +181,8 @@
 
     <script src="../quiz-link.js?v=2" defer></script>
     <script src="../skill-test-data.js?v=4" defer></script>
-    <script src="../skill-test-share.js?v=5" defer></script>
-    <script src="../skill-test.js?v=9" defer></script>
+    <script src="../skill-test-share.js?v=6" defer></script>
+    <script src="../skill-test.js?v=10" defer></script>
     <script src="../entry.js?v=20261224-1" defer></script>
   </body>
 </html>
