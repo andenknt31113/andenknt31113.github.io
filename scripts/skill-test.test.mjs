@@ -192,7 +192,14 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     assert.match(html, /skill-test\.css\?v=3/);
     assert.match(html, /quiz-link\.js\?v=2/);
     assert.match(html, /skill-test-data\.js\?v=3/);
-    assert.match(html, /skill-test-share\.js\?v=3[\s\S]+skill-test\.js\?v=7/);
+    assert.match(html, /skill-test-share\.js\?v=4[\s\S]+skill-test\.js\?v=8/);
+    for (const kind of ['og', 'twitter']) {
+      const title = html.match(new RegExp(kind + ':title" content="([^"]+)'))[1];
+      assert.match(title, /実力診断|Skill Test|Тест/);
+      assert.match(title, /5/);
+      const desc = html.match(new RegExp(kind + ':description"\\s+content="([^"]+)'))[1];
+      assert.match(desc, /S.*D/);
+    }
     assert.doesNotMatch(html, /[♥♦♣]|QQ|KK|AA |JK→|31\.39/);
     assert.match(html, /entry\.js\?v=20261224-1/);
     assert.match(html, new RegExp(`id="quiz-root" data-skill-test="1" data-lang="${lang}"`));
@@ -226,4 +233,32 @@ test('native share includes a single localized challenge and respects cancellati
     await ctx.ofcSkillInvite(lang, result, {}, fallback);
     assert.equal(copies, 2);
   }
+});
+
+test('the browser bundle reports anonymous first completions and retakes only on the live site', () => {
+  const ctx = loadSkillTestContext();
+  const flags = new Map();
+  const calls = [];
+  ctx.window = {
+    location: { origin: 'https://ofcoptimizer.com', search: '?utm_source=x&name=example' },
+    navigator: {},
+    localStorage: { getItem: key => flags.get(key), setItem: (key, value) => flags.set(key, value) }
+  };
+  ctx.fetch = async (url, init) => {
+    assert.equal(url, 'https://app.ofcoptimizer.com/api/telemetry/skill-test');
+    assert.equal(init.credentials, 'omit');
+    assert.equal(init.referrerPolicy, 'no-referrer');
+    assert.equal(init.body, undefined);
+    calls.push(init.headers['X-OFC-Skill']);
+    return { ok: true };
+  };
+  const record = () => ctx.OFC_SKILL_SHARE.recordSkillTestMilestone('complete', 'ja', ctx.OFC_SKILL_SHARE.skillTestSource());
+  record();
+  record();
+  ctx.window.navigator.doNotTrack = '1';
+  record();
+  ctx.window.navigator.doNotTrack = '0';
+  ctx.window.location.origin = 'https://example.com';
+  record();
+  assert.deepEqual(calls, ['ja:x:complete:first', 'ja:x:complete:repeat']);
 });

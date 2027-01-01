@@ -8,7 +8,7 @@ const OFC_SKILL_ROWS = ['top', 'middle', 'bottom'];
 
 const OFC_SKILL_UI = {
   ja: {
-    start: '無料で5問に挑戦',
+    start: '無料で診断する',
     resume: '診断に戻る',
     invite: '友達に挑戦する',
     deck52: '52枚・ジョーカーなし',
@@ -385,6 +385,7 @@ if (typeof document !== 'undefined') (() => {
   const ui = OFC_SKILL_UI[lang];
   const start = document.querySelector('[data-skill-start]');
   const spots = ofcSkillBuildSpots(lang);
+  const source = OFC_SKILL_SHARE.skillTestSource();
   const WEB_APP_URL = 'https://app.ofcoptimizer.com/';
   const APP_STORE_URL = 'https://apps.apple.com/app/id6757732173';
 
@@ -852,9 +853,13 @@ if (typeof document !== 'undefined') (() => {
             'data-confirm-btn': '1',
             text: ui.confirmBtn,
             onClick: () => {
+              if (state.confirmedMoves[state.step]) return;
               const found = ofcSkillLookupMove(spot, state.drafts[state.step]);
               if (!found) return;
               state.confirmedMoves[state.step] = found;
+              const answered = state.confirmedMoves.filter(Boolean).length;
+              if (answered === 1) OFC_SKILL_SHARE.recordSkillTestMilestone('start', lang, source);
+              if (answered === spots.length) OFC_SKILL_SHARE.recordSkillTestMilestone('complete', lang, source);
               state.boardPreview = 'user';
               renderQuestion(true);
             }
@@ -935,9 +940,11 @@ if (typeof document !== 'undefined') (() => {
               'data-next-btn': '1',
               text: isLast || allDone ? ui.finishBtn : ui.nextBtn,
               onClick: () => {
-                if (isLast || allDone) {
+                if (state.finished) return;
+                if (allDone) {
                   state.finished = true;
                   renderResults();
+                  OFC_SKILL_SHARE.recordSkillTestMilestone('result', lang, source);
                 } else {
                   state.step += 1;
                   state.boardPreview = 'user';
