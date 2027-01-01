@@ -1,4 +1,4 @@
-// 5-Spot Interactive OFC Skill Test — App-Like Card Placement, Exact WASM Legal-Move Lookup,
+// 8-Spot Interactive OFC Skill Test — App-Like Card Placement, Exact WASM Legal-Move Lookup,
 // Total EV / Total ΔEV S–D Ranking & 1200x630 PNG Score Card Generator.
 
 // Built from the app so a shared result always opens the same challenge, in the right language.
@@ -50,35 +50,35 @@ const OFC_SKILL_UI = {
     finishBtn: 'トータル EV 結果＆スコアカードを見る →',
     totalEvPill: (u, opt) => `合計 EV ${u} / 最適 ${opt}`,
     totalLossPill: (loss) => `トータル ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: '5 問トータル EV 内訳',
+    axesHeading: '8 問トータル EV 内訳',
     leakHeading: (pillar, loss) => `振り返り · ${pillar}（ΔEV −${loss.toFixed(2)} pt）`,
-    cleanHeading: 'リークなし：全 5 問でソルバー #1 最善手',
-    cleanBody: '全 5 問のトータル ΔEV ロス 0.00 pt！ 次は毎日更新の「今日の 1 問」や、自分の実戦ハンド解析に挑戦してみよう。',
+    cleanHeading: 'リークなし：全 8 問でソルバー #1 最善手',
+    cleanBody: '全 8 問のトータル ΔEV ロス 0.00 pt！ 次は毎日更新の「今日の 1 問」や、自分の実戦ハンド解析に挑戦してみよう。',
     fixSolverBtn: 'この局面をソルバーで開く ↗',
     dailySolverBtn: '今日の 1 問（毎日無料）に挑戦 ↗',
     guideBtn: '対応する攻略ガイドを読む →',
     downloadPng: 'スコアカードを PNG 保存',
     challenge: '挑戦リンクをコピー',
-    challengeCopied: '同じ5問に挑戦できるリンクをコピーしました',
+    challengeCopied: '同じ8問に挑戦できるリンクをコピーしました',
     howScored: 'EVランクの決まり方',
     shareX: 'Xでシェア',
     copyResult: '結果テキストをコピー',
     copied: '結果テキストをコピーしました',
     copyManual: '下のテキストを手動でコピーしてください',
     retryBtn: '最初からやり直す',
-    reviewHeading: '全 5 問の配置振り返り',
+    reviewHeading: '全 8 問の配置振り返り',
     openInSolver: 'ソルバーで開く ↗',
     pickPrefix: 'あなたの配置：',
     bestPrefix: '最善手：',
     discShort: '捨',
-    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）5 局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 6.50 / B ≤ 14.00 / C ≤ 25.00 / D > 25.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 105 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
+    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）8 局面における合計 ΔEV ロス（S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 801 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
     appBoxTitle: '自分の実戦ハンドも同じ操作感で毎日無料解析',
     appBoxDesc: '登録不要の Web 版・オフライン動作の iPhone アプリで、通常ハンド解析（1 日 1 回無料）・AI 1 局レビュー（1 日 1 局無料）・今日の 1 問が使えます。',
     appWebBtn: 'Web ソルバーを開く ↗',
     appIosBtn: 'iPhone アプリ（App Store）↗',
   },
   en: {
-    start: 'Play 5 spots free',
+    start: 'Play 8 spots free',
     resume: 'Return to the test',
     invite: 'Challenge a friend',
     deck52: '52 cards · no jokers',
@@ -120,10 +120,10 @@ const OFC_SKILL_UI = {
     finishBtn: 'See Total EV Rank & Score Card →',
     totalEvPill: (u, opt) => `Total EV ${u} / Opt ${opt}`,
     totalLossPill: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: '5-Spot Total EV Breakdown',
+    axesHeading: '8-Spot Total EV Breakdown',
     leakHeading: (pillar, loss) => `Review · ${pillar} (ΔEV −${loss.toFixed(2)} pt)`,
-    cleanHeading: 'Zero Leaks: #1 Solver Move on All 5 Spots',
-    cleanBody: '0.00 pt total EV loss across all five streets. Keep your streak going on Today’s Daily Spot or test your own hands in the solver.',
+    cleanHeading: 'Zero Leaks: #1 Solver Move on All 8 Spots',
+    cleanBody: '0.00 pt total EV loss across all eight spots. Keep your streak going on Today’s Daily Spot or test your own hands in the solver.',
     fixSolverBtn: 'Open Weakest Spot in Solver ↗',
     dailySolverBtn: 'Play Today’s Daily Spot (Free) ↗',
     guideBtn: 'Read Matching Strategy Guide →',
@@ -136,19 +136,19 @@ const OFC_SKILL_UI = {
     copied: 'Result text copied',
     copyManual: 'Copy the text below manually',
     retryBtn: 'Retake Test',
-    reviewHeading: 'All 5 Placements Reviewed',
+    reviewHeading: 'All 8 Placements Reviewed',
     openInSolver: 'Open in Solver ↗',
     pickPrefix: 'Your play: ',
     bestPrefix: 'Best: ',
     discShort: 'disc',
-    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 54-card Ultimate (200pt, HU) spots (S ≤ 1.00 / A ≤ 6.50 / B ≤ 14.00 / C ≤ 25.00 / D > 25.00 pt), not measured live winrate. Every legal placement (105 moves total) is precomputed by the same Web WASM solver.',
+    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 8 54-card Ultimate (200pt, HU) spots (S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt), not measured live winrate. Every legal placement (801 moves total) is precomputed by the same Web WASM solver.',
     appBoxTitle: 'Analyze your own hands free every day',
     appBoxDesc: 'Same board workflow on Web (no signup) and offline iPhone app: 1 free hand solve, 1 AI full-hand review, and a new Daily Spot daily.',
     appWebBtn: 'Open Web Solver ↗',
     appIosBtn: 'iPhone App (App Store) ↗',
   },
   ru: {
-    start: 'Решить 5 задач бесплатно',
+    start: 'Решить 8 задач бесплатно',
     resume: 'Вернуться к тесту',
     invite: 'Вызвать друга',
     deck52: '52 карты · без джокеров',
@@ -190,9 +190,9 @@ const OFC_SKILL_UI = {
     finishBtn: 'Итоговый EV, ранг и карточка →',
     totalEvPill: (u, opt) => `Итого EV ${u} / Опт ${opt}`,
     totalLossPill: (loss) => `Общий ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
-    axesHeading: 'Профиль EV по 5 спотам',
+    axesHeading: 'Профиль EV по 8 спотам',
     leakHeading: (pillar, loss) => `Разбор · ${pillar} (ΔEV −${loss.toFixed(2)} pt)`,
-    cleanHeading: 'Без ликов: #1 ход солвера во всех 5 спотах',
+    cleanHeading: 'Без ликов: #1 ход солвера во всех 8 спотах',
     cleanBody: 'Суммарная потеря EV равна 0.00 pt! Продолжайте в ежедневной «Задаче дня» или разберите свою раздачу.',
     fixSolverBtn: 'Открыть слабый спот в солвере ↗',
     dailySolverBtn: 'Решить Задачу дня (бесплатно) ↗',
@@ -206,12 +206,12 @@ const OFC_SKILL_UI = {
     copied: 'Текст результата скопирован',
     copyManual: 'Скопируйте текст ниже вручную',
     retryBtn: 'Пройти заново',
-    reviewHeading: 'Разбор всех 5 раскладок',
+    reviewHeading: 'Разбор всех 8 раскладок',
     openInSolver: 'Открыть в солвере ↗',
     pickPrefix: 'Ваш ход: ',
     bestPrefix: 'Лучший: ',
     discShort: 'сброс',
-    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 5 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.00 / A ≤ 6.50 / B ≤ 14.00 / C ≤ 25.00 / D > 25.00 pt) и не измеряет дистанционный винрейт. Все 105 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
+    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 8 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.60 / A ≤ 10.40 / B ≤ 22.40 / C ≤ 40.00 / D > 40.00 pt) и не измеряет дистанционный винрейт. Все 801 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
     appBoxTitle: 'Разбирайте свои раздачи бесплатно каждый день',
     appBoxDesc: 'Та же удобная раскладка в браузере без регистрации и офлайн на iPhone: 1 расчёт улицы, 1 ИИ-разбор раздачи и Задача дня каждый день.',
     appWebBtn: 'Открыть веб-солвер ↗',
@@ -229,27 +229,31 @@ function ofcSkillCanonicalKey(placed, discard) {
   const top = [...(placed.top || [])].sort();
   const middle = [...(placed.middle || [])].sort();
   const bottom = [...(placed.bottom || [])].sort();
-  return `t:${top.join(',')}|m:${middle.join(',')}|b:${bottom.join(',')}|d:${discard}`;
+  return `t:${top.join(',')}|m:${middle.join(',')}|b:${bottom.join(',')}|d:${discard ?? ''}`;
 }
 
 function ofcSkillCreateEmptyDraft() {
   return { placed: { top: [], middle: [], bottom: [] }, explicitDiscard: null };
 }
 
+function ofcSkillPlacementsRequired(spot) {
+  return spot.street === 0 ? 5 : 2;
+}
+
 function ofcSkillDraftSummary(spot, draft) {
   const placedSet = new Set([...draft.placed.top, ...draft.placed.middle, ...draft.placed.bottom]);
   const placedCount = placedSet.size;
   const remaining = spot.draw.filter((c) => !placedSet.has(c) && c !== draft.explicitDiscard);
-  const autoDiscard = !draft.explicitDiscard && placedCount === 2 && remaining.length === 1 ? remaining[0] : null;
+  const autoDiscard = spot.street !== 0 && !draft.explicitDiscard && placedCount === 2 && remaining.length === 1 ? remaining[0] : null;
   const resolvedDiscard = draft.explicitDiscard || autoDiscard;
   const visibleDraw = autoDiscard ? [] : remaining;
-  const ready = placedCount === 2 && resolvedDiscard !== null;
+  const ready = placedCount === ofcSkillPlacementsRequired(spot) && (spot.street === 0 ? resolvedDiscard === null : resolvedDiscard !== null);
   return { placedCount, remaining, autoDiscard, resolvedDiscard, visibleDraw, ready };
 }
 
 function ofcSkillCanPlaceInRow(spot, draft, row) {
   const summary = ofcSkillDraftSummary(spot, draft);
-  if (summary.placedCount >= 2) return false;
+  if (summary.placedCount >= ofcSkillPlacementsRequired(spot)) return false;
   return spot.board[row].length + draft.placed[row].length < OFC_SKILL_ROW_CAPS[row];
 }
 
@@ -264,14 +268,14 @@ function ofcSkillPlaceCard(spot, draft, card, row) {
     explicitDiscard: draft.explicitDiscard === card ? null : draft.explicitDiscard
   };
   const nextCount = next.placed.top.length + next.placed.middle.length + next.placed.bottom.length;
-  if (nextCount >= 2) return draft;
+  if (nextCount >= ofcSkillPlacementsRequired(spot)) return draft;
   if (spot.board[row].length + next.placed[row].length >= OFC_SKILL_ROW_CAPS[row]) return draft;
   next.placed[row].push(card);
   return next;
 }
 
 function ofcSkillSetDiscard(spot, draft, card) {
-  if (!spot.draw.includes(card)) return draft;
+  if (spot.street === 0 || !spot.draw.includes(card)) return draft;
   return {
     placed: {
       top: draft.placed.top.filter((c) => c !== card),
@@ -313,7 +317,7 @@ function ofcSkillBuildSpots(lang) {
       pillarName: OFC_SKILL_SHARE.SKILL_TEST_PILLAR_LABELS[safeLang][raw.pillarKey].full,
       deck: raw.useJokers ? ui.deck54 : ui.deck52,
       stack: raw.preset === 'stack200' ? ui.stack200 : ui.stackInf,
-      streetLabel: ui.streetTag(raw),
+      streetLabel: raw.street === 0 ? sc.sub : ui.streetTag(raw),
       explain: sc.explain,
       method: sc.method,
       bestMove: raw.moves[0],
@@ -333,6 +337,7 @@ function ofcSkillFormatMove(move, lang) {
   const ui = OFC_SKILL_UI[lang] || OFC_SKILL_UI.en;
   const rowName = { top: ui.rowTop, middle: ui.rowMid, bottom: ui.rowBot };
   const parts = move.placements.map((p) => `${ofcSkillFormatCard(p.card)}→${rowName[p.row]}`);
+  if (move.discard === null) return parts.join(', ');
   return `${parts.join(', ')} (${ui.discShort} ${ofcSkillFormatCard(move.discard)})`;
 }
 
@@ -523,7 +528,7 @@ if (typeof document !== 'undefined') (() => {
     track.appendChild(el('div', { className: 'st-progress-fill', style: `width:${progressPct}%` }));
     card.appendChild(track);
 
-    // 5 Step Dots
+    // 8 Step Dots
     const dots = el('div', { className: 'st-step-dots' });
     spots.forEach((item, idx) => {
       const m = state.confirmedMoves[idx];
@@ -534,7 +539,7 @@ if (typeof document !== 'undefined') (() => {
         idx === state.step ? 'is-current' : '',
         m ? (m.rank === 1 ? 'is-ok' : loss <= 2.5 ? 'is-close' : 'is-miss') : ''
       ].filter(Boolean).join(' ');
-      const prefix = m ? (m.rank === 1 ? '✓ ' : '△ ') : '';
+      const prefix = m ? (m.rank === 1 ? '✓' : '△') : '';
       dots.appendChild(
         el(
           'button',
@@ -560,7 +565,7 @@ if (typeof document !== 'undefined') (() => {
       renderOppCard(spot.opp2 ? ui.oppBoard1 : ui.oppBoard, spot.opp),
       spot.opp2 ? renderOppCard(ui.oppBoard2, spot.opp2) : null
     ]);
-    card.appendChild(oppGrid);
+    if (spot.street !== 0) card.appendChild(oppGrid);
 
     // Known discards (from prior streets)
     if (spot.discards && spot.discards.length > 0) {
@@ -729,7 +734,7 @@ if (typeof document !== 'undefined') (() => {
     );
 
     // Draw Tray + Discard Dock
-    const drawLeft = Math.max(0, 2 - summary.placedCount);
+    const drawLeft = Math.max(0, ofcSkillPlacementsRequired(spot) - summary.placedCount);
     const drawCardsWrap = el('div', { className: 'st-draw-cards' });
     if (!isLocked && summary.visibleDraw.length > 0) {
       for (const c of summary.visibleDraw) {
@@ -839,7 +844,9 @@ if (typeof document !== 'undefined') (() => {
       ]
     );
 
-    card.appendChild(el('div', { className: 'st-dock' }, [drawTray, discardDock]));
+    const opening = spot.street === 0;
+    card.appendChild(el('div', { className: opening ? 'st-dock st-opening' : 'st-dock' },
+      opening ? [drawTray] : [drawTray, discardDock]));
 
     // Action Bar (Confirm / Reset) while unlocked
     if (!isLocked) {
@@ -1141,7 +1148,7 @@ if (typeof document !== 'undefined') (() => {
       ])
     );
 
-    // 5-Spot Breakdown
+    // 8-Spot Breakdown
     const axesList = el('div', { className: 'st-axes-list' });
     result.breakdown.forEach((row) => {
       const tier = row.isBest ? 'tier-high' : row.evLoss <= 2.5 ? 'tier-mid' : 'tier-low';
@@ -1209,7 +1216,7 @@ if (typeof document !== 'undefined') (() => {
       );
     }
 
-    // All 5 Placements Review
+    // All 8 Placements Review
     const reviewList = el('div', { className: 'st-review-list' });
     result.breakdown.forEach((row, idx) => {
       reviewList.appendChild(

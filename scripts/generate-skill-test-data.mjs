@@ -1,7 +1,7 @@
-// Execute locally with Node 22.15+ and the unchanged calculator-app-react checkout:
-// nice -n 18 node scripts/generate-skill-test-data.mjs ../calculator-app-react > skill-test-data.js
+// Execute locally with Node 22.15+ and a calculator-app-react checkout. Omit --write-openings for a read-only run:
+// nice -n 18 node scripts/generate-skill-test-data.mjs ../calculator-app-react --write-openings > skill-test-data.js
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -69,6 +69,8 @@ const buffers = Object.fromEntries(
 );
 const engine = await Solver3WasmEngine.fromBuffers(buffers);
 
+const { averageOpeningRuns, createOpeningKey } = await from('src/app/solver/openingPrecision.ts');
+const OPENING_SEEDS = Array.from({ length: 12 }, (_, i) => 100 + i);
 const SPOTS = [
   [
     'pro-d1-s1-01',
@@ -99,7 +101,10 @@ const SPOTS = [
     'fantasyland-strategy',
     'ultimate-endgame',
     '?mode=flat&s=4&pos=ip&j=1&pl=2&p=200&fl=ultimate&t=Qd,6s&m=Ks,Kd,5c,5s,2d&b=Th,Td,Ts,4c&ot=Kh,9c,3d&om=Qs,Qh,4s,4d,2c&ob=Ah,9h,7h,6h,2h&d=JK2,Ad,3c&x=7d,8c,2s'
-  ]
+  ],
+  ['opening-flush', 'opening-strategy', 'opening-flush', '?mode=flat&s=0&pos=oop&j=1&pl=2&p=200&fl=ultimate&h=As,Ts,9s,8s,7s'],
+  ['opening-full-house', 'opening-strategy', 'opening-full-house', '?mode=flat&s=0&pos=oop&j=1&pl=2&p=200&fl=ultimate&h=Qh,Qs,6c,6h,6s'],
+  ['opening-two-pair', 'opening-strategy', 'opening-two-pair', '?mode=flat&s=0&pos=oop&j=1&pl=2&p=200&fl=ultimate&h=Qh,9c,9d,4c,4s']
 ];
 
 const ROW_CAPS = { top: 3, middle: 5, bottom: 5 };
@@ -112,27 +117,24 @@ function canonicalMoveKey(placements, discard) {
   const rows = { top: [], middle: [], bottom: [] };
   for (const p of placements) rows[p.row].push(p.card);
   for (const r of ['top', 'middle', 'bottom']) rows[r].sort();
-  return `t:${rows.top.join(',')}|m:${rows.middle.join(',')}|b:${rows.bottom.join(',')}|d:${discard}`;
+  return `t:${rows.top.join(',')}|m:${rows.middle.join(',')}|b:${rows.bottom.join(',')}|d:${discard ?? ''}`;
 }
 
 function enumerateLegalKeys(board, draw) {
   const keys = new Set();
-  for (let dIdx = 0; dIdx < draw.length; dIdx++) {
-    const discard = draw[dIdx];
-    const [c1, c2] = draw.filter((_, i) => i !== dIdx);
-    for (const r1 of ['top', 'middle', 'bottom']) {
-      for (const r2 of ['top', 'middle', 'bottom']) {
-        const counts = {
-          top: board.top.length + (r1 === 'top' ? 1 : 0) + (r2 === 'top' ? 1 : 0),
-          middle: board.middle.length + (r1 === 'middle' ? 1 : 0) + (r2 === 'middle' ? 1 : 0),
-          bottom: board.bottom.length + (r1 === 'bottom' ? 1 : 0) + (r2 === 'bottom' ? 1 : 0)
-        };
-        if (counts.top <= ROW_CAPS.top && counts.middle <= ROW_CAPS.middle && counts.bottom <= ROW_CAPS.bottom) {
-          keys.add(canonicalMoveKey([{ card: c1, row: r1 }, { card: c2, row: r2 }], discard));
-        }
+  function place(cards, placements, discard) {
+    if (!cards.length) {
+      keys.add(canonicalMoveKey(placements, discard));
+      return;
+    }
+    for (const [row, capacity] of Object.entries(ROW_CAPS)) {
+      if (board[row].length + placements.filter(p => p.row === row).length < capacity) {
+        place(cards.slice(1), [...placements, { card: cards[0], row }], discard);
       }
     }
   }
+  if (draw.length === 5) place(draw, [], null);
+  else for (const discard of draw) place(draw.filter(c => c !== discard), [], discard);
   return keys;
 }
 
@@ -148,16 +150,17 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
   });
   const preset = seed.preset ?? 'stack200';
   const fantasyValues = resolveFlPresetValues(preset, seed.useJokers, seed.flRuleMode, players);
-  const run = engine.solveRequest(request, {
-    fantasyValues,
-    flRuleMode: seed.flRuleMode,
-    detailed: true,
-    deep: true,
-    topK: 64
-  });
+  const opening = seed.street === 0;
+  const options = { fantasyValues, flRuleMode: seed.flRuleMode, detailed: true, deep: true };
+  const run = opening
+    ? averageOpeningRuns(createOpeningKey(seed.hand, request.deadCards), OPENING_SEEDS.map(s => ({
+        seed: s, result: engine.solveRequest(request, { ...options, seed: s })
+      })), 'precomputed')
+    : engine.solveRequest(request, options);
+  if (opening && run.candidates[0].evGapError === undefined) throw new Error('Unstable top opening: ' + id);
 
   const board = asBoard(seed.board);
-  const draw = seed.draw.map((c) => normCard(cardToString(c)));
+  const draw = (opening ? seed.hand : seed.draw).map((c) => normCard(cardToString(c)));
   const expectedKeys = enumerateLegalKeys(board, draw);
 
   const movesByKey = {};
@@ -165,11 +168,14 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
   const bestEv = round(sorted[0].value, 2);
 
   for (const cand of sorted) {
-    const placements = cand.move.placements.map((p) => ({
+    const placed = opening
+      ? Object.entries(cand.opening).flatMap(([row, cards]) => cards.map(card => ({ row, card })))
+      : cand.move.placements;
+    const placements = placed.map((p) => ({
       card: normCard(cardToString(p.card)),
       row: p.row
     }));
-    const discard = normCard(cardToString(cand.move.discard));
+    const discard = opening ? null : normCard(cardToString(cand.move.discard));
     const key = canonicalMoveKey(placements, discard);
     const ev = round(cand.value, 2);
     const foul = round(100 * cand.foulRate, 1);
@@ -180,7 +186,7 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
   }
 
   const missing = [...expectedKeys].filter((k) => !movesByKey[k]);
-  if (missing.length > 0) {
+  if (missing.length > 0 || Object.keys(movesByKey).length !== expectedKeys.size) {
     throw new Error(`${id}: missing ${missing.length}/${expectedKeys.size} legal moves (got ${Object.keys(movesByKey).length}): ${missing.slice(0, 3).join(' ; ')}`);
   }
 
@@ -206,7 +212,7 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
     useJokers: seed.useJokers,
     players,
     board,
-    opp: asBoard(seed.opponent),
+    opp: asBoard(seed.opponent ?? { top: [], middle: [], bottom: [] }),
     ...(seed.opponent2 ? { opp2: asBoard(seed.opponent2) } : {}),
     draw,
     discards: seed.discards.map((c) => normCard(cardToString(c))),
@@ -219,6 +225,7 @@ const spotsOut = SPOTS.map(([id, article, pillarKey, query]) => {
 const sha = (data) => createHash('sha256').update(data).digest('hex');
 const provenance = {
   engine: engine.version,
+  openingSeeds: OPENING_SEEDS,
   wasmSha256: sha(read(wasmName)),
   modelSha256: Object.fromEntries(Object.entries(buffers).map(([key, data]) => [files[key], sha(data)]))
 };
@@ -226,3 +233,16 @@ const provenance = {
 console.log('// Generated by scripts/generate-skill-test-data.mjs from the real Web WASM solver (100% legal moves per spot).');
 console.log('const OFC_SKILL_PROVENANCE = ' + JSON.stringify(provenance) + ';');
 console.log('const OFC_SKILL_SPOTS_DATA = [\n  ' + spotsOut.map((x) => JSON.stringify(x)).join(',\n  ') + '\n];');
+
+if (process.argv.includes('--write-openings')) {
+  const openings = spotsOut.filter(s => s.street === 0);
+  const lines = openings.map(({ moves, ...spot }) =>
+    '  { ...' + JSON.stringify(spot) + ', moves: [\n' +
+      moves.map(move => '    ' + JSON.stringify(move)).join(',\n') + '\n  ] }');
+  writeFileSync(resolve(checkout, 'src/app/training/skillTestOpenings.ts'), [
+    '// Generated by app-ads-site/scripts/generate-skill-test-data.mjs --write-openings. EV estimates, not exact equities.',
+    "import type { SkillTestRawSpot } from './skillTestData';",
+    'export const OPENING_SEEDS = ' + JSON.stringify(OPENING_SEEDS) + ' as const;',
+    'export const SKILL_TEST_OPENINGS: readonly SkillTestRawSpot[] = [', lines.join(',\n'), '];', ''
+  ].join('\n'));
+}

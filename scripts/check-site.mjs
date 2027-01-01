@@ -855,6 +855,10 @@ if (fileExists('scripts/submit-indexnow.mjs')) {
 
 // Check for unreferenced files in assets/
 const EXTERNAL_HOSTED_ASSETS = new Set([
+  // Cached previews and already-shared links can still request the original five-spot images.
+  'assets/og-skill-test-ja.jpg',
+  'assets/og-skill-test-en.jpg',
+  'assets/og-skill-test-ru.jpg',
   'assets/screenshot-flat-solver-en.png',
   'assets/screenshot-fantasy-solver-en.png',
 ]);
