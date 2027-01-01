@@ -17,14 +17,14 @@ function loadSkillTestContext() {
   return ctx;
 }
 
-test('all 5 spots cover 100% of legal placements (99 moves) across JA, EN, RU with valid solver links', () => {
+test('all 5 spots cover 100% of legal placements (105 moves) across JA, EN, RU with valid solver links', () => {
   const ctx = loadSkillTestContext();
   assert.ok(ctx.OFC_SKILL_PROVENANCE.wasmSha256);
 
   const expectedCounts = {
+    'pro-d1-s1-01': 27,
     's1-kk-trap': 27,
     'pro-d3-s2-11': 24,
-    'pro-d3-s3-02': 21,
     'pro-d2-s3-08': 21,
     's4-ultimate-quads-scoop': 6
   };
@@ -34,7 +34,7 @@ test('all 5 spots cover 100% of legal placements (99 moves) across JA, EN, RU wi
     assert.equal(spots.length, 5, lang);
     assert.deepEqual(
       Array.from(spots, (s) => s.id),
-      ['s1-kk-trap', 'pro-d3-s2-11', 'pro-d3-s3-02', 'pro-d2-s3-08', 's4-ultimate-quads-scoop']
+      ['pro-d1-s1-01', 's1-kk-trap', 'pro-d3-s2-11', 'pro-d2-s3-08', 's4-ultimate-quads-scoop']
     );
 
     let totalLegalSum = 0;
@@ -70,7 +70,7 @@ test('all 5 spots cover 100% of legal placements (99 moves) across JA, EN, RU wi
       assert.equal(solverUrl.searchParams.get('j'), '1');
       assert.equal(solverUrl.searchParams.get('pl'), '2');
     }
-    assert.equal(totalLegalSum, 99);
+    assert.equal(totalLegalSum, 105);
   }
 });
 
@@ -112,40 +112,32 @@ test('Total EV and Total ΔEV grading assigns S, A, B, C, D strictly by cumulati
   const spots = ctx.ofcSkillBuildSpots('en');
   const bestMoves = spots.map((s) => s.bestMove);
 
-  // S: 0.00 pt loss (+17.35 / +17.35)
+  // S: 0.00 pt loss (+67.28 / +67.28)
   const resS = ctx.ofcSkillEvaluateAll(spots, bestMoves);
   assert.equal(resS.grade, 'S');
-  assert.equal(resS.userTotalEv, 17.35);
-  assert.equal(resS.optimalTotalEv, 17.35);
+  assert.equal(resS.userTotalEv, 67.28);
+  assert.equal(resS.optimalTotalEv, 67.28);
   assert.equal(resS.totalLoss, 0);
   assert.equal(resS.biggestLeak, null);
 
-  // Still S when Total ΔEV <= 1.00 pt (e.g. only Q3 #2 -0.62pt)
-  const nearS = [...bestMoves];
-  nearS[2] = spots[2].moves[1]; // -0.62
-  const resNearS = ctx.ofcSkillEvaluateAll(spots, nearS);
-  assert.equal(resNearS.grade, 'S');
-  assert.equal(resNearS.totalLoss, 0.62);
-  assert.equal(resNearS.biggestLeak.spot.id, 'pro-d3-s3-02');
-
-  // A: Total ΔEV <= 3.50 pt (Q2 #3 -2.03 + Q3 #2 -0.62 = 2.65 pt)
+  // A: Total ΔEV <= 3.50 pt (Q2 s1-kk-trap #2 -1.42 + Q3 pro-d3-s2-11 #3 -2.03 = 3.45 pt)
   const movesA = [...bestMoves];
-  movesA[1] = spots[1].moves[2]; // -2.03
-  movesA[2] = spots[2].moves[1]; // -0.62
+  movesA[1] = spots[1].moves[1]; // -1.42
+  movesA[2] = spots[2].moves[2]; // -2.03
   const resA = ctx.ofcSkillEvaluateAll(spots, movesA);
   assert.equal(resA.grade, 'A');
-  assert.equal(resA.totalLoss, 2.65);
-  assert.equal(resA.userTotalEv, 14.7);
+  assert.equal(resA.totalLoss, 3.45);
+  assert.equal(resA.userTotalEv, 63.83);
   assert.equal(resA.biggestLeak.spot.id, 'pro-d3-s2-11');
 
-  // B: Total ΔEV <= 8.00 pt (Q5 QQ FL trap -5.29 + Q3 #2 -0.62 = 5.91 pt)
+  // B: Total ΔEV <= 8.00 pt (Q5 QQ FL trap -5.29 + Q2 #2 -1.42 = 6.71 pt)
   const movesB = [...bestMoves];
-  movesB[2] = spots[2].moves[1]; // -0.62
+  movesB[1] = spots[1].moves[1]; // -1.42
   movesB[4] = spots[4].moves[2]; // -5.29
   const resB = ctx.ofcSkillEvaluateAll(spots, movesB);
   assert.equal(resB.grade, 'B');
-  assert.equal(resB.totalLoss, 5.91);
-  assert.equal(resB.userTotalEv, 11.44);
+  assert.equal(resB.totalLoss, 6.71);
+  assert.equal(resB.userTotalEv, 60.57);
 
   // C: Total ΔEV <= 18.00 pt (Q4 JK-top trap -6.27 + Q5 QQ FL trap -5.29 = 11.56 pt)
   const movesC = [...bestMoves];
@@ -173,11 +165,11 @@ test('share text and X intent include Total EV, Total ΔEV, Rank, and canonical 
     ['ru', 'https://ofcoptimizer.com/ru/ofc-skill-test/']
   ]) {
     const spots = ctx.ofcSkillBuildSpots(lang);
-    const chosen = spots.map((s, idx) => (idx === 1 ? s.moves[2] : s.bestMove)); // -2.03 => Rank A
+    const chosen = spots.map((s, idx) => (idx === 2 ? s.moves[2] : s.bestMove)); // -2.03 => Rank A
     const result = ctx.ofcSkillEvaluateAll(spots, chosen);
     const text = ctx.ofcSkillShareText(lang, result);
     assert.ok(text.includes(expectedUrl), lang);
-    assert.ok(text.includes('15.32'), lang);
+    assert.ok(text.includes('65.25'), lang);
     assert.ok(text.includes('2.03'), lang);
 
     const intent = new URL(ctx.ofcSkillShareXUrl(lang, result));
@@ -194,8 +186,8 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     assert.match(html, /<meta name="apple-itunes-app" content="app-id=6757732173" \/>/);
     assert.match(html, /skill-test\.css\?v=2/);
     assert.match(html, /quiz-link\.js\?v=2/);
-    assert.match(html, /skill-test-data\.js\?v=2/);
-    assert.match(html, /skill-test\.js\?v=3/);
+    assert.match(html, /skill-test-data\.js\?v=3/);
+    assert.match(html, /skill-test\.js\?v=4/);
     assert.match(html, /entry\.js\?v=20261224-1/);
     assert.match(html, new RegExp(`id="quiz-root" data-skill-test="1" data-lang="${lang}"`));
     assert.doesNotMatch(html, /\u8857/u);

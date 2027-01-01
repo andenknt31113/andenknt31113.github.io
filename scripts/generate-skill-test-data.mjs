@@ -71,6 +71,12 @@ const engine = await Solver3WasmEngine.fromBuffers(buffers);
 
 const SPOTS = [
   [
+    'pro-d1-s1-01',
+    'mid-game-and-endgame',
+    's1-warmup',
+    '?mode=flat&s=1&pos=oop&j=1&pl=2&p=200&fl=ultimate&t=Ac&m=2s,4h&b=JK2,9c&ot=&om=3d,3c&ob=Jd,Td,9s&d=Ks,As,2h'
+  ],
+  [
     's1-kk-trap',
     'mid-game-and-endgame',
     's1-foundation',
@@ -81,12 +87,6 @@ const SPOTS = [
     'joker-on-top',
     'joker-slots',
     '?mode=flat&s=2&pos=ip&j=1&pl=2&p=200&fl=ultimate&t=JK2&m=6c,3s&b=9d,9s,7c,7s&ot=Ah,Qd&om=4c,4s,3h,2s&ob=Td,Tc,8d&d=Qc,6d,2h&x=Qh'
-  ],
-  [
-    'pro-d3-s3-02',
-    'joker-on-top',
-    'foul-kicker',
-    '?mode=flat&s=3&pos=oop&j=1&pl=2&p=200&fl=ultimate&t=JK2,9d&m=Qd,3s,Jd&b=6c,2c,5c,9c&ot=Ah,Ks&om=6d,6s,2d&ob=Th,8h,8d,8c&d=4d,3h,2s&x=5h,4s'
   ],
   [
     'pro-d2-s3-08',

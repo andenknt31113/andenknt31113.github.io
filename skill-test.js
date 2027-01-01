@@ -19,6 +19,26 @@ const OFC_SKILL_GRADE_THRESHOLDS = {
 };
 
 const OFC_SKILL_SPOT_COPY = {
+  'pro-d1-s1-01': {
+    ja: {
+      title: 'S1（基礎）：トップ A♣・ミドル 2♠ 4♥・ボトム JK 9♣。K♠・A♠・2♥ をどう置く？',
+      sub: '2人卓・54枚 Ultimate・200pt・先手（OOP）・基礎ウォームアップ。3 枚から 2 枚を盤面へ配置しよう。',
+      explain: '最善は A♠→トップ（AA ファンタジー確定）＋ 2♥→ミドル（22 完成、捨て K♠）で EV +31.39（FL 率 85.9%、ファウル率 14.1%）。ボトムに JK があるため、ミドルを確実にペアにしておけばファウルを大幅に抑えられます（K♠→ミドルにするとファウル率 39.7%・−14.57 pt 損）。',
+      method: 'WASM ソルバー全 27 合法手（deep）・54枚 Ultimate · 200pt'
+    },
+    en: {
+      title: 'S1 (Warm-Up): Top A♣ · Mid 2♠ 4♥ · Bot JK 9♣, dealt K♠ A♠ 2♥ — set your cards',
+      sub: 'Heads-Up · 54-Card Ultimate · 200pt · OOP · Fundamentals warm-up. Place 2 cards and discard 1.',
+      explain: 'Best move puts A♠ on Top (locking AA Fantasyland) and pairs 2♥ in the Middle (discard K♠): EV +31.39, 85.9% FL, 14.1% foul. With a Joker on Bottom, making a clean 22 in the Middle keeps foul risk low—putting K♠ in the Middle instead spikes fouls to 39.7% (−14.57 pt loss).',
+      method: 'Web WASM Solver (all 27 legal moves, deep) · 54-Card Ultimate · 200pt'
+    },
+    ru: {
+      title: 'S1 (разминка): Верх A♣ · Мид 2♠ 4♥ · Низ JK 9♣, пришли K♠ A♠ 2♥ — куда положить?',
+      sub: '1-на-1 · 54 карты Ultimate · 200pt · OOP · базовая разминка. Положите 2 карты и сбросьте 1.',
+      explain: 'Лучший ход — A♠ наверх (AA Фантазия) и 2♥ в середину под пару 22 (сброс K♠): EV +31.39, ФЛ 85.9%, фол 14.1%. С джокером внизу пара двоек в середине резко снижает риск фола (K♠ в середину поднимает фол до 39.7% и теряет −14.57 pt).',
+      method: 'Веб-солвер WASM (все 27 легальных ходов, deep) · 54 карты Ultimate · 200pt'
+    }
+  },
   's1-kk-trap': {
     ja: {
       title: 'S1：トップに K♠、引き札に K♥・6♠・3♠。どこに置く？',
@@ -57,26 +77,6 @@ const OFC_SKILL_SPOT_COPY = {
       sub: '1-на-1 · 54 карты Ultimate · 200pt · IP. Внизу две пары 9 и 7. Разложите 2 карты на доску.',
       explain: 'Лучший ход — 6♦ и 2♥ в середину, а Q♣ в сброс (EV +14.98, фол 2.7%). Два пустых слота наверху сохраняют шансы на KK/AA Фантазию (+2.03 pt к постановке Q♣ наверх).',
       method: 'Точный расчёт S2 (все 24 легальных хода) · 54 карты Ultimate · 200pt'
-    }
-  },
-  'pro-d3-s3-02': {
-    ja: {
-      title: 'S3：トップ「JK・9♦」の残り 1 枠。4♦・3♥・2♠ をどう配置する？',
-      sub: '2人卓・54枚 Ultimate・200pt・先手（OOP）・残り 1 ストリート。ボトムはクラブ 4 枚のフラッシュ待ち。',
-      explain: '最善は 2♠→トップ、3♥→ミドル（捨て 4♦、EV −18.54）。ミドルが 33 で止まったときに 2♠ ならジョーカーで 22 を作って相手の A ハイに勝てます（4♦→トップは 44 が 33 を超えるため −0.62 pt 損）。',
-      method: '終盤厳密計算（全 21 合法手）・54枚 Ultimate · 200pt'
-    },
-    en: {
-      title: 'S3: Top holds JK 9♦, dealt 4♦ 3♥ 2♠ — set your Street 3 cards',
-      sub: 'Heads-Up · 54-Card Ultimate · 200pt · OOP · 1 street left. Bottom has a 4-card club flush draw.',
-      explain: 'Best move puts 2♠ on Top and 3♥ in the Middle, discarding 4♦ (EV −18.54). When Middle finishes on 33, the smaller 2♠ lets the Joker make 22 to beat Ace-high (+0.62 pt over 4♦ on Top, where 44 would foul).',
-      method: 'Exact S3 Solver (all 21 legal moves) · 54-Card Ultimate · 200pt'
-    },
-    ru: {
-      title: 'S3: Наверху JK 9♦, пришли 4♦ 3♥ 2♠ — разложите 3-ю улицу',
-      sub: '1-на-1 · 54 карты Ultimate · 200pt · OOP · осталась 1 улица. Внизу 4 трефы на флеш.',
-      explain: 'Лучший ход — 2♠ наверх и 3♥ в середину, сброс 4♦ (EV −18.54). Если середина останется парой 33, двойка позволяет джокеру собрать 22 и побить туз-хай соперника (+0.62 pt к 4♦ наверху).',
-      method: 'Точный расчёт S3 (все 21 легальный ход) · 54 карты Ultimate · 200pt'
     }
   },
   'pro-d2-s3-08': {
@@ -124,16 +124,16 @@ const OFC_SKILL_SPOT_COPY = {
 const OFC_SKILL_UI = {
   ja: {
     pillars: {
+      's1-warmup': 'S1 基本：AA FL＋ミドル22',
       's1-foundation': 'S1 土台構築',
       'joker-slots': 'S2 JK・上段枠管理',
-      'foul-kicker': 'S3 キッカー・ファウル精度',
       'quads-vs-foul': 'S3 フォーカード vs ファウル罠',
       'ultimate-endgame': 'S4 最終手：QQ FL vs スクープ'
     },
     pillarShort: {
+      's1-warmup': 'S1基本',
       's1-foundation': 'S1土台',
       'joker-slots': 'S2 JK',
-      'foul-kicker': 'S3精度',
       'quads-vs-foul': 'S3罠',
       'ultimate-endgame': 'S4終盤'
     },
@@ -206,7 +206,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'あなたの配置：',
     bestPrefix: '最善手：',
     discShort: '捨',
-    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）5 局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 99 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
+    disclaimer: '※ ランク（S〜D）は、54枚 Ultimate（200pt・2人卓）5 局面における合計 ΔEV ロス（S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt）に基づく目安であり、実戦の長期勝率を保証するものではありません。各局面の全合法手（計 105 通り）を Web 版と同一の WASM ソルバーで事前計算しています。',
     appBoxTitle: '自分の実戦ハンドも同じ操作感で毎日無料解析',
     appBoxDesc: '登録不要の Web 版・オフライン動作の iPhone アプリで、通常ハンド解析（1 日 1 回無料）・AI 1 局レビュー（1 日 1 局無料）・今日の 1 問が使えます。',
     appWebBtn: 'Web ソルバーを開く ↗',
@@ -217,21 +217,21 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: '最大のリーク',
     canvasCleanLabel: '全問 #1 最善手 · 0.00 PT LOSS',
-    canvasFootNote: '54枚 Ultimate · 200pt · 全 99 合法手 WASM ソルバー採点（トータル ΔEV 判定）',
+    canvasFootNote: '54枚 Ultimate · 200pt · 全 105 合法手 WASM ソルバー採点（トータル ΔEV 判定）',
     canvasShortUrl: 'ofcoptimizer.com/ofc-skill-test/'
   },
   en: {
     pillars: {
+      's1-warmup': 'S1 Basics: AA FL + Mid 22',
       's1-foundation': 'S1 Foundation',
       'joker-slots': 'S2 Joker & Top Slots',
-      'foul-kicker': 'S3 Kicker & Foul Math',
       'quads-vs-foul': 'S3 Quads vs Foul Trap',
       'ultimate-endgame': 'S4 Endgame: QQ FL vs Scoop'
     },
     pillarShort: {
+      's1-warmup': 'S1 Basic',
       's1-foundation': 'S1 Base',
       'joker-slots': 'S2 JK',
-      'foul-kicker': 'S3 Math',
       'quads-vs-foul': 'S3 Trap',
       'ultimate-endgame': 'S4 End'
     },
@@ -304,7 +304,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Your play: ',
     bestPrefix: 'Best: ',
     discShort: 'disc',
-    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 54-card Ultimate (200pt, HU) spots (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt), not measured live winrate. Every legal placement (99 moves total) is precomputed by the same Web WASM solver.',
+    disclaimer: 'Note: Rank (S–D) is determined by total ΔEV loss across these 5 54-card Ultimate (200pt, HU) spots (S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt), not measured live winrate. Every legal placement (105 moves total) is precomputed by the same Web WASM solver.',
     appBoxTitle: 'Analyze your own hands free every day',
     appBoxDesc: 'Same board workflow on Web (no signup) and offline iPhone app: 1 free hand solve, 1 AI full-hand review, and a new Daily Spot daily.',
     appWebBtn: 'Open Web Solver ↗',
@@ -315,21 +315,21 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'BIGGEST LEAK',
     canvasCleanLabel: 'ALL 5 OPTIMAL · 0.00 PT LOSS',
-    canvasFootNote: '54-Card Ultimate · 200pt · All 99 legal placements graded via WASM solver',
+    canvasFootNote: '54-Card Ultimate · 200pt · All 105 legal placements graded via WASM solver',
     canvasShortUrl: 'ofcoptimizer.com/en/ofc-skill-test/'
   },
   ru: {
     pillars: {
-      's1-foundation': 'S1 База',
+      's1-warmup': 'S1 База: AA ФЛ + 22 в мид',
+      's1-foundation': 'S1 Опора',
       'joker-slots': 'S2 Джокер и верх',
-      'foul-kicker': 'S3 Кикер и фол',
       'quads-vs-foul': 'S3 Каре против фола',
       'ultimate-endgame': 'S4 Финал: QQ FL vs скуп'
     },
     pillarShort: {
-      's1-foundation': 'S1 База',
+      's1-warmup': 'S1 Разм',
+      's1-foundation': 'S1 Опора',
       'joker-slots': 'S2 JK',
-      'foul-kicker': 'S3 Кик',
       'quads-vs-foul': 'S3 Каре',
       'ultimate-endgame': 'S4 Фин'
     },
@@ -402,7 +402,7 @@ const OFC_SKILL_UI = {
     pickPrefix: 'Ваш ход: ',
     bestPrefix: 'Лучший: ',
     discShort: 'сброс',
-    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 5 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt) и не измеряет дистанционный винрейт. Все 99 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
+    disclaimer: 'Примечание: ранг (S–D) рассчитывается по суммарной потере ΔEV на 5 спотах 54-карточного Ultimate (200pt, HU: S ≤ 1.00 / A ≤ 3.50 / B ≤ 8.00 / C ≤ 18.00 / D > 18.00 pt) и не измеряет дистанционный винрейт. Все 105 легальных ходов предварительно просчитаны тем же веб-солвером WASM.',
     appBoxTitle: 'Разбирайте свои раздачи бесплатно каждый день',
     appBoxDesc: 'Та же удобная раскладка в браузере без регистрации и офлайн на iPhone: 1 расчёт улицы, 1 ИИ-разбор раздачи и Задача дня каждый день.',
     appWebBtn: 'Открыть веб-солвер ↗',
@@ -413,7 +413,7 @@ const OFC_SKILL_UI = {
     canvasTotalDelta: (loss) => `Total ΔEV ${loss === 0 ? '0.00' : '−' + loss.toFixed(2)} pt`,
     canvasLeakLabel: 'ГЛАВНЫЙ ЛИК',
     canvasCleanLabel: '5/5 ОПТИМАЛЬНО · 0.00 PT LOSS',
-    canvasFootNote: '54 карты Ultimate · 200pt · оценка всех 99 ходов WASM-солвера (по ΔEV)',
+    canvasFootNote: '54 карты Ultimate · 200pt · оценка всех 105 ходов WASM-солвера (по ΔEV)',
     canvasShortUrl: 'ofcoptimizer.com/ru/ofc-skill-test/'
   }
 };

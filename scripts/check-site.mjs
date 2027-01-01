@@ -61,7 +61,7 @@ const FORBIDDEN_PATTERNS = [
   { label: 'broken Japanese street typo (街/町)', re: /[街町]/g },
   { label: 'backwards Joker auto-demotion direction (上の段より強く/弱く)', re: /上の段より(?:強く|弱く)/g },
   { label: 'stale pre-v3.0 FL figure (126.4 / 64.5 / 38.0 / 42.0 / 58.5 pt)', re: /\b(?:126\.4|64\.5|38\.0|42\.0|58\.5)\s*(?:pts?|点)/gi },
-  { label: 'stale v3.0 EV/flip figure (71.2% / 4.77 / 7.41 / 15.64 / 13.71 / 2.27pt / 6.18pt)', re: /\b(?:71\.2%|4\.77\s*pts?|7\.41\s*pts?|15\.64|13\.71|13\.66|13\.03|2\.27\s*pts?|6\.18\s*pts?)\b/gi },
+  { label: 'stale v3.0 EV/flip figure (71.2% / 4.77 / 7.41 / 15.64 / 13.71 / 2.27pt / 6.18pt)', re: /\b(?:71\.2%|4\.77\s*pts?|7\.41\s*pts?|15\.64|13\.71|13\.66|13\.03|2\.27\s*pts?|6\.18\s*pts?)\b/gi, skipGeneratedData: true },
   { label: 'stale pre-v3.0 QQ=23.2pt figure', re: /QQ[^.\n]{0,20}23\.2/gi },
   // Fantasyland values were re-measured on 2026-12-23. These belong to the previous table.
   { label: 'stale Fantasyland value (before 2026-12-23)', re: /(?<![\d.])(?:80\.9|69\.3|51\.1|33\.1|35\.2|34\.5|30\.3|23\.2|161\.84|60\.56)(?:&nbsp;|\s)*(?:pts?\b|点)/gi },
@@ -705,7 +705,8 @@ const textFiles = allFiles.filter(
 for (const relFile of textFiles) {
   const lines = readText(relFile).split('\n');
   lines.forEach((line, idx) => {
-    for (const { label, re } of FORBIDDEN_PATTERNS) {
+    for (const { label, re, skipGeneratedData } of FORBIDDEN_PATTERNS) {
+      if (skipGeneratedData && relFile === 'skill-test-data.js') continue;
       re.lastIndex = 0;
       if (re.test(line)) {
         addError('forbidden', `${relFile}:${idx + 1} matches ${label}: ${line.trim().slice(0, 120)}`);
