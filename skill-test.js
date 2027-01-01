@@ -300,7 +300,7 @@ function ofcSkillBuildSpots(lang) {
   if (typeof OFC_SKILL_SPOTS_DATA === 'undefined') {
     throw new Error('OFC_SKILL_SPOTS_DATA is not loaded');
   }
-  return OFC_SKILL_SPOTS_DATA.map((raw) => {
+  return OFC_SKILL_SHARE.orderSkillTestSpots(OFC_SKILL_SPOTS_DATA).map((raw) => {
     const sc = OFC_SKILL_SHARE.SKILL_TEST_SPOT_COPY[raw.id][safeLang];
     const movesByKey = new Map(raw.moves.map((m) => [m.key, m]));
     return {

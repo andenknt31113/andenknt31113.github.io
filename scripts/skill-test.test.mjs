@@ -22,14 +22,14 @@ test('all 8 spots cover 100% of legal placements (801 moves) across JA, EN, RU w
   assert.ok(ctx.OFC_SKILL_PROVENANCE.wasmSha256);
 
   const expectedCounts = {
+    'opening-flush': 232,
+    'opening-full-house': 232,
+    'opening-two-pair': 232,
     'pro-d1-s1-01': 27,
     's1-kk-trap': 27,
     'pro-d3-s2-11': 24,
     'pro-d2-s3-08': 21,
-    's4-ultimate-quads-scoop': 6,
-    'opening-flush': 232,
-    'opening-full-house': 232,
-    'opening-two-pair': 232
+    's4-ultimate-quads-scoop': 6
   };
 
   for (const lang of ['ja', 'en', 'ru']) {
@@ -40,6 +40,8 @@ test('all 8 spots cover 100% of legal placements (801 moves) across JA, EN, RU w
       Object.keys(expectedCounts)
     );
 
+    assert.deepEqual(Array.from(spots, s => s.street), [0, 0, 0, 1, 1, 2, 3, 4]);
+    assert.deepEqual(Array.from(spots, s => s.draw.length), [5, 5, 5, 3, 3, 3, 3, 3]);
     let totalLegalSum = 0;
     for (const spot of spots) {
       assert.equal(spot.rule, 'ultimate', `${lang}:${spot.id} ultimate rule`);
@@ -90,34 +92,34 @@ test('all 8 spots cover 100% of legal placements (801 moves) across JA, EN, RU w
 test('interactive draft enforces row capacities, auto-discard, explicit discard, and card removal', () => {
   const ctx = loadSkillTestContext();
   const spots = ctx.ofcSkillBuildSpots('en');
-  const q5 = spots[4]; // s4-ultimate-quads-scoop: Top 2/3, Mid 5/5 (FULL!), Bot 4/5
+  const finalSpot = spots.at(-1); // s4-ultimate-quads-scoop: Top 2/3, Mid 5/5 (FULL!), Bot 4/5
   let draft = ctx.ofcSkillCreateEmptyDraft();
 
   // Middle is full (5/5), placing there must be rejected
-  assert.equal(ctx.ofcSkillCanPlaceInRow(q5, draft, 'middle'), false);
-  draft = ctx.ofcSkillPlaceCard(q5, draft, 'Ad', 'middle');
-  assert.equal(ctx.ofcSkillDraftSummary(q5, draft).placedCount, 0);
+  assert.equal(ctx.ofcSkillCanPlaceInRow(finalSpot, draft, 'middle'), false);
+  draft = ctx.ofcSkillPlaceCard(finalSpot, draft, 'Ad', 'middle');
+  assert.equal(ctx.ofcSkillDraftSummary(finalSpot, draft).placedCount, 0);
 
   // Place Ad->top and JK->bottom => 3c auto-discards and lookup returns #1 (+12.00)
-  draft = ctx.ofcSkillPlaceCard(q5, draft, 'Ad', 'top');
-  draft = ctx.ofcSkillPlaceCard(q5, draft, 'JK', 'bottom');
-  let summary = ctx.ofcSkillDraftSummary(q5, draft);
+  draft = ctx.ofcSkillPlaceCard(finalSpot, draft, 'Ad', 'top');
+  draft = ctx.ofcSkillPlaceCard(finalSpot, draft, 'JK', 'bottom');
+  let summary = ctx.ofcSkillDraftSummary(finalSpot, draft);
   assert.equal(summary.ready, true);
   assert.equal(summary.resolvedDiscard, '3c');
-  assert.equal(ctx.ofcSkillLookupMove(q5, draft).rank, 1);
-  assert.equal(ctx.ofcSkillLookupMove(q5, draft).ev, 12);
+  assert.equal(ctx.ofcSkillLookupMove(finalSpot, draft).rank, 1);
+  assert.equal(ctx.ofcSkillLookupMove(finalSpot, draft).ev, 12);
 
   // Pull back Ad => auto-discard 3c also returns to hand
   draft = ctx.ofcSkillRemoveCard(draft, 'Ad');
-  summary = ctx.ofcSkillDraftSummary(q5, draft);
+  summary = ctx.ofcSkillDraftSummary(finalSpot, draft);
   assert.equal(summary.ready, false);
   assert.deepEqual(Array.from(summary.visibleDraw).sort(), ['3c', 'Ad']);
 
   // Explicit discard Ad => place 3c->top => #2 (+7.00, missed scoop)
-  draft = ctx.ofcSkillSetDiscard(q5, draft, 'Ad');
-  draft = ctx.ofcSkillPlaceCard(q5, draft, '3c', 'top');
-  assert.equal(ctx.ofcSkillLookupMove(q5, draft).rank, 2);
-  assert.equal(ctx.ofcSkillLookupMove(q5, draft).ev, 7);
+  draft = ctx.ofcSkillSetDiscard(finalSpot, draft, 'Ad');
+  draft = ctx.ofcSkillPlaceCard(finalSpot, draft, '3c', 'top');
+  assert.equal(ctx.ofcSkillLookupMove(finalSpot, draft).rank, 2);
+  assert.equal(ctx.ofcSkillLookupMove(finalSpot, draft).ev, 7);
 });
 
 test('all eight best moves unlock SS, with public S–D thresholds and close moves still earning S', () => {
@@ -133,24 +135,24 @@ test('all eight best moves unlock SS, with public S–D thresholds and close mov
   assert.deepEqual(Object.keys(ctx.OFC_SKILL_SHARE.SKILL_TEST_GRADE_THRESHOLDS), ['S', 'A', 'B', 'C']);
   assert.deepEqual([0.01, 3.5, 3.51, 15, 15.01, 25, 25.01, 40, 40.01].map(ctx.ofcSkillGradeFromTotalLoss),
     ['S','S','A','A','B','B','C','C','D']);
-  const close = pick({ 2: 2, 3: 3 });
+  const close = pick({ 5: 2, 6: 3 });
   assert.equal(close.grade, 'S');
   assert.equal(close.totalLoss, 3.45);
   assert.equal(close.userTotalEv, 82.56);
   assert.equal(close.biggestLeak.spot.id, 'pro-d3-s2-11');
-  const near = pick({ 2: 2, 5: 3 });
+  const near = pick({ 5: 2, 8: 3 });
   assert.equal(near.grade, 'A');
   assert.equal(near.totalLoss, 6.71);
   assert.equal(near.userTotalEv, 79.30);
   for (const [choices, loss, grade] of [
-    [{ 4: 2, 5: 3 }, 11.56, 'A'], [{ 1: 2 }, 14.57, 'A'],
-    [{ 4: 2, 5: 6 }, 23.27, 'B'], [{ 1: 2, 6: 5 }, 24.32, 'B']
+    [{ 7: 2, 8: 3 }, 11.56, 'A'], [{ 4: 2 }, 14.57, 'A'],
+    [{ 7: 2, 8: 6 }, 23.27, 'B'], [{ 4: 2, 1: 5 }, 24.32, 'B']
   ]) {
     const result = pick(choices);
     assert.equal(result.totalLoss, loss);
     assert.equal(result.grade, grade);
   }
-  assert.equal(pick({ 4: 2, 5: 6 }).biggestLeak.spot.id, 's4-ultimate-quads-scoop');
+  assert.equal(pick({ 7: 2, 8: 6 }).biggestLeak.spot.id, 's4-ultimate-quads-scoop');
 });
 
 test('a score-free invite omits results from native share, X and manual copy in every locale', async () => {
@@ -176,7 +178,7 @@ test('shared results invite friends to the same challenge, without giving away t
   for (const lang of ['ja', 'en', 'ru']) {
     const expectedUrl = `https://app.ofcoptimizer.com/skill-test?lang=${lang}&vs=8-S-2.03`;
     const spots = ctx.ofcSkillBuildSpots(lang);
-    const chosen = spots.map((s, idx) => (idx === 2 ? s.moves[2] : s.bestMove)); // -2.03 => Rank S
+    const chosen = spots.map((s) => (s.id === 'pro-d3-s2-11' ? s.moves[2] : s.bestMove)); // -2.03 => Rank S
     const result = ctx.ofcSkillEvaluateAll(spots, chosen);
     const text = ctx.ofcSkillShareText(lang, result);
     assert.ok(text.endsWith(expectedUrl), lang);
@@ -202,6 +204,7 @@ test('shared results invite friends to the same challenge, without giving away t
 test('only starting the test mounts and focuses Q1, with no answer recorded yet', () => {
   for (const [lang, first] of [['ja', '第1問 / 全8問'], ['en', 'Spot 1 / 8'], ['ru', 'Спот 1 / 8']]) {
     const intro = { hidden: false };
+    const hand = [];
     let button, heading, focused, rendered = 0;
     const start = { childNodes: [], replaceWith(node) { button = node; } };
     const root = {
@@ -218,7 +221,9 @@ test('only starting the test mounts and focuses Q1, with no answer recorded yet'
       createTextNode: text => text,
       createElement(tag) {
         const node = {
-          tag, appendChild() {}, setAttribute() {},
+          tag, appendChild() {}, setAttribute(name, value) {
+            if (name === 'data-draw-card') hand.push(value);
+          },
           addEventListener(name, handler) { this[name] = handler; },
           focus() { focused = this; }
         };
@@ -238,10 +243,12 @@ test('only starting the test mounts and focuses Q1, with no answer recorded yet'
     });
     assert.equal(button.tag, 'button');
     assert.equal(rendered, 0);
+    assert.deepEqual(hand, []);
     assert.equal(heading, undefined);
     assert.equal(intro.hidden, false);
     button.click();
     assert.equal(rendered, 1);
+    assert.deepEqual(hand, ['As', 'Ts', '9s', '8s', '7s']);
     assert.equal(intro.hidden, true);
     assert.equal(root.hidden, false);
     assert.equal(heading.textContent, first);
@@ -258,7 +265,7 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     assert.match(html, /skill-test\.css\?v=6/);
     assert.match(html, /quiz-link\.js\?v=2/);
     assert.match(html, /skill-test-data\.js\?v=4/);
-    assert.match(html, /skill-test-share\.js\?v=6[\s\S]+skill-test\.js\?v=11/);
+    assert.match(html, /skill-test-share\.js\?v=7[\s\S]+skill-test\.js\?v=12/);
     for (const kind of ['og', 'twitter']) {
       const title = html.match(new RegExp(kind + ':title" content="([^"]+)'))[1];
       assert.match(title, /実力診断|Skill Test|Тест/);
@@ -269,6 +276,7 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     }
     assert.doesNotMatch(html, /[♥♦♣]|QQ|KK|AA |JK→|31\.39/);
     assert.match(html, /data-skill-intro>[\s\S]*data-skill-start[\s\S]*data-lang="\w+" hidden><\/div>/);
+    assert.match(html, /(?:第|Q|задачах )1[〜–]3.*(?:第|Q|задачах )4[〜–]8/);
     assert.match(html, /診断を始める|Start the test|Начать тест/);
     assert.doesNotMatch(html, /\bSS\b|Loading the board|盤面を読み込んでいます|Загружаем доску/);
     assert.match(html, /entry\.js\?v=20261224-1/);
@@ -289,7 +297,7 @@ test('native share includes a single localized challenge and respects cancellati
   const ctx = loadSkillTestContext();
   for (const lang of ['ja', 'en', 'ru']) {
     const spots = ctx.ofcSkillBuildSpots(lang);
-    const result = ctx.ofcSkillEvaluateAll(spots, spots.map((s, i) => i === 3 ? s.moves[1] : s.bestMove));
+    const result = ctx.ofcSkillEvaluateAll(spots, spots.map(s => s.id === 'pro-d2-s3-08' ? s.moves[1] : s.bestMove));
     let payload;
     let copies = 0;
     const fallback = () => { copies++; };
