@@ -158,7 +158,7 @@ test('all eight best moves unlock SS, with public S–D thresholds and close mov
 test('a score-free invite omits results from native share, X and manual copy in every locale', async () => {
   const ctx = loadSkillTestContext();
   for (const lang of ['ja','en','ru']) {
-    const url = 'https://app.ofcoptimizer.com/skill-test?lang=' + lang;
+    const url = 'https://app.ofcoptimizer.com/skill-test?lang=' + lang + '&hand=1&utm_source=skill_share';
     let payload;
     await ctx.ofcSkillInvite(lang, null, { share: async data => { payload = data; } }, () => assert.fail('unexpected copy'));
     assert.equal(payload.url, url);
@@ -173,19 +173,39 @@ test('a score-free invite omits results from native share, X and manual copy in 
   }
 });
 
+test('three distinct hands reach the same localized challenge via the text, native sheet and X', async () => {
+  const ctx = loadSkillTestContext();
+  for (const lang of ['ja', 'en', 'ru']) {
+    for (const [i, spot] of ctx.ofcSkillBuildSpots(lang).slice(0, 3).entries()) {
+      const hand = i + 1;
+      const link = `https://app.ofcoptimizer.com/skill-test?lang=${lang}&hand=${hand}&utm_source=skill_share`;
+      const intent = new URL(ctx.ofcSkillShareXUrl(lang, null, hand));
+      assert.equal(intent.searchParams.get('url'), link);
+      const text = intent.searchParams.get('text');
+      assert.doesNotMatch(text, /vs=|EV|SS|🟩|🟨|#|[0-9]+[.][0-9]+/);
+      assert.ok(text.includes(spot.draw.map(c => ctx.ofcSkillFormatCard(c).replace(/^T/, '10')).join(' ')));
+      assert.equal(ctx.ofcSkillShareText(lang, null, hand), text + '\n' + link);
+      let payload;
+      await ctx.ofcSkillInvite(lang, null, { share: async data => { payload = data; } }, () => assert.fail('copy'), hand);
+      assert.equal(payload.text, text);
+      assert.equal(payload.url, link);
+    }
+  }
+});
+
 test('shared results invite friends to the same challenge, without giving away the answers', () => {
   const ctx = loadSkillTestContext();
   for (const lang of ['ja', 'en', 'ru']) {
-    const expectedUrl = `https://app.ofcoptimizer.com/skill-test?lang=${lang}&vs=8-S-2.03`;
+    const expectedUrl = `https://app.ofcoptimizer.com/skill-test?lang=${lang}&vs=8-S-2.03&utm_source=skill_share`;
     const spots = ctx.ofcSkillBuildSpots(lang);
     const chosen = spots.map((s) => (s.id === 'pro-d3-s2-11' ? s.moves[2] : s.bestMove)); // -2.03 => Rank S
     const result = ctx.ofcSkillEvaluateAll(spots, chosen);
     const text = ctx.ofcSkillShareText(lang, result);
     assert.ok(text.endsWith(expectedUrl), lang);
-    assert.match(text, /OFC Optimizer/);
+    assert.match(text, /🟩🟩🟩🟩🟩🟨🟩🟩/);
     assert.doesNotMatch(text, /[♥♦♠♣]|JK|AA|QQ|KK|Q[1-8]/);
     assert.match(text, /8問中7問|7\/8|7 из 8/);
-    assert.ok(text.includes('83.98'), lang);
+    assert.doesNotMatch(text, /83[.]98|ΔEV/);
     assert.ok(text.includes('2.03'), lang);
 
     const intent = new URL(ctx.ofcSkillShareXUrl(lang, result));
@@ -196,8 +216,8 @@ test('shared results invite friends to the same challenge, without giving away t
     const best = ctx.ofcSkillEvaluateAll(spots, spots.map(s => s.bestMove));
     const worst = ctx.ofcSkillEvaluateAll(spots, spots.map(s => s.moves.at(-1)));
     assert.doesNotMatch(ctx.ofcSkillShareText(lang, best), /SS/);
-    assert.match(ctx.ofcSkillShareText(lang, best), /vs=8-S-0\.00$/);
-    assert.match(ctx.ofcSkillShareText(lang, worst), /vs=8-D-194\.35$/);
+    assert.match(ctx.ofcSkillShareText(lang, best), /vs=8-S-0\.00&utm_source=skill_share$/);
+    assert.match(ctx.ofcSkillShareText(lang, worst), /vs=8-D-194\.35&utm_source=skill_share$/);
   }
 });
 
@@ -262,15 +282,15 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     const html = read(prefix + 'ofc-skill-test/index.html');
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.match(html, /<meta name="apple-itunes-app" content="app-id=6757732173" \/>/);
-    assert.match(html, /skill-test\.css\?v=6/);
+    assert.match(html, /skill-test\.css\?v=7/);
     assert.match(html, /quiz-link\.js\?v=2/);
     assert.match(html, /skill-test-data\.js\?v=4/);
-    assert.match(html, /skill-test-share\.js\?v=7[\s\S]+skill-test\.js\?v=12/);
+    assert.match(html, /skill-test-share\.js\?v=8[\s\S]+skill-test\.js\?v=14/);
     for (const kind of ['og', 'twitter']) {
       const title = html.match(new RegExp(kind + ':title" content="([^"]+)'))[1];
       assert.match(title, /実力診断|Skill Test|Тест/);
       assert.match(title, /8/);
-      assert.match(html, new RegExp('og-skill-test-8-' + lang + '[.]jpg'));
+      assert.ok(html.includes(kind + ':image" content="https://ofcoptimizer.com/assets/og-skill-test-8-' + lang + '.jpg?v=3"'));
       const desc = html.match(new RegExp(kind + ':description"\\s+content="([^"]+)'))[1];
       assert.match(desc, /S.*D/);
     }
@@ -295,6 +315,8 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
 
 test('native share includes a single localized challenge and respects cancellation', async () => {
   const ctx = loadSkillTestContext();
+  assert.equal(vm.runInContext('OFC_SKILL_UI.ja.invite', ctx), '友達に共有する');
+  assert.equal(ctx.OFC_SKILL_SHARE.SKILL_TEST_SHARE_COPY.ja.share, '友達に聞く');
   for (const lang of ['ja', 'en', 'ru']) {
     const spots = ctx.ofcSkillBuildSpots(lang);
     const result = ctx.ofcSkillEvaluateAll(spots, spots.map(s => s.id === 'pro-d2-s3-08' ? s.moves[1] : s.bestMove));
@@ -302,7 +324,7 @@ test('native share includes a single localized challenge and respects cancellati
     let copies = 0;
     const fallback = () => { copies++; };
     await ctx.ofcSkillInvite(lang, result, { share: async data => { payload = data; } }, fallback);
-    assert.equal(payload.url, `https://app.ofcoptimizer.com/skill-test?lang=${lang}&vs=8-A-6.27`);
+    assert.equal(payload.url, `https://app.ofcoptimizer.com/skill-test?lang=${lang}&vs=8-A-6.27&utm_source=skill_share`);
     assert.equal(payload.text + '\n' + payload.url, ctx.ofcSkillShareText(lang, result));
     assert.doesNotMatch(payload.text, /https?:|[♠♥♦♣]/);
     await ctx.ofcSkillInvite(lang, result, { share: () => Promise.reject({ name: 'AbortError' }) }, fallback);
@@ -333,10 +355,12 @@ test('the browser bundle reports anonymous first completions and retakes only on
   const record = () => ctx.OFC_SKILL_SHARE.recordSkillTestMilestone('complete', 'ja', ctx.OFC_SKILL_SHARE.skillTestSource());
   record();
   record();
+  ctx.OFC_SKILL_SHARE.recordSkillTestShare('link', 'ru', 'score');
   ctx.window.navigator.doNotTrack = '1';
+  ctx.OFC_SKILL_SHARE.recordSkillTestShare('x', 'en', 'invite');
   record();
   ctx.window.navigator.doNotTrack = '0';
   ctx.window.location.origin = 'https://example.com';
   record();
-  assert.deepEqual(calls, ['8:ja:x:complete:first', '8:ja:x:complete:repeat']);
+  assert.deepEqual(calls, ['8:ja:x:complete:first', '8:ja:x:complete:repeat', '8:ru:score:tap:link']);
 });

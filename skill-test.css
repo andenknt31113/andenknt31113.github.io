@@ -1264,6 +1264,52 @@
   background: rgba(245, 208, 97, 0.13);
 }
 
+.st-hands[hidden], .st-share-hint[hidden] { display: none; }
+
+.st-hands {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 4px;
+  width: 100%;
+}
+
+.st-hands button {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 1px;
+  min-height: 40px;
+  font: inherit;
+  font-size: clamp(11px, 3.5vw, 14px);
+  font-weight: 700;
+  color: #d2d2dc;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.st-hands button[aria-pressed='true'] {
+  color: #a3f5cf;
+  background: #10392f;
+  border-color: #308367;
+}
+
+.st-share-hint {
+  margin: 10px 0;
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #babac6;
+  text-wrap: pretty;
+}
+
+.st-squares {
+  font-size: 17px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
 .st-share-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1276,6 +1322,21 @@
   min-height: 44px;
   white-space: normal;
   text-align: center;
+}
+
+/* Keep the primary actions beside the card on wider results screens. */
+@container (min-width: 670px) {
+  .st-share-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(240px, 2fr);
+    gap: 16px;
+    align-items: center;
+  }
+
+  .st-share-preview .st-canvas-wrap,
+  .st-share-preview .st-share-actions:last-child { margin-bottom: 0; }
+  .st-share-preview .btn { padding-inline: 10px; }
+  .st-share-preview .st-share-actions:last-child .btn { font-size: 13px; }
 }
 
 .st-copy-status:empty { display: none; }

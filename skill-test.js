@@ -8,7 +8,7 @@ const OFC_SKILL_ROWS = ['top', 'middle', 'bottom'];
 
 const OFC_SKILL_UI = {
   ja: {
-    invite: '友達に挑戦する',
+    invite: '友達に共有する',
     deck52: '52枚・ジョーカーなし',
     deck54: '54枚・ジョーカー2枚',
     stack200: '200pt スタック',
@@ -346,25 +346,25 @@ function ofcSkillEvaluateAll(spots, chosenMoves) {
   return OFC_SKILL_SHARE.evaluateSkillTestSession(spots, chosenMoves);
 }
 
-function ofcSkillShareText(lang, result) {
-  return OFC_SKILL_SHARE.formatSkillTestShareText(lang, result);
+function ofcSkillShareText(lang, result, hand = 1) {
+  return OFC_SKILL_SHARE.formatSkillTestShareText(lang, result, hand);
 }
 
-function ofcSkillShareXUrl(lang, result) {
-  return OFC_SKILL_SHARE.buildSkillTestXShareUrl(lang, result);
+function ofcSkillShareXUrl(lang, result, hand = 1) {
+  return OFC_SKILL_SHARE.buildSkillTestXShareUrl(lang, result, hand);
 }
 
-function ofcSkillRenderCardCanvas(canvas, lang, result) {
-  OFC_SKILL_SHARE.renderSkillTestCardCanvas(canvas, lang, result);
+function ofcSkillRenderCardCanvas(canvas, lang, result, hand = 1) {
+  OFC_SKILL_SHARE.renderSkillTestCardCanvas(canvas, lang, result, '', hand);
 }
 
-async function ofcSkillInvite(lang, result, browser, fallback) {
+async function ofcSkillInvite(lang, result, browser, fallback, hand = 1) {
   if (typeof browser.share === 'function') {
     try {
       await browser.share({
         title: 'OFC Optimizer',
-        text: OFC_SKILL_SHARE.formatSkillTestPost(lang, result),
-        url: OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result)
+        text: OFC_SKILL_SHARE.formatSkillTestPost(lang, result, hand),
+        url: OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result, hand)
       });
       return;
     } catch (error) {
@@ -389,7 +389,7 @@ if (typeof document !== 'undefined') (() => {
   const start = document.querySelector('[data-skill-start]');
   if (!intro || !start) return;
   const spots = ofcSkillBuildSpots(lang);
-  const source = OFC_SKILL_SHARE.skillTestSource();
+  let source = OFC_SKILL_SHARE.skillTestSource();
   const WEB_APP_URL = 'https://app.ofcoptimizer.com/';
   const APP_STORE_URL = 'https://apps.apple.com/app/id6757732173';
 
@@ -984,15 +984,16 @@ if (typeof document !== 'undefined') (() => {
   }
 
   // Rebuild only the share controls. A plain invitation has no access to the player's score.
-  function buildShareControls(result) {
+  function buildShareControls(result, hand) {
+    const track = action => OFC_SKILL_SHARE.recordSkillTestShare(action, lang, result ? 'score' : 'invite');
     const copy = OFC_SKILL_SHARE.SKILL_TEST_SHARE_COPY[lang];
     const canvas = el('canvas', {
       id: 'skill-score-canvas',
       width: '1200',
       height: '630',
-      'aria-label': result ? `${OFC_SKILL_SHARE.describeSkillTestResult(lang, result).headline} — ${ui.totalLossPill(result.totalLoss)}` : copy.post
+      'aria-label': result ? `${OFC_SKILL_SHARE.describeSkillTestResult(lang, result).headline} — ${ui.totalLossPill(result.totalLoss)}` : OFC_SKILL_SHARE.formatSkillTestPost(lang, null, hand)
     });
-    ofcSkillRenderCardCanvas(canvas, lang, result);
+    ofcSkillRenderCardCanvas(canvas, lang, result, hand);
 
     const copyStatus = el('p', { className: 'st-copy-status', role: 'status' });
     const copyFallback = el('textarea', {
@@ -1008,6 +1009,7 @@ if (typeof document !== 'undefined') (() => {
       className: 'btn btn-ghost',
       text: result ? ui.downloadPng : copy.save,
       onClick: () => {
+        track('image');
         const filename = OFC_SKILL_SHARE.skillTestCardFilename(result);
         if (typeof canvas.toBlob === 'function') {
           canvas.toBlob((blob) => {
@@ -1033,28 +1035,35 @@ if (typeof document !== 'undefined') (() => {
     });
 
     let copyAttempt = 0;
+    // A failed native share falls back to copying without another tap.
+    let copyLinkFallback;
     function copyButton(label, text, success, challenge = false) {
+      const copyNow = async () => {
+        const attempt = ++copyAttempt;
+        copyStatus.textContent = '';
+        copyFallback.hidden = true;
+        try {
+          await navigator.clipboard.writeText(text);
+          if (attempt !== copyAttempt || !button.isConnected) return;
+          copyStatus.textContent = success;
+        } catch {
+          if (attempt !== copyAttempt || !button.isConnected) return;
+          copyStatus.textContent = ui.copyManual;
+          copyFallback.value = text;
+          copyFallback.hidden = false;
+          copyFallback.focus();
+          copyFallback.select();
+        }
+      };
+      if (challenge) copyLinkFallback = copyNow;
       const button = el('button', {
         type: 'button',
         className: challenge ? 'btn btn-gold' : 'btn btn-ghost',
         'data-challenge': challenge,
         text: label,
-        onClick: async () => {
-          const attempt = ++copyAttempt;
-          copyStatus.textContent = '';
-          copyFallback.hidden = true;
-          try {
-            await navigator.clipboard.writeText(text);
-            if (attempt !== copyAttempt || !button.isConnected) return;
-            copyStatus.textContent = success;
-          } catch {
-            if (attempt !== copyAttempt || !button.isConnected) return;
-            copyStatus.textContent = ui.copyManual;
-            copyFallback.value = text;
-            copyFallback.hidden = false;
-            copyFallback.focus();
-            copyFallback.select();
-          }
+        onClick: () => {
+          track(challenge ? 'link' : 'text');
+          void copyNow();
         }
       });
       return button;
@@ -1065,6 +1074,7 @@ if (typeof document !== 'undefined') (() => {
       className: 'btn btn-ghost',
       text: ui.retryBtn,
       onClick: () => {
+        if (source === 'invite' || source === 'score') source = 'other';
         state.step = 0;
         state.drafts = spots.map(() => ofcSkillCreateEmptyDraft());
         state.selectedCard = spots[0].draw[0];
@@ -1077,36 +1087,44 @@ if (typeof document !== 'undefined') (() => {
     });
 
     const copyLink = copyButton(result ? ui.challenge : copy.copyLink,
-      OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result), result ? ui.challengeCopied : copy.linkCopied, true);
+      OFC_SKILL_SHARE.buildSkillTestShareUrl(lang, result, hand), result ? ui.challengeCopied : copy.linkCopied, true);
     const nativeShare = typeof navigator.share === 'function';
     const invite = nativeShare ? el('button', {
       type: 'button',
       className: 'btn btn-gold',
       'data-invite': true,
       text: result ? ui.invite : copy.share,
-      onClick: () => ofcSkillInvite(lang, result, navigator, () => { if (copyLink.isConnected) copyLink.click(); })
+      onClick: () => {
+        track('share');
+        void ofcSkillInvite(lang, result, navigator, () => {
+          if (copyLink.isConnected) void copyLinkFallback();
+        }, hand);
+      }
     }) : copyLink;
     if (nativeShare) copyLink.className = 'btn btn-ghost';
 
-    return el('div', null, [
+    return el('div', { className: 'st-share-preview' }, [
       el('div', { className: 'st-canvas-wrap' }, [canvas]),
-      el('div', { className: 'st-share-actions' }, [
-        invite,
-        el('a', {
-          className: 'btn btn-share',
-          href: ofcSkillShareXUrl(lang, result),
-          target: '_blank',
-          rel: 'noopener noreferrer',
-          text: ui.shareX
-        })
-      ]),
-      copyStatus,
-      copyFallback,
-      el('div', { className: 'st-share-actions' }, [
-        downloadBtn,
-        nativeShare ? copyLink : null,
-        copyButton(result ? ui.copyResult : copy.copy, ofcSkillShareText(lang, result), result ? ui.copied : copy.copied),
-        retryBtn
+      el('div', null, [
+        el('div', { className: 'st-share-actions' }, [
+          invite,
+          el('a', {
+            className: 'btn btn-share',
+            href: ofcSkillShareXUrl(lang, result, hand),
+            onClick: () => track('x'),
+            target: '_blank',
+            rel: 'noopener noreferrer',
+            text: ui.shareX
+          })
+        ]),
+        copyStatus,
+        copyFallback,
+        el('div', { className: 'st-share-actions' }, [
+          downloadBtn,
+          nativeShare ? copyLink : null,
+          copyButton(result ? ui.copyResult : copy.copy, ofcSkillShareText(lang, result, hand), result ? ui.copied : copy.copied),
+          retryBtn
+        ])
       ])
     ]);
   }
@@ -1133,7 +1151,7 @@ if (typeof document !== 'undefined') (() => {
       el('div', { className: 'st-result-hero' }, [
         badge,
         el('div', null, [
-          el('h1', { className: 'st-result-title', text: headline }),
+          el('h1', { className: 'st-result-title', tabindex: '-1', text: headline }),
           el('p', { className: 'st-spot-sub', text: detail, style: 'margin-bottom:12px;' }),
           el('div', { className: 'st-result-stats' }, [
             el('span', { className: 'st-stat-pill', text: ui.totalLossPill(result.totalLoss) })
@@ -1150,10 +1168,24 @@ if (typeof document !== 'undefined') (() => {
 
     const shareCopy = OFC_SKILL_SHARE.SKILL_TEST_SHARE_COPY[lang];
     const controls = el('div');
+    let hand = 1;
+    const hands = el('div', { className: 'st-hands', role: 'group', 'aria-label': shareCopy.choose });
+    const options = OFC_SKILL_SHARE.OPENING_NUMBERS.map(n => el('button', {
+      type: 'button', text: shareCopy.names[n - 1], 'data-hand': n,
+      onClick: () => { hand = n; selectMode(true); }
+    }));
+    hands.append(...options);
+    const explanation = el('div', { className: 'st-share-hint' }, [
+      el('div', { className: 'st-squares', 'aria-hidden': 'true', text: OFC_SKILL_SHARE.skillTestSquares(result) }),
+      shareCopy.explanation
+    ]);
     function selectMode(inviteOnly) {
       scoreMode.setAttribute('aria-pressed', String(!inviteOnly));
       inviteMode.setAttribute('aria-pressed', String(inviteOnly));
-      controls.replaceChildren(buildShareControls(inviteOnly ? null : result));
+      hands.hidden = !inviteOnly;
+      explanation.hidden = inviteOnly;
+      options.forEach((button, i) => button.setAttribute('aria-pressed', String(hand === i + 1)));
+      controls.replaceChildren(buildShareControls(inviteOnly ? null : result, hand));
     }
     const scoreMode = el('button', {
       type: 'button', text: shareCopy.score, 'data-share-mode': 'score', onClick: () => selectMode(false)
@@ -1161,10 +1193,11 @@ if (typeof document !== 'undefined') (() => {
     const inviteMode = el('button', {
       type: 'button', text: shareCopy.invite, 'data-share-mode': 'invite', onClick: () => selectMode(true)
     });
-    selectMode(false);
+    selectMode(true);
     card.appendChild(el('div', { className: 'st-section-box' }, [
-      el('div', { className: 'st-share-mode', role: 'group', 'aria-label': shareCopy.group }, [scoreMode, inviteMode]),
-      controls
+      el('div', { className: 'st-share-mode', role: 'group', 'aria-label': shareCopy.group }, [inviteMode, scoreMode]),
+      hands, explanation, controls,
+      el('p', { className: 'st-share-hint', text: shareCopy.counts })
     ]));
 
     // 8-Spot Breakdown
@@ -1291,7 +1324,8 @@ if (typeof document !== 'undefined') (() => {
     card.appendChild(el('p', { className: 'st-disclaimer', text: ui.disclaimer }));
 
     root.replaceChildren(card);
-    root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    root.querySelector('.st-result-title').focus({ preventScroll: true });
+    root.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   // Keep the app link as a fallback until this page can start the test in place.
