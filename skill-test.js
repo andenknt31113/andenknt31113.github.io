@@ -390,6 +390,8 @@ if (typeof document !== 'undefined') (() => {
   if (!intro || !start) return;
   const spots = ofcSkillBuildSpots(lang);
   let source = OFC_SKILL_SHARE.skillTestSource();
+  let flow = OFC_SKILL_SHARE.createSkillTestFlow();
+  let stopWaiting = OFC_SKILL_SHARE.whenSkillTestVisible(() => flow.show(lang, source));
   const WEB_APP_URL = 'https://app.ofcoptimizer.com/';
   const APP_STORE_URL = 'https://apps.apple.com/app/id6757732173';
 
@@ -489,6 +491,73 @@ if (typeof document !== 'undefined') (() => {
     const res = { top: [], middle: [], bottom: [] };
     for (const p of move.placements) res[p.row].push(p.card);
     return res;
+  }
+
+  function movePanel(spot, confirmed) {
+    const api = OFC_SKILL_SHARE;
+    const copy = api.MOVE_COPY[lang];
+    const index = state.step;
+    const panel = el('details', { className: 'st-move-share', 'data-testid': 'move-share' },
+      [el('summary', { text: copy.open })]);
+    let prepared = false;
+    panel.addEventListener('toggle', () => {
+      if (!panel.open || !panel.isConnected) return;
+      api.recordSkillTestFlow('open', lang, source);
+      if (prepared) return;
+      prepared = true;
+      const data = api.buildMoveShare(lang, index, spot.board, confirmed, ofcSkillFormatCard);
+      const canvas = el('canvas', { role: 'img', 'aria-label': data.post });
+      const status = el('p', { className: 'st-copy-status', role: 'status' });
+      const manual = el('textarea', {
+        className: 'st-copy-fallback', readonly: true, rows: '6', hidden: true, 'aria-label': copy.manual
+      });
+      const button = (action, handler) => el('button', {
+        type: 'button',
+        className: action === 'share' ? 'btn btn-gold' : 'btn btn-ghost',
+        'data-move-action': action,
+        text: action === 'text' ? copy.copy : action === 'image' ? copy.save : copy.share,
+        onClick: () => {
+          api.recordSkillTestFlow(action, lang, source);
+          void handler();
+        }
+      });
+      const actions = el('div', { className: 'st-share-actions' }, [
+        button('text', async () => {
+          manual.hidden = true;
+          try {
+            await navigator.clipboard.writeText(data.text);
+            status.textContent = copy.copied;
+          } catch {
+            if (!panel.isConnected || !panel.open) return;
+            status.textContent = copy.manual;
+            manual.value = data.text;
+            manual.hidden = false;
+            manual.focus();
+            manual.select();
+          }
+        })
+      ]);
+      panel.append(el('p', { text: copy.hint }), canvas, actions, status, manual);
+      api.prepareMoveImage(canvas, data, file => {
+        if (!panel.isConnected) return;
+        if (!file) {
+          canvas.hidden = true;
+          status.textContent = copy.error;
+          return;
+        }
+        actions.prepend(button('image', () => api.downloadMoveImage(file)));
+        if (api.canShareMoveImage(file)) {
+          const share = button('share', async () => {
+            if (!await api.shareMoveImage(file, data)) {
+              share.remove();
+              status.textContent = copy.failed;
+            }
+          });
+          actions.prepend(share);
+        }
+      });
+    });
+    return panel;
   }
 
   function renderQuestion(focusFeedback) {
@@ -864,6 +933,7 @@ if (typeof document !== 'undefined') (() => {
               if (!found) return;
               state.confirmedMoves[state.step] = found;
               const answered = state.confirmedMoves.filter(Boolean).length;
+              OFC_SKILL_SHARE.recordSkillTestFlow('answer', lang, source, answered, state.step + 1);
               if (answered === 1) OFC_SKILL_SHARE.recordSkillTestMilestone('start', lang, source);
               if (answered === spots.length) OFC_SKILL_SHARE.recordSkillTestMilestone('complete', lang, source);
               state.boardPreview = 'user';
@@ -950,6 +1020,7 @@ if (typeof document !== 'undefined') (() => {
                 if (allDone) {
                   state.finished = true;
                   renderResults();
+                  OFC_SKILL_SHARE.recordSkillTestFlow('result', lang, source);
                   OFC_SKILL_SHARE.recordSkillTestMilestone('result', lang, source);
                 } else {
                   state.step += 1;
@@ -967,6 +1038,7 @@ if (typeof document !== 'undefined') (() => {
               text: ui.openInSolver
             })
           ]),
+          movePanel(spot, confirmed),
           el('p', { className: 'st-explain', text: spot.explain }),
           el('div', { className: 'st-dock-label', style: 'margin-bottom:6px;', text: ui.topMovesHeading }),
           topMovesWrap,
@@ -977,6 +1049,10 @@ if (typeof document !== 'undefined') (() => {
     }
 
     root.replaceChildren(card);
+    stopWaiting();
+    if (!isLocked) {
+      stopWaiting = OFC_SKILL_SHARE.whenSkillTestVisible(() => flow.show(lang, source, confirmedCount + 1, state.step + 1));
+    }
     if (focusFeedback && feedbackEl) {
       feedbackEl.focus({ preventScroll: true });
       feedbackEl.scrollIntoView({ block: 'nearest' });
@@ -1074,7 +1150,8 @@ if (typeof document !== 'undefined') (() => {
       className: 'btn btn-ghost',
       text: ui.retryBtn,
       onClick: () => {
-        if (source === 'invite' || source === 'score') source = 'other';
+        if (source !== 'x') source = 'other';
+        flow = OFC_SKILL_SHARE.createSkillTestFlow();
         state.step = 0;
         state.drafts = spots.map(() => ofcSkillCreateEmptyDraft());
         state.selectedCard = spots[0].draw[0];
@@ -1334,9 +1411,10 @@ if (typeof document !== 'undefined') (() => {
     className: start.className,
     'data-skill-start': true,
     onClick: () => {
-      renderQuestion(false);
+      if (intro.hidden) return;
       intro.hidden = true;
       root.hidden = false;
+      renderQuestion(false);
       root.querySelector('.st-step-label').focus({ preventScroll: true });
       root.scrollIntoView({ behavior: 'instant', block: 'start' });
     }

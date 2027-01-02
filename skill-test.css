@@ -1425,3 +1425,36 @@
   .st-result-stats { justify-content: flex-start; }
   .st-stat-pill { font-size: 11px; padding: 4px; white-space: normal; }
 }
+
+.st-notice {
+  margin: 10px auto 0;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #c7dacf;
+  text-wrap: balance;
+}
+
+.st-move-share {
+  margin: 10px 0;
+  padding-inline: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: #09090b66;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.st-move-share summary {
+  font-weight: 700;
+  font-size: 14px;
+  padding-block: 11px;
+  cursor: pointer;
+}
+
+.st-move-share summary::marker { color: var(--gold); }
+.st-move-share p { margin: 0 0 10px; }
+.st-move-share canvas { width: 100%; height: auto; border-radius: 8px; }
+.st-move-share .st-share-actions { margin-top: 6px; }
+.st-move-share .btn { font-size: 13px; }
+.st-move-share textarea { margin-bottom: 10px; }

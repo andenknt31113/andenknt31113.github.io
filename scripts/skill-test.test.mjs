@@ -173,6 +173,32 @@ test('a score-free invite omits results from native share, X and manual copy in 
   }
 });
 
+test('every confirmed move shares only its own cards and the matching public spot', () => {
+  const ctx = loadSkillTestContext();
+  const face = c => ctx.ofcSkillFormatCard(c).replace(/^T/, '10');
+  for (const lang of ['ja', 'en', 'ru']) {
+    let count = 0;
+    for (const [i, spot] of ctx.ofcSkillBuildSpots(lang).entries()) {
+      for (const move of spot.moves) {
+        const share = ctx.OFC_SKILL_SHARE.buildMoveShare(lang, i, spot.board, move, ctx.ofcSkillFormatCard);
+        assert.equal(share.url, 'https://app.ofcoptimizer.com/skill-test?lang=' + lang + '&spot=' + (i+1) + '&utm_source=skill_share');
+        assert.equal(share.text, share.post + '\n' + share.url);
+        assert.doesNotMatch(share.text, /vs=|rank|ランク|ранг|EV|SS|🟨|🟩|[0-9]+[.][0-9]+/iu);
+        const placed = [];
+        for (const [r, name] of ['top', 'middle', 'bottom'].entries()) {
+          assert.deepEqual(Array.from(share.rows[r].before), Array.from(spot.board[name], face));
+          assert.deepEqual(Array.from(share.rows[r].added), Array.from(move.placements.filter(p => p.row === name), p => face(p.card)));
+          placed.push(...share.rows[r].added);
+        }
+        if (share.discard) placed.push(share.discard);
+        assert.deepEqual(placed.sort(), Array.from(spot.draw, face).sort());
+        count++;
+      }
+    }
+    assert.equal(count, 801);
+  }
+});
+
 test('three distinct hands reach the same localized challenge via the text, native sheet and X', async () => {
   const ctx = loadSkillTestContext();
   for (const lang of ['ja', 'en', 'ru']) {
@@ -266,6 +292,7 @@ test('only starting the test mounts and focuses Q1, with no answer recorded yet'
     assert.deepEqual(hand, []);
     assert.equal(heading, undefined);
     assert.equal(intro.hidden, false);
+    assert.deepEqual(requests, ['8:' + lang + ':x:flow:intro:0:0']);
     button.click();
     assert.equal(rendered, 1);
     assert.deepEqual(hand, ['As', 'Ts', '9s', '8s', '7s']);
@@ -273,7 +300,7 @@ test('only starting the test mounts and focuses Q1, with no answer recorded yet'
     assert.equal(root.hidden, false);
     assert.equal(heading.textContent, first);
     assert.equal(focused, heading);
-    assert.deepEqual(requests, []);
+    assert.deepEqual(requests, ['8:' + lang + ':x:flow:intro:0:0', '8:' + lang + ':x:flow:view:1:1']);
   }
 });
 
@@ -282,10 +309,10 @@ test('JA/EN/RU skill test pages wire exhaustive solver data, playable board scri
     const html = read(prefix + 'ofc-skill-test/index.html');
     assert.match(html, new RegExp(`<html lang="${lang}">`));
     assert.match(html, /<meta name="apple-itunes-app" content="app-id=6757732173" \/>/);
-    assert.match(html, /skill-test\.css\?v=7/);
+    assert.match(html, /skill-test\.css\?v=8/);
     assert.match(html, /quiz-link\.js\?v=2/);
     assert.match(html, /skill-test-data\.js\?v=4/);
-    assert.match(html, /skill-test-share\.js\?v=8[\s\S]+skill-test\.js\?v=14/);
+    assert.match(html, /skill-test-share\.js\?v=9[\s\S]+skill-test\.js\?v=15/);
     for (const kind of ['og', 'twitter']) {
       const title = html.match(new RegExp(kind + ':title" content="([^"]+)'))[1];
       assert.match(title, /実力診断|Skill Test|Тест/);
